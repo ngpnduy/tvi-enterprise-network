@@ -1,0 +1,1 @@
+site,vlan_id,purpose,ipv4_subnet,ipv6_prefix,gateway_ipv4,gateway_ipv6,device,interface,device_ipv4,device_ipv6,dhcp_start,dhcp_end,host_requirement,growth_reserve,owner,status

@@ -1,0 +1,10 @@
+# Canonical device inventory. No live devices configured yet.
+# Example schema only (uncomment and replace after IP plan approval):
+# - hostname: TVI-HQ-DIST01
+#   host: <management-ip>
+#   port: 22
+#   device_type: cisco_ios
+#   site: HQ
+#   role: distribution
+# Never put credentials here.
+devices: []

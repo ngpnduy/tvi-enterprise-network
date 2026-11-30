@@ -1,0 +1,22 @@
+# Desired VLAN catalog, not authorization to apply to every device.
+status: draft
+allowed_roles: [access, distribution]
+vlans:
+  - id: 10
+    name: EXEC_FINANCE
+  - id: 20
+    name: RND_ENGINEERING
+  - id: 30
+    name: LOGISTICS_OPS
+  - id: 40
+    name: GUEST
+  - id: 50
+    name: IOT
+  - id: 60
+    name: VOICE
+  - id: 70
+    name: SERVERS
+  - id: 99
+    name: MANAGEMENT
+  - id: 999
+    name: BLACKHOLE

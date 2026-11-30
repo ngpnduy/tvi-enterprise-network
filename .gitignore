@@ -1,0 +1,29 @@
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Local secrets
+.env
+.env.*
+!.env.example
+secrets/
+# Runtime outputs: review/redact before copying into evidence
+/automation/backups/*
+!/automation/backups/.gitkeep
+/automation/logs/*
+!/automation/logs/.gitkeep
+# Vendor disks and large local GNS3 working data
+*.qcow2
+*.vmdk
+*.iso
+*.ova
+/lab/images/
+/lab/projects/*
+!/lab/projects/.gitkeep
+*.zip

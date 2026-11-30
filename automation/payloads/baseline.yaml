@@ -1,0 +1,8 @@
+# Draft only; owner: Person 4. Do not apply before review.
+status: draft
+ntp_servers: []
+syslog_servers: []
+banner: "Authorized TVI lab access only."
+aaa:
+  approved: false
+  commands: []
