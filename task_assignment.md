@@ -1,11 +1,11 @@
 # Assignment 2 — Kế hoạch thống nhất cho 5 thành viên
 
-**Phiên bản:** 30/11/2026. **Mốc hoàn thành nội bộ:** 13/12/2026. **Hạn nộp theo thông tin của nhóm:** 20/12/2026. Mọi thời gian trong tài liệu là giờ Việt Nam.
+**Phiên bản:** 01/12/2026. **Mốc hoàn thành nội bộ:** 14/12/2026. **Mốc cuối kế hoạch sau khi dời 1 ngày:** 21/12/2026. **Hạn nộp đã thông báo trước đó:** 20/12/2026; việc dời kế hoạch không xác nhận hạn nộp chính thức được gia hạn. Mọi thời gian trong tài liệu là giờ Việt Nam.
 
 ## 1. Mục tiêu và điều kiện thực hiện
 
-- 01–13/12: hoàn thành cấu hình, automation và kiểm thử; báo cáo, đóng gói nộp bài và lịch demo chi tiết sẽ lên kế hoạch sau. Mục tiêu sớm: bản chức năng đầy đủ ngày 10/12.
-- 14–20/12: kiểm tra độc lập, sửa lỗi phát hiện khi diễn tập, tập demo và nộp. Không dùng tuần này để bắt đầu một chức năng đã biết từ trước.
+- 02–14/12: hoàn thành cấu hình, automation và kiểm thử; báo cáo, đóng gói nộp bài và lịch demo chi tiết sẽ lên kế hoạch sau. Mục tiêu sớm: bản chức năng đầy đủ ngày 11/12.
+- 15–21/12: kiểm tra độc lập, sửa lỗi phát hiện khi diễn tập, tập demo và nộp. Không dùng tuần này để bắt đầu một chức năng đã biết từ trước.
 - Đây là kế hoạch mục tiêu, không phải cam kết thời gian bất kể điều kiện. Giả định mỗi người dành khoảng 3–4 giờ tập trung/ngày trong giai đoạn triển khai, có phiên tích hợp chung, có máy x86 đủ tài nguyên và image phù hợp từ đầu.
 - Thành viên được ký hiệu Người 1–5; nhóm gán tên thật tương ứng trước khi bắt đầu. Mã việc N1.1 là việc số 1 của Người 1, tương tự cho các thành viên còn lại. Người 1 điều phối kỹ thuật, Người 5 quản lý phiên bản lab và bộ nộp. Không giao toàn bộ báo cáo cho Người 5.
 - Kế hoạch không đồng nghĩa lab/code đã được triển khai. Những địa chỉ và phương án bên dưới là chuẩn thiết kế đầu vào; nhóm phải kiểm thử trên image thực tế.
@@ -44,9 +44,9 @@
 | Micro-segmentation | Thực hiện phân đoạn VLAN và ACL giữa Corp/Guest/IoT/Management; không triển khai agent/policy theo từng workload | Người 2 + Người 4 thực hiện; nêu rõ đây là segmentation theo mạng, chưa phải micro-segmentation đầy đủ |
 | Wireless/WLC/CAPWAP, Wi-Fi 6/7, dynamic VLAN | Chỉ thiết kế WLC/AP, SSID–VLAN, 802.1X/RADIUS và luồng CAPWAP; không dựng RF/AP vật lý, controller wireless hoặc demo dynamic VLAN | Người 4 chủ trì, Người 2 đối chiếu VLAN; ghi rõ không có bằng chứng CAPWAP join/roaming/RF thực |
 
-**Quy tắc xử lý giới hạn lab:** không gọi công nghệ là bất khả thi chỉ vì chưa thử. Người 3 + Người 5 kiểm tra image/tài nguyên EVPN trước cuối ngày 02/12. Nếu có image nhưng RAM không đủ chạy đồng thời, giữ một lab DC riêng và chạy theo lượt; ghi giới hạn tích hợp. Nếu không có image dùng được hoặc không thể khởi động ổn định sau kiểm tra, chuyển EVPN sang thiết kế-only, ghi nguyên nhân và evidence vào `lab/environment.md`, cập nhật test T11 là `NOT_IMPLEMENTED` và các mốc tương ứng là đã điều chỉnh phạm vi, không phải PASS EVPN. Người 1 ghi quyết định vào `design/decisions.md`; không để EVPN chặn WAN/campus/automation. Các chức năng cơ bản trong 10 bước vẫn giữ nguyên; không âm thầm bỏ khi gặp lỗi.
+**Quy tắc xử lý giới hạn lab:** không gọi công nghệ là bất khả thi chỉ vì chưa thử. Người 3 + Người 5 kiểm tra image/tài nguyên EVPN trước cuối ngày 03/12. Nếu có image nhưng RAM không đủ chạy đồng thời, giữ một lab DC riêng và chạy theo lượt; ghi giới hạn tích hợp. Nếu không có image dùng được hoặc không thể khởi động ổn định sau kiểm tra, chuyển EVPN sang thiết kế-only, ghi nguyên nhân và evidence vào `lab/environment.md`, cập nhật test T11 là `NOT_IMPLEMENTED` và các mốc tương ứng là đã điều chỉnh phạm vi, không phải PASS EVPN. Người 1 ghi quyết định vào `design/decisions.md`; không để EVPN chặn WAN/campus/automation. Các chức năng cơ bản trong 10 bước vẫn giữ nguyên; không âm thầm bỏ khi gặp lỗi.
 
-## 3. Chuẩn đầu vào dùng chung — khóa cuối ngày 01/12
+## 3. Chuẩn đầu vào dùng chung — khóa cuối ngày 02/12
 
 Người 1 không tự nghĩ mọi thứ một mình. Người 1 phát hành bộ chuẩn từ các lựa chọn dưới đây; Người 2 kiểm tra VLAN/gateway, Người 3 kiểm tra WAN/tunnel, Người 4 kiểm tra server/policy, Người 5 kiểm tra inventory.
 
@@ -75,7 +75,7 @@ Người 1 không tự nghĩ mọi thứ một mình. Người 1 phát hành b�
 | 99 | MANAGEMENT | Quản trị |
 | 999 | BLACKHOLE | Cổng không dùng, shutdown, không cấp DHCP |
 
-Cùng VLAN ID nhưng subnet khác nhau theo site. Không tạo một broadcast domain chứa 10.000 IoT: dành pool IoT đủ lớn và chia theo kho/khu vực bằng nhiều VLAN/subnet. Các VLAN 50/150/151… là các vùng khác nhau, có bảng ánh xạ rõ. VLSM phải căn theo số endpoint và tăng trưởng của từng nhóm, không cấp tất cả /24 theo thói quen. Người 1 lập bảng đầy đủ vào 01/12; mọi người dùng đúng bảng đó, không tự suy subnet từ VLAN ID.
+Cùng VLAN ID nhưng subnet khác nhau theo site. Không tạo một broadcast domain chứa 10.000 IoT: dành pool IoT đủ lớn và chia theo kho/khu vực bằng nhiều VLAN/subnet. Các VLAN 50/150/151… là các vùng khác nhau, có bảng ánh xạ rõ. VLSM phải căn theo số endpoint và tăng trưởng của từng nhóm, không cấp tất cả /24 theo thói quen. Người 1 lập bảng đầy đủ vào 02/12; mọi người dùng đúng bảng đó, không tự suy subnet từ VLAN ID.
 
 - Hostname: `TVI-HQ-DIST01`, `TVI-HN-EDGE01`, `TVI-DN-ACC01`; spine/leaf, ISP và server có vai trò riêng. Thay mã nhóm nếu cần trước khi khóa, không đổi giữa chừng.
 - Mỗi subnet IPv4: first usable = VIP, second usable = DIST01, third usable = DIST02 khi có FHRP. Pool DHCP loại toàn bộ địa chỉ hạ tầng/static.
@@ -104,53 +104,53 @@ Người 1 chịu trách nhiệm tính nhất quán của 1–3; Người 4 củ
 | Người 4 — Services + security + QoS | DHCP/DNS/NTP/Syslog/AAA; ma trận quyền; ACL/NAT/QoS; ZTNA/wireless design | Service node, relay cùng Người 1/Người 2, ACL/NAT/QoS theo map, tài liệu security | Thay BGP/tunnel/OSPF hoặc cổng trunk |
 | Người 5 — Lab + Python + QA | Lab host, inventory/code, baseline tự động, backups/logs, test matrix, packaging | Hạ tầng lab và code; cấu hình thiết bị chỉ trong payload đã thống nhất | Tự đẩy script vào toàn mạng; đổi AAA/VLAN/SSH đang dùng mà chưa có canary/rollback |
 
-**Giảm tải Người 3:** Người 1 chịu phần underlay/địa chỉ và biên kết nối HQ–DC; Người 3 chịu EVPN control/data plane. Người 5 lo appliance, khởi động và snapshot. Người 1 hỗ trợ Người 3 debug sau khi IGP đạt ngày 04/12. **Giảm tải Người 5:** mọi người tự chụp evidence, viết báo cáo và làm test phần mình; Người 5 chỉ tổng hợp và chạy acceptance test chung.
+**Giảm tải Người 3:** Người 1 chịu phần underlay/địa chỉ và biên kết nối HQ–DC; Người 3 chịu EVPN control/data plane. Người 5 lo appliance, khởi động và snapshot. Người 1 hỗ trợ Người 3 debug sau khi IGP đạt ngày 05/12. **Giảm tải Người 5:** mọi người tự chụp evidence, viết báo cáo và làm test phần mình; Người 5 chỉ tổng hợp và chạy acceptance test chung.
 
 ### Việc chi tiết và tiêu chuẩn bàn giao
 
 #### Người 1 — kiến trúc và IGP
 
-- N1.1 (đến 01/12): requirement matrix, IP plan, link map, logical diagram; Người 2/Người 3/Người 4 review; đầu ra `design-v1`.
-- N1.2 (01–03/12): dựng mẫu OSPF trên 2 router, IPv4+IPv6, loopback, passive interface; không cần chờ LAN hoàn chỉnh. Dùng subnet transit đã khóa, endpoint stub thuộc dải dành cho thử nghiệm.
-- N1.3 (03–04/12): áp dụng IGP vào campus; chờ Người 2 bàn giao VLAN/SVI vật lý hoạt động tại site cần tích hợp, không phải chờ cả ba site.
-- N1.4 (05–08/12): cùng Người 3 kiểm tra route overlay, giới hạn redistribution, DC underlay và routed boundary; hỗ trợ thử EVPN.
-- N1.5 (09–11/12): review failover, diagram cuối, executive summary/architecture/IP/IGP trong report.
+- N1.1 (đến 02/12): requirement matrix, IP plan, link map, logical diagram; Người 2/Người 3/Người 4 review; đầu ra `design-v1`.
+- N1.2 (02–04/12): dựng mẫu OSPF trên 2 router, IPv4+IPv6, loopback, passive interface; không cần chờ LAN hoàn chỉnh. Dùng subnet transit đã khóa, endpoint stub thuộc dải dành cho thử nghiệm.
+- N1.3 (04–05/12): áp dụng IGP vào campus; chờ Người 2 bàn giao VLAN/SVI vật lý hoạt động tại site cần tích hợp, không phải chờ cả ba site.
+- N1.4 (06–09/12): cùng Người 3 kiểm tra route overlay, giới hạn redistribution, DC underlay và routed boundary; hỗ trợ thử EVPN.
+- N1.5 (10–12/12): review failover, diagram cuối, executive summary/architecture/IP/IGP trong report.
 - Done: route mong đợi hiện đúng, loopback/site subnet reachable cả hai stack, không quảng bá user LAN bằng adjacency ngoài ý muốn, config/report khớp.
 
 #### Người 2 — LAN và FHRP
 
-- N2.1 (đến 02/12): lab nhỏ 2 distribution + 1 access + client; thử VLAN/trunk/LACP/STP/FHRP/IPv6. Đây là mẫu, không cần WAN.
-- N2.2 (02–03/12): hoàn thiện mẫu HQ; test mất một member LACP và mất gateway active. Bàn giao HQ ngay khi đạt, không giữ lại đến khi xong cả ba site.
-- N2.3 (03–04/12): nhân bản cấu trúc cho HN/DN, đổi đúng IP/hostname từ bảng; kiểm tra lại từng site, không copy nguyên config HQ.
-- N2.4 (05–06/12): bật snooping/DAI/port security sau khi Người 4 xác nhận DHCP; static host có binding/ARP policy phù hợp. Trust đúng port, không trust toàn bộ trunk tùy tiện.
-- N2.5 (07–11/12): test failover/security L2, export config, viết phần LAN/HA; đối chiếu SSID–VLAN trong thiết kế wireless, không dựng wireless lab.
+- N2.1 (đến 03/12): lab nhỏ 2 distribution + 1 access + client; thử VLAN/trunk/LACP/STP/FHRP/IPv6. Đây là mẫu, không cần WAN.
+- N2.2 (03–04/12): hoàn thiện mẫu HQ; test mất một member LACP và mất gateway active. Bàn giao HQ ngay khi đạt, không giữ lại đến khi xong cả ba site.
+- N2.3 (04–05/12): nhân bản cấu trúc cho HN/DN, đổi đúng IP/hostname từ bảng; kiểm tra lại từng site, không copy nguyên config HQ.
+- N2.4 (06–07/12): bật snooping/DAI/port security sau khi Người 4 xác nhận DHCP; static host có binding/ARP policy phù hợp. Trust đúng port, không trust toàn bộ trunk tùy tiện.
+- N2.5 (08–12/12): test failover/security L2, export config, viết phần LAN/HA; đối chiếu SSID–VLAN trong thiết kế wireless, không dựng wireless lab.
 - Done: switching không loop, STP root đúng, gateway failover thật, user không bị DAI chặn do sai cấu hình; có bằng chứng trước/trong/sau.
 
 #### Người 3 — WAN và DC
 
-- N3.1 (đến 01/12): kiểm tra BGP/IPsec/QoS attachment khả dụng và 2-node EVPN proof-of-concept; xác nhận image, RAM và tunnel IPv6.
-- N3.2 (01–03/12): lab edge–ISP–edge với loopback giả lập LAN, BGP/tunnel/route filter; không chờ campus. Viết thứ tự cấu hình, rollback và sơ đồ tunnel.
-- N3.3 (04–06/12): nối các site đã sẵn sàng; first HQ–HN rồi HQ–DN; thêm đường dự phòng, cung cấp interface và MTU cho Người 4.
-- N3.4 (04–08/12): fabric 2 spine/2 leaf; Người 1 phụ trách underlay, Người 3 EVPN/VXLAN; test route EVPN và lưu lượng encapsulated. Dựng/kiểm tra module riêng trước, nối HQ sau.
-- N3.5 (08–11/12): failover WAN, Internet breakout cùng Người 4, evidence và report WAN/DC.
+- N3.1 (đến 02/12): kiểm tra BGP/IPsec/QoS attachment khả dụng và 2-node EVPN proof-of-concept; xác nhận image, RAM và tunnel IPv6.
+- N3.2 (02–04/12): lab edge–ISP–edge với loopback giả lập LAN, BGP/tunnel/route filter; không chờ campus. Viết thứ tự cấu hình, rollback và sơ đồ tunnel.
+- N3.3 (05–07/12): nối các site đã sẵn sàng; first HQ–HN rồi HQ–DN; thêm đường dự phòng, cung cấp interface và MTU cho Người 4.
+- N3.4 (05–09/12): fabric 2 spine/2 leaf; Người 1 phụ trách underlay, Người 3 EVPN/VXLAN; test route EVPN và lưu lượng encapsulated. Dựng/kiểm tra module riêng trước, nối HQ sau.
+- N3.5 (09–12/12): failover WAN, Internet breakout cùng Người 4, evidence và report WAN/DC.
 - Done: BGP established chưa đủ; phải có route đúng, tunnel counters tăng, traffic hai chiều, IPv6 theo plan, failover và DC data-plane chạy được.
 
 #### Người 4 — services/security/QoS
 
-- N4.1 (đến 02/12): access policy; Linux services thử độc lập với client trên mạng thử; payload AAA/NTP/Syslog/banner chuyển Người 5; phương án ZTNA/SASE/wireless.
-- N4.2 (02–04/12): server HQ + DHCP scopes, relay HQ và thử branch bằng transit tạm trên LAB RIÊNG; không để route tạm lọt vào bản tích hợp. DNS/NTP/Syslog kiểm tra độc lập.
-- N4.3 (05–07/12): sau khi WAN đạt, kiểm thử DHCP/DNS từ branch; NAT và ACL allow-list theo ma trận IPv4/IPv6; Người 2 bật L2 security sau đó.
-- N4.4 (02–03/12 chuẩn bị, 07–09/12 tích hợp): viết QoS policy trên lab hai router; tích hợp khi Người 3 chốt WAN port/tunnel, kiểm tra vị trí phân loại trước/sau encryption. Test voice/video và traffic nền.
-- N4.5 (09–11/12): test âm/dương security, failover services, report; bàn giao traffic generation và cách xem counters để người khác demo được.
+- N4.1 (đến 03/12): access policy; Linux services thử độc lập với client trên mạng thử; payload AAA/NTP/Syslog/banner chuyển Người 5; phương án ZTNA/SASE/wireless.
+- N4.2 (03–05/12): server HQ + DHCP scopes, relay HQ và thử branch bằng transit tạm trên LAB RIÊNG; không để route tạm lọt vào bản tích hợp. DNS/NTP/Syslog kiểm tra độc lập.
+- N4.3 (06–08/12): sau khi WAN đạt, kiểm thử DHCP/DNS từ branch; NAT và ACL allow-list theo ma trận IPv4/IPv6; Người 2 bật L2 security sau đó.
+- N4.4 (03–04/12 chuẩn bị, 08–10/12 tích hợp): viết QoS policy trên lab hai router; tích hợp khi Người 3 chốt WAN port/tunnel, kiểm tra vị trí phân loại trước/sau encryption. Test voice/video và traffic nền.
+- N4.5 (10–12/12): test âm/dương security, failover services, report; bàn giao traffic generation và cách xem counters để người khác demo được.
 - Done: Guest bị cấm nội bộ nhưng vẫn dùng đúng DNS/DHCP được cho phép; IoT chỉ tới dịch vụ duyệt; IPv6 không bypass ACL IPv4; QoS có tải và bằng chứng.
 
 #### Người 5 — Python, lab và kiểm thử tích hợp
 
-- N5.1 (đến 01/12): kiểm tra tài nguyên, hợp nhất image/version; khởi động 1 switch SSH; lab skeleton, repo và test matrix. Người 2 hỗ trợ switch bootstrap, không để Người 5 lo mọi lỗi image một mình.
-- N5.2 (01–03/12): Python chia chức năng load/validate inventory, connect, capture, build payload, apply, verify, save, log; test trên một switch. Fake/mock dùng kiểm tra logic offline, không thay bằng chứng lab thật.
-- N5.3 (03–05/12): implement baseline/VLAN theo role; before/after running-config và interface brief; error handling, idempotency; cung cấp hướng dẫn dùng. IOS và EOS có adapter lệnh tương ứng, không gửi nguyên lệnh IOS cho mọi node.
-- N5.4 (06–09/12): canary rồi từng site; sai credentials, timeout, một node chết, chạy lần hai; kiểm tra log không lộ secret. Backup read-only toàn bộ node khả dụng, provisioning chỉ role phù hợp.
-- N5.5 (10–13/12): acceptance test từ test matrix, lab export, tập hợp cấu hình/code/evidence và thử khôi phục; mỗi lỗi trả đúng owner, Người 5 không tự sửa cấu hình tất cả thiết bị.
+- N5.1 (đến 02/12): kiểm tra tài nguyên, hợp nhất image/version; khởi động 1 switch SSH; lab skeleton, repo và test matrix. Người 2 hỗ trợ switch bootstrap, không để Người 5 lo mọi lỗi image một mình.
+- N5.2 (02–04/12): Python chia chức năng load/validate inventory, connect, capture, build payload, apply, verify, save, log; test trên một switch. Fake/mock dùng kiểm tra logic offline, không thay bằng chứng lab thật.
+- N5.3 (04–06/12): implement baseline/VLAN theo role; before/after running-config và interface brief; error handling, idempotency; cung cấp hướng dẫn dùng. IOS và EOS có adapter lệnh tương ứng, không gửi nguyên lệnh IOS cho mọi node.
+- N5.4 (07–10/12): canary rồi từng site; sai credentials, timeout, một node chết, chạy lần hai; kiểm tra log không lộ secret. Backup read-only toàn bộ node khả dụng, provisioning chỉ role phù hợp.
+- N5.5 (11–14/12): acceptance test từ test matrix, lab export, tập hợp cấu hình/code/evidence và thử khôi phục; mỗi lỗi trả đúng owner, Người 5 không tự sửa cấu hình tất cả thiết bị.
 - Done: script chạy được qua SSH thật; đầy đủ trước–sau; tự tạo thư mục trước khi cấu hình logging; file không ghi đè; lỗi một node không làm mất kết quả các node khác; kiểm tra phản hồi CLI trước khi báo thành công/lưu startup.
 
 ## 5. Ai phải chờ ai? Quy tắc áp dụng ngay
@@ -170,11 +170,11 @@ Người 1 chịu trách nhiệm tính nhất quán của 1–3; Người 4 củ
 
 ## 6. Các mốc bắt buộc và người chịu trách nhiệm
 
-**Kết quả đầu tiên cần có vào cuối ngày 01/12/2026; không đặt hạn bàn giao ngày 30/11.** Các ngày dưới đây là hạn hoàn thành, không phải ngày mới bắt đầu làm. Mỗi người chủ động làm song song theo phần 4–5; công việc nào đã đủ đầu vào thì triển khai ngay.
+**Kết quả đầu tiên cần có vào cuối ngày 02/12/2026; không đặt hạn bàn giao trước ngày 02/12.** Các ngày dưới đây là hạn hoàn thành, không phải ngày mới bắt đầu làm. Mỗi người chủ động làm song song theo phần 4–5; công việc nào đã đủ đầu vào thì triển khai ngay.
 
 Mỗi kết quả có một người chịu trách nhiệm chính. Người hỗ trợ không thay thế trách nhiệm bàn giao của người chính. Bàn giao kèm cấu hình/code, kết quả kiểm thử và bằng chứng; chỉ đánh dấu đạt khi kết quả đã được kiểm tra.
 
-### Mốc 1 — 01/12: Chốt thiết kế và môi trường
+### Mốc 1 — 02/12: Chốt thiết kế và môi trường
 
 | Người chịu trách nhiệm | Kết quả phải có | Người hỗ trợ/kiểm tra | Ai dùng kết quả tiếp theo? |
 |---|---|---|---|
@@ -186,7 +186,7 @@ Mỗi kết quả có một người chịu trách nhiệm chính. Người hỗ
 
 **Điều kiện đạt:** chuẩn thiết kế được thống nhất, môi trường chạy được và các kết quả kiểm tra image được ghi lại. Khả năng chưa xác minh phải ghi rõ, không coi là đã hoạt động. Những người đang chờ chuẩn chính thức vẫn thử nghiệm trên lab riêng; không tự đưa IP tạm vào bản tích hợp.
 
-### Mốc 2 — 02/12: Các module chạy độc lập
+### Mốc 2 — 03/12: Các module chạy độc lập
 
 | Người chịu trách nhiệm | Kết quả phải có | Đầu vào cần có |
 |---|---|---|
@@ -198,7 +198,7 @@ Mỗi kết quả có một người chịu trách nhiệm chính. Người hỗ
 
 **Điều kiện đạt:** từng module có bằng chứng chạy độc lập. Module lỗi không chặn việc độc lập của module khác; chỉ chặn bước tích hợp thực sự cần nó.
 
-### Mốc 3 — 04/12: LAN và routing nội bộ cả ba site
+### Mốc 3 — 05/12: LAN và routing nội bộ cả ba site
 
 | Người chịu trách nhiệm | Kết quả phải có | Người phối hợp |
 |---|---|---|
@@ -210,7 +210,7 @@ Mỗi kết quả có một người chịu trách nhiệm chính. Người hỗ
 
 **Điều kiện đạt:** ba site hoạt động nội bộ bằng IPv4/IPv6, có cấu hình đã lưu. Không cần đợi cả ba site mới bắt đầu tích hợp WAN: site nào đạt thì bàn giao ngay cho Người 3.
 
-### Mốc 4 — 06/12: Kết nối ba site và dịch vụ xuyên site
+### Mốc 4 — 07/12: Kết nối ba site và dịch vụ xuyên site
 
 | Người chịu trách nhiệm | Kết quả phải có | Người phối hợp |
 |---|---|---|
@@ -222,7 +222,7 @@ Mỗi kết quả có một người chịu trách nhiệm chính. Người hỗ
 
 **Điều kiện đạt:** lưu lượng được phép liên lạc qua ba site; dịch vụ xuyên site và local breakout hoạt động; cấu hình bảo mật cơ bản không làm hỏng DHCP/DNS.
 
-### Mốc 5 — 08/12: DC theo phạm vi đã chốt, QoS và automation đầy đủ
+### Mốc 5 — 09/12: DC theo phạm vi đã chốt, QoS và automation đầy đủ
 
 | Người chịu trách nhiệm | Kết quả phải có | Người phối hợp |
 |---|---|---|
@@ -234,7 +234,7 @@ Mỗi kết quả có một người chịu trách nhiệm chính. Người hỗ
 
 **Điều kiện đạt:** QoS và automation có bằng chứng thực; EVPN có bằng chứng thực hoặc được ghi nhận rõ là phần chưa triển khai theo nhánh giới hạn ở phần 2. Không coi thiết kế-only là PASS thực nghiệm. Các phần chỉ thiết kế được kiểm tra tài liệu; không tính là test triển khai PASS. Nếu EVPN phải dùng nhánh giới hạn ở phần 2, ghi NOT_IMPLEMENTED và lý do.
 
-### Mốc 6 — 10/12: Hoàn thành chức năng và kiểm thử chéo
+### Mốc 6 — 11/12: Hoàn thành chức năng và kiểm thử chéo
 
 | Người chịu trách nhiệm | Kết quả phải có | Người kiểm tra chéo |
 |---|---|---|
@@ -246,7 +246,7 @@ Mỗi kết quả có một người chịu trách nhiệm chính. Người hỗ
 
 **Điều kiện đạt:** tất cả chức năng bắt buộc có test PASS, không còn lỗi chặn sử dụng hoặc sai chức năng. Nếu còn thiếu, ghi rõ người chịu trách nhiệm và hạn sửa trong mốc cuối; không đánh dấu hoàn thành chỉ vì đã gửi config.
 
-### Mốc 7 — 13/12: Nghiệm thu phần triển khai
+### Mốc 7 — 14/12: Nghiệm thu phần triển khai
 
 | Người chịu trách nhiệm | Kết quả phải có | Người phối hợp |
 |---|---|---|
@@ -308,7 +308,7 @@ Tên backup: dùng thư mục theo run-id với `before/` và `after/`, trong đ
 
 ## Nguồn và cơ sở
 
-- PDF gốc: *Assignment 2 - Large Enterprise Network Design and Implementation.pdf*, 25 trang; bảng 10 bước trang 3–4, milestone/submission trang 4–5, rubric trang 6–8, automation trang 9–15, checklist trang 23–25. Đã đọc trong phiên làm việc. Deadline 20/12 lấy từ người dùng, không lấy dòng deadline không nhất quán trong PDF.
+- PDF gốc: *Assignment 2 - Large Enterprise Network Design and Implementation.pdf*, 25 trang; bảng 10 bước trang 3–4, milestone/submission trang 4–5, rubric trang 6–8, automation trang 9–15, checklist trang 23–25. Đã đọc trong phiên làm việc. Hạn nộp 20/12 lấy từ thông tin trước đó của người dùng; mốc cuối kế hoạch 21/12 là kết quả dời toàn bộ lịch thêm một ngày theo yêu cầu ngày 01/12, không phải xác nhận gia hạn chính thức.
 - GNS3, [Getting Started](https://docs.gns3.com/docs), [One server, multiple clients](https://docs.gns3.com/docs/getting-started/installation/one-server-multiple-clients): cơ sở lựa chọn VM/server dùng chung. Phiên bản cụ thể phải chốt sau kiểm tra môi trường.
 - EVE-NG, [Not supported hardware](https://www.eve-ng.net/index.php/not-supported-systems-or-hw/): không chọn Mac Apple Silicon làm host EVE cho kế hoạch.
 - EVE-NG, [Download](https://www.eve-ng.net/index.php/download/): Community cũ được ghi EOL; vì vậy kế hoạch không mặc định dùng bản Community theo hướng dẫn cũ trong đề.

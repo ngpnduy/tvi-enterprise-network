@@ -13,7 +13,7 @@
 | Một thiết bị SSH được | NOT_RUN |
 | RAM/CPU thực tế khi chạy topology | NOT_RUN |
 | EVPN image boot + control/data-plane proof-of-concept | NOT_RUN |
-| Quyết định EVPN trước cuối 02/12 | PENDING_TECHNICAL_CHECK |
+| Quyết định EVPN trước cuối 03/12 | PENDING_TECHNICAL_CHECK |
 
 ## Kết quả kiểm tra và quyết định giới hạn
 
