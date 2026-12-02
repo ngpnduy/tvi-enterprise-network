@@ -1,4 +1,6 @@
-# Môi trường lab — Người 5
+# Môi trường lab — Người 4 quản lý host
+
+Người 4 dùng máy Windows 16 GB RAM làm host; CPU, SSD và khả năng chạy topology còn cần kiểm tra. Người 2 hỗ trợ bật SSH switch; Người 5 chạy automation trực tiếp trên macOS.
 
 **Trạng thái: chưa kiểm tra.** Điền thông tin thực tế; không đánh dấu PASS từ thông số dự kiến.
 
@@ -18,3 +20,17 @@
 ## Kết quả kiểm tra và quyết định giới hạn
 
 Ghi ngày, người thử, image, thao tác, lỗi/evidence và quyết định: triển khai tích hợp / module DC riêng / thiết kế-only. Thiết kế-only không phải test EVPN PASS. Không lưu credentials ở đây.
+
+## Bàn giao cho Người 5
+
+| Hạng mục | Thông tin/kết quả |
+|---|---|
+| Host owner | Người 4 |
+| RAM host được cung cấp | 16 GB; chưa đo footprint lab |
+| Lịch bật host/VM | TBD |
+| Endpoint thiết bị (hostname/IP/port/platform) | TBD |
+| Đường truy cập từ Mac tới management IP | TBD |
+| SSH/Netmiko từ macOS | NOT_RUN |
+| Snapshot/export và cách khôi phục | TBD |
+
+Người 4 cung cấp môi trường và đường truy cập; Người 5 xác minh SSH từ Mac rồi cập nhật inventory/test. Không lưu credentials trong tài liệu.

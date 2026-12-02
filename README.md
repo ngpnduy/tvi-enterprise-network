@@ -9,7 +9,7 @@ Assignment 2: thiết kế và mô phỏng mạng doanh nghiệp TechViet Innova
 | Thư mục/file | Dùng để làm gì | Phụ trách |
 |---|---|---|
 | `design/` | Quyết định, IP, link map, policy, sơ đồ | Người 1; Người 4 quản lý access policy |
-| `lab/` | Môi trường, phiên bản image, file GNS3/export | Người 5; Người 3 phụ trách module DC |
+| `lab/` | Môi trường, phiên bản image, file GNS3/export | Người 4 quản lý host/export; Người 3 phụ trách module DC |
 | `configurations/` | Cấu hình text theo site, ISP, DC, services | Người 1–4 theo phân công |
 | `automation/` | Python, inventory chuẩn duy nhất, payload | Người 5; Người 4 cung cấp baseline |
 | `tests/` | Test matrix, bằng chứng, kết quả đo | Mỗi người kiểm thử phần mình; Người 5 tổng hợp |
@@ -19,7 +19,7 @@ Assignment 2: thiết kế và mô phỏng mạng doanh nghiệp TechViet Innova
 ## Bắt đầu
 
 1. Người 1 hoàn thiện `design/ip-plan.csv` và `design/link-map.csv` theo quyết định trong kế hoạch.
-2. Người 5 ghi môi trường vào `lab/environment.md`, điền thiết bị thật vào `automation/inventory.yaml`. Không tạo bản inventory thứ hai trong `design/`.
+2. Người 4 cài/vận hành host Windows 16 GB RAM và GNS3 VM, ghi môi trường vào `lab/environment.md`, phối hợp Người 2 bật SSH switch và bàn giao đường truy cập. Người 5 chạy Python/Netmiko trực tiếp trên macOS, điền thiết bị thật vào `automation/inventory.yaml`. Không tạo bản inventory thứ hai trong `design/`.
 3. Người 4 hoàn thiện policy/baseline; Người 2–3 thử module độc lập theo phần 5 của kế hoạch.
 4. Đặt config ở thư mục site tương ứng; cập nhật `tests/test-matrix.csv` và evidence sau khi test thật.
 

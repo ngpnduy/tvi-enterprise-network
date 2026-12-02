@@ -12,6 +12,6 @@ T10,QoS under load,Người 4,lab_test,,,"EF/AF31, policy counters, nghẽn có 
 T11,EVPN/VXLAN,Người 3/Người 1,lab_test,,,"EVPN routes, VNI/VTEP đúng, encapsulated traffic; mất spine phù hợp vẫn thông",NOT_RUN,,
 T12,Python provision/re-run,Người 5,lab_test,,,Baseline/VLAN đúng; lần hai không thay đổi không cần thiết,NOT_RUN,,
 T13,Python exceptions/backup,Người 5,lab_test,,,"Before/after, logs, lỗi một node không chặn các node khác",NOT_RUN,,
-T14,Reload/restore,Người 5 + owners,lab_test,,,Startup-config và project export tái dựng đúng,NOT_RUN,,
+T14,Reload/restore,Người 4 vận hành; Người 5 điều phối test; owners xác nhận,lab_test,,,Startup-config và project export tái dựng đúng,NOT_RUN,,
 T15,Services redundancy,Người 4,lab_test,,,DNS dự phòng; DHCP failover không phát lease xung đột,NOT_RUN,,
 T16,"Thiết kế SD-WAN/MPLS, ZTNA/SASE/NGFW, wireless",Người 3 + Người 4,design_review,,,"Review sơ đồ, luồng hoạt động và giới hạn; đây là review thiết kế, không phải test triển khai",NOT_RUN,,

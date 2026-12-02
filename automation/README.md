@@ -1,6 +1,6 @@
 # Automation — Người 5
 
-Python + Netmiko + PyYAML. Đây là scaffold, chưa có logic kết nối/provision/backup; `auto_provision.py` chủ động dừng với exit code 2 để không báo thành công giả.
+Python + Netmiko + PyYAML, chạy trực tiếp trên macOS của Người 5 trong venv. Người 4 quản lý host Windows/GNS3 VM; chỉ chạy test thiết bị sau khi xác nhận đường SSH từ Mac tới management IP. Đây là scaffold, chưa có logic kết nối/provision/backup; `auto_provision.py` chủ động dừng với exit code 2 để không báo thành công giả.
 
 ## Chuẩn bị môi trường
 
