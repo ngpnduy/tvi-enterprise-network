@@ -7,16 +7,16 @@
 - 02–14/12: hoàn thành cấu hình, automation và kiểm thử; báo cáo, đóng gói nộp bài và lịch demo chi tiết sẽ lên kế hoạch sau. Mục tiêu sớm: bản chức năng đầy đủ ngày 11/12.
 - 15–21/12: kiểm tra độc lập, sửa lỗi phát hiện khi diễn tập, tập demo và nộp. Không dùng tuần này để bắt đầu một chức năng đã biết từ trước.
 - Đây là kế hoạch mục tiêu, không phải cam kết thời gian bất kể điều kiện. Giả định mỗi người dành khoảng 3–4 giờ tập trung/ngày trong giai đoạn triển khai, có phiên tích hợp chung, có máy x86 đủ tài nguyên và image phù hợp từ đầu.
-- Thành viên được ký hiệu Người 1–5; nhóm gán tên thật tương ứng trước khi bắt đầu. Mã việc N1.1 là việc số 1 của Người 1, tương tự cho các thành viên còn lại. Người 1 điều phối kỹ thuật, Người 5 quản lý phiên bản lab và bộ nộp. Không giao toàn bộ báo cáo cho Người 5.
+- Thành viên được ký hiệu Người 1–5; nhóm gán tên thật tương ứng trước khi bắt đầu. Mã việc N1.1 là việc số 1 của Người 1, tương tự cho các thành viên còn lại. Người 1 điều phối kỹ thuật; Người 2 cài đặt/vận hành host và quản lý snapshot/export lab; Người 5 quản lý code automation và tổng hợp bộ nộp. Không giao toàn bộ báo cáo cho Người 5.
 - Kế hoạch không đồng nghĩa lab/code đã được triển khai. Những địa chỉ và phương án bên dưới là chuẩn thiết kế đầu vào; nhóm phải kiểm thử trên image thực tế.
 
 ## 2. Chốt phương án kỹ thuật
 
 | Nội dung | Quyết định mặc định | Người chịu trách nhiệm |
 |---|---|---|
-| Nền tảng | GNS3 + GNS3 VM/server trên máy x86 của nhóm hoặc phòng lab; một bản tích hợp chung, các bản thử nghiệm riêng. Chốt cùng phiên bản client/server sau kiểm tra ngày đầu | Người 5 |
-| Máy chạy | Ưu tiên máy 64 GB RAM cho topology đầy đủ; đo thực tế RAM/CPU theo image, không coi 16 GB trong đề là bảo đảm đủ. Máy cá nhân dùng viết tài liệu/code và truy cập máy lab | Người 5 + Người 1 |
-| Image | IOSv/IOSvL2 cho campus/WAN; vEOS-lab cho fabric DC. Dùng image được phép sử dụng, ghi rõ phiên bản và kết quả kiểm tra tính năng; không mặc định IOSv hỗ trợ EVPN | Người 5, Người 2, Người 3 |
+| Nền tảng | GNS3 + GNS3 VM/server trên máy Windows x86 do Người 2 quản lý (không sử dụng máy phòng lab); một bản tích hợp chung, các bản thử nghiệm riêng. Chốt cùng phiên bản client/server sau kiểm tra ngày đầu | Người 2 |
+| Máy chạy | Ưu tiên máy 64 GB RAM cho topology đầy đủ; đo thực tế RAM/CPU theo image, không coi 16 GB trong đề là bảo đảm đủ. Máy cá nhân dùng viết tài liệu/code và truy cập máy lab | Người 2 + Người 1 |
+| Image | IOSv/IOSvL2 cho campus/WAN; vEOS-lab cho fabric DC. Dùng image được phép sử dụng, ghi rõ phiên bản và kết quả kiểm tra tính năng; không mặc định IOSv hỗ trợ EVPN | Người 2 quản lý; Người 3 kiểm tra WAN/DC |
 | Campus | Collapsed core ở cả ba site; mỗi site 2 distribution/core L3, 2 access, 2 WAN edge. Client đại diện thay vì hàng nghìn VM | Người 1 + Người 2 |
 | Dự phòng L2/L3 | Rapid-PVST+, LACP, HSRP cho IPv4; VRRPv3 cho IPv6 nếu image hỗ trợ. Kiểm tra IPv6 FHRP ngày đầu, chọn image thích hợp trước khi nhân bản | Người 2 |
 | IGP | OSPFv2 cho IPv4, OSPFv3 cho IPv6; area 0 riêng trong từng site, không kéo adjacency IGP qua Internet. Tách process/miền DC nếu cần | Người 1 |
@@ -37,14 +37,14 @@
 
 | Công nghệ | Phạm vi đã chọn | Đầu ra và người phụ trách |
 |---|---|---|
-| EVPN-VXLAN | Triển khai fabric nhỏ 2 spine + 2 leaf, thử độc lập trước rồi nối HQ. Đây là hạng mục nâng cao ưu tiên triển khai | Người 3 thực hiện EVPN/VXLAN; Người 1 làm underlay; Người 5 hỗ trợ máy/image; cần routes, VTEP/VNI và traffic encapsulation |
+| EVPN-VXLAN | Triển khai fabric nhỏ 2 spine + 2 leaf, thử độc lập trước rồi nối HQ. Đây là hạng mục nâng cao ưu tiên triển khai | Người 3 thực hiện EVPN/VXLAN; Người 1 làm underlay; Người 2 hỗ trợ máy/image; cần routes, VTEP/VNI và traffic encapsulation |
 | Dual ISP, IPsec, BGP, local breakout | Triển khai thật trong lab; đây là nền WAN chính | Người 3 cấu hình routing/tunnel/dự phòng; Người 4 cấu hình NAT và policy; test failover và đường đi |
 | SD-WAN controller và MPLS provider core | Không dựng controller SD-WAN hoặc MPLS core; chỉ trình bày thiết kế, transport và policy dự kiến | Người 3 viết thiết kế và giới hạn. Không gọi BGP/IPsec là triển khai SD-WAN đầy đủ hoặc MPLS |
 | ZTNA/SASE, NGFW thương mại | Chỉ thiết kế luồng identity, quyền theo ứng dụng và vị trí enforcement; không triển khai dịch vụ thương mại, cloud controller, TLS inspection/IPS | Người 4 viết thiết kế. Lab kiểm chứng ACL và phân đoạn mạng; không gọi ACL là ZTNA/NGFW |
 | Micro-segmentation | Thực hiện phân đoạn VLAN và ACL giữa Corp/Guest/IoT/Management; không triển khai agent/policy theo từng workload | Người 2 + Người 4 thực hiện; nêu rõ đây là segmentation theo mạng, chưa phải micro-segmentation đầy đủ |
 | Wireless/WLC/CAPWAP, Wi-Fi 6/7, dynamic VLAN | Chỉ thiết kế WLC/AP, SSID–VLAN, 802.1X/RADIUS và luồng CAPWAP; không dựng RF/AP vật lý, controller wireless hoặc demo dynamic VLAN | Người 4 chủ trì, Người 2 đối chiếu VLAN; ghi rõ không có bằng chứng CAPWAP join/roaming/RF thực |
 
-**Quy tắc xử lý giới hạn lab:** không gọi công nghệ là bất khả thi chỉ vì chưa thử. Người 3 + Người 5 kiểm tra image/tài nguyên EVPN trước cuối ngày 03/12. Nếu có image nhưng RAM không đủ chạy đồng thời, giữ một lab DC riêng và chạy theo lượt; ghi giới hạn tích hợp. Nếu không có image dùng được hoặc không thể khởi động ổn định sau kiểm tra, chuyển EVPN sang thiết kế-only, ghi nguyên nhân và evidence vào `lab/environment.md`, cập nhật test T11 là `NOT_IMPLEMENTED` và các mốc tương ứng là đã điều chỉnh phạm vi, không phải PASS EVPN. Người 1 ghi quyết định vào `design/decisions.md`; không để EVPN chặn WAN/campus/automation. Các chức năng cơ bản trong 10 bước vẫn giữ nguyên; không âm thầm bỏ khi gặp lỗi.
+**Quy tắc xử lý giới hạn lab:** không gọi công nghệ là bất khả thi chỉ vì chưa thử. Người 3 + Người 2 kiểm tra image/tài nguyên EVPN trước cuối ngày 03/12. Nếu có image nhưng RAM không đủ chạy đồng thời, giữ một lab DC riêng và chạy theo lượt; ghi giới hạn tích hợp. Nếu không có image dùng được hoặc không thể khởi động ổn định sau kiểm tra, chuyển EVPN sang thiết kế-only, ghi nguyên nhân và evidence vào `lab/environment.md`, cập nhật test T11 là `NOT_IMPLEMENTED` và các mốc tương ứng là đã điều chỉnh phạm vi, không phải PASS EVPN. Người 1 ghi quyết định vào `design/decisions.md`; không để EVPN chặn WAN/campus/automation. Các chức năng cơ bản trong 10 bước vẫn giữ nguyên; không âm thầm bỏ khi gặp lỗi.
 
 ## 3. Chuẩn đầu vào dùng chung — khóa cuối ngày 02/12
 
@@ -99,12 +99,19 @@ Người 1 chịu trách nhiệm tính nhất quán của 1–3; Người 4 củ
 | Người | Việc chính | Phần được sửa | Không tự sửa |
 |---|---|---|---|
 | Người 1 — Thiết kế + IGP | Requirement map, IP, OSPFv2/v3, route LAN tới edge; tích hợp kỹ thuật | SVI addressing sau thống nhất Người 2, routed interface nội bộ, OSPF, tài liệu chuẩn | Trunk/STP, tunnel/BGP, ACL/NAT hoặc Python của người khác |
-| Người 2 — LAN + gateway | VLAN/trunk/LACP/STP, HSRP/IPv6 FHRP, bảo mật L2 tại 3 site | Switching, FHRP, port security, snooping/DAI | Thay subnet/VLAN ID, đổi routing policy, tự bật DAI trước khi DHCP đúng |
+| Người 2 — Host + LAN + gateway | Cài đặt/vận hành Windows host, VMware/GNS3 VM, image, snapshot/export, đường truy cập lab; VLAN/trunk/LACP/STP, HSRP/IPv6 FHRP, bảo mật L2 tại 3 site | Hạ tầng host/lab; switching, FHRP, port security, snooping/DAI | Thay subnet/VLAN ID, đổi routing policy, tự bật DAI trước khi DHCP đúng |
 | Người 3 — WAN + DC | ISP, BGP, IPsec, failover WAN, fabric EVPN-VXLAN | WAN addressing theo map, tunnel, BGP, EVPN/VXLAN | NAT/QoS/ACL của Người 4; thay management route hoặc IP plan |
 | Người 4 — Services + security + QoS | DHCP/DNS/NTP/Syslog/AAA; ma trận quyền; ACL/NAT/QoS; ZTNA/wireless design | Service node, relay cùng Người 1/Người 2, ACL/NAT/QoS theo map, tài liệu security | Thay BGP/tunnel/OSPF hoặc cổng trunk |
-| Người 5 — Lab + Python + QA | Lab host, inventory/code, baseline tự động, backups/logs, test matrix, packaging | Hạ tầng lab và code; cấu hình thiết bị chỉ trong payload đã thống nhất | Tự đẩy script vào toàn mạng; đổi AAA/VLAN/SSH đang dùng mà chưa có canary/rollback |
+| Người 5 — Python + QA | Môi trường Python trên Mac/Ubuntu UTM, inventory/code, baseline tự động, backups/logs, test matrix, packaging | Code và dữ liệu automation; cấu hình thiết bị chỉ trong payload đã thống nhất | Tự đẩy script vào toàn mạng; đổi AAA/VLAN/SSH đang dùng mà chưa có canary/rollback |
 
-**Giảm tải Người 3:** Người 1 chịu phần underlay/địa chỉ và biên kết nối HQ–DC; Người 3 chịu EVPN control/data plane. Người 5 lo appliance, khởi động và snapshot. Người 1 hỗ trợ Người 3 debug sau khi IGP đạt ngày 05/12. **Giảm tải Người 5:** mọi người tự chụp evidence, viết báo cáo và làm test phần mình; Người 5 chỉ tổng hợp và chạy acceptance test chung.
+**Giảm tải Người 3:** Người 1 chịu phần underlay/địa chỉ và biên kết nối HQ–DC; Người 3 chịu EVPN control/data plane. Người 2 lo appliance, khởi động, snapshot và export lab. Người 1 hỗ trợ Người 3 debug sau khi IGP đạt ngày 05/12. **Giảm tải Người 5:** mọi người tự chụp evidence, viết báo cáo và làm test phần mình; Người 5 chỉ tổng hợp và chạy acceptance test chung.
+
+### Bàn giao host từ Người 2 sang Người 5
+
+- Người 2 cung cấp hostname/IP/SSH port/platform, phiên bản image, evidence SSH, khung giờ máy hoạt động và cách máy chạy script tiếp cận thiết bị. Chia sẻ credentials riêng, không ghi vào Git.
+- Ubuntu UTM trên Mac của Người 5 là máy điều khiển automation; cài Ubuntu không tự tạo đường tới subnet bên trong GNS3. Người 2 thiết lập đường truy cập hoặc một máy Linux thực thi trong lab; Người 5 kiểm tra SSH từ đúng nơi chạy script trước khi chạy Netmiko.
+- Nếu chưa có truy cập từ xa, Người 2 chạy script do Người 5 bàn giao trên máy thực thi trong lab và gửi output/log; Người 5 tiếp tục phát triển offline. Đây là phương án tạm, không đánh dấu PASS test chưa chạy.
+- Người 2 quản lý host, nhưng Người 1/3/4 vẫn tự cấu hình và kiểm thử module của mình; không giao tất cả thao tác CLI cho Người 2. Người 5 vẫn sở hữu inventory/test matrix, không đổi deadline.
 
 ### Việc chi tiết và tiêu chuẩn bàn giao
 
@@ -117,7 +124,9 @@ Người 1 chịu trách nhiệm tính nhất quán của 1–3; Người 4 củ
 - N1.5 (10–12/12): review failover, diagram cuối, executive summary/architecture/IP/IGP trong report.
 - Done: route mong đợi hiện đúng, loopback/site subnet reachable cả hai stack, không quảng bá user LAN bằng adjacency ngoài ý muốn, config/report khớp.
 
-#### Người 2 — LAN và FHRP
+#### Người 2 — Host, LAN và FHRP
+
+- N2.0 (đến 02/12, duy trì suốt dự án): cài VMware/GNS3 VM trên Windows, kiểm tra ảo hóa/tài nguyên, thống nhất image/version, dựng lab mẫu và bật SSH một switch; cập nhật `lab/environment.md`. Bàn giao cho Người 5 thông tin thiết bị, evidence SSH, giờ host hoạt động và cách truy cập thực tế. Quản lý bật/tắt VM, snapshot/export và hỗ trợ khôi phục trong các mốc sau.
 
 - N2.1 (đến 03/12): lab nhỏ 2 distribution + 1 access + client; thử VLAN/trunk/LACP/STP/FHRP/IPv6. Đây là mẫu, không cần WAN.
 - N2.2 (03–04/12): hoàn thiện mẫu HQ; test mất một member LACP và mất gateway active. Bàn giao HQ ngay khi đạt, không giữ lại đến khi xong cả ba site.
@@ -144,13 +153,13 @@ Người 1 chịu trách nhiệm tính nhất quán của 1–3; Người 4 củ
 - N4.5 (10–12/12): test âm/dương security, failover services, report; bàn giao traffic generation và cách xem counters để người khác demo được.
 - Done: Guest bị cấm nội bộ nhưng vẫn dùng đúng DNS/DHCP được cho phép; IoT chỉ tới dịch vụ duyệt; IPv6 không bypass ACL IPv4; QoS có tải và bằng chứng.
 
-#### Người 5 — Python, lab và kiểm thử tích hợp
+#### Người 5 — Python và kiểm thử tích hợp
 
-- N5.1 (đến 02/12): kiểm tra tài nguyên, hợp nhất image/version; khởi động 1 switch SSH; lab skeleton, repo và test matrix. Người 2 hỗ trợ switch bootstrap, không để Người 5 lo mọi lỗi image một mình.
+- N5.1 (đến 02/12): chuẩn bị Python + Netmiko trên Mac hoặc Ubuntu UTM, inventory và test matrix; tổng hợp thông tin thiết bị/version từ Người 2. Khi nhận được đường truy cập, kiểm tra SSH/Netmiko từ máy thực thi automation. Nếu chưa có đường truy cập thì ghi BLOCKED cho test thiết bị, tiếp tục viết code và kiểm thử offline; không chịu trách nhiệm cài/vận hành host Windows.
 - N5.2 (02–04/12): Python chia chức năng load/validate inventory, connect, capture, build payload, apply, verify, save, log; test trên một switch. Fake/mock dùng kiểm tra logic offline, không thay bằng chứng lab thật.
 - N5.3 (04–06/12): implement baseline/VLAN theo role; before/after running-config và interface brief; error handling, idempotency; cung cấp hướng dẫn dùng. IOS và EOS có adapter lệnh tương ứng, không gửi nguyên lệnh IOS cho mọi node.
 - N5.4 (07–10/12): canary rồi từng site; sai credentials, timeout, một node chết, chạy lần hai; kiểm tra log không lộ secret. Backup read-only toàn bộ node khả dụng, provisioning chỉ role phù hợp.
-- N5.5 (11–14/12): acceptance test từ test matrix, lab export, tập hợp cấu hình/code/evidence và thử khôi phục; mỗi lỗi trả đúng owner, Người 5 không tự sửa cấu hình tất cả thiết bị.
+- N5.5 (11–14/12): acceptance test từ test matrix, nhận lab export từ Người 2, tập hợp cấu hình/code/evidence và thử khôi phục; mỗi lỗi trả đúng owner, Người 5 không tự sửa cấu hình tất cả thiết bị.
 - Done: script chạy được qua SSH thật; đầy đủ trước–sau; tự tạo thư mục trước khi cấu hình logging; file không ghi đè; lỗi một node không làm mất kết quả các node khác; kiểm tra phản hồi CLI trước khi báo thành công/lưu startup.
 
 ## 5. Ai phải chờ ai? Quy tắc áp dụng ngay
@@ -161,7 +170,7 @@ Người 1 chịu trách nhiệm tính nhất quán của 1–3; Người 4 củ
 | Người 1 làm OSPF | Hai router + loopback | Kết nối VLAN thật chờ Người 2 bàn giao site tương ứng | Test dual-stack/passive/route và chuẩn bị config site còn lại |
 | Người 3 làm BGP/IPsec | Edge + ISP + loopback | End-to-end client chờ Người 1/Người 2 tại hai site liên quan | Test tunnel/failover, làm DC EVPN |
 | Người 4 làm DHCP/DNS | Server + client lab riêng | Branch nhận DHCP HQ chờ routing WAN hoạt động | Viết scope, ACL matrix, thử QoS/AAA cục bộ |
-| Người 5 viết Python | File mẫu + một switch SSH | Chạy toàn mạng chờ management reachable và owner cho phép cửa sổ thay đổi | Unit test, canary, error handling, tài liệu |
+| Người 5 viết Python | File mẫu và kiểm thử offline không cần host | Test thiết bị chờ Người 2 bàn giao switch SSH và đường truy cập; chạy toàn mạng chờ management reachable và owner cho phép cửa sổ thay đổi | Unit test, canary, error handling, tài liệu |
 | Người 2 bật DAI | Soạn config và test nhỏ | Bản chính chờ DHCP snooping binding/địa chỉ tĩnh được xử lý | Kiểm tra trust port/binding và bổ sung evidence |
 | Người 4 gắn QoS | Test interface lab riêng | WAN chính chờ Người 3 khóa interface/tunnel | Tạo traffic và kiểm tra DSCP |
 | Report | Viết mục tiêu, lý do, sơ đồ từ ngày đầu | Kết luận “đã hoạt động” chờ test thật | Để mục evidence ở trạng thái pending, không bịa kết quả |
@@ -179,10 +188,10 @@ Mỗi kết quả có một người chịu trách nhiệm chính. Người hỗ
 | Người chịu trách nhiệm | Kết quả phải có | Người hỗ trợ/kiểm tra | Ai dùng kết quả tiếp theo? |
 |---|---|---|---|
 | Người 1 | Bộ `design-v1`: quyết định kỹ thuật, IP/VLAN/gateway, link map và sơ đồ logic; phạm vi triển khai/thiết kế đã chốt tại phần 2 | Người 2, 3, 4, 5 kiểm tra phần liên quan | Cả nhóm dùng chung chuẩn để cấu hình |
-| Người 2 | Kết quả kiểm tra image hỗ trợ VLAN/trunk/LACP/STP và FHRP IPv4/IPv6; switch mẫu khởi động được | Người 5 hỗ trợ môi trường | Người 1 làm IGP; Người 5 thử automation |
-| Người 3 | Danh sách image/version cho WAN/DC; kết quả thử khả năng BGP/IPsec/EVPN và tài nguyên cần dùng; lỗi còn lại có phương án xử lý | Người 1, Người 5 | Người 3 tiếp tục lab WAN/DC độc lập |
+| Người 2 | Máy Windows host/GNS3 VM dùng được; phiên bản/image thống nhất; switch mẫu SSH được; kiểm tra hỗ trợ VLAN/trunk/LACP/STP/FHRP; cập nhật environment và bàn giao cách truy cập | Người 3 kiểm tra image WAN/DC; Người 5 xác nhận đầu vào automation | Cả nhóm dùng lab; Người 1 làm IGP; Người 5 thử automation |
+| Người 3 | Danh sách image/version cho WAN/DC; kết quả thử khả năng BGP/IPsec/EVPN và tài nguyên cần dùng; lỗi còn lại có phương án xử lý | Người 1, Người 2 | Người 3 tiếp tục lab WAN/DC độc lập |
 | Người 4 | Ma trận quyền truy cập v1, kế hoạch dịch vụ HQ, địa chỉ server theo IP plan; payload baseline dự kiến | Người 1 kiểm tra IP; Người 5 kiểm tra payload | Người 2 chuẩn bị trust ports; Người 5 viết provision |
-| Người 5 | Máy lab dùng được; phiên bản GNS3/image thống nhất; một thiết bị SSH được; inventory và khung test matrix | Người 2 hỗ trợ bootstrap SSH | Cả nhóm có môi trường thử; Người 5 bắt đầu backup |
+| Người 5 | Môi trường Python sẵn sàng, inventory và khung test matrix; ghi nhận thiết bị/version từ Người 2; thử SSH/Netmiko khi đường truy cập đã được bàn giao | Người 2 cung cấp endpoint và đường truy cập lab | Người 5 viết và thử backup/provision |
 
 **Điều kiện đạt:** chuẩn thiết kế được thống nhất, môi trường chạy được và các kết quả kiểm tra image được ghi lại. Khả năng chưa xác minh phải ghi rõ, không coi là đã hoạt động. Những người đang chờ chuẩn chính thức vẫn thử nghiệm trên lab riêng; không tự đưa IP tạm vào bản tích hợp.
 
@@ -194,7 +203,7 @@ Mỗi kết quả có một người chịu trách nhiệm chính. Người hỗ
 | Người 2 | LAN mẫu: VLAN/trunk/LACP/STP và FHRP; có test chuyển gateway | Image switching, VLAN/gateway plan |
 | Người 3 | WAN mẫu edge–ISP–edge với BGP và IPsec có traffic qua tunnel; kế hoạch hoàn thiện EVPN từ thử nghiệm image | Image WAN, ASN/tunnel plan; chưa cần LAN thật |
 | Người 4 | DHCP/DNS chạy với client cục bộ; baseline AAA/NTP/Syslog/banner bàn giao Người 5; bàn giao đề cương thiết kế ZTNA/SASE/wireless theo phạm vi phần 2 | Linux node và subnet thử riêng |
-| Người 5 | Python đọc inventory, SSH và backup/capture trạng thái một thiết bị thật; có log | Một thiết bị SSH được từ mốc 1 |
+| Người 5 | Python đọc inventory, SSH và backup/capture trạng thái một thiết bị thật; có log | Người 2 bàn giao thiết bị SSH và đường truy cập từ máy chạy script |
 
 **Điều kiện đạt:** từng module có bằng chứng chạy độc lập. Module lỗi không chặn việc độc lập của module khác; chỉ chặn bước tích hợp thực sự cần nó.
 
@@ -205,7 +214,7 @@ Mỗi kết quả có một người chịu trách nhiệm chính. Người hỗ
 | Người 2 | LAN HQ/Hanoi/Da Nang đúng VLAN/trunk/STP/LACP/FHRP; bàn giao từng site ngay khi đạt | Người 1 kiểm tra IP/gateway |
 | Người 1 | OSPFv2/v3 tại ba site; loopback và subnet nội bộ liên lạc được; management route sẵn sàng trong từng site | Người 2 bàn giao LAN; Người 3 thống nhất biên edge |
 | Người 4 | DHCP/DNS/NTP/Syslog HQ hoạt động; DHCP scopes và relay chi nhánh chuẩn bị xong, chưa tuyên bố DHCP xuyên site đạt khi WAN chưa thông | Người 1, Người 2 |
-| Người 3 | Cấu hình WAN sẵn sàng ghép site; fabric DC đang hoàn thiện underlay/EVPN, hoặc đã ghi quyết định thiết kế-only theo giới hạn phần 2 | Người 1 hỗ trợ DC underlay; Người 5 hỗ trợ appliance |
+| Người 3 | Cấu hình WAN sẵn sàng ghép site; fabric DC đang hoàn thiện underlay/EVPN, hoặc đã ghi quyết định thiết kế-only theo giới hạn phần 2 | Người 1 hỗ trợ DC underlay; Người 2 hỗ trợ appliance |
 | Người 5 | Python provision baseline/VLAN trên thiết bị thử; thu cấu hình và trạng thái trước–sau; inventory cập nhật theo lab | Người 2, Người 4 xác nhận payload |
 
 **Điều kiện đạt:** ba site hoạt động nội bộ bằng IPv4/IPv6, có cấu hình đã lưu. Không cần đợi cả ba site mới bắt đầu tích hợp WAN: site nào đạt thì bàn giao ngay cho Người 3.
@@ -226,7 +235,7 @@ Mỗi kết quả có một người chịu trách nhiệm chính. Người hỗ
 
 | Người chịu trách nhiệm | Kết quả phải có | Người phối hợp |
 |---|---|---|
-| Người 3 | EVPN-VXLAN có control/data plane và test failover nếu nhánh triển khai khả thi; nếu dùng nhánh giới hạn phần 2 thì bàn giao thiết kế, evidence giới hạn và trạng thái NOT_IMPLEMENTED; WAN vẫn phải đạt | Người 1 hỗ trợ underlay/routed boundary; Người 5 hỗ trợ máy lab |
+| Người 3 | EVPN-VXLAN có control/data plane và test failover nếu nhánh triển khai khả thi; nếu dùng nhánh giới hạn phần 2 thì bàn giao thiết kế, evidence giới hạn và trạng thái NOT_IMPLEMENTED; WAN vẫn phải đạt | Người 1 hỗ trợ underlay/routed boundary; Người 2 hỗ trợ máy lab |
 | Người 4 | QoS WAN có traffic gây nghẽn và counters; test allow/deny Guest/IoT/Management cả IPv4/IPv6 | Người 3 kiểm tra interface/tunnel và vị trí áp policy |
 | Người 5 | Python đủ inventory, baseline/VLAN, before/after, backup, logging, xử lý lỗi và idempotency; có test node lỗi và chạy lần hai | Người 4 review payload; Người 2 kiểm tra tác động VLAN |
 | Người 2 | Bằng chứng FHRP, LACP và bảo mật L2; sửa các lỗi phát sinh sau tích hợp | Người 1 kiểm tra routing khi failover |
@@ -251,10 +260,10 @@ Mỗi kết quả có một người chịu trách nhiệm chính. Người hỗ
 | Người chịu trách nhiệm | Kết quả phải có | Người phối hợp |
 |---|---|---|
 | Người 1 | Thiết kế/IP/IGP nhất quán với lab; xác nhận các lỗi kỹ thuật liên quan đã được xử lý | Người 2, Người 3 |
-| Người 2 | Cấu hình LAN/FHRP/security L2 cuối; test lại sau reload/restore | Người 5 điều phối khôi phục |
+| Người 2 | Cấu hình LAN/FHRP/security L2 cuối; thực hiện snapshot/export và reload/restore host/lab; bàn giao bản export cùng phiên bản | Người 5 điều phối kiểm thử sau khôi phục |
 | Người 3 | Cấu hình WAN/DC cuối; kết nối và failover vẫn hoạt động sau restore | Người 1, Người 5 |
 | Người 4 | Cấu hình dịch vụ/ACL/NAT/QoS cuối; kiểm tra lại dịch vụ và chính sách sau restore | Người 2, Người 3 |
-| Người 5 | Lab export, code, startup-config và evidence cùng phiên bản; chạy lại test tổng, có bản sao khôi phục được | Cả bốn người xác nhận phần mình |
+| Người 5 | Lab export, code, startup-config và evidence cùng phiên bản; chạy lại test tổng, có bản sao khôi phục được | Người 2 cung cấp lab export; cả bốn người xác nhận phần mình |
 
 **Điều kiện đạt:** phần triển khai và kiểm thử hoàn tất, có thể khôi phục và chạy lại. Kế hoạch chi tiết cho báo cáo, đóng gói nộp bài và tập demo sẽ lập sau theo yêu cầu của nhóm; không coi mốc này là đã hoàn thành những tài liệu chưa làm.
 
@@ -300,7 +309,7 @@ Tên backup: dùng thư mục theo run-id với `before/` và `after/`, trong đ
 | T11 | EVPN/VXLAN | Người 3/Người 1 | EVPN routes, VNI/VTEP đúng, encapsulated traffic; mất spine phù hợp vẫn thông |
 | T12 | Python provision/re-run | Người 5 | Baseline/VLAN đúng; lần hai không thay đổi không cần thiết |
 | T13 | Python exceptions/backup | Người 5 | Before/after, logs, lỗi một node không chặn các node khác |
-| T14 | Reload/restore | Người 5 + owners | Startup-config và project export tái dựng đúng |
+| T14 | Reload/restore | Người 2 vận hành; Người 5 điều phối test; owners xác nhận | Startup-config và project export tái dựng đúng |
 | T15 | Services redundancy | Người 4 | DNS dự phòng; DHCP failover không phát lease xung đột |
 | T16 | Thiết kế SD-WAN/MPLS, ZTNA/SASE/NGFW, wireless | Người 3 + Người 4 | Review sơ đồ, luồng hoạt động và giới hạn; đây là review thiết kế, không phải test triển khai |
 
