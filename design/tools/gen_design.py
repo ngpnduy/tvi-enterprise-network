@@ -26,6 +26,9 @@ INFRA_RESERVED = 10      # 10 usable đầu mỗi subnet: .1 VIP, .2 DIST01, .3 
 VLAN_NAMES = {10: "EXEC_FINANCE", 20: "RND_ENGINEERING", 30: "LOGISTICS_OPS", 40: "GUEST",
               50: "IOT", 60: "VOICE", 70: "SERVERS", 99: "MANAGEMENT", 999: "BLACKHOLE"}
 NO_DHCP = {70, 99}       # SERVERS, MANAGEMENT: chỉ static
+# VLAN ghim cố định (D18): không phụ thuộc số host -> IP server/mgmt ổn định cho ACL, inventory, config.
+# Nằm trong khối hạ tầng 10.S.0.0/22; script báo lỗi nếu nhu cầu vượt dung lượng.
+PINNED = {70: "10.{o}.2.0/25", 99: "10.{o}.1.0/25"}
 
 # hosts: VLAN -> số endpoint (GIẢ ĐỊNH). iot: VLAN zone -> số thiết bị (tổng 10.000 IoT).
 SITES = {
@@ -123,6 +126,12 @@ for site, cfg in SITES.items():
     sized = sorted(((prefix_for(n), v, n, iot) for v, n, iot in reqs), key=lambda x: (x[0][0], x[1]))
     alloc = {}
     for (plen, need), v, n, iot in sized:
+        if v in PINNED:
+            net = ip.ip_network(PINNED[v].format(o=o))
+            if net.num_addresses - 2 < need:
+                sys.exit(f"{site} VLAN {v}: cần {need} địa chỉ, khối ghim {net} không đủ")
+            alloc[v] = (net, n, need)
+            continue
         alloc[v] = (allocate(iot_free if iot else free, plen), n, need)
 
     all_vlans = sorted(alloc)

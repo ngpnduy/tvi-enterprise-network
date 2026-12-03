@@ -30,9 +30,11 @@ python3 design/tools/gen_design.py && python3 design/tools/gen_diagram.py
 
 | Vùng | IPv4 | IPv6 |
 |---|---|---|
+| MANAGEMENT VLAN 99 (ghim) | `10.S.1.0/25` | `2001:db8:S:99::/64` |
+| SERVERS VLAN 70 (ghim, chỉ HQ) | `10.10.2.0/25` | `2001:db8:10:70::/64` |
 | Loopback0 (router-id, mgmt EDGE) | `10.S.0.0/27`: DIST01 .1, DIST02 .2, EDGE01 .3, EDGE02 .4 | `2001:db8:S:ffff::N/128` |
 | Link L3 nội bộ site | `10.S.0.32/27`, chia /30 (L3-01…06) | `2001:db8:S:f00N::/64`, đầu A ::1, đầu B ::2 |
-| VLAN user/voice/server/mgmt | VLSM trong `10.S.4.0`–`10.S.63.255`, cấp khối lớn trước | `2001:db8:S:<VLAN>::/64`, ví dụ VLAN 150 → `2001:db8:20:150::/64` |
+| VLAN user/voice | VLSM trong `10.S.4.0`–`10.S.63.255`, cấp khối lớn trước | `2001:db8:S:<VLAN>::/64`, ví dụ VLAN 150 → `2001:db8:20:150::/64` |
 | IoT | Pool riêng `10.S.64.0/18`, mỗi zone một /21 (≤1.000 thiết bị/broadcast domain) | như trên |
 | Data Center (chỉ HQ) | `10.10.200.0/21`: Lo0 `.200.0/27`, VTEP Lo1 `.200.32/27`, fabric /31 `.201.0/28`, boundary `.201.16/30` & `.201.20/30`, tenant `.204.0/22` | `2001:db8:10:d0ff::/64` (lo), `d001/d002` (boundary), `d110/d120` (tenant); underlay chỉ IPv4 |
 | Dự trữ | `10.S.128.0/17` cho tăng trưởng/site mới | — |
@@ -85,7 +87,7 @@ S = 10 (HQ), 20 (HN), 30 (DN).
 | BGP → OSPF | Chỉ aggregate site khác theo `PL-TVI-ALL` | Redistribute có route-map, một chiều; không đẩy bảng ISP vào OSPF |
 | Internet | EDGE `default-information originate` có điều kiện (chỉ khi route từ ISP còn sống) | Local breakout; NAT do Người 4 |
 
-- Không gửi 10.255/16, link ISP hay 10.S.0.0/22 hạ tầng sang site khác. Riêng loopback quản trị đã nằm trong /16 aggregate.
+- Giữa các site chỉ trao đổi aggregate /16 và /48 (đã bao gồm server, management, loopback). Không quảng bá riêng lẻ subnet con, 10.255/16 hay link ISP.
 - Chỉ quảng bá aggregate /16 khi site còn ít nhất một đường nội bộ tới DIST, tránh blackhole. Người 3 chọn cơ chế (conditional advertisement hoặc static Null0 + tracking) và ghi lại.
 
 **DC (Người 1 underlay, Người 3 EVPN):**

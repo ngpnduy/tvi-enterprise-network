@@ -20,6 +20,7 @@ Nguồn chuẩn: [task_assignment.md](../task_assignment.md), phần 2–3. Ngư
 | D14 | WAN: EDGE01→ISP-A, EDGE02→ISP-B; IPsec hub–spoke HQ↔HN, HQ↔DN mỗi cặp tunnel A/B; eBGP qua tunnel; iBGP EDGE01–02; chỉ trao đổi aggregate /16 & /48 theo prefix list | DRAFT; Người 3 review |
 | D15 | DC: underlay OSPF riêng IPv4-only, iBGP EVPN AS65040 (spine RR), L2VNI 10110/10120, VRF TENANT1 L3VNI 50001; biên DIST–LEAF routed, giao thức chốt ở N1.4 | CONDITIONAL theo kết quả image 03/12 |
 | D16 | Trunk: native VLAN 999 không nằm trong allowed list; cổng thừa VLAN 999 shutdown | DRAFT; Người 2 review |
+| D18 | Ghim VLAN 99 = 10.S.1.0/25, VLAN 70 (HQ) = 10.10.2.0/25; SRV01 10.10.2.11, SRV02 10.10.2.12 — không đổi khi cập nhật số host | Chốt 03/12 cho Người 4/Người 5 |
 | D17 | Nguồn dữ liệu IP/link duy nhất: design/tools/gen_design.py; không sửa tay CSV | Đã áp dụng |
 
 ## Nhật ký thay đổi
@@ -28,3 +29,4 @@ Nguồn chuẩn: [task_assignment.md](../task_assignment.md), phần 2–3. Ngư
 |---|---|---|---|
 | 30/11/2026 | Khởi tạo phạm vi và cấu trúc dự án | Nhóm | task_assignment.md |
 | 02/12/2026 | Phát hành design-v1 DRAFT: ip-plan, link-map, sơ đồ logic, requirement matrix, D08–D17. Số host giả định, chờ đối chiếu PDF và review Người 2–5 | Người 1 | ip-plan.csv, link-map.csv, diagrams/, requirements.md, design-v1.md; T01, T05 |
+| 03/12/2026 | D18: ghim subnet SERVERS/MANAGEMENT để IP server và quản trị không đổi khi cập nhật số host | Người 1 | ip-plan.csv, design-v1.md; Người 4 (policy/NTP/Syslog), Người 5 (inventory) |
