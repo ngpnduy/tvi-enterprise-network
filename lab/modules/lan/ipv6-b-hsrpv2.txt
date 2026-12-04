@@ -1,0 +1,41 @@
+! BUOC 7B - HSRPv2 cho IPv6. CHI dung khi 7A bi tu choi. Group IPv6 = 1000 + VLAN ID (1010, 1020), khac group IPv4.
+
+! ===== Chi dan vao LAB-DIST01 =====
+configure terminal
+interface Vlan10
+ ipv6 address fe80::2 link-local
+ ipv6 address 2001:db8:f0:10::2/64
+ standby version 2
+ standby 1010 ipv6 fe80::1
+ standby 1010 ipv6 2001:db8:f0:10::1/64
+ standby 1010 priority 110
+ standby 1010 preempt delay minimum 60
+interface Vlan20
+ ipv6 address fe80::2 link-local
+ ipv6 address 2001:db8:f0:20::2/64
+ standby version 2
+ standby 1020 ipv6 fe80::1
+ standby 1020 ipv6 2001:db8:f0:20::1/64
+ standby 1020 priority 110
+ standby 1020 preempt delay minimum 60
+end
+
+! ===== Chi dan vao LAB-DIST02 =====
+configure terminal
+interface Vlan10
+ ipv6 address fe80::3 link-local
+ ipv6 address 2001:db8:f0:10::3/64
+ standby version 2
+ standby 1010 ipv6 fe80::1
+ standby 1010 ipv6 2001:db8:f0:10::1/64
+ standby 1010 priority 100
+ standby 1010 preempt delay minimum 60
+interface Vlan20
+ ipv6 address fe80::3 link-local
+ ipv6 address 2001:db8:f0:20::3/64
+ standby version 2
+ standby 1020 ipv6 fe80::1
+ standby 1020 ipv6 2001:db8:f0:20::1/64
+ standby 1020 priority 100
+ standby 1020 preempt delay minimum 60
+end

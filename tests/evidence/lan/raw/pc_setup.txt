@@ -1,0 +1,49 @@
+
+===== 2026-12-04 13:09:05 100.119.42.5:5000 =====
+ip 192.168.10.11/24 192.168.10.1
+Checking for duplicate address...
+PC1 : 192.168.10.11 255.255.255.0 gateway 192.168.10.1
+
+PC1> ip 2001:db8:f0:10::11/64
+PC1 : 2001:db8:f0:10::11/64 
+
+PC1> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC1> show ip
+
+NAME        : PC1[1]
+IP/MASK     : 192.168.10.11/24
+GATEWAY     : 192.168.10.1
+DNS         : 
+MAC         : 00:50:79:66:68:00
+LPORT       : 20002
+RHOST:PORT  : 127.0.0.1:20003
+MTU         : 1500
+
+PC1> 
+===== 2026-12-04 13:09:10 100.119.42.5:5002 =====
+ip 192.168.20.11/24 192.168.20.1
+Checking for duplicate address...
+PC2 : 192.168.20.11 255.255.255.0 gateway 192.168.20.1
+
+PC2> ip 2001:db8:f0:20::11/64
+PC1 : 2001:db8:f0:20::11/64 
+
+PC2> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC2> show ip
+
+NAME        : PC2[1]
+IP/MASK     : 192.168.20.11/24
+GATEWAY     : 192.168.20.1
+DNS         : 
+MAC         : 00:50:79:66:68:01
+LPORT       : 20004
+RHOST:PORT  : 127.0.0.1:20005
+MTU         : 1500
+
+PC2> 

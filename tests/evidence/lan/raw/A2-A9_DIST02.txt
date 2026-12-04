@@ -1,0 +1,94 @@
+
+===== 2026-12-04 13:08:34 100.119.42.5:5007 =====
+show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 
+                  D - Remote, C - CVTA, M - Two-port Mac Relay 
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+
+Total cdp entries displayed : 0
+LAB-DIST02#show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi0/0, Gi0/1, Gi0/2, Gi0/3
+                                                Gi1/0, Gi1/1, Gi1/2, Gi1/3
+                                                Gi2/0, Gi2/1, Gi2/2, Gi2/3
+                                                Gi3/0, Gi3/1, Gi3/2, Gi3/3
+10   EXEC_FINANCE                     active    
+20   RND_ENGINEERING                  active    
+99   MANAGEMENT                       active    
+999  BLACKHOLE                        active    
+1002 fddi-default                     act/unsup 
+1003 token-ring-default               act/unsup 
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup 
+LAB-DIST02#show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/3       on               802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gi0/3       10,20,99
+
+Port        Vlans allowed and active in management domain
+Gi0/3       10,20,99
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/3       10,20,99
+LAB-DIST02#show etherchannel summary
+Flags:  D - down        P - bundled in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      N - not in use, no aggregation
+        f - failed to allocate aggregator
+
+        M - not in use, minimum links not met
+        m - not in use, port not aggregated due to minimum links not met
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+        A - formed by Auto LAG
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+1      Po1(SD)         LACP      Gi0/0(s)    Gi0/1(s)    
+
+LAB-DIST02#show spanning-tree vlan 10
+
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    28682
+             Address     0c3f.ac91.0000
+             This bridge is the root
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    28682  (priority 28672 sys-id-ext 10)
+             Address     0c3f.ac91.0000
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  300 sec
+
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/3               Desg FWD 4         128.4    P2p 
+
+
+LAB-DIST02#show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   100 P Active  local           unknown         192.168.10.1
+Vl20        20   100 P Active  local           unknown         192.168.20.1
+Vl99        99   100 P Active  local           unknown         10.10.1.1
+LAB-DIST02#show vrrp brief
+  Interface          Grp  A-F Pri  Time Own Pre State   Master addr/Group addr
+  Vl10                10 IPv6 100     0  N   Y  MASTER  FE80::3(local) FE80::1
+  Vl20                20 IPv6 100     0  N   Y  MASTER  FE80::3(local) FE80::1
+LAB-DIST02#

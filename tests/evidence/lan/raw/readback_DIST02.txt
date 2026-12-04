@@ -1,0 +1,157 @@
+
+===== 2026-12-04 13:07:59 100.119.42.5:5007 =====
+show running-config | begin interface GigabitEthernet0/0
+interface GigabitEthernet0/0
+ description LACP-PO1-TO-PEER-DIST
+ switchport trunk allowed vlan 10,20,99
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+ channel-group 1 mode active
+!
+interface GigabitEthernet0/1
+ description LACP-PO1-TO-PEER-DIST
+ switchport trunk allowed vlan 10,20,99
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+ channel-group 1 mode active
+!
+interface GigabitEthernet0/2
+ description L3-DIST-DIST-NGUOI1-CHUA-DUNG-TRONG-LAB
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet0/3
+ description TRUNK-TO-LAB-ACC01
+ switchport trunk allowed vlan 10,20,99
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+!
+interface GigabitEthernet1/0
+ negotiation auto
+!
+interface GigabitEthernet1/1
+ negotiation auto
+!
+interface GigabitEthernet1/2
+ negotiation auto
+!
+interface GigabitEthernet1/3
+ negotiation auto
+!
+interface GigabitEthernet2/0
+ negotiation auto
+!
+interface GigabitEthernet2/1
+ negotiation auto
+!
+interface GigabitEthernet2/2
+ negotiation auto
+!
+interface GigabitEthernet2/3
+ negotiation auto
+!
+interface GigabitEthernet3/0
+ negotiation auto
+!
+interface GigabitEthernet3/1
+ negotiation auto
+!
+interface GigabitEthernet3/2
+ negotiation auto
+!
+interface GigabitEthernet3/3
+ negotiation auto
+!
+interface Vlan10
+ ip address 192.168.10.3 255.255.255.0
+ standby version 2
+ standby 10 ip 192.168.10.1
+ standby 10 preempt delay minimum 60
+ ipv6 address FE80::3 link-local
+ ipv6 address 2001:DB8:F0:10::3/64
+ vrrp 10 address-family ipv6
+  preempt delay minimum 60
+  address FE80::1 primary
+  address 2001:DB8:F0:10::1/64
+  exit-vrrp
+!
+interface Vlan20
+ ip address 192.168.20.3 255.255.255.0
+ standby version 2
+ standby 20 ip 192.168.20.1
+ standby 20 preempt delay minimum 60
+ ipv6 address FE80::3 link-local
+ ipv6 address 2001:DB8:F0:20::3/64
+ vrrp 20 address-family ipv6
+  preempt delay minimum 60
+  address FE80::1 primary
+  address 2001:DB8:F0:20::1/64
+  exit-vrrp
+!
+interface Vlan99
+ ip address 10.10.1.3 255.255.255.128
+ standby version 2
+ standby 99 ip 10.10.1.1
+ standby 99 preempt delay minimum 60
+!
+ip forward-protocol nd
+!
+ip http server
+ip http secure-server
+!
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+!
+!
+!
+!
+!
+control-plane
+!
+banner exec ^C
+IOSv - Cisco Systems Confidential -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+^C
+banner incoming ^C
+IOSv - Cisco Systems Confidential -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+^C
+banner login ^C
+IOSv - Cisco Systems Confidential -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+^C
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+!
+!
+end
+
+LAB-DIST02#

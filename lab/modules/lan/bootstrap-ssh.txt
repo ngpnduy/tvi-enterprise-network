@@ -1,0 +1,12 @@
+! Bat SSH cho switch mau. Dan vao LAB-DIST01 truoc; LAB-DIST02 va LAB-ACC01 dan y het.
+! Thay <user> va <mat-khau> bang gia tri NHAP TAY tren console, KHONG ghi vao file hay repo.
+! Mat khau gui rieng cho Nguoi 4 va Nguoi 5.
+configure terminal
+ip domain name tvi.lab
+username <user> privilege 15 secret <mat-khau>
+crypto key generate rsa modulus 2048
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+end

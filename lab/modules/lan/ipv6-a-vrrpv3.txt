@@ -1,0 +1,47 @@
+! BUOC 7A - VRRPv3 cho IPv6, group = VLAN ID. Dan tung khoi, dong nao bi tu choi thi chep nguyen van loi.
+
+! ===== Chi dan vao LAB-DIST01 =====
+configure terminal
+fhrp version vrrp v3
+interface Vlan10
+ ipv6 address fe80::2 link-local
+ ipv6 address 2001:db8:f0:10::2/64
+ vrrp 10 address-family ipv6
+  address fe80::1 primary
+  address 2001:db8:f0:10::1/64
+  priority 110
+  preempt delay minimum 60
+  exit-vrrp
+interface Vlan20
+ ipv6 address fe80::2 link-local
+ ipv6 address 2001:db8:f0:20::2/64
+ vrrp 20 address-family ipv6
+  address fe80::1 primary
+  address 2001:db8:f0:20::1/64
+  priority 110
+  preempt delay minimum 60
+  exit-vrrp
+end
+
+! ===== Chi dan vao LAB-DIST02 =====
+configure terminal
+fhrp version vrrp v3
+interface Vlan10
+ ipv6 address fe80::3 link-local
+ ipv6 address 2001:db8:f0:10::3/64
+ vrrp 10 address-family ipv6
+  address fe80::1 primary
+  address 2001:db8:f0:10::1/64
+  priority 100
+  preempt delay minimum 60
+  exit-vrrp
+interface Vlan20
+ ipv6 address fe80::3 link-local
+ ipv6 address 2001:db8:f0:20::3/64
+ vrrp 20 address-family ipv6
+  address fe80::1 primary
+  address 2001:db8:f0:20::1/64
+  priority 100
+  preempt delay minimum 60
+  exit-vrrp
+end
