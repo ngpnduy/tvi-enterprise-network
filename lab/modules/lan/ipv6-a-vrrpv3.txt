@@ -1,4 +1,4 @@
-! BUOC 7A - VRRPv3 cho IPv6, group = VLAN ID. Dan tung khoi, dong nao bi tu choi thi chep nguyen van loi.
+! VRRPv3 cho IPv6, group = VLAN ID. Dan khoi cua tung DIST.
 
 ! ===== Chi dan vao LAB-DIST01 =====
 configure terminal
