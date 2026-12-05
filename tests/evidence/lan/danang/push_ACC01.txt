@@ -1,0 +1,142 @@
+
+===== 2026-12-05 12:11:45 100.119.42.5:5043 =====
+enable
+Switch#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname TVI-DN-ACC01
+TVI-DN-ACC01(config)#no ip domain lookup
+TVI-DN-ACC01(config)#no ip routing
+TVI-DN-ACC01(config)#vtp mode transparent
+Setting device to VTP Transparent mode for VLANS.
+TVI-DN-ACC01(config)#spanning-tree mode rapid-pvst
+TVI-DN-ACC01(config)#vlan 10
+TVI-DN-ACC01(config-vlan)# name EXEC_FINANCE
+TVI-DN-ACC01(config-vlan)#vlan 20
+TVI-DN-ACC01(config-vlan)# name RND_ENGINEERING
+TVI-DN-ACC01(config-vlan)#vlan 30
+TVI-DN-ACC01(config-vlan)# name LOGISTICS_OPS
+TVI-DN-ACC01(config-vlan)#vlan 40
+TVI-DN-ACC01(config-vlan)# name GUEST
+TVI-DN-ACC01(config-vlan)#vlan 50
+TVI-DN-ACC01(config-vlan)# name IOT
+TVI-DN-ACC01(config-vlan)#vlan 60
+TVI-DN-ACC01(config-vlan)# name VOICE
+TVI-DN-ACC01(config-vlan)#vlan 99
+TVI-DN-ACC01(config-vlan)# name MANAGEMENT
+TVI-DN-ACC01(config-vlan)#vlan 150
+TVI-DN-ACC01(config-vlan)# name IOT_Z2
+TVI-DN-ACC01(config-vlan)#vlan 151
+TVI-DN-ACC01(config-vlan)# name IOT_Z3
+TVI-DN-ACC01(config-vlan)#vlan 152
+TVI-DN-ACC01(config-vlan)# name IOT_Z4
+TVI-DN-ACC01(config-vlan)#vlan 999
+TVI-DN-ACC01(config-vlan)# name BLACKHOLE
+TVI-DN-ACC01(config-vlan)#exit
+TVI-DN-ACC01(config)#interface GigabitEthernet0/0
+TVI-DN-ACC01(config-if)# description TRUNK-TO-TVI-DN-DIST01
+TVI-DN-ACC01(config-if)# switchport trunk encapsulation dot1q
+TVI-DN-ACC01(config-if)# switchport mode trunk
+TVI-DN-ACC01(config-if)# switchport trunk native vlan 999
+TVI-DN-ACC01(config-if)# switchport trunk allowed vlan 10,20,30,40,50,60,99,1$ trunk allowed vlan 10,20,30,40,50,60,99,15         0,151,152
+TVI-DN-ACC01(config-if)# switchport nonegotiate
+TVI-DN-ACC01(config-if)# no shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet0/1
+TVI-DN-ACC01(config-if)# description TRUNK-TO-TVI-DN-DIST02
+TVI-DN-ACC01(config-if)# switchport trunk encapsulation dot1q
+TVI-DN-ACC01(config-if)# switchport mode trunk
+TVI-DN-ACC01(config-if)# switchport trunk native vlan 999
+TVI-DN-ACC01(config-if)# switchport trunk allowed vlan 10,20,30,40,50,60,99,1$ trunk allowed vlan 10,20,30,40,50,60,99,15         0,151,152
+TVI-DN-ACC01(config-if)# switchport nonegotiate
+TVI-DN-ACC01(config-if)# no shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet0/2
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)# switchport access vlan 999
+TVI-DN-ACC01(config-if)# shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet0/3
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)# switchport access vlan 999
+TVI-DN-ACC01(config-if)# shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet1/0
+TVI-DN-ACC01(config-if)# description TVI-DN-PC10
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)# switchport access vlan 10
+TVI-DN-ACC01(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/0 but will only
+ have effect when the interface is in a non-trunking mode.
+TVI-DN-ACC01(config-if)# no shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet1/1
+TVI-DN-ACC01(config-if)# description TVI-DN-PC20
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)# switchport access vlan 20
+TVI-DN-ACC01(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/1 but will only
+ have effect when the interface is in a non-trunking mode.
+TVI-DN-ACC01(config-if)# no shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet1/2
+TVI-DN-ACC01(config-if)# description TVI-DN-PC40
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)# switchport access vlan 40
+TVI-DN-ACC01(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/2 but will only
+ have effect when the interface is in a non-trunking mode.
+TVI-DN-ACC01(config-if)# no shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet1/3
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)# switchport access vlan 999
+TVI-DN-ACC01(config-if)# shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet2/0
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)# switchport access vlan 999
+TVI-DN-ACC01(config-if)# shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet2/1
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)# switchport access vlan 999
+TVI-DN-ACC01(config-if)#
+*Dec  5 05:11:32.521: %LINK-5-CHANGED: Interface GigabitEthernet1/3, changed state to administratively down shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet2/2
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)# switchport access vlan 999
+TVI-DN-ACC01(config-if)# shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet2/3
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)# switchport access vlan 999
+TVI-DN-ACC01(config-if)# shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet3/0
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)# switchport access vlan 999
+TVI-DN-ACC01(config-if)# shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet3/1
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)#
+*Dec  5 05:11:39.518: %LINK-5-CHANGED: Interface GigabitEthernet2/3, changed state to administratively down switchport access vlan 999
+TVI-DN-ACC01(config-if)# shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet3/2
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)# switchport access vlan 999
+TVI-DN-ACC01(config-if)# shutdown
+TVI-DN-ACC01(config-if)#interface GigabitEthernet3/3
+TVI-DN-ACC01(config-if)# switchport mode access
+TVI-DN-ACC01(config-if)# switchport access vlan 999
+TVI-DN-ACC01(config-if)# shutdown
+TVI-DN-ACC01(config-if)#interface Vlan99
+TVI-DN-ACC01(config-if)# ip address 10.30.1.11 255.255.255.128
+TVI-DN-ACC01(config-if)# no shutdown
+TVI-DN-ACC01(config-if)#exit
+TVI-DN-ACC01(config)#ip default-gateway 10.30.1.1
+TVI-DN-ACC01(config)#end
+TVI-DN-ACC01#

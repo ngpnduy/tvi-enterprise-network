@@ -1,0 +1,54 @@
+
+===== 2026-12-05 12:15:28 100.119.42.5:5039 =====
+show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 
+                  D - Remote, C - CVTA, M - Two-port Mac Relay 
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+TVI-DN-ACC01     Gig 0/3           149              S I             Gig 0/0
+TVI-DN-ACC02     Gig 1/0           137              S I             Gig 0/0
+Switch           Gig 1/0           8               R S I            Gig 0/0
+TVI-DN-DIST02    Gig 0/1           179             R S I            Gig 0/1
+TVI-DN-DIST02    Gig 0/0           179             R S I            Gig 0/0
+
+Total cdp entries displayed : 5
+TVI-DN-DIST01#show etherchannel summary | include Po1
+1      Po1(SN)         LACP      Gi0/0(w)    Gi0/1(w)    
+TVI-DN-DIST01#show spanning-tree root
+
+                                        Root    Hello Max Fwd
+Vlan                   Root ID          Cost    Time  Age Dly  Root Port
+---------------- -------------------- --------- ----- --- ---  ------------
+VLAN0010         24586 0cf8.a47e.0000         0    2   20  15                  
+VLAN0020         24596 0cf8.a47e.0000         0    2   20  15                  
+VLAN0030         24606 0cf8.a47e.0000         0    2   20  15                  
+VLAN0040         24616 0cf8.a47e.0000         0    2   20  15                  
+VLAN0050         24626 0cf8.a47e.0000         0    2   20  15                  
+VLAN0060         24636 0cf8.a47e.0000         0    2   20  15                  
+VLAN0099         24675 0cf8.a47e.0000         0    2   20  15                  
+VLAN0150         24726 0cf8.a47e.0000         0    2   20  15                  
+VLAN0151         24727 0cf8.a47e.0000         0    2   20  15                  
+VLAN0152         24728 0cf8.a47e.0000         0    2   20  15                  
+TVI-DN-DIST01#show spanning-tree vlan 10 | begin Interface
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/3               Desg FWD 4         128.4    P2p 
+Gi1/0               Desg FWD 4         128.5    P2p 
+Po1                 Desg FWD 3         128.65   P2p 
+
+
+TVI-DN-DIST01#
+TVI-DN-DIST01#show vrrp brief
+  Interface          Grp  A-F Pri  Time Own Pre State   Master addr/Group addr
+  Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl20                20 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl30                30 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl40                40 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl50                50 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl60                60 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl99                99 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl150              150 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl151              151 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl152              152 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+TVI-DN-DIST01#

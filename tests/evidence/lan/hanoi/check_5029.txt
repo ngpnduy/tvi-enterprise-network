@@ -1,0 +1,40 @@
+
+===== 2026-12-05 11:58:41 100.119.42.5:5029 =====
+show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 
+                  D - Remote, C - CVTA, M - Two-port Mac Relay 
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+TVI-HN-DIST02    Gig 0/1           144             R S I            Gig 0/3
+TVI-HN-DIST01    Gig 0/0           161             R S I            Gig 0/3
+
+Total cdp entries displayed : 2
+TVI-HN-ACC01#show etherchannel summary | include Po1
+TVI-HN-ACC01#show spanning-tree root
+
+                                        Root    Hello Max Fwd
+Vlan                   Root ID          Cost    Time  Age Dly  Root Port
+---------------- -------------------- --------- ----- --- ---  ------------
+VLAN0010         24586 0c35.c7cc.0000         4    2   20  15  Gi0/0           
+VLAN0020         24596 0c35.c7cc.0000         4    2   20  15  Gi0/0           
+VLAN0030         24606 0c35.c7cc.0000         4    2   20  15  Gi0/0           
+VLAN0040         24616 0c35.c7cc.0000         4    2   20  15  Gi0/0           
+VLAN0050         24626 0c35.c7cc.0000         4    2   20  15  Gi0/0           
+VLAN0060         24636 0c35.c7cc.0000         4    2   20  15  Gi0/0           
+VLAN0099         24675 0c35.c7cc.0000         4    2   20  15  Gi0/0           
+VLAN0150         24726 0c35.c7cc.0000         4    2   20  15  Gi0/0           
+VLAN0151         24727 0c35.c7cc.0000         4    2   20  15  Gi0/0           
+VLAN0152         24728 0c35.c7cc.0000         4    2   20  15  Gi0/0           
+TVI-HN-ACC01#show spanning-tree vlan 10 | begin Interface
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/0               Root FWD 4         128.1    P2p 
+Gi0/1               Altn BLK 4         128.2    P2p 
+Gi1/0               Desg FWD 4         128.5    P2p Edge 
+
+
+TVI-HN-ACC01#show standby brief
+TVI-HN-ACC01#show vrrp brief
+Interface          Grp Pri Time  Own Pre State   Master addr     Group addr
+TVI-HN-ACC01#

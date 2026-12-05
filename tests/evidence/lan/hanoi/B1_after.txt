@@ -1,0 +1,7 @@
+
+===== 2026-12-05 12:01:42 100.119.42.5:5027 =====
+show standby brief | include Vl10 
+Vl10        10   100 P Active  local           unknown         10.20.14.1
+TVI-HN-DIST02#show spanning-tree root | include VLAN0010
+VLAN0010         28682 0c1c.dae0.0000         0    2   20  15                  
+TVI-HN-DIST02#
