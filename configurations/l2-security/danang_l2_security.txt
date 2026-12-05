@@ -1,0 +1,58 @@
+! TVI-DN-ACC01 - bat sau khi Nguoi 4 xac nhan DHCP chay
+configure terminal
+ip dhcp snooping vlan 10,20,30,40,50,60,150,151,152
+no ip dhcp snooping information option
+ip dhcp snooping
+ip arp inspection vlan 10,20,30,40,50,60,150,151,152
+interface GigabitEthernet0/0
+ ip dhcp snooping trust
+ ip arp inspection trust
+interface GigabitEthernet0/1
+ ip dhcp snooping trust
+ ip arp inspection trust
+interface GigabitEthernet1/0
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 15
+interface GigabitEthernet1/1
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 15
+interface GigabitEthernet1/2
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 15
+end
+
+! TVI-DN-ACC02 - bat sau khi Nguoi 4 xac nhan DHCP chay
+configure terminal
+ip dhcp snooping vlan 10,20,30,40,50,60,150,151,152
+no ip dhcp snooping information option
+ip dhcp snooping
+ip arp inspection vlan 10,20,30,40,50,60,150,151,152
+interface GigabitEthernet0/0
+ ip dhcp snooping trust
+ ip arp inspection trust
+interface GigabitEthernet0/1
+ ip dhcp snooping trust
+ ip arp inspection trust
+interface GigabitEthernet1/0
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 15
+interface GigabitEthernet1/1
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 15
+interface GigabitEthernet1/2
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ ip dhcp snooping limit rate 15
+end
+
