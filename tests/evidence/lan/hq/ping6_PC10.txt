@@ -1,0 +1,29 @@
+
+===== 2026-12-05 11:07:18 100.119.42.5:5019 =====
+show ipv6
+
+NAME              : TVI-HQ-PC10[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6802/64
+GLOBAL SCOPE      : 2001:db8:10:10::11/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:0a
+MAC               : 00:50:79:66:68:02
+LPORT             : 20260
+RHOST:PORT        : 127.0.0.1:20261
+MTU:              : 1500
+
+TVI-HQ-PC10> ping 2001:db8:10:20::11 -c 4
+
+2001:db8:10:20::11 icmp6_seq=1 ttl=62 time=18.524 ms
+2001:db8:10:20::11 icmp6_seq=2 ttl=62 time=28.412 ms
+2001:db8:10:20::11 icmp6_seq=3 ttl=62 time=26.182 ms
+2001:db8:10:20::11 icmp6_seq=4 ttl=62 time=14.925 ms
+
+TVI-HQ-PC10> ping 2001:db8:10:30::11 -c 4
+
+2001:db8:10:30::11 icmp6_seq=1 ttl=62 time=24.157 ms
+2001:db8:10:30::11 icmp6_seq=2 ttl=62 time=18.505 ms
+2001:db8:10:30::11 icmp6_seq=3 ttl=62 time=19.409 ms
+2001:db8:10:30::11 icmp6_seq=4 ttl=62 time=20.636 ms
+
+TVI-HQ-PC10> 

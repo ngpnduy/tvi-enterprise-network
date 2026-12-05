@@ -1,0 +1,12 @@
+
+===== 2026-12-05 11:06:42 100.119.42.5:5015 =====
+show etherchannel summary | include Po1
+TVI-HQ-ACC01#show spanning-tree vlan 10 | begin Interface
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/0               Root FWD 4         128.1    P2p 
+Gi0/1               Altn BLK 4         128.2    P2p 
+Gi1/0               Desg FWD 4         128.5    P2p Edge 
+
+
+TVI-HQ-ACC01#

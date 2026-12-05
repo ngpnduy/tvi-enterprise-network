@@ -1,0 +1,25 @@
+
+===== 2026-12-05 11:09:58 100.119.42.5:5013 =====
+show standby brief | include Vl
+Vl10        10   100 P Active  local           unknown         10.10.20.1
+Vl20        20   100 P Active  local           unknown         10.10.4.1
+Vl30        30   100 P Active  local           unknown         10.10.22.1
+Vl40        40   100 P Active  local           unknown         10.10.16.1
+Vl50        50   100 P Active  local           unknown         10.10.64.1
+Vl60        60   100 P Active  local           unknown         10.10.8.1
+Vl70        70   100 P Active  local           unknown         10.10.2.1
+Vl99        99   100 P Active  local           unknown         10.10.1.1
+Vl150       150  100 P Active  local           unknown         10.10.72.1
+TVI-HQ-DIST02#show vrrp brief | include Vl
+  Vl10                10 IPv6 100     0  N   Y  MASTER  FE80::3(local) FE80::1
+  Vl20                20 IPv6 100     0  N   Y  MASTER  FE80::3(local) FE80::1
+  Vl30                30 IPv6 100     0  N   Y  MASTER  FE80::3(local) FE80::1
+  Vl40                40 IPv6 100     0  N   Y  MASTER  FE80::3(local) FE80::1
+  Vl50                50 IPv6 100     0  N   Y  MASTER  FE80::3(local) FE80::1
+  Vl60                60 IPv6 100     0  N   Y  MASTER  FE80::3(local) FE80::1
+  Vl70                70 IPv6 100     0  N   Y  MASTER  FE80::3(local) FE80::1
+  Vl99                99 IPv6 100     0  N   Y  MASTER  FE80::3(local) FE80::1
+  Vl150              150 IPv6 100     0  N   Y  MASTER  FE80::3(local) FE80::1
+TVI-HQ-DIST02#show spanning-tree root | include VLAN0010
+VLAN0010         28682 0c41.7c1a.0000         0    2   20  15                  
+TVI-HQ-DIST02#

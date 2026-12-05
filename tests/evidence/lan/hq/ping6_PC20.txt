@@ -1,0 +1,15 @@
+
+===== 2026-12-05 11:07:26 100.119.42.5:5021 =====
+show ipv6
+
+NAME              : TVI-HQ-PC20[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6803/64
+GLOBAL SCOPE      : 2001:db8:10:20::11/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:14
+MAC               : 00:50:79:66:68:03
+LPORT             : 20262
+RHOST:PORT        : 127.0.0.1:20263
+MTU:              : 1500
+
+TVI-HQ-PC20> 

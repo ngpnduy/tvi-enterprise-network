@@ -1,0 +1,96 @@
+
+===== 2026-12-05 11:12:53 100.119.42.5:5019 =====
+ping 10.10.4.11 -c 90
+
+84 bytes from 10.10.4.11 icmp_seq=1 ttl=63 time=18.394 ms
+84 bytes from 10.10.4.11 icmp_seq=2 ttl=63 time=13.865 ms
+84 bytes from 10.10.4.11 icmp_seq=3 ttl=63 time=12.489 ms
+84 bytes from 10.10.4.11 icmp_seq=4 ttl=63 time=6.631 ms
+84 bytes from 10.10.4.11 icmp_seq=5 ttl=63 time=8.786 ms
+10.10.4.11 icmp_seq=6 timeout
+10.10.4.11 icmp_seq=7 timeout
+10.10.4.11 icmp_seq=8 timeout
+10.10.4.11 icmp_seq=9 timeout
+10.10.4.11 icmp_seq=10 timeout
+10.10.4.11 icmp_seq=11 timeout
+84 bytes from 10.10.4.11 icmp_seq=12 ttl=63 time=18.612 ms
+84 bytes from 10.10.4.11 icmp_seq=13 ttl=63 time=10.433 ms
+84 bytes from 10.10.4.11 icmp_seq=14 ttl=63 time=22.107 ms
+84 bytes from 10.10.4.11 icmp_seq=15 ttl=63 time=26.303 ms
+84 bytes from 10.10.4.11 icmp_seq=16 ttl=63 time=19.513 ms
+84 bytes from 10.10.4.11 icmp_seq=17 ttl=63 time=14.945 ms
+84 bytes from 10.10.4.11 icmp_seq=18 ttl=63 time=6.989 ms
+84 bytes from 10.10.4.11 icmp_seq=19 ttl=63 time=11.277 ms
+84 bytes from 10.10.4.11 icmp_seq=20 ttl=63 time=8.685 ms
+84 bytes from 10.10.4.11 icmp_seq=21 ttl=63 time=20.834 ms
+84 bytes from 10.10.4.11 icmp_seq=22 ttl=63 time=14.732 ms
+84 bytes from 10.10.4.11 icmp_seq=23 ttl=63 time=14.447 ms
+84 bytes from 10.10.4.11 icmp_seq=24 ttl=63 time=21.188 ms
+84 bytes from 10.10.4.11 icmp_seq=25 ttl=63 time=20.093 ms
+84 bytes from 10.10.4.11 icmp_seq=26 ttl=63 time=19.267 ms
+84 bytes from 10.10.4.11 icmp_seq=27 ttl=63 time=8.500 ms
+84 bytes from 10.10.4.11 icmp_seq=28 ttl=63 time=15.066 ms
+84 bytes from 10.10.4.11 icmp_seq=29 ttl=63 time=7.662 ms
+84 bytes from 10.10.4.11 icmp_seq=30 ttl=63 time=15.243 ms
+84 bytes from 10.10.4.11 icmp_seq=31 ttl=63 time=15.559 ms
+84 bytes from 10.10.4.11 icmp_seq=32 ttl=63 time=14.004 ms
+84 bytes from 10.10.4.11 icmp_seq=33 ttl=63 time=11.167 ms
+84 bytes from 10.10.4.11 icmp_seq=34 ttl=63 time=25.616 ms
+84 bytes from 10.10.4.11 icmp_seq=35 ttl=63 time=6.140 ms
+84 bytes from 10.10.4.11 icmp_seq=36 ttl=63 time=15.458 ms
+84 bytes from 10.10.4.11 icmp_seq=37 ttl=63 time=19.991 ms
+84 bytes from 10.10.4.11 icmp_seq=38 ttl=63 time=21.229 ms
+84 bytes from 10.10.4.11 icmp_seq=39 ttl=63 time=8.557 ms
+84 bytes from 10.10.4.11 icmp_seq=40 ttl=63 time=15.750 ms
+84 bytes from 10.10.4.11 icmp_seq=41 ttl=63 time=6.595 ms
+84 bytes from 10.10.4.11 icmp_seq=42 ttl=63 time=19.267 ms
+84 bytes from 10.10.4.11 icmp_seq=43 ttl=63 time=15.304 ms
+84 bytes from 10.10.4.11 icmp_seq=44 ttl=63 time=10.683 ms
+84 bytes from 10.10.4.11 icmp_seq=45 ttl=63 time=9.749 ms
+84 bytes from 10.10.4.11 icmp_seq=46 ttl=63 time=16.500 ms
+84 bytes from 10.10.4.11 icmp_seq=47 ttl=63 time=11.901 ms
+84 bytes from 10.10.4.11 icmp_seq=48 ttl=63 time=8.598 ms
+84 bytes from 10.10.4.11 icmp_seq=49 ttl=63 time=10.893 ms
+84 bytes from 10.10.4.11 icmp_seq=50 ttl=63 time=17.091 ms
+84 bytes from 10.10.4.11 icmp_seq=51 ttl=63 time=12.813 ms
+84 bytes from 10.10.4.11 icmp_seq=52 ttl=63 time=7.654 ms
+84 bytes from 10.10.4.11 icmp_seq=53 ttl=63 time=14.449 ms
+84 bytes from 10.10.4.11 icmp_seq=54 ttl=63 time=12.618 ms
+84 bytes from 10.10.4.11 icmp_seq=55 ttl=63 time=27.539 ms
+84 bytes from 10.10.4.11 icmp_seq=56 ttl=63 time=18.041 ms
+84 bytes from 10.10.4.11 icmp_seq=57 ttl=63 time=12.503 ms
+84 bytes from 10.10.4.11 icmp_seq=58 ttl=63 time=16.850 ms
+84 bytes from 10.10.4.11 icmp_seq=59 ttl=63 time=22.122 ms
+84 bytes from 10.10.4.11 icmp_seq=60 ttl=63 time=7.778 ms
+84 bytes from 10.10.4.11 icmp_seq=61 ttl=63 time=22.518 ms
+84 bytes from 10.10.4.11 icmp_seq=62 ttl=63 time=16.751 ms
+84 bytes from 10.10.4.11 icmp_seq=63 ttl=63 time=15.976 ms
+84 bytes from 10.10.4.11 icmp_seq=64 ttl=63 time=21.793 ms
+84 bytes from 10.10.4.11 icmp_seq=65 ttl=63 time=10.600 ms
+84 bytes from 10.10.4.11 icmp_seq=66 ttl=63 time=31.251 ms
+84 bytes from 10.10.4.11 icmp_seq=67 ttl=63 time=8.569 ms
+84 bytes from 10.10.4.11 icmp_seq=68 ttl=63 time=15.748 ms
+84 bytes from 10.10.4.11 icmp_seq=69 ttl=63 time=18.383 ms
+84 bytes from 10.10.4.11 icmp_seq=70 ttl=63 time=27.535 ms
+84 bytes from 10.10.4.11 icmp_seq=71 ttl=63 time=18.122 ms
+84 bytes from 10.10.4.11 icmp_seq=72 ttl=63 time=11.365 ms
+84 bytes from 10.10.4.11 icmp_seq=73 ttl=63 time=12.304 ms
+84 bytes from 10.10.4.11 icmp_seq=74 ttl=63 time=12.555 ms
+84 bytes from 10.10.4.11 icmp_seq=75 ttl=63 time=17.019 ms
+84 bytes from 10.10.4.11 icmp_seq=76 ttl=63 time=10.608 ms
+84 bytes from 10.10.4.11 icmp_seq=77 ttl=63 time=24.505 ms
+84 bytes from 10.10.4.11 icmp_seq=78 ttl=63 time=16.370 ms
+84 bytes from 10.10.4.11 icmp_seq=79 ttl=63 time=6.331 ms
+84 bytes from 10.10.4.11 icmp_seq=80 ttl=63 time=9.291 ms
+84 bytes from 10.10.4.11 icmp_seq=81 ttl=63 time=16.834 ms
+84 bytes from 10.10.4.11 icmp_seq=82 ttl=63 time=20.314 ms
+84 bytes from 10.10.4.11 icmp_seq=83 ttl=63 time=27.368 ms
+84 bytes from 10.10.4.11 icmp_seq=84 ttl=63 time=22.493 ms
+84 bytes from 10.10.4.11 icmp_seq=85 ttl=63 time=20.642 ms
+84 bytes from 10.10.4.11 icmp_seq=86 ttl=63 time=9.622 ms
+84 bytes from 10.10.4.11 icmp_seq=87 ttl=63 time=21.284 ms
+84 bytes from 10.10.4.11 icmp_seq=88 ttl=63 time=15.348 ms
+84 bytes from 10.10.4.11 icmp_seq=89 ttl=63 time=19.604 ms
+84 bytes from 10.10.4.11 icmp_seq=90 ttl=63 time=10.132 ms
+
+TVI-HQ-PC10> 

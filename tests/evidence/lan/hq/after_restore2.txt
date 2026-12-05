@@ -1,0 +1,17 @@
+
+===== 2026-12-05 11:15:06 100.119.42.5:5011 =====
+show etherchannel summary | include Po1
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)    
+TVI-HQ-DIST01#show standby brief | include Vl10 
+Vl10        10   110 P Active  local           10.10.20.3      10.10.20.1
+TVI-HQ-DIST01#show vrrp brief | include Vl10 
+  Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+TVI-HQ-DIST01#
+===== 2026-12-05 11:15:09 100.119.42.5:5013 =====
+show etherchannel summary | include Po1
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)    
+TVI-HQ-DIST02#show standby brief | include Vl10 
+Vl10        10   100 P Standby 10.10.20.2      local           10.10.20.1
+TVI-HQ-DIST02#show vrrp brief | include Vl10 
+  Vl10                10 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+TVI-HQ-DIST02#

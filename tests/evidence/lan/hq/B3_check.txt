@@ -1,0 +1,27 @@
+
+===== 2026-12-05 11:12:31 100.119.42.5:5011 =====
+show etherchannel summary | include Po1
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)    
+TVI-HQ-DIST01#show standby brief | include Vl10 
+Vl10        10   110 P Active  local           10.10.20.3      10.10.20.1
+TVI-HQ-DIST01#show spanning-tree vlan 10 | begin Interface
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/3               Desg FWD 4         128.4    P2p 
+Gi1/0               Desg FWD 4         128.5    P2p 
+Po1                 Desg FWD 3         128.65   P2p 
+
+
+TVI-HQ-DIST01#
+===== 2026-12-05 11:12:34 100.119.42.5:5013 =====
+show standby brief | include Vl10 
+Vl10        10   100 P Standby 10.10.20.2      local           10.10.20.1
+TVI-HQ-DIST02#show spanning-tree vlan 10 | begin Interface
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/3               Desg FWD 4         128.4    P2p 
+Gi1/0               Desg FWD 4         128.5    P2p 
+Po1                 Root FWD 3         128.65   P2p 
+
+
+TVI-HQ-DIST02#

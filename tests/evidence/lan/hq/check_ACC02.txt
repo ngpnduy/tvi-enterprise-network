@@ -1,0 +1,38 @@
+
+===== 2026-12-05 11:06:00 100.119.42.5:5017 =====
+show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 
+                  D - Remote, C - CVTA, M - Two-port Mac Relay 
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+TVI-HQ-DIST01    Gig 0/0           138             R S I            Gig 1/0
+TVI-HQ-DIST02    Gig 0/1           126             R S I            Gig 1/0
+
+Total cdp entries displayed : 2
+TVI-HQ-ACC02#show etherchannel summary | include Po1
+TVI-HQ-ACC02#show spanning-tree root
+
+                                        Root    Hello Max Fwd
+Vlan                   Root ID          Cost    Time  Age Dly  Root Port
+---------------- -------------------- --------- ----- --- ---  ------------
+VLAN0010         24586 0c8d.a768.0000         4    2   20  15  Gi0/0           
+VLAN0020         24596 0c8d.a768.0000         4    2   20  15  Gi0/0           
+VLAN0030         24606 0c8d.a768.0000         4    2   20  15  Gi0/0           
+VLAN0040         24616 0c8d.a768.0000         4    2   20  15  Gi0/0           
+VLAN0050         24626 0c8d.a768.0000         4    2   20  15  Gi0/0           
+VLAN0060         24636 0c8d.a768.0000         4    2   20  15  Gi0/0           
+VLAN0070         24646 0c8d.a768.0000         4    2   20  15  Gi0/0           
+VLAN0099         24675 0c8d.a768.0000         4    2   20  15  Gi0/0           
+VLAN0150         24726 0c8d.a768.0000         4    2   20  15  Gi0/0           
+TVI-HQ-ACC02#show spanning-tree vlan 10 | begin Interface
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/0               Root FWD 4         128.1    P2p 
+Gi0/1               Desg FWD 4         128.2    P2p 
+
+
+TVI-HQ-ACC02#show standby brief
+TVI-HQ-ACC02#show vrrp brief
+Interface          Grp Pri Time  Own Pre State   Master addr     Group addr
+TVI-HQ-ACC02#

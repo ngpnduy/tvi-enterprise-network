@@ -1,0 +1,14 @@
+
+===== 2026-12-05 11:06:25 100.119.42.5:5011 =====
+show lacp counters
+             LACPDUs         Marker      Marker Response    LACPDUs
+Port       Sent   Recv     Sent   Recv     Sent   Recv      Pkts Err
+---------------------------------------------------------------------
+Channel group: 1
+Gi0/0       15     9        0      0        0      0         0     
+Gi0/1       15     10       0      0        0      0         0     
+
+TVI-HQ-DIST01#show etherchannel summary | include Po1
+1      Po1(SD)         LACP      Gi0/0(H)    Gi0/1(w)    
+TVI-HQ-DIST01#show cdp neighbors | include DIST
+TVI-HQ-DIST01#

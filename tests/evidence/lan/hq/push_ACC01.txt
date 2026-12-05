@@ -1,0 +1,162 @@
+
+===== 2026-12-04 13:54:52 100.119.42.5:5015 =====
+enable
+Switch#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname TVI-HQ-ACC01
+TVI-HQ-ACC01(config)#no ip domain lookup
+TVI-HQ-ACC01(config)#no ip routing
+TVI-HQ-ACC01(config)#vtp mode transparent
+Setting device to VTP Transparent mode for VLANS.
+*Dec  4 06:54:26.092: %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/1 (1), with TVI-HQ-DIST02 GigabitEthernet0/3 (999).
+TVI-HQ-ACC01(config)#spanning-tree mode rapid-pvst
+TVI-HQ-ACC01(config)#vlan 10
+TVI-HQ-ACC01(config-vlan)# name EXEC_FINANCE
+TVI-HQ-ACC01(config-vlan)#vlan 20
+TVI-HQ-ACC01(config-vlan)# name RND_ENGINEERING
+TVI-HQ-ACC01(config-vlan)#vlan 30
+TVI-HQ-ACC01(config-vlan)# name LOGISTICS_OPS
+TVI-HQ-ACC01(config-vlan)#
+*Dec  4 06:54:29.671: %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/0 (1), with TVI-HQ-DIST01 GigabitEthernet0/3 (999).vlan 40
+TVI-HQ-ACC01(config-vlan)# name GUEST
+TVI-HQ-ACC01(config-vlan)#vlan 50
+TVI-HQ-ACC01(config-vlan)# name IOT
+TVI-HQ-ACC01(config-vlan)#vlan 60
+TVI-HQ-ACC01(config-vlan)# name VOICE
+TVI-HQ-ACC01(config-vlan)#vlan 70
+TVI-HQ-ACC01(config-vlan)# name SERVERS
+TVI-HQ-ACC01(config-vlan)#vlan 99
+TVI-HQ-ACC01(config-vlan)# name MANAGEMENT
+TVI-HQ-ACC01(config-vlan)#vlan 150
+TVI-HQ-ACC01(config-vlan)# name IOT_Z2
+TVI-HQ-ACC01(config-vlan)#vlan 999
+TVI-HQ-ACC01(config-vlan)# name BLACKHOLE
+TVI-HQ-ACC01(config-vlan)#exit
+TVI-HQ-ACC01(config)#interface GigabitEthernet0/0
+TVI-HQ-ACC01(config-if)# description TRUNK-TO-TVI-HQ-DIST01
+TVI-HQ-ACC01(config-if)# switchport trunk encapsulation dot1q
+TVI-HQ-ACC01(config-if)# switchport mode trunk
+TVI-HQ-ACC01(config-if)# switchport trunk native vlan 999
+TVI-HQ-ACC01(config-if)# switchport trunk allowed vlan 10,20,30,40,50,60,70,9$ trunk allowed vlan 10,20,30,40,50,60,70,99         ,150
+TVI-HQ-ACC01(config-if)# switchport nonegotiate
+TVI-HQ-ACC01(config-if)# no shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet0/1
+TVI-HQ-ACC01(config-if)# description TRUNK-TO-TVI-HQ-DIST02
+TVI-HQ-ACC01(config-if)# switchport trunk encapsulation dot1q
+TVI-HQ-ACC01(config-if)# switchport mode trunk
+TVI-HQ-ACC01(config-if)# switchport trunk native vlan 999
+TVI-HQ-ACC01(config-if)# switchport trunk allowed vlan 10,20,30,40,50,60,70,9$ trunk allowed vlan 10,20,30,40,50,60,70,99         ,150
+TVI-HQ-ACC01(config-if)# switchport nonegotiate
+TVI-HQ-ACC01(config-if)# no shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet0/2
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 999
+TVI-HQ-ACC01(config-if)# shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet0/3
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 999
+TVI-HQ-ACC01(config-if)# shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet1/0
+TVI-HQ-ACC01(config-if)# description TVI-HQ-PC10
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 10
+TVI-HQ-ACC01(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/0 but will only
+ have effect when the interface is in a non-trunking mode.
+TVI-HQ-ACC01(config-if)#
+ no shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet1/1
+TVI-HQ-ACC01(config-if)# description TVI-HQ-PC20
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 20
+TVI-HQ-ACC01(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/1 but will only
+ have effect when the interface is in a non-trunking mode.
+TVI-HQ-ACC01(config-if)# no shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet1/2
+TVI-HQ-ACC01(config-if)# description TVI-HQ-PC40
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 40
+TVI-HQ-ACC01(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/2 but will only
+ have effect when the interface is in a non-trunking mode.
+TVI-HQ-ACC01(config-if)# no shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet1/3
+TVI-HQ-ACC01(config-if)# description TVI-HQ-SRV01
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 70
+TVI-HQ-ACC01(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/3 but will only
+ have effect when the interface is in a non-trunking mode.
+TVI-HQ-ACC01(config-if)# no shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet2/0
+TVI-HQ-ACC01(config-if)# description TVI-HQ-AUTO01
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 99
+TVI-HQ-ACC01(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet2/0 but will only
+ have effect when the interface is in a non-trunking mode.
+TVI-HQ-ACC01(config-if)# no shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet2/1
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 999
+TVI-HQ-ACC01(config-if)# shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet2/2
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 999
+TVI-HQ-ACC01(config-if)# shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet2/3
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 999
+TVI-HQ-ACC01(config-if)# shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet3/0
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 999
+TVI-HQ-ACC01(config-if)#
+*Dec  4 06:55:09.878: %LINK-5-CHANGED: Interface GigabitEthernet2/2, changed state to administratively down shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet3/1
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 999
+TVI-HQ-ACC01(config-if)# shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet3/2
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 999
+TVI-HQ-ACC01(config-if)# shutdown
+TVI-HQ-ACC01(config-if)#interface GigabitEthernet3/3
+TVI-HQ-ACC01(config-if)# switchport mode access
+TVI-HQ-ACC01(config-if)# switchport access vlan 999
+TVI-HQ-ACC01(config-if)# shutdown
+TVI-HQ-ACC01(config-if)#interface Vlan99
+TVI-HQ-ACC01(config-if)# ip address 10.10.1.11 255.255.255.128
+TVI-HQ-ACC01(config-if)# no shutdown
+TVI-HQ-ACC01(config-if)#exit
+TVI-HQ-ACC01(config)#ip default-gateway 10.10.1.1
+TVI-HQ-ACC01(config)#
+*Dec  4 06:55:17.029: %LINK-5-CHANGED: Interface GigabitEthernet3/2, changed state to administratively down
+*Dec  4 06:55:17.846: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan99, changed state to upend
+TVI-HQ-ACC01#
