@@ -1,0 +1,8 @@
+
+===== 2026-12-08 19:05:19 100.119.42.5:5011 =====
+show crypto key mypubkey rsa | include Key name
+Key name: TP-self-signed-4294967295
+Key name: TP-self-signed-4294967295.server
+TVI-HQ-DIST01#show ip ssh | include SSH
+SSH Enabled - version 1.99
+TVI-HQ-DIST01#

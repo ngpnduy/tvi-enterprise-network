@@ -1,0 +1,22 @@
+
+===== 2026-12-09 02:55:28 100.119.42.5:5011 =====
+show ip ssh | include SSH Enabled|Authentication timeout
+SSH Enabled - version 2.0
+Authentication timeout: 120 secs; Authentication retries: 3
+TVI-HQ-DIST01#show running-config | include ^username|^ip domain|^ip ssh vers$g-config | include ^username|^ip domain|^ip ssh versi         on
+username duy privilege 15 secret 5 <hash da an>
+ip domain-name tvi.lab
+ip ssh version 2
+TVI-HQ-DIST01#show startup-config | include ^username|^ip domain|^ip ssh vers$p-config | include ^username|^ip domain|^ip ssh versi         on
+username duy privilege 15 secret 5 <hash da an>
+ip domain-name tvi.lab
+ip ssh version 2
+TVI-HQ-DIST01#show running-config | section line vty
+line vty 0 4
+ login local
+ transport input ssh
+TVI-HQ-DIST01#show logging | include SSH|LOGIN|SEC_LOGIN
+*Dec  8 12:03:59.133: %SSH-5-ENABLED: SSH 1.99 has been enabled
+TVI-HQ-DIST01#show ip interface brief | include Vlan99
+Vlan99                 10.10.1.2       YES NVRAM  up                    up      
+TVI-HQ-DIST01#
