@@ -34,3 +34,15 @@ Ghi ngày, người thử, image, thao tác, lỗi/evidence và quyết định:
 | Snapshot/export và cách khôi phục | TBD |
 
 Người 4 cung cấp môi trường và đường truy cập; Người 5 xác minh SSH từ Mac rồi cập nhật inventory/test. Không lưu credentials trong tài liệu.
+
+## Máy automation - Người 5
+- Ngày kiểm tra: 02/12/2026
+- Hệ điều hành macOS: 26.6.2
+- Kiến trúc: arm64
+- Python: 3.14.0
+- Netmiko: 4.8.0
+- PyYAML: 6.0.4
+- Import thư viện: PASS
+- pip check: No broken requirements found.
+- SSH từ Mac tới thiết bị: NOT_RUN
+- Netmiko tới thiết bị: NOT_RUN
