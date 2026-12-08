@@ -1,0 +1,13 @@
+
+===== 2026-12-05 11:06:40 100.119.42.5:5013 =====
+show etherchannel summary | include Po1
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)    
+TVI-HQ-DIST02#show spanning-tree vlan 10 | begin Interface
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/3               Desg BLK 4         128.4    P2p 
+Gi1/0               Desg FWD 4         128.5    P2p 
+Po1                 Root FWD 3         128.65   P2p 
+
+
+TVI-HQ-DIST02#

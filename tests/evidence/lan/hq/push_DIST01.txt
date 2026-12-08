@@ -1,0 +1,271 @@
+
+===== 2026-12-04 13:46:53 100.119.42.5:5011 =====
+enable
+Switch#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname TVI-HQ-DIST01
+TVI-HQ-DIST01(config)#no ip domain lookup
+TVI-HQ-DIST01(config)#ip routing
+TVI-HQ-DIST01(config)#ipv6 unicast-routing
+TVI-HQ-DIST01(config)#fhrp version vrrp v3
+TVI-HQ-DIST01(config)#vtp mode transparent
+Setting device to VTP Transparent mode for VLANS.
+TVI-HQ-DIST01(config)#spanning-tree mode rapid-pvst
+TVI-HQ-DIST01(config)#vlan 10
+TVI-HQ-DIST01(config-vlan)# name EXEC_FINANCE
+TVI-HQ-DIST01(config-vlan)#vlan 20
+
+*Dec  4 06:47:01.076: %PLATFORM-5-SIGNATURE_VERIFIED: Image 'flash0:/vios_l2-adventerprisek9-m' passed code signing verification
+TVI-HQ-DIST01(config-vlan)# name RND_ENGINEERING
+TVI-HQ-DIST01(config-vlan)#vlan 30
+TVI-HQ-DIST01(config-vlan)# name LOGISTICS_OPS
+TVI-HQ-DIST01(config-vlan)#vlan 40
+TVI-HQ-DIST01(config-vlan)# name GUEST
+TVI-HQ-DIST01(config-vlan)#vlan 50
+TVI-HQ-DIST01(config-vlan)# name IOT
+TVI-HQ-DIST01(config-vlan)#vlan 60
+TVI-HQ-DIST01(config-vlan)# name VOICE
+TVI-HQ-DIST01(config-vlan)#vlan 70
+TVI-HQ-DIST01(config-vlan)# name SERVERS
+TVI-HQ-DIST01(config-vlan)#vlan 99
+TVI-HQ-DIST01(config-vlan)# name MANAGEMENT
+TVI-HQ-DIST01(config-vlan)#vlan 150
+TVI-HQ-DIST01(config-vlan)# name IOT_Z2
+TVI-HQ-DIST01(config-vlan)#vlan 999
+TVI-HQ-DIST01(config-vlan)# name BLACKHOLE
+TVI-HQ-DIST01(config-vlan)#exit
+TVI-HQ-DIST01(config)#spanning-tree vlan 10,20,30,40,50,60,70,99,150 root pri$ee vlan 10,20,30,40,50,60,70,99,150 root prim         ary
+TVI-HQ-DIST01(config)#interface range GigabitEthernet0/0 - 1
+TVI-HQ-DIST01(config-if-range)# description LACP-PO1-TO-PEER-DIST
+TVI-HQ-DIST01(config-if-range)# switchport trunk encapsulation dot1q
+TVI-HQ-DIST01(config-if-range)# switchport mode trunk
+TVI-HQ-DIST01(config-if-range)# switchport trunk native vlan 999
+TVI-HQ-DIST01(config-if-range)# switchport trunk allowed vlan 10,20,30,40,50,$ trunk allowed vlan 10,20,30,40,50,6         0,70,99,1owed vlan 10,20,30,40,50,60,70,99,15         0
+TVI-HQ-DIST01(config-if-range)# switchport nonegotiate
+TVI-HQ-DIST01(config-if-range)# channel-group 1 mode active
+Creating a port-channel interface Port-channel 1
+
+TVI-HQ-DIST01(config-if-range)# no shutdown
+TVI-HQ-DIST01(config-if-range)#interface Port-channel1
+TVI-HQ-DIST01(config-if)# switchport trunk encapsulation dot1q
+TVI-HQ-DIST01(config-if)# switchport mode trunk
+TVI-HQ-DIST01(config-if)# switchport trunk native vlan 999
+TVI-HQ-DIST01(config-if)# switchport trunk allowed vlan 10,20,30,40,50,60,70,$ trunk allowed vlan 10,20,30,40,50,60,70,9         9,150
+TVI-HQ-DIST01(config-if)# switchport nonegotiate
+TVI-HQ-DIST01(config-if)#
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet0/2
+TVI-HQ-DIST01(config-if)# description TVI-HQ-DIST02 (Nguoi 1, chua dung)
+TVI-HQ-DIST01(config-if)# shutdown
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet0/3
+TVI-HQ-DIST01(config-if)# description TRUNK-TO-TVI-HQ-ACC01
+TVI-HQ-DIST01(config-if)# switchport trunk encapsulation dot1q
+TVI-HQ-DIST01(config-if)# switchport mode trunk
+TVI-HQ-DIST01(config-if)# switchport trunk native vlan 999
+TVI-HQ-DIST01(config-if)# switchport trunk allowed vlan 10,20,30,40,50,60,70,$ trunk allowed vlan 10,20,30,40,50,60,70,9         9,150
+TVI-HQ-DIST01(config-if)# switchport nonegotiate
+TVI-HQ-DIST01(config-if)# no shutdown
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet1/0
+TVI-HQ-DIST01(config-if)# description TRUNK-TO-TVI-HQ-ACC02
+TVI-HQ-DIST01(config-if)# switchport trunk encapsulation dot1q
+TVI-HQ-DIST01(config-if)# switchport mode trunk
+TVI-HQ-DIST01(config-if)# switchport trunk native vlan 999
+TVI-HQ-DIST01(config-if)# switchport trunk allowed vlan 10,20,30,40,50,60,70,$ trunk allowed vlan 10,20,30,40,50,60,70,9         9,150
+TVI-HQ-DIST01(config-if)# switchport nonegotiate
+TVI-HQ-DIST01(config-if)# no shutdown
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet1/1
+TVI-HQ-DIST01(config-if)# description TVI-HQ-EDGE01 (Nguoi 1, chua dung)
+TVI-HQ-DIST01(config-if)# shutdown
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet1/2
+TVI-HQ-DIST01(config-if)# description TVI-HQ-EDGE02 (Nguoi 1, chua dung)
+TVI-HQ-DIST01(config-if)# shutdown
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet1/3
+TVI-HQ-DIST01(config-if)# description TVI-HQ-LEAF01 (Nguoi 1, chua dung)
+TVI-HQ-DIST01(config-if)# shutdown
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet2/0
+TVI-HQ-DIST01(config-if)# switchport mode access
+TVI-HQ-DIST01(config-if)# switchport access vlan 999
+TVI-HQ-DIST01(config-if)# shutdown
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet2/1
+TVI-HQ-DIST01(config-if)# switchport mode access
+TVI-HQ-DIST01(config-if)#
+TVI-HQ-DIST01(config-if)# shutdown
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet2/2
+TVI-HQ-DIST01(config-if)# switchport mode access
+TVI-HQ-DIST01(config-if)# switchport access vlan 999
+TVI-HQ-DIST01(config-if)# shutdown
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet2/3
+TVI-HQ-DIST01(config-if)# switchport mode access
+TVI-HQ-DIST01(config-if)# switchport access vlan 999
+TVI-HQ-DIST01(config-if)#
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet3/0
+TVI-HQ-DIST01(config-if)# switchport mode access
+TVI-HQ-DIST01(config-if)# switchport access vlan 999
+TVI-HQ-DIST01(config-if)# shutdown
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet3/1
+TVI-HQ-DIST01(config-if)# switchport mode access
+TVI-HQ-DIST01(config-if)# switchport access vlan 999
+TVI-HQ-DIST01(config-if)# shutdown
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet3/2
+TVI-HQ-DIST01(config-if)# switchport mode access
+TVI-HQ-DIST01(config-if)# switchport access vlan 999
+TVI-HQ-DIST01(config-if)# shutdown
+TVI-HQ-DIST01(config-if)#interface GigabitEthernet3/3
+TVI-HQ-DIST01(config-if)#
+TVI-HQ-DIST01(config-if)# switchport access vlan 999
+TVI-HQ-DIST01(config-if)# shutdown
+TVI-HQ-DIST01(config-if)#interface Vlan10
+TVI-HQ-DIST01(config-if)# ip address 10.10.20.2 255.255.254.0
+TVI-HQ-DIST01(config-if)# standby version 2
+TVI-HQ-DIST01(config-if)# standby 10 ip 10.10.20.1
+TVI-HQ-DIST01(config-if)# standby 10 priority 110
+TVI-HQ-DIST01(config-if)# standby 10 preempt delay minimum 60
+TVI-HQ-DIST01(config-if)# ipv6 address fe80::2 link-local
+TVI-HQ-DIST01(config-if)# ipv6 address 2001:db8:10:10::2/64
+TVI-HQ-DIST01(config-if)# vrrp 10 address-family ipv6
+TVI-HQ-DIST01(config-if-vrrp)#  address fe80::1 primary
+TVI-HQ-DIST01(config-if-vrrp)#  address 2001:db8:10:10::1/64
+TVI-HQ-DIST01(config-if-vrrp)#  priority 110
+TVI-HQ-DIST01(config-if-vrrp)#  preempt delay minimum 60
+TVI-HQ-DIST01(config-if-vrrp)#  exit-vrrp
+TVI-HQ-DIST01(config-if)# no shutdown
+TVI-HQ-DIST01(config-if)#interface Vlan20
+TVI-HQ-DIST01(config-if)# ip address 10.10.4.2 255.255.252.0
+TVI-HQ-DIST01(config-if)# standby version 2
+TVI-HQ-DIST01(config-if)# standby 20 ip 10.10.4.1
+TVI-HQ-DIST01(config-if)# standby 20 priority 110
+TVI-HQ-DIST01(config-if)# standby 20 preempt delay minimum 60
+TVI-HQ-DIST01(config-if)# ipv6 address fe80::2 link-local
+TVI-HQ-DIST01(config-if)# ipv6 address 2001:db8:10:20::2/64
+TVI-HQ-DIST01(config-if)# vrrp 20 address-family ipv6
+TVI-HQ-DIST01(config-if-vrrp)#  address fe80::1 primary
+TVI-HQ-DIST01(config-if-vrrp)#  address 2001:db8:10:20::1/64
+TVI-HQ-DIST01(config-if-vrrp)#  priority 110
+TVI-HQ-DIST01(config-if-vrrp)#  preempt delay minimum 60
+TVI-HQ-DIST01(config-if-vrrp)#  exit-vrrp
+TVI-HQ-DIST01(config-if)# no shutdown
+TVI-HQ-DIST01(config-if)#interface Vlan30
+TVI-HQ-DIST01(config-if)# ip address 10.10.22.2 255.255.255.0
+TVI-HQ-DIST01(config-if)# standby version 2
+TVI-HQ-DIST01(config-if)# standby 30 ip 10.10.22.1
+TVI-HQ-DIST01(config-if)#
+*Dec  4 06:49:19.924: %VRRP-6-STATE: Vlan10 IPv6 group 10 state INIT -> BACKUP
+*Dec  4 06:49:21.058: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan30, changed state to down standby 30 priority 110
+TVI-HQ-DIST01(config-if)# standby 30 preempt delay minimum 60
+TVI-HQ-DIST01(config-if)#
+*Dec  4 06:49:21.663: %LINK-3-UPDOWN: Interface Vlan20, changed state to up
+*Dec  4 06:49:22.663: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan20, changed state to up ipv6 address fe80::2 link-local
+TVI-HQ-DIST01(config-if)# ipv6 address 2001:db8:10:30::2/64
+TVI-HQ-DIST01(config-if)# vrrp 30 address-family ipv6
+TVI-HQ-DIST01(config-if-vrrp)#  address fe80::1 primary
+TVI-HQ-DIST01(config-if-vrrp)#  address 2001:db8:10:30::1/64
+TVI-HQ-DIST01(config-if-vrrp)#  priority 110
+TVI-HQ-DIST01(config-if-vrrp)#  preempt delay minimum 60
+TVI-HQ-DIST01(config-if-vrrp)#  exit-vrrp
+TVI-HQ-DIST01(config-if)# no shutdown
+TVI-HQ-DIST01(config-if)#interface Vlan40
+TVI-HQ-DIST01(config-if)# ip address 10.10.16.2 255.255.252.0
+TVI-HQ-DIST01(config-if)# standby version 2
+TVI-HQ-DIST01(config-if)# standby 40 ip 10.10.16.1
+TVI-HQ-DIST01(config-if)# standby 40 priority 110
+TVI-HQ-DIST01(config-if)# standby 40 preempt delay minimum 60
+TVI-HQ-DIST01(config-if)# ipv6 address fe80::2 link-loc
+*Dec  4 06:49:28.449: %LINK-3-UPDOWN: Interface Vlan30, changed state to up
+*Dec  4 06:49:29.449: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan30, changed state to upal
+TVI-HQ-DIST01(config-if)# ipv6 address 2001:db8:10:40::2/64
+TVI-HQ-DIST01(config-if)# vrrp 40 address-family ipv6
+TVI-HQ-DIST01(config-if-vrrp)#  address fe80::1 primary
+TVI-HQ-DIST01(config-if-vrrp)#  address 2001:db8:10:40::1/64
+TVI-HQ-DIST01(config-if-vrrp)#  priority 110
+TVI-HQ-DIST01(config-if-vrrp)#  preempt delay minimum 60
+TVI-HQ-DIST01(config-if-vrrp)#  exit-vrrp
+TVI-HQ-DIST01(config-if)# no shutdown
+TVI-HQ-DIST01(config-if)#interface Vlan50
+TVI-HQ-DIST01(config-if)# ip address 10.10.64.2 255.255.248.0
+TVI-HQ-DIST01(config-if)# standby version 2
+TVI-HQ-DIST01(config-if)# standby 50 ip 10.10.64.1
+TVI-HQ-DIST01(config-if)#
+*Dec  4 06:49:33.581: %VRRP-6-STATE: Vlan30 IPv6 group 30 state INIT -> BACKUP
+*Dec  4 06:49:34.542: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan50, changed state to down
+*Dec  4 06:49:35.141: %LINK-3-UPDOWN: Interface Vlan40, changed state to up
+*Dec  4 06:49:36.141: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan40, changed state to up
+*Dec  4 06:49:37.175: %VRRP-6-STATE: Vlan40 IPv6 group 40 state INIT -> BACKUP
+*Dec  4 06:49:37.180: %VRRP-6-STATE: Vlan30 IPv6 group 30 state BACKUP ->  standby 50 priority 110
+TVI-HQ-DIST01(config-if)# standby 50 preempt delay minimum 60
+TVI-HQ-DIST01(config-if)# ipv6 address fe80::2 link-local
+TVI-HQ-DIST01(config-if)# ipv6 address 2001:db8:10:50::2/64
+TVI-HQ-DIST01(config-if)# vrrp 50 address-family ipv6
+TVI-HQ-DIST01(config-if-vrrp)#  address fe80::1 primary
+TVI-HQ-DIST01(config-if-vrrp)#  address 2001:db8:10:50::1/64
+TVI-HQ-DIST01(config-if-vrrp)#  priority 110
+TVI-HQ-DIST01(config-if-vrrp)#  preempt delay minimum 60
+TVI-HQ-DIST01(config-if-vrrp)#  exit-vrrp
+TVI-HQ-DIST01(config-if)# no shutdown
+TVI-HQ-DIST01(config-if)#interface Vlan60
+TVI-HQ-DIST01(config-if)# ip address 10.10.8.2 255.255.248.0
+TVI-HQ-DIST01(config-if)# standby version 2
+TVI-HQ-DIST01(config-if)# standby 60 ip 10.10.8.1
+TVI-HQ-DIST01(config-if)# standby 60 priority 110
+TVI-HQ-DIST01(config-if)# standby 60 preempt delay minimum 60
+TVI-HQ-DIST01(config-if)# ipv6 address fe80::2 link-local
+TVI-HQ-DIST01(config-if)# ipv6 address 2001:db8:10:
+*Dec  4 06:49:46.244: %LINK-3-UPDOWN: Interface Vlan50, changed state to up
+*Dec  4 06:49:47.244: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan50, changed state to up60::2/64
+TVI-HQ-DIST01(config-if)# vrrp 60 address-family ipv6
+TVI-HQ-DIST01(config-if-vrrp)#  address fe80::1 primary
+TVI-HQ-DIST01(config-if-vrrp)#  address 2001:db8:10:60::1/64
+TVI-HQ-DIST01(config-if-vrrp)#  priority 110
+TVI-HQ-DIST01(config-if-vrrp)#  preempt delay minimum 60
+TVI-HQ-DIST01(config-if-vrrp)#  exit-vrrp
+TVI-HQ-DIST01(config-if)# no shutdown
+TVI-HQ-DIST01(config-if)#interface Vlan70
+TVI-HQ-DIST01(config-if)# ip address 10.10.2.2 255.255.255.128
+TVI-HQ-DIST01(config-if)# standby version 2
+TVI-HQ-DIST01(config-if)# standby 70 ip 10.10.2.1
+TVI-HQ-DIST01(config-if)# standby 70 priority 110
+TVI-HQ-DIST01(config-if)# standby 70 preempt delay minimum 60
+TVI-HQ-DIST01(config-if)# ipv6 address fe80::2 link-local
+TVI-HQ-DIST01(config-if)# ipv6 address 2001:db8:10:70::
+*Dec  4 06:49:53.049: %LINK-3-UPDOWN: Interface Vlan60, changed state to up
+*Dec  4 06:49:54.049: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan60, changed state to up2/64
+TVI-HQ-DIST01(config-if)# vrrp 70 address-family ipv6
+TVI-HQ-DIST01(config-if-vrrp)#  address fe80::1 primary
+TVI-HQ-DIST01(config-if-vrrp)#  address 2001:db8:10:70::1/64
+TVI-HQ-DIST01(config-if-vrrp)#  priority 110
+TVI-HQ-DIST01(config-if-vrrp)#  preempt delay minimum 60
+TVI-HQ-DIST01(config-if-vrrp)#  exit-vrrp
+TVI-HQ-DIST01(config-if)# no shutdown
+TVI-HQ-DIST01(config-if)#interface Vlan99
+TVI-HQ-DIST01(config-if)# ip address 10.10.1.2 255.255.255.128
+TVI-HQ-DIST01(config-if)# standby version 2
+TVI-HQ-DIST01(config-if)# standby 99 ip 10.10.1.1
+TVI-HQ-DIST01(config-if)# standby 99 priority 110
+TVI-HQ-DIST01(config-if)# standby 99 preempt delay minimum 60
+TVI-HQ-DIST01(config-if)# ipv6 address fe80::2 link-local
+TVI-HQ-DIST01(config-if)# ipv6 address 2001:db8:10:99
+*Dec  4 06:50:00.062: %LINK-3-UPDOWN: Interface Vlan70, changed state to up
+*Dec  4 06:50:01.062: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan70, changed state to up::2/64
+TVI-HQ-DIST01(config-if)# vrrp 99 address-family ipv6
+TVI-HQ-DIST01(config-if-vrrp)#  address fe80::1 primary
+TVI-HQ-DIST01(config-if-vrrp)#  address 2001:db8:10:99::1/64
+TVI-HQ-DIST01(config-if-vrrp)#  priority 110
+TVI-HQ-DIST01(config-if-vrrp)#  preempt delay minimum 60
+TVI-HQ-DIST01(config-if-vrrp)#  exit-vrrp
+TVI-HQ-DIST01(config-if)# no shutdown
+TVI-HQ-DIST01(config-if)#interface Vlan150
+TVI-HQ-DIST01(config-if)# ip address 10.10.72.2 255.255.248.0
+TVI-HQ-DIST01(config-if)# standby version 2
+TVI-HQ-DIST01(config-if)# standby 150 ip 10.10.72.1
+TVI-HQ-DIST01(config-if)# standby 150 priority 110
+TVI-HQ-DIST01(config-if)# standby 150 preempt delay minimum 60
+TVI-HQ-DIST01(config-if)# ipv6 address fe80::2 link-local
+TVI-HQ-DIST01(config-if)# ipv6 address 2001:db8:10:150::2/64
+TVI-HQ-DIST01(config-if)#
+ vrrp 150 address-family ipv6
+TVI-HQ-DIST01(config-if-vrrp)#
+TVI-HQ-DIST01(config-if-vrrp)#  address 2001:db8:10:150::1/64
+TVI-HQ-DIST01(config-if-vrrp)#  priority 110
+TVI-HQ-DIST01(config-if-vrrp)#  preempt delay minimum 60
+TVI-HQ-DIST01(config-if-vrrp)#  exit-vrrp
+TVI-HQ-DIST01(config-if)# no shutdown
+TVI-HQ-DIST01(config-if)#
+TVI-HQ-DIST01#

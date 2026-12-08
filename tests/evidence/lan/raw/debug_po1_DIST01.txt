@@ -1,0 +1,57 @@
+
+===== 2026-12-04 13:35:06 100.119.42.5:5005 =====
+show running-config interface GigabitEthernet0/0
+Building configuration...
+
+Current configuration : 277 bytes
+!
+interface GigabitEthernet0/0
+ description LACP-PO1-TO-PEER-DIST
+ switchport trunk allowed vlan 10,20,99
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+ channel-group 1 mode active
+end
+
+LAB-DIST01#show running-config interface Port-channel1
+Building configuration...
+
+Current configuration : 190 bytes
+!
+interface Port-channel1
+ switchport trunk allowed vlan 10,20,99
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+end
+
+LAB-DIST01#show interfaces GigabitEthernet0/0 switchport | include Mode|Trunk$aces GigabitEthernet0/0 switchport | include Mode|Trunki         ng|NativeitEthernet0/0 switchport | include Mode|Trunking|Native|         Allowed
+Administrative Mode: trunk
+Operational Mode: trunk (suspended member of bundle Po1)
+Administrative Trunking Encapsulation: dot1q
+Operational Trunking Encapsulation: dot1q
+Negotiation of Trunking: Off
+Access Mode VLAN: 1 (default)
+Trunking Native Mode VLAN: 999 (BLACKHOLE)
+Administrative Native VLAN tagging: enabled
+Administrative private-vlan trunk Native VLAN tagging: enabled
+Trunking VLANs Enabled: 10,20,99
+Capture Mode Disabled
+Capture VLANs Allowed: ALL
+LAB-DIST01#show etherchannel 1 detail | include Port:|State|Reason|Mode|suspe$hannel 1 detail | include Port:|State|Reason|Mode|suspen         d
+Port: Gi0/0
+Channel group = 1           Mode = Active          Gcchange = -
+Port      Flags   State     Priority      Key       Key     Number      State
+Port: Gi0/1
+Channel group = 1           Mode = Active          Gcchange = -
+Port      Flags   State     Priority      Key       Key     Number      State
+LAB-DIST01#show lacp neighbor
+LAB-DIST01#show logging | include EC-|LACP|PM-|SUSPEND
+*Dec  4 06:03:21.856: %EC-5-CANNOT_BUNDLE2: Gi0/0 is not compatible with Po1 and will be suspended (dtp nonegotiate of Gi0/0 is 1, Po1 id 0)
+*Dec  4 06:03:21.857: %EC-5-CANNOT_BUNDLE2: Gi0/0 is not compatible with Po1 and will be suspended (dtp nonegotiate of Gi0/0 is 1, Po1 id 0)
+*Dec  4 06:03:21.857: %EC-5-CANNOT_BUNDLE2: Gi0/1 is not compatible with Po1 and will be suspended (dtp nonegotiate of Gi0/1 is 1, Po1 id 0)
+LAB-DIST01#

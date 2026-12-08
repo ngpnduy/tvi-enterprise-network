@@ -1,0 +1,26 @@
+
+===== 2026-12-04 13:35:33 100.119.42.5:5005 =====
+show lacp counters
+             LACPDUs         Marker      Marker Response    LACPDUs
+Port       Sent   Recv     Sent   Recv     Sent   Recv      Pkts Err
+---------------------------------------------------------------------
+Channel group: 1
+Gi0/0       10     2        0      0        0      0         0     
+Gi0/1       9      2        0      0        0      0         0     
+
+LAB-DIST01#show etherchannel summary | include Po1
+1      Po1(SD)         LACP      Gi0/0(H)    Gi0/1(w)    
+LAB-DIST01#show lacp neighbor
+Flags:  S - Device is requesting Slow LACPDUs 
+        F - Device is requesting Fast LACPDUs
+        A - Device is in Active mode       P - Device is in Passive mode     
+
+Channel group 1 neighbors
+
+Partner's information:
+
+                  LACP port                        Admin  Oper   Port    Port
+Port      Flags   Priority  Dev ID          Age    key    Key    Number  State
+Gi0/0     SA      32768     0c3f.ac91.8000   1s    0x0    0x1    0x1     0xC5  
+Gi0/1     SA      32768     0c3f.ac91.8000   2s    0x0    0x1    0x2     0xC5  
+LAB-DIST01#

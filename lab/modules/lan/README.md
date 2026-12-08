@@ -1,0 +1,61 @@
+# Lab LAN mẫu (Người 2)
+
+Lab nhỏ để thử image IOSvL2 trước khi làm LAN 3 site. Port, native VLAN 999 và IP VLAN 99 lấy theo `design-v1-draft`; VLAN 10, 20 dùng IP tạm nên đừng copy sang bản tích hợp. Lab đang chạy trong project `N2-dev` trên host của Người 4, kết quả ở `tests/evidence/lan/`.
+
+## Sơ đồ
+
+```text
+        LAB-DIST01 ==== Po1 (2 link LACP) ==== LAB-DIST02
+              \                                /
+               \---------- LAB-ACC01 ---------/
+                            |   |   |
+                          PC1  PC2  Cloud (VLAN 99)
+```
+
+| Đầu A | Đầu B | Loại |
+|---|---|---|
+| LAB-DIST01 Gi0/0 | LAB-DIST02 Gi0/0 | Po1 LACP |
+| LAB-DIST01 Gi0/1 | LAB-DIST02 Gi0/1 | Po1 LACP |
+| LAB-DIST01 Gi0/3 | LAB-ACC01 Gi0/0 | Trunk |
+| LAB-DIST02 Gi0/3 | LAB-ACC01 Gi0/1 | Trunk |
+| LAB-ACC01 Gi1/0 | PC1 | Access VLAN 10 |
+| LAB-ACC01 Gi1/1 | PC2 | Access VLAN 20 |
+| LAB-ACC01 Gi2/0 | MGMT-CLOUD | Access VLAN 99 |
+
+ACC01 có hai uplink lên hai DIST khác nhau nên không gộp port-channel, để STP chặn một đường.
+
+## Địa chỉ
+
+| VLAN | VIP | DIST01 | DIST02 | PC |
+|---|---|---|---|---|
+| 10 | 192.168.10.1 | .2 | .3 | PC1 192.168.10.11/24 |
+| 20 | 192.168.20.1 | .2 | .3 | PC2 192.168.20.11/24 |
+| 10 (IPv6) | 2001:db8:f0:10::1, fe80::1 | ::2, fe80::2 | ::3, fe80::3 | 2001:db8:f0:10::11/64 |
+| 20 (IPv6) | 2001:db8:f0:20::1, fe80::1 | ::2, fe80::2 | ::3, fe80::3 | 2001:db8:f0:20::11/64 |
+| 99 | 10.10.1.1 | 10.10.1.2 | 10.10.1.3 | ACC01 10.10.1.11/25 |
+
+Trên VPCS:
+
+```text
+ip 192.168.10.11/24 192.168.10.1
+ip 2001:db8:f0:10::11/64
+```
+
+## Cách dựng
+
+1. Nối dây theo bảng trên trước khi bật switch.
+2. Dán `LAB-DIST01.cfg`, `LAB-DIST02.cfg`, `LAB-ACC01.cfg` vào console từng con.
+3. Dán khối IPv6 tương ứng trong `ipv6-a-vrrpv3.txt` vào hai DIST.
+4. Dán `bootstrap-ssh.txt` vào cả ba switch, user và mật khẩu tự gõ, không lưu vào file.
+5. `write memory` trên cả ba switch.
+
+## Chưa làm trong lab này
+
+- DHCP Snooping, DAI, Port Security: để sau khi Người 4 xong DHCP.
+- Tracking uplink EDGE cho HSRP: lab chưa có EDGE.
+- Trunk chỉ cho qua VLAN 10, 20, 99; config 3 site thật cho qua đủ VLAN của site.
+
+## Lỗi đã gặp
+
+- Nối dây lúc switch đang chạy thì Po1 kẹt ở `SD`, member `(s)`. `shutdown` rồi `no shutdown` hai member trên cả hai DIST là lên `SU`.
+- Ping địa chỉ ảo IPv6 `2001:db8:f0:10::1` không trả lời dù VRRP đang Master; PC vẫn đi qua gateway IPv6 bình thường. Chưa tìm ra nguyên nhân.

@@ -1,0 +1,15 @@
+
+===== 2026-12-05 11:09:42 100.119.42.5:5011 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST01(config)#interface range GigabitEthernet0/0 - 1 , GigabitEtherne$ange GigabitEthernet0/0 - 1 , GigabitEthernet         0/3 , GigitEthernet0/0 - 1 , GigabitEthernet0/3 , Giga         bitEthern0/0 - 1 , GigabitEthernet0/3 , GigabitEtherne         t1/0
+TVI-HQ-DIST01(config-if-range)# shutdown
+TVI-HQ-DIST01(config-if-range)#end
+TVI-HQ-DIST01#
+===== 2026-12-05 11:12:55 100.119.42.5:5011 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST01(config)#interface range GigabitEthernet0/0 - 1 , GigabitEtherne$ange GigabitEthernet0/0 - 1 , GigabitEthernet         0/3 , GigitEthernet0/0 - 1 , GigabitEthernet0/3 , Giga         bitEthern0/0 - 1 , GigabitEthernet0/3 , GigabitEtherne         t1/0
+TVI-HQ-DIST01(config-if-range)# shutdown
+TVI-HQ-DIST01(config-if-range)#end
+TVI-HQ-DIST01#

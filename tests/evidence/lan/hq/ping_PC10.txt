@@ -1,0 +1,33 @@
+
+===== 2026-12-05 11:06:47 100.119.42.5:5019 =====
+ping 10.10.20.1 -c 3
+
+84 bytes from 10.10.20.1 icmp_seq=1 ttl=255 time=8.924 ms
+84 bytes from 10.10.20.1 icmp_seq=2 ttl=255 time=17.593 ms
+84 bytes from 10.10.20.1 icmp_seq=3 ttl=255 time=6.983 ms
+
+TVI-HQ-PC10> ping 10.10.4.11 -c 3
+
+10.10.4.11 icmp_seq=1 timeout
+84 bytes from 10.10.4.11 icmp_seq=2 ttl=63 time=20.329 ms
+84 bytes from 10.10.4.11 icmp_seq=3 ttl=63 time=13.926 ms
+
+TVI-HQ-PC10> ping 10.10.22.11 -c 3
+
+10.10.22.11 icmp_seq=1 timeout
+84 bytes from 10.10.22.11 icmp_seq=2 ttl=63 time=31.961 ms
+84 bytes from 10.10.22.11 icmp_seq=3 ttl=63 time=19.536 ms
+
+TVI-HQ-PC10> ping 2001:db8:10:20::11 -c 3
+
+2001:db8:10:20::11 icmp6_seq=1 timeout
+2001:db8:10:20::11 icmp6_seq=2 timeout
+2001:db8:10:20::11 icmp6_seq=3 ttl=62 time=29.613 ms
+
+TVI-HQ-PC10> ping 2001:db8:10:30::11 -c 3
+
+2001:db8:10:30::11 icmp6_seq=1 timeout
+2001:db8:10:30::11 icmp6_seq=2 ttl=62 time=19.380 ms
+2001:db8:10:30::11 icmp6_seq=3 ttl=62 time=14.587 ms
+
+TVI-HQ-PC10> 

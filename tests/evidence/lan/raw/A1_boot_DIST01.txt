@@ -1,0 +1,17 @@
+
+===== 2026-12-04 13:03:04 100.119.42.5:5005 =====
+show version | include IOS|uptime|processor|Gigabit
+Cisco IOS Software, vios_l2 Software (vios_l2-ADVENTERPRISEK9-M), Experimental Version 15.2(20200924:215240) [sweickge-sep24-2020-l2iol-release 135]
+ROM: Bootstrap program is IOSv
+Switch uptime is 10 hours, 8 minutes
+Cisco IOSv () processor (revision 1.0) with 836853K/209920K bytes of memory.
+16 Gigabit Ethernet interfaces
+Switch#show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 
+                  D - Remote, C - CVTA, M - Two-port Mac Relay 
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+
+Total cdp entries displayed : 0
+Switch#

@@ -1,0 +1,91 @@
+
+===== 2026-12-04 13:07:30 100.119.42.5:5009 =====
+enable
+Switch#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname LAB-ACC01
+LAB-ACC01(config)#no ip domain lookup
+LAB-ACC01(config)#no ip routing
+LAB-ACC01(config)#vtp mode transparent
+Setting device to VTP Transparent mode for VLANS.
+LAB-ACC01(config)#spanning-tree mode rapid-pvst
+LAB-ACC01(config)#vlan 10
+LAB-ACC01(config-vlan)# name EXEC_FINANCE
+LAB-ACC01(config-vlan)#vlan 20
+LAB-ACC01(config-vlan)# name RND_ENGINEERING
+LAB-ACC01(config-vlan)#vlan 99
+LAB-ACC01(config-vlan)# name MANAGEMENT
+LAB-ACC01(config-vlan)#vlan 999
+LAB-ACC01(config-vlan)# name BLACKHOLE
+LAB-ACC01(config-vlan)#exit
+LAB-ACC01(config)#interface GigabitEthernet0/0
+LAB-ACC01(config-if)# description TRUNK-TO-LAB-DIST01
+LAB-ACC01(config-if)# switchport trunk encapsulation dot1q
+LAB-ACC01(config-if)# switchport mode trunk
+LAB-ACC01(config-if)# switchport trunk native vlan 999
+LAB-ACC01(config-if)# switchport trunk allowed vlan 10,20,99
+LAB-ACC01(config-if)# switchport nonegotiate
+LAB-ACC01(config-if)# no shutdown
+LAB-ACC01(config-if)#interface GigabitEthernet0/1
+LAB-ACC01(config-if)# description TRUNK-TO-LAB-DIST02
+LAB-ACC01(config-if)# switchport trunk encapsulation dot1q
+LAB-ACC01(config-if)# switchport mode trunk
+LAB-ACC01(config-if)# switchport trunk native vlan 999
+LAB-ACC01(config-if)# switchport trunk allowed vlan 10,20,99
+LAB-ACC01(config-if)# switchport nonegotiate
+LAB-ACC01(config-if)# no shutdown
+LAB-ACC01(config-if)#interface GigabitEthernet1/0
+LAB-ACC01(config-if)# description PC1
+LAB-ACC01(config-if)# switchport mode access
+LAB-ACC01(config-if)# switchport access vlan 10
+LAB-ACC01(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/0 but will only
+ have effect when the interface is in a non-trunking mode.
+LAB-ACC01(config-if)# no shutdown
+LAB-ACC01(config-if)#interface GigabitEthernet1/1
+LAB-ACC01(config-if)# description PC2
+LAB-ACC01(config-if)# switchport mode access
+LAB-ACC01(config-if)# switchport access vlan 20
+LAB-ACC01(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/1 but will only
+ have effect when the interface is in a non-trunking mode.
+LAB-ACC01(config-if)# no shutdown
+LAB-ACC01(config-if)#interface GigabitEthernet2/0
+LAB-ACC01(config-if)# description MGMT-CLOUD-AUTO
+LAB-ACC01(config-if)# switchport mode access
+LAB-ACC01(config-if)# switchport access vlan 99
+LAB-ACC01(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet2/0 but will only
+ have effect when the interface is in a non-trunking mode.
+LAB-ACC01(config-if)# no shutdown
+LAB-ACC01(config-if)#interface range GigabitEthernet0/2 - 3
+LAB-ACC01(config-if-range)# switchport mode access
+LAB-ACC01(config-if-range)# switchport access vlan 999
+LAB-ACC01(config-if-range)# shutdown
+LAB-ACC01(config-if-range)#interface Vlan99
+LAB-ACC01(config-if)# ip address 10.10.1.11 255.255.255.128
+LAB-ACC01(config-if)# no shutdown
+LAB-ACC01(config-if)#exit
+LAB-ACC01(config)#ip default-gateway 10.10.1.1
+LAB-ACC01(config)#end
+LAB-ACC01#
+===== 2026-12-04 13:11:41 100.119.42.5:5009 =====
+write memory
+Building configuration...
+Compressed configuration from 4292 bytes to 2311 bytes[OK]
+LAB-ACC01#

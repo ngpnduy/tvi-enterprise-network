@@ -1,0 +1,17 @@
+
+===== 2026-12-04 13:35:27 100.119.42.5:5005 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+LAB-DIST01(config)#interface range GigabitEthernet0/0 - 1
+LAB-DIST01(config-if-range)# shutdown
+LAB-DIST01(config-if-range)# no shutdown
+LAB-DIST01(config-if-range)#end
+LAB-DIST01#
+===== 2026-12-04 13:35:30 100.119.42.5:5007 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+LAB-DIST02(config)#interface range GigabitEthernet0/0 - 1
+LAB-DIST02(config-if-range)# shutdown
+LAB-DIST02(config-if-range)# no shutdown
+LAB-DIST02(config-if-range)#end
+LAB-DIST02#

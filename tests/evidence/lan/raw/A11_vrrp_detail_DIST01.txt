@@ -1,0 +1,34 @@
+
+===== 2026-12-04 13:36:42 100.119.42.5:5005 =====
+show vrrp
+
+Vlan10 - Group 10 - Address-Family IPv6
+  State is MASTER
+  State duration 32 mins 29.861 secs
+  Virtual IP address is FE80::1
+  Virtual secondary IP addresses:
+    2001:DB8:F0:10::1/64
+  Virtual MAC address is 0000.5E00.020A
+  Advertisement interval is 1000 msec
+  Preemption enabled, delay min 60 secs (0 msec remaining)
+  Priority is 110
+  Master Router is FE80::2 (local), priority is 110
+  Master Advertisement interval is 1000 msec (expires in 842 msec)
+  Master Down interval is unknown
+
+
+Vlan20 - Group 20 - Address-Family IPv6
+  State is MASTER
+  State duration 32 mins 28.979 secs
+  Virtual IP address is FE80::1
+  Virtual secondary IP addresses:
+    2001:DB8:F0:20::1/64
+  Virtual MAC address is 0000.5E00.0214
+  Advertisement interval is 1000 msec
+  Preemption enabled, delay min 60 secs (0 msec remaining)
+  Priority is 110
+  Master Router is FE80::2 (local), priority is 110
+  Master Advertisement interval is 1000 msec (expires in 573 msec)
+  Master Down interval is unknown
+
+LAB-DIST01#
