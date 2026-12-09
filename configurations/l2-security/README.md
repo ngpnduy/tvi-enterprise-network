@@ -1,0 +1,21 @@
+# Bảo mật L2 trên ACC (Người 2, bản soạn, chưa bật)
+
+Mỗi file là config cho các ACC của một site: `hq_l2_security.txt`, `hanoi_l2_security.txt`, `danang_l2_security.txt`. Dán đè lên config ACC đang chạy.
+
+| Tính năng | Áp dụng |
+|---|---|
+| DHCP Snooping | Các VLAN user (bỏ VLAN 70 server và 99 quản trị vì dùng IP tĩnh). Uplink lên DIST và cổng server là trust |
+| `no ip dhcp snooping information option` | Tắt option 82 trên ACC, vì DHCP relay nằm ở DIST sẽ bỏ gói có option 82 mà giaddr = 0 |
+| DAI | Cùng VLAN với snooping, uplink và cổng server là trust |
+| Port Security | Cổng PC/IoT/phone: tối đa 2 MAC, vi phạm thì `restrict` (chỉ chặn MAC lạ, không shutdown cổng) |
+
+## Điều kiện trước khi bật
+
+1. Người 4 xác nhận DHCP từ server HQ cấp được IP cho VLAN user của site đó (qua relay trên DIST).
+2. PC test phải lấy IP bằng DHCP. PC đặt IP tĩnh như lúc test LAN sẽ bị DAI chặn ARP vì không có trong bảng binding.
+3. Bật xong kiểm tra `show ip dhcp snooping binding`, `show ip arp inspection statistics`, `show port-security`.
+
+## Chưa làm
+
+- Chưa dán thử lên switch.
+- Chưa có bảo vệ phía IPv6 (RA guard, DHCPv6 guard).

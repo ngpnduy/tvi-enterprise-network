@@ -1,0 +1,47 @@
+
+===== 2026-12-05 11:58:53 100.119.42.5:5033 =====
+ping 10.20.14.1 -c 3
+
+84 bytes from 10.20.14.1 icmp_seq=1 ttl=255 time=7.428 ms
+84 bytes from 10.20.14.1 icmp_seq=2 ttl=255 time=6.776 ms
+84 bytes from 10.20.14.1 icmp_seq=3 ttl=255 time=4.479 ms
+
+TVI-HN-PC10> ping 10.20.8.11 -c 3
+
+10.20.8.11 icmp_seq=1 timeout
+84 bytes from 10.20.8.11 icmp_seq=2 ttl=63 time=30.337 ms
+84 bytes from 10.20.8.11 icmp_seq=3 ttl=63 time=19.538 ms
+
+TVI-HN-PC10> ping 10.20.10.11 -c 3
+
+10.20.10.11 icmp_seq=1 timeout
+84 bytes from 10.20.10.11 icmp_seq=2 ttl=63 time=26.267 ms
+84 bytes from 10.20.10.11 icmp_seq=3 ttl=63 time=27.950 ms
+
+TVI-HN-PC10> ping 2001:db8:20:20::11 -c 4
+
+2001:db8:20:20::11 icmp6_seq=1 timeout
+2001:db8:20:20::11 icmp6_seq=2 timeout
+2001:db8:20:20::11 icmp6_seq=3 ttl=62 time=19.762 ms
+2001:db8:20:20::11 icmp6_seq=4 ttl=62 time=12.608 ms
+
+TVI-HN-PC10> ping 2001:db8:20:30::11 -c 4
+
+2001:db8:20:30::11 icmp6_seq=1 timeout
+2001:db8:20:30::11 icmp6_seq=2 ttl=62 time=17.132 ms
+2001:db8:20:30::11 icmp6_seq=3 ttl=62 time=33.010 ms
+2001:db8:20:30::11 icmp6_seq=4 ttl=62 time=22.344 ms
+
+TVI-HN-PC10> show ipv6
+
+NAME              : TVI-HN-PC10[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6805/64
+GLOBAL SCOPE      : 2001:db8:20:10::11/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:0a
+MAC               : 00:50:79:66:68:05
+LPORT             : 20412
+RHOST:PORT        : 127.0.0.1:20413
+MTU:              : 1500
+
+TVI-HN-PC10> 

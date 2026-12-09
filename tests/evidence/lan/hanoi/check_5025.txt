@@ -1,0 +1,59 @@
+
+===== 2026-12-05 11:58:03 100.119.42.5:5025 =====
+show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 
+                  D - Remote, C - CVTA, M - Two-port Mac Relay 
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+TVI-HN-ACC01     Gig 0/3           150              S I             Gig 0/0
+TVI-HN-ACC02     Gig 1/0           157              S I             Gig 0/0
+TVI-HN-DIST02    Gig 0/1           179             R S I            Gig 0/1
+TVI-HN-DIST02    Gig 0/0           179             R S I            Gig 0/0
+
+Total cdp entries displayed : 4
+TVI-HN-DIST01#show etherchannel summary | include Po1
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)    
+TVI-HN-DIST01#show spanning-tree root
+
+                                        Root    Hello Max Fwd
+Vlan                   Root ID          Cost    Time  Age Dly  Root Port
+---------------- -------------------- --------- ----- --- ---  ------------
+VLAN0010         24586 0c35.c7cc.0000         0    2   20  15                  
+VLAN0020         24596 0c35.c7cc.0000         0    2   20  15                  
+VLAN0030         24606 0c35.c7cc.0000         0    2   20  15                  
+VLAN0040         24616 0c35.c7cc.0000         0    2   20  15                  
+VLAN0050         24626 0c35.c7cc.0000         0    2   20  15                  
+VLAN0060         24636 0c35.c7cc.0000         0    2   20  15                  
+VLAN0099         24675 0c35.c7cc.0000         0    2   20  15                  
+VLAN0150         24726 0c35.c7cc.0000         0    2   20  15                  
+VLAN0151         24727 0c35.c7cc.0000         0    2   20  15                  
+VLAN0152         24728 0c35.c7cc.0000         0    2   20  15                  
+TVI-HN-DIST01#
+TVI-HN-DIST01#show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   110 P Active  local           10.20.14.3      10.20.14.1
+Vl20        20   110 P Active  local           10.20.8.3       10.20.8.1
+Vl30        30   110 P Active  local           10.20.10.3      10.20.10.1
+Vl40        40   110 P Active  local           10.20.12.3      10.20.12.1
+Vl50        50   110 P Active  local           10.20.64.3      10.20.64.1
+Vl60        60   110 P Active  local           10.20.4.3       10.20.4.1
+Vl99        99   110 P Active  local           10.20.1.3       10.20.1.1
+Vl150       150  110 P Active  local           10.20.72.3      10.20.72.1
+Vl151       151  110 P Active  local           10.20.80.3      10.20.80.1
+Vl152       152  110 P Active  local           10.20.88.3      10.20.88.1
+TVI-HN-DIST01#show vrrp brief
+  Interface          Grp  A-F Pri  Time Own Pre State   Master addr/Group addr
+  Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl20                20 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl30                30 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl40                40 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl50                50 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl60                60 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl99                99 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl150              150 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl151              151 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl152              152 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+TVI-HN-DIST01#

@@ -1,0 +1,13 @@
+
+===== 2026-12-05 12:02:11 100.119.42.5:5025 =====
+show standby brief | include Vl10 
+Vl10        10   110 P Active  local           unknown         10.20.14.1
+TVI-HN-DIST01#show vrrp brief | include Vl10 
+  Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+TVI-HN-DIST01#
+===== 2026-12-05 12:02:27 100.119.42.5:5027 =====
+show standby brief | include Vl10 
+Vl10        10   100 P Standby 10.20.14.2      local           10.20.14.1
+TVI-HN-DIST02#show vrrp brief | include Vl10 
+  Vl10                10 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+TVI-HN-DIST02#

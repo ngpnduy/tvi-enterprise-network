@@ -1,0 +1,135 @@
+
+===== 2026-12-05 11:51:44 100.119.42.5:5029 =====
+enable
+Switch#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname TVI-HN-ACC01
+TVI-HN-ACC01(config)#no ip domain lookup
+TVI-HN-ACC01(config)#no ip routing
+TVI-HN-ACC01(config)#vtp mode transparent
+Setting device to VTP Transparent mode for VLANS.
+TVI-HN-ACC01(config)#spanning-tree mode rapid-pvst
+TVI-HN-ACC01(config)#vlan 10
+TVI-HN-ACC01(config-vlan)# name EXEC_FINANCE
+TVI-HN-ACC01(config-vlan)#vlan 20
+TVI-HN-ACC01(config-vlan)# name RND_ENGINEERING
+TVI-HN-ACC01(config-vlan)#vlan 30
+TVI-HN-ACC01(config-vlan)# name LOGISTICS_OPS
+TVI-HN-ACC01(config-vlan)#vlan 40
+TVI-HN-ACC01(config-vlan)# name GUEST
+TVI-HN-ACC01(config-vlan)#vlan 50
+
+*Dec  5 04:51:07.472: %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/0 (1), with TVI-HN-DIST01 GigabitEthernet0/3 (999).
+TVI-HN-ACC01(config-vlan)# name IOT
+TVI-HN-ACC01(config-vlan)#vlan 60
+TVI-HN-ACC01(config-vlan)# name VOICE
+TVI-HN-ACC01(config-vlan)#vlan 99
+TVI-HN-ACC01(config-vlan)# name MANAGEMENT
+TVI-HN-ACC01(config-vlan)#vlan 150
+TVI-HN-ACC01(config-vlan)# name IOT_Z2
+TVI-HN-ACC01(config-vlan)#vlan 151
+TVI-HN-ACC01(config-vlan)# name IOT_Z3
+TVI-HN-ACC01(config-vlan)#vlan 152
+TVI-HN-ACC01(config-vlan)# name IOT_Z4
+TVI-HN-ACC01(config-vlan)#vlan 999
+TVI-HN-ACC01(config-vlan)# name BLACKHOLE
+TVI-HN-ACC01(config-vlan)#exit
+TVI-HN-ACC01(config)#interface GigabitEthernet0/0
+TVI-HN-ACC01(config-if)# description TRUNK-TO-TVI-HN-DIST01
+TVI-HN-ACC01(config-if)# switchport trunk encapsulation dot1q
+TVI-HN-ACC01(config-if)# switchport mode trunk
+TVI-HN-ACC01(config-if)# switchport trunk native vlan 999
+TVI-HN-ACC01(config-if)# switchport trunk allowed vlan 10,20,30,40,50,60,99,1$ trunk allowed vlan 10,20,30,40,50,60,99,15         0,151,152
+TVI-HN-ACC01(config-if)# switchport nonegotiate
+TVI-HN-ACC01(config-if)# no shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet0/1
+TVI-HN-ACC01(config-if)# description TRUNK-TO-TVI-HN-DIST02
+TVI-HN-ACC01(config-if)# switchport trunk encapsulation dot1q
+TVI-HN-ACC01(config-if)# switchport mode trunk
+TVI-HN-ACC01(config-if)# switchport trunk native vlan 999
+TVI-HN-ACC01(config-if)# switchport trunk allowed vlan 10,20,30,40,50,60,99,1$ trunk allowed vlan 10,20,30,40,50,60,99,15         0,151,152
+TVI-HN-ACC01(config-if)# switchport nonegotiate
+TVI-HN-ACC01(config-if)# no shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet0/2
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)# switchport access vlan 999
+TVI-HN-ACC01(config-if)# shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet0/3
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)# switchport access vlan 999
+TVI-HN-ACC01(config-if)# shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet1/0
+TVI-HN-ACC01(config-if)# description TVI-HN-PC10
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)# switchport access vlan 10
+TVI-HN-ACC01(config-if)#
+TVI-HN-ACC01(config-if)# no shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet1/1
+TVI-HN-ACC01(config-if)# description TVI-HN-PC20
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)# switchport access vlan 20
+TVI-HN-ACC01(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/1 but will only
+ have effect when the interface is in a non-trunking mode.
+TVI-HN-ACC01(config-if)# no shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet1/2
+TVI-HN-ACC01(config-if)# description TVI-HN-PC40
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)# switchport access vlan 40
+TVI-HN-ACC01(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface  when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/2 but will only
+ have effect when the interface is in a non-trunking mode.
+TVI-HN-ACC01(config-if)# no shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet1/3
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)# switchport access vlan 999
+TVI-HN-ACC01(config-if)# shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet2/0
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)# switchport access vlan 999
+TVI-HN-ACC01(config-if)# shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet2/1
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)# switchport access vlan 999
+TVI-HN-ACC01(config-if)# shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet2/2
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)#
+TVI-HN-ACC01(config-if)# shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet2/3
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)# switchport access vlan 999
+TVI-HN-ACC01(config-if)# shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet3/0
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)# switchport access vlan 999
+TVI-HN-ACC01(config-if)# shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet3/1
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)#
+TVI-HN-ACC01(config-if)# shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet3/2
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)# switchport access vlan 999
+TVI-HN-ACC01(config-if)# shutdown
+TVI-HN-ACC01(config-if)#interface GigabitEthernet3/3
+TVI-HN-ACC01(config-if)# switchport mode access
+TVI-HN-ACC01(config-if)# switchport access vlan 999
+TVI-HN-ACC01(config-if)# shutdown
+TVI-HN-ACC01(config-if)#interface Vlan99
+TVI-HN-ACC01(config-if)#
+TVI-HN-ACC01(config-if)# no shutdown
+TVI-HN-ACC01(config-if)#exit
+TVI-HN-ACC01(config)#ip default-gateway 10.20.1.1
+TVI-HN-ACC01(config)#end
+TVI-HN-ACC01#

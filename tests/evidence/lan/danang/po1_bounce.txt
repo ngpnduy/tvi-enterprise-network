@@ -1,0 +1,18 @@
+
+===== 2026-12-05 12:15:19 100.119.42.5:5039 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-DN-DIST01(config)#interface range GigabitEthernet0/0 - 1
+TVI-DN-DIST01(config-if-range)# shutdown
+TVI-DN-DIST01(config-if-range)# no shutdown
+TVI-DN-DIST01(config-if-range)#end
+TVI-DN-DIST01#
+===== 2026-12-05 12:15:22 100.119.42.5:5041 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-DN-DIST02(config)#interface range GigabitEthernet0/0 - 1
+TVI-DN-DIST02(config-if-range)# shutdown
+TVI-DN-DIST02(config-if-range)# no shutdown
+TVI-DN-DIST02(config-if-range)#
+*Dec  5 05:13:46.086: %EC-5-COMPATIBLE: Gi0/1 is compatible with port-channel membersend
+TVI-DN-DIST02#
