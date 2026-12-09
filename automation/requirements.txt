@@ -1,2 +1,5 @@
 netmiko
 PyYAML
+
+# IOSv 2020 requires SHA-1 SSH algorithms removed in Paramiko 5.
+paramiko>=4.0,<5.0
