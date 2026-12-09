@@ -27,3 +27,5 @@ secrets/
 /lab/projects/*
 !/lab/projects/.gitkeep
 *.zip
+# Cấu hình đã điền secret thật (configurations/generator/render_secrets.py)
+/configurations/rendered/
