@@ -1,0 +1,126 @@
+OSPF-R2#terminal length 0
+OSPF-R2#show clock
+*11:05:54.718 UTC Thu Dec 10 2026
+OSPF-R2#show version
+Cisco IOS Software, IOSv Software (VIOS-ADVENTERPRISEK9-M), Version 15.9(3)M6, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2022 by Cisco Systems, Inc.
+Compiled Mon 08-Aug-22 15:22 by mcpre
+
+
+ROM: Bootstrap program is IOSv
+
+OSPF-R2 uptime is 6 minutes
+System returned to ROM by reload
+System image file is "flash0:/vios-adventerprisek9-m"
+Last reload reason: Unknown reason
+
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+Cisco IOSv (revision 1.0) with  with 697589K/87040K bytes of memory.
+Processor board ID 9DIPRTQNCOWZO196LN8TW
+6 Gigabit Ethernet interfaces
+DRAM configuration is 72 bits wide with parity disabled.
+256K bytes of non-volatile configuration memory.
+2097152K bytes of ATA System CompactFlash 0 (Read/Write)
+0K bytes of ATA CompactFlash 1 (Read/Write)
+0K bytes of ATA CompactFlash 2 (Read/Write)
+0K bytes of ATA CompactFlash 3 (Read/Write)
+
+
+
+Configuration register is 0x0
+
+OSPF-R2#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0         10.10.0.34      YES manual up                    up      
+GigabitEthernet0/1         unassigned      YES unset  administratively down down    
+GigabitEthernet0/2         unassigned      YES unset  administratively down down    
+GigabitEthernet0/3         unassigned      YES unset  administratively down down    
+GigabitEthernet0/4         unassigned      YES unset  administratively down down    
+GigabitEthernet0/5         unassigned      YES unset  administratively down down    
+Loopback0                  10.10.0.2       YES manual up                    up      
+OSPF-R2#show ipv6 interface brief
+GigabitEthernet0/0     [up/up]
+    FE80::E38:EFFF:FEAE:0
+    2001:DB8:10:F001::2
+GigabitEthernet0/1     [administratively down/down]
+    unassigned
+GigabitEthernet0/2     [administratively down/down]
+    unassigned
+GigabitEthernet0/3     [administratively down/down]
+    unassigned
+GigabitEthernet0/4     [administratively down/down]
+    unassigned
+GigabitEthernet0/5     [administratively down/down]
+    unassigned
+Loopback0              [up/up]
+    FE80::E38:EFFF:FEAE:0
+    2001:DB8:10:FFFF::2
+
+OSPF-R2#show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.10.0.1         0   FULL/  -        00:00:38    10.10.0.33      GigabitEthernet0/0
+OSPF-R2#show ip route ospf
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks
+O        10.10.0.1/32 [110/2] via 10.10.0.33, 00:12:04, GigabitEthernet0/0
+OSPF-R2#show ipv6 route ospf
+IPv6 Routing Table - default - 5 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, HA - Home Agent, MR - Mobile Router, R - RIP
+       H - NHRP, I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea
+       IS - ISIS summary, D - EIGRP, EX - EIGRP external, NM - NEMO
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1
+       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid
+       lA - LISP away, a - Application
+O   2001:DB8:10:FFFF::1/128 [110/1]
+     via FE80::E22:D3FF:FECB:0, GigabitEthernet0/0
+OSPF-R2#show running-config | section router ospf
+router ospf 10
+ router-id 10.10.0.2
+ passive-interface default
+ no passive-interface GigabitEthernet0/0
+ipv6 router ospf 10
+ router-id 10.10.0.2
+ passive-interface default
+ no passive-interface GigabitEthernet0/0
+OSPF-R2#ping 10.10.0.1 source Loopback0 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 10.10.0.1, timeout is 2 seconds:
+Packet sent with a source address of 10.10.0.2 
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 1/1/3 ms
+OSPF-R2#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
