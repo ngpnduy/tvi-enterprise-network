@@ -1,0 +1,6 @@
+$TTL 300
+@ IN SOA tvi-hq-srv01.lab.tvi.test. hostmaster.lab.tvi.test. (
+    2026121002 3600 900 86400 300 )
+@            IN NS   tvi-hq-srv01.lab.tvi.test.
+tvi-hq-srv01 IN A    10.10.2.11
+tvi-hq-srv01 IN AAAA 2001:db8:10:70::11

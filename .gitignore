@@ -31,3 +31,6 @@ secrets/
 *.zip
 # Cấu hình đã điền secret thật (configurations/generator/render_secrets.py)
 /configurations/rendered/
+
+# WAN device transcripts may include rendered VPN credentials.
+/tests/evidence/wan/raw/
