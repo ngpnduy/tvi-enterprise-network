@@ -1,0 +1,307 @@
+{
+  "at_utc": "2026-12-09T18:45:19.888044+00:00",
+  "host_schedule": "24/7 confirmed by owner; AC sleep disabled; power, login and network required",
+  "gns3": {
+    "local": false,
+    "version": "2.2.61"
+  },
+  "tailscale": {
+    "backend_state": "Running",
+    "ips": [
+      "100.119.42.5",
+      "fd7a:115c:a1e0::6936:2a06"
+    ],
+    "hostname": "tvi-gns3-host",
+    "health": [],
+    "advertised_routes": [
+      "10.10.1.0/25"
+    ]
+  },
+  "templates": [
+    {
+      "name": "Cisco IOSvL2 2020 - 16 ports - 1 GiB",
+      "template_id": "5523e930-b867-4a27-b016-cd834123aeb2",
+      "template_type": "qemu"
+    },
+    {
+      "name": "Cisco IOSv 15.9(3)M6 - 6 ports - 768 MiB",
+      "template_id": "a5d0232e-2650-4be6-a1b8-faa07b2b40d6",
+      "template_type": "qemu"
+    },
+    {
+      "name": "Ubuntu 24.04 LTS - console - 1 GiB",
+      "template_id": "76960276-516e-4574-9f37-13fa9e8628a2",
+      "template_type": "qemu"
+    },
+    {
+      "name": "Arista vEOS 4.29.2F - 6 ports - 2 GiB",
+      "template_id": "70e13f06-4c94-4652-a1c3-60f3d9c206a4",
+      "template_type": "qemu"
+    },
+    {
+      "name": "Cloud",
+      "template_id": "39e257dc-8412-3174-b6b3-0ee3ed6a43e9",
+      "template_type": "cloud"
+    },
+    {
+      "name": "NAT",
+      "template_id": "df8f4ea9-33b7-3e96-86a2-c39bc9bb649c",
+      "template_type": "nat"
+    },
+    {
+      "name": "VPCS",
+      "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+      "template_type": "vpcs"
+    },
+    {
+      "name": "Ethernet switch",
+      "template_id": "1966b864-93e7-32d5-965f-001384eec461",
+      "template_type": "ethernet_switch"
+    },
+    {
+      "name": "Ethernet hub",
+      "template_id": "b4503ea9-d6b6-3695-9fe4-1db3b39290b0",
+      "template_type": "ethernet_hub"
+    },
+    {
+      "name": "Frame Relay switch",
+      "template_id": "dd0f6f3a-ba58-3249-81cb-a1dd88407a47",
+      "template_type": "frame_relay_switch"
+    },
+    {
+      "name": "ATM switch",
+      "template_id": "aaa764e2-b383-300f-8a0e-3493bbfdb7d2",
+      "template_type": "atm_switch"
+    }
+  ],
+  "projects": [
+    {
+      "name": "M4-WSL-reimport-check",
+      "project_id": "55cb4e53-561b-4586-b804-7e13b43c7126",
+      "status": "closed",
+      "auto_start": false,
+      "auto_open": false
+    },
+    {
+      "name": "M4-OSPF-ready",
+      "project_id": "5da0c466-c27d-42e1-8e31-52fc0d2e1fba",
+      "status": "closed",
+      "auto_start": false,
+      "auto_open": false,
+      "nodes": [
+        {
+          "name": "LAB-OSPF-R01",
+          "node_id": "3c22d3cb-1950-496b-9b86-bb83cc1e22f7",
+          "node_type": "qemu",
+          "console": 5060,
+          "console_type": "telnet"
+        },
+        {
+          "name": "LAB-OSPF-R02",
+          "node_id": "0f38efae-7db4-46b1-b173-d25984c576dc",
+          "node_type": "qemu",
+          "console": 5062,
+          "console_type": "telnet"
+        }
+      ]
+    },
+    {
+      "name": "N2-dev",
+      "project_id": "ec551951-118e-4078-8f7e-3f4314302073",
+      "status": "closed",
+      "auto_start": false,
+      "auto_open": false
+    },
+    {
+      "name": "M4-services-ready",
+      "project_id": "a5beb890-b46a-483c-b091-46c63d352ee5",
+      "status": "closed",
+      "auto_start": false,
+      "auto_open": false,
+      "nodes": [
+        {
+          "name": "TVI-HQ-SRV01",
+          "node_id": "f7748d82-8ef3-4a9d-becb-8c40c5a3f651",
+          "node_type": "qemu",
+          "console": 5070,
+          "console_type": "telnet"
+        },
+        {
+          "name": "LAB-DHCP-DNS-CLIENT",
+          "node_id": "7a365415-0296-4761-a16c-fabafcd7c713",
+          "node_type": "qemu",
+          "console": 5072,
+          "console_type": "telnet"
+        }
+      ]
+    },
+    {
+      "name": "M4-WAN-ready",
+      "project_id": "addcac20-0bcd-45ee-b58b-88b21130e1b7",
+      "status": "closed",
+      "auto_start": false,
+      "auto_open": false,
+      "nodes": [
+        {
+          "name": "TVI-ISPA-R01",
+          "node_id": "9b7187eb-ceae-4d6d-8927-34cf8e00c923",
+          "node_type": "qemu",
+          "console": 5064,
+          "console_type": "telnet"
+        },
+        {
+          "name": "TVI-HQ-EDGE01",
+          "node_id": "d269c0c1-552f-47ab-9f86-5592d6684822",
+          "node_type": "qemu",
+          "console": 5066,
+          "console_type": "telnet"
+        },
+        {
+          "name": "TVI-HN-EDGE01",
+          "node_id": "f8ee9241-67c5-4bc8-9a13-de06c217725b",
+          "node_type": "qemu",
+          "console": 5068,
+          "console_type": "telnet"
+        }
+      ]
+    },
+    {
+      "name": "M4-DC-2leaf-ready",
+      "project_id": "b15d80fb-c222-436d-96f0-c234f38018eb",
+      "status": "closed",
+      "auto_start": false,
+      "auto_open": false,
+      "nodes": [
+        {
+          "name": "TVI-HQ-LEAF01",
+          "node_id": "b050e8b9-3b79-4643-94d2-dfdcb656e053",
+          "node_type": "qemu",
+          "console": 5074,
+          "console_type": "telnet"
+        },
+        {
+          "name": "TVI-HQ-LEAF02",
+          "node_id": "dea41535-bb3f-41ef-b277-2d87899a1f0e",
+          "node_type": "qemu",
+          "console": 5076,
+          "console_type": "telnet"
+        },
+        {
+          "name": "TVI-HQ-DCHOST01",
+          "node_id": "46835cc0-9878-499e-a01a-0ab27d8aa54d",
+          "node_type": "vpcs",
+          "console": 5078,
+          "console_type": "telnet"
+        },
+        {
+          "name": "TVI-HQ-DCHOST02",
+          "node_id": "f8aaddb4-a94a-485c-ac1c-c148d8410762",
+          "node_type": "vpcs",
+          "console": 5080,
+          "console_type": "telnet"
+        }
+      ]
+    },
+    {
+      "name": "M4-WSL-VPCS-recovery",
+      "project_id": "55021699-5d50-4e7a-beb1-a102118a6ef2",
+      "status": "closed",
+      "auto_start": false,
+      "auto_open": false
+    },
+    {
+      "name": "M4-WSL-KVM-canary",
+      "project_id": "49cf322a-83ee-4466-882e-c4205fb22987",
+      "status": "closed",
+      "auto_start": false,
+      "auto_open": false
+    },
+    {
+      "name": "N2-restore-check",
+      "project_id": "c28eabe3-7f58-457b-81ae-18b38ab0f9be",
+      "status": "closed",
+      "auto_start": false,
+      "auto_open": false
+    },
+    {
+      "name": "M2-OSPF-Test",
+      "project_id": "4b1c6f37-ce1d-496b-87f7-cb931e4f0887",
+      "status": "closed",
+      "auto_start": false,
+      "auto_open": false
+    }
+  ],
+  "unauthenticated_api_status": 401,
+  "authenticated_tailnet_api_status": 200,
+  "service_resources": "MemoryCurrent=377573376\nCPUQuotaPerSecUSec=4s\nMemoryMax=4294967296\nMemorySwapMax=1073741824\n",
+  "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "management_addresses": [
+    {
+      "ifindex": 3,
+      "ifname": "tvi-mgmt0",
+      "flags": [
+        "NO-CARRIER",
+        "BROADCAST",
+        "MULTICAST",
+        "UP"
+      ],
+      "mtu": 1500,
+      "qdisc": "noqueue",
+      "operstate": "DOWN",
+      "group": "default",
+      "txqlen": 1000,
+      "link_type": "ether",
+      "address": "9a:af:96:a1:31:ed",
+      "broadcast": "ff:ff:ff:ff:ff:ff",
+      "addr_info": [
+        {
+          "family": "inet",
+          "local": "10.10.1.20",
+          "prefixlen": 25,
+          "scope": "global",
+          "label": "tvi-mgmt0",
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        },
+        {
+          "family": "inet6",
+          "local": "2001:db8:10:99:f49b:4164:97b:71d2",
+          "prefixlen": 64,
+          "scope": "global",
+          "temporary": true,
+          "dynamic": true,
+          "valid_life_time": 597267,
+          "preferred_life_time": 78502
+        },
+        {
+          "family": "inet6",
+          "local": "2001:db8:10:99:98af:96ff:fea1:31ed",
+          "prefixlen": 64,
+          "scope": "global",
+          "dynamic": true,
+          "mngtmpaddr": true,
+          "protocol": "kernel_ra",
+          "valid_life_time": 2589213,
+          "preferred_life_time": 602013
+        },
+        {
+          "family": "inet6",
+          "local": "fe80::98af:96ff:fea1:31ed",
+          "prefixlen": 64,
+          "scope": "link",
+          "protocol": "kernel_ll",
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        }
+      ]
+    }
+  ],
+  "pre_module_backup": {
+    "path_relative_to_repo": "lab/runtime/host-prep-2026-12-10/gns3-projects-before-modules.tar.gz",
+    "sha256": "a89f6f064b645015d313fdc047b0507b1bdaefae93569d596b02f727f3c6be20",
+    "members": 180,
+    "bytes": 1746214,
+    "validation": "HASH_AND_ARCHIVE_MEMBERS_PASS; private archive, no base images"
+  },
+  "api_credentials_rotated": "2026-12-10; private file updated, no credentials in public handoff"
+}

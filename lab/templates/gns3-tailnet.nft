@@ -1,0 +1,13 @@
+# Apply only to packets arriving on the GNS3 VM's Tailscale interface.
+# A separate early input hook preserves Docker/libvirt/Tailscale rule tables.
+add table inet tvi_gns3_tailnet
+flush table inet tvi_gns3_tailnet
+table inet tvi_gns3_tailnet {
+    chain input {
+        type filter hook input priority -10; policy accept;
+        iifname "tailscale0" ct state established,related accept
+        iifname "tailscale0" meta l4proto { icmp, ipv6-icmp } accept
+        iifname "tailscale0" tcp dport { 80, 5000-10000 } accept
+        iifname "tailscale0" drop
+    }
+}

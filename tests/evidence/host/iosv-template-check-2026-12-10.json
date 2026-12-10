@@ -1,0 +1,23 @@
+{
+  "checked_at_utc": "2026-12-10T07:23:31.605765+00:00",
+  "server": "100.119.42.5:80",
+  "gns3_version": "2.2.61",
+  "template": {
+    "name": "Cisco IOSv 15.9(3)M6 - 6 ports - 768 MiB",
+    "template_id": "a5d0232e-2650-4be6-a1b8-faa07b2b40d6",
+    "template_type": "qemu",
+    "compute_id": "local",
+    "hda_disk_image": "vios-adventerprisek9-m.spa.159-3.m6.qcow2",
+    "ram": 768,
+    "cpus": 1,
+    "adapters": 6,
+    "adapter_type": "e1000",
+    "port_name_format": "Gi0/{0}",
+    "console_type": "telnet"
+  },
+  "image_bytes": 57309696,
+  "image_md5": "49a6977977263b2774bebc56e4e678ff",
+  "registry_match": true,
+  "prior_boot_evidence": "tests/evidence/host/wan-host-readiness-2026-12-10.json",
+  "scope": "Live image/template check only. Prior boot evidence verified; no new node booted and no running project changed."
+}

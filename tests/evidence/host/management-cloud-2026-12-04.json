@@ -1,0 +1,16 @@
+{
+  "checked_at_utc": "2026-12-03T19:45:07.950552+00:00",
+  "project_id": "ec551951-118e-4078-8f7e-3f4314302073",
+  "result": "PASS_CLOUD_WIRED_TO_VERIFIED_GI2_0",
+  "link_id": "31f13c92-68dd-411e-948a-bba407ff0974",
+  "switch": "LAB-ACC01",
+  "ios_port": "GigabitEthernet2/0",
+  "adapter_number": 8,
+  "cloud": "MGMT-CLOUD",
+  "tap": "tvi-mgmt-tap",
+  "bridge": "tvi-mgmt0",
+  "ipv4_assigned": false,
+  "subnet_routes_advertised": false,
+  "vlan99_configuration": "PENDING_MEMBER2; no IOS configuration applied",
+  "AUTO01_ownership": "PENDING_MEMBER1; .20 unassigned"
+}

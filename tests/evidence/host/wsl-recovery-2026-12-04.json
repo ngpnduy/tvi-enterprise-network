@@ -1,0 +1,32 @@
+{
+  "checked_at_utc": "2026-12-03T17:28:35.891706+00:00",
+  "scope": "VPCS recovery on WSL; not actual Cisco switch restore",
+  "old_export_import": {
+    "result": "PASS",
+    "show_ip": [
+      "show ip\r\n\r\nNAME        : VPCS[1]\r\nIP/MASK     : 192.0.2.1/30\r\nGATEWAY     : 0.0.0.0\r\nDNS         : \r\nMAC         : 00:50:79:66:68:00\r\nLPORT       : 20006\r\nRHOST:PORT  : 127.0.0.1:20007\r\nMTU         : 1500\r\n\r\n\rVPCS> ",
+      "show ip\r\n\r\nNAME        : VPCS[1]\r\nIP/MASK     : 192.0.2.2/30\r\nGATEWAY     : 0.0.0.0\r\nDNS         : \r\nMAC         : 00:50:79:66:68:01\r\nLPORT       : 20008\r\nRHOST:PORT  : 127.0.0.1:20009\r\nMTU         : 1500\r\n\r\n\rVPCS> "
+    ],
+    "ping": "ping 192.0.2.2 -c 3\r\n\r\n84 bytes from 192.0.2.2 icmp_seq=1 ttl=64 time=0.625 ms\r\n84 bytes from 192.0.2.2 icmp_seq=2 ttl=64 time=0.290 ms\r\n84 bytes from 192.0.2.2 icmp_seq=3 ttl=64 time=0.814 ms\r\n\r\n\rVPCS> "
+  },
+  "export": {
+    "path": "lab/exports/M4-WSL-VPCS-recovery-2.2.61-2026-12-04.gns3project",
+    "sha256": "b281355daf66de3849b90deddae618bcc6e03379f4c393422b9226b3e2a9f953",
+    "bytes": 1498
+  },
+  "new_export_reimport": {
+    "result": "PASS",
+    "show_ip": [
+      "show ip\r\n\r\nNAME        : VPCS[1]\r\nIP/MASK     : 192.0.2.1/30\r\nGATEWAY     : 0.0.0.0\r\nDNS         : \r\nMAC         : 00:50:79:66:68:00\r\nLPORT       : 20006\r\nRHOST:PORT  : 127.0.0.1:20007\r\nMTU         : 1500\r\n\r\n\rVPCS> ",
+      "show ip\r\n\r\nNAME        : VPCS[1]\r\nIP/MASK     : 192.0.2.2/30\r\nGATEWAY     : 0.0.0.0\r\nDNS         : \r\nMAC         : 00:50:79:66:68:01\r\nLPORT       : 20008\r\nRHOST:PORT  : 127.0.0.1:20009\r\nMTU         : 1500\r\n\r\n\rVPCS> "
+    ],
+    "ping": "ping 192.0.2.2 -c 3\r\n\r\n84 bytes from 192.0.2.2 icmp_seq=1 ttl=64 time=4.544 ms\r\n84 bytes from 192.0.2.2 icmp_seq=2 ttl=64 time=0.341 ms\r\n84 bytes from 192.0.2.2 icmp_seq=3 ttl=64 time=0.779 ms\r\n\r\n\rVPCS> "
+  },
+  "n2_export": {
+    "path": "lab/exports/N2-dev-preimage-2.2.61-2026-12-04.gns3project",
+    "sha256": "1a413c15e27b3f8070ef864be12a197c31bab3c892de11d9980a09bc1f39e940",
+    "bytes": 1755,
+    "scope": "PC1 PC2 Cloud and image-pending drawing only"
+  },
+  "result": "PASS_VPCS_ONLY"
+}

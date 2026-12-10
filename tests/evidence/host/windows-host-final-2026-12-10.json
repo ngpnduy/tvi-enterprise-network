@@ -1,0 +1,11 @@
+{
+  "total_ram_mib": 16088.0,
+  "free_ram_mib": 3863.0,
+  "at_utc": "2026-12-09T18:52:19.0590902Z",
+  "host_schedule": "24/7 per owner; AC sleep disabled",
+  "free_disk_gib": {
+    "C": 6.15,
+    "E": 15.98
+  },
+  "ac_sleep_query": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)\r\n  GUID Alias: SCHEME_BALANCED\r\n  Subgroup GUID: 238c9fa8-0aad-41ed-83f4-97be242c8f20  (Sleep)\r\n    GUID Alias: SUB_SLEEP\r\n    Power Setting GUID: 29f6c1db-86da-48c5-9fdb-f2b67b1f44da  (Sleep after)\r\n      GUID Alias: STANDBYIDLE\r\n      Minimum Possible Setting: 0x00000000\r\n      Maximum Possible Setting: 0xffffffff\r\n      Possible Settings increment: 0x00000001\r\n      Possible Settings units: Seconds\r\n    Current AC Power Setting Index: 0x00000000\r\n    Current DC Power Setting Index: 0x000000b4\r\n\r\n"
+}

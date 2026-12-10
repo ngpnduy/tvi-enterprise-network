@@ -1,0 +1,169 @@
+{
+  "checked_at_utc": "2026-12-03T05:00:26.634866+00:00",
+  "scope": "LOCAL_CONTROL_PLANE_AND_VPCS_CAPABILITY_TEST_ONLY",
+  "shared_host_ready": false,
+  "vm": {
+    "name": "TVI-GNS3-Canary",
+    "hypervisor": "VirtualBox 7.2.6",
+    "gns3_server_version": "2.2.61",
+    "guest_os": "Ubuntu 26.04 LTS",
+    "vcpus": 4,
+    "ram_mib": 2048,
+    "final_state": "poweroff",
+    "network": "NAT only; NIC2 disabled; host forwards bound to 127.0.0.1",
+    "runtime_bytes_after_test": 3323130716.0,
+    "virtual_disks_gib": [
+      100,
+      1024
+    ],
+    "allocation": "Dynamic; virtual disk capacity is not reserved host free space"
+  },
+  "local_api": {
+    "status": "PASS",
+    "endpoint": "http://127.0.0.1:18080/v2/version",
+    "http_status": 200,
+    "response": {
+      "local": false,
+      "version": "2.2.61"
+    },
+    "available_only_while_vm_running": true
+  },
+  "nested_acceleration": {
+    "status": "FAIL",
+    "observed_at_utc": "2026-12-03T04:45:43.448015+00:00",
+    "exit_code": 1,
+    "stdout": "/usr/sbin/kvm-ok\nINFO: Your CPU does not support KVM extensions\nINFO: For more detailed results, you should run this as root\nHINT:   sudo /usr/sbin/kvm-ok\n/usr/bin/qemu-system-x86_64\n",
+    "stderr": "ls: cannot access '/dev/kvm': No such file or directory\nqemu-system-x86_64: -accel kvm: Could not access KVM kernel module: No such file or directory\nqemu-system-x86_64: -accel kvm: failed to initialize kvm: No such file or directory\n",
+    "hypervisor_log_excerpt": "00:00:01.366659 NEM: NEMR3Init: Snail execution mode is active!\n00:00:01.366842 CPUM: Warning! Can't turn on nested VT-x/AMD-V when NEM is used! (later)",
+    "interpretation": "This VirtualBox configuration cannot provide KVM to the guest under the current Windows hypervisor. No Windows security, hypervisor or BIOS setting was changed."
+  },
+  "guest_resources_before_vpcs": {
+    "exit_code": 0,
+    "stdout": "               total        used        free      shared  buff/cache   available\nMem:            1961         504        1069           1         536        1457\nSwap:              0           0           0\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        96G  2.0G   94G   3% /\n/dev/sdb1      1007G   14M  956G   1% /opt\n4\n 04:45:41 up 3 min,  3 users,  load average: 1.30, 1.78, 0.80\n",
+    "stderr": ""
+  },
+  "host_resources_after_vpcs_stopped": {
+    "available_ram_gib": 3.12,
+    "processes": [
+      {
+        "ProcessName": "VBoxHeadless",
+        "WorkingSet64": 1435860992,
+        "CPU": 547.0625
+      },
+      {
+        "ProcessName": "VBoxHeadless",
+        "WorkingSet64": 10645504,
+        "CPU": 0.21875
+      },
+      {
+        "ProcessName": "VBoxHeadless",
+        "WorkingSet64": 6295552,
+        "CPU": 0.265625
+      },
+      {
+        "ProcessName": "VBoxSVC",
+        "WorkingSet64": 28602368,
+        "CPU": 0.5
+      }
+    ],
+    "volumes_free_bytes": [
+      {
+        "Name": "C",
+        "Free": 17573199872
+      },
+      {
+        "Name": "E",
+        "Free": 19690217472
+      }
+    ]
+  },
+  "local_vpcs": {
+    "original_project_id": "1f5ec457-92b5-4070-b588-41cb9c2685dd",
+    "restored_project_id": "428f754b-7660-439b-947e-d6ec3dc214b7",
+    "configuration_transcripts": [
+      {
+        "node": "Canary-PC1",
+        "ip": "ip 192.0.2.1/30\r\nChecking for duplicate address...\r\nVPCS : 192.0.2.1 255.255.255.252\r\n\r\n\rVPCS> ",
+        "save": "save\r\nSaving startup configuration to startup.vpc\r\n.  done\r\n\r\n\rVPCS> "
+      },
+      {
+        "node": "Canary-PC2",
+        "ip": "ip 192.0.2.2/30\r\nChecking for duplicate address...\r\nVPCS : 192.0.2.2 255.255.255.252\r\n\r\n\rVPCS> ",
+        "save": "save\r\nSaving startup configuration to startup.vpc\r\n.  done\r\n\r\n\rVPCS> "
+      }
+    ],
+    "original_ping": "ping 192.0.2.2 -c 3\r\n\r\n84 bytes from 192.0.2.2 icmp_seq=1 ttl=64 time=7.895 ms\r\n84 bytes from 192.0.2.2 icmp_seq=2 ttl=64 time=5.822 ms\r\n84 bytes from 192.0.2.2 icmp_seq=3 ttl=64 time=5.135 ms\r\n\r\n\rVPCS> ",
+    "localhost_console_forward": "show ip\r\n\r\nNAME        : VPCS[1]\r\nIP/MASK     : 192.0.2.1/30\r\nGATEWAY     : 0.0.0.0\r\nDNS         : \r\nMAC         : 00:50:79:66:68:00\r\nLPORT       : 20002\r\nRHOST:PORT  : 127.0.0.1:20003\r\nMTU         : 1500\r\n\r\n\rVPCS> ",
+    "export": {
+      "file": "lab/exports/M4-local-vpcs-canary-2.2.61-2026-12-03.gns3project",
+      "bytes": 1486,
+      "sha256": "5d4acbcfc6ce9dabbbeee2ba0c5b2722bfb820d01c592ad3be23a2256e7f48db",
+      "members": [
+        "project.gns3",
+        "project-files/vpcs/eec99adc-dc41-4fcf-8f70-f4049ffe60cf/startup.vpc",
+        "project-files/vpcs/6da5d66b-bb13-4e01-9ed1-c1857ee75a6b/startup.vpc"
+      ]
+    },
+    "saved_configs": {
+      "project-files/vpcs/eec99adc-dc41-4fcf-8f70-f4049ffe60cf/startup.vpc": "set pcname VPCS\nip 192.0.2.1 30\n",
+      "project-files/vpcs/6da5d66b-bb13-4e01-9ed1-c1857ee75a6b/startup.vpc": "set pcname VPCS\nip 192.0.2.2 30\n"
+    },
+    "restored_show_ip": [
+      "show ip\r\n\r\nNAME        : VPCS[1]\r\nIP/MASK     : 192.0.2.1/30\r\nGATEWAY     : 0.0.0.0\r\nDNS         : \r\nMAC         : 00:50:79:66:68:00\r\nLPORT       : 20002\r\nRHOST:PORT  : 127.0.0.1:20003\r\nMTU         : 1500\r\n\r\n\rVPCS> ",
+      "show ip\r\n\r\nNAME        : VPCS[1]\r\nIP/MASK     : 192.0.2.2/30\r\nGATEWAY     : 0.0.0.0\r\nDNS         : \r\nMAC         : 00:50:79:66:68:01\r\nLPORT       : 20004\r\nRHOST:PORT  : 127.0.0.1:20005\r\nMTU         : 1500\r\n\r\n\rVPCS> "
+    ],
+    "restored_ping": "ping 192.0.2.2 -c 3\r\n\r\n84 bytes from 192.0.2.2 icmp_seq=1 ttl=64 time=15.927 ms\r\n84 bytes from 192.0.2.2 icmp_seq=2 ttl=64 time=6.394 ms\r\n84 bytes from 192.0.2.2 icmp_seq=3 ttl=64 time=13.210 ms\r\n\r\n\rVPCS> ",
+    "local_vpcs_recovery": "PASS",
+    "projects_after_test": [
+      {
+        "name": "M4-local-vpcs-canary",
+        "status": "closed",
+        "project_id": "1f5ec457-92b5-4070-b588-41cb9c2685dd"
+      },
+      {
+        "name": "M4-local-vpcs-recovery",
+        "status": "closed",
+        "project_id": "428f754b-7660-439b-947e-d6ec3dc214b7"
+      }
+    ],
+    "resolved_probe_errors": [
+      "Waited for VPCS duplicate-address check before save",
+      "Opened imported project before starting nodes"
+    ],
+    "finished_at_utc": "2026-12-03T04:50:18.413581+00:00"
+  },
+  "tailscale": {
+    "version": "1.106.3",
+    "installed": true,
+    "daemon_active_during_test": true,
+    "backend_state": "NeedsLogin",
+    "team_authenticated": false,
+    "advertised_routes": [],
+    "checked_at_utc": "2026-12-03T04:51:15.589138+00:00",
+    "source": "https://pkgs.tailscale.com/stable/#ubuntu-resolute"
+  },
+  "local_access_authentication": {
+    "checked_at_utc": "2026-12-03T04:58:34.230586+00:00",
+    "linux_default_password_replaced": true,
+    "new_linux_password_ssh_test": "PASS",
+    "api_authentication_enabled": true,
+    "unauthenticated_projects_http_status": 401,
+    "authenticated_projects_http_status": 200,
+    "api_credentials_test": "PASS",
+    "project_count": 2,
+    "credentials_in_git_or_bundle": false,
+    "team_authenticated": false
+  },
+  "unpassed_acceptance": {
+    "approved_switch_boot": "BLOCKED M4-B03/M4-B04",
+    "remote_console": "BLOCKED M4-B05",
+    "member5_mac_device_ssh": "BLOCKED M4-B06",
+    "switch_export_reimport_and_ssh": "BLOCKED M4-B07"
+  },
+  "remaining_host_setup": "Windows GNS3 GUI and VMware are not installed. VMware requires an owner Broadcom login/download and Windows administrator installation; acceleration must still be retested afterward.",
+  "sources": [
+    "https://github.com/GNS3/gns3-gui/releases/tag/v2.2.61",
+    "https://knowledge.broadcom.com/external/article/387947",
+    "https://knowledge.broadcom.com/external/article/344595"
+  ]
+}

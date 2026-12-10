@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-12-03T03:58:15.956519+00:00",
+  "scope": "Selected unchanged, reinstallable Python package-owned files on C:",
+  "python_package_installations_removed": 17,
+  "package_installations_preserved_due_to_modification": 0,
+  "record_owned_bytes_removed": 7105791083,
+  "record_owned_files_removed": 33131,
+  "unhashed_files_preserved": 11777,
+  "replacement_wheels_verified": true,
+  "cuda_pytorch_restore_version": "2.6.0+cu124",
+  "c_free_bytes_before": 13523132416,
+  "c_free_bytes_after": 17620992000,
+  "measured_net_increase_gib": 3.82,
+  "c_free_gib": 16.41,
+  "e_free_gib": 8.18,
+  "original_free_space_target_gib": 30,
+  "additional_c_gib_for_original_target": 13.59,
+  "original_full_lab_storage_gate": "BLOCKED",
+  "canary_assessment": "Smaller C-runtime/E-downloads option offered; not yet selected or installed.",
+  "protected": "Interpreters, packaging/network tools, project source/configuration, user datasets/checkpoints/VMs, unrecorded files, active npm and Codex runtimes preserved.",
+  "private_recovery_guide": "lab/runtime/cleanup-c/RESTORE.md (local only; Git ignored)"
+}

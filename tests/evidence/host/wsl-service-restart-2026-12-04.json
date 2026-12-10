@@ -1,0 +1,33 @@
+{
+  "checked_at_utc": "2026-12-03T17:31:37.396883+00:00",
+  "scope": "Restart only TVI GNS3 and tailscaled; no WSL shutdown or Windows reboot",
+  "before": [
+    {
+      "project_id": "55cb4e53-561b-4586-b804-7e13b43c7126",
+      "name": "M4-WSL-reimport-check",
+      "status": "closed"
+    },
+    {
+      "project_id": "ec551951-118e-4078-8f7e-3f4314302073",
+      "name": "N2-dev",
+      "status": "opened"
+    },
+    {
+      "project_id": "55021699-5d50-4e7a-beb1-a102118a6ef2",
+      "name": "M4-WSL-VPCS-recovery",
+      "status": "closed"
+    },
+    {
+      "project_id": "49cf322a-83ee-4466-882e-c4205fb22987",
+      "name": "M4-WSL-KVM-canary",
+      "status": "closed"
+    }
+  ],
+  "version": {
+    "local": false,
+    "version": "2.2.61"
+  },
+  "tailnet_identity_preserved": true,
+  "api_and_projects_recovered": true,
+  "result": "PASS_SERVICE_RESTART"
+}

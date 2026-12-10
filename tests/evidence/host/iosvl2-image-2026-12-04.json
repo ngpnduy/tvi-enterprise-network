@@ -1,0 +1,82 @@
+{
+  "recorded_at_utc": "2026-12-03T19:53:03.761854+00:00",
+  "version": "15.2(20200924:215240)",
+  "filename": "vios_l2-adventerprisek9-m.ssa.high_iron_20200929.qcow2",
+  "bytes": 90409984,
+  "md5": "99ecab32de12410c533e6abd4e9710aa",
+  "sha256": "24c79d9cc59a40d44bca3bb47f9ecc3020429fc20f6950011d9cf045882c5deb",
+  "source_repository": "https://github.com/hegdepavankumar/cisco-images-for-gns3-and-eve-ng",
+  "source_type": "COMMUNITY_MIRROR; registry hash verifies file identity, not distribution license",
+  "source_download": "https://drive.google.com/uc?export=download&id=1lgdL0muj12c0zr4p6ZAQXRq9OZh49sPc",
+  "registry": "https://github.com/GNS3/gns3-registry/blob/master/appliances/cisco-iosvl2.gns3a",
+  "qemu_img_info": {
+    "children": [
+      {
+        "name": "file",
+        "info": {
+          "children": [],
+          "virtual-size": 90409984,
+          "filename": "/mnt/e/Bean/hcmut/documents(real)/Computer Network/tvi-enterprise-network/lab/runtime/image-acquisition/vios_l2-adventerprisek9-m.ssa.high_iron_20200929.qcow2",
+          "format": "file",
+          "actual-size": 90411008,
+          "format-specific": {
+            "type": "file",
+            "data": {}
+          },
+          "dirty-flag": false
+        }
+      }
+    ],
+    "virtual-size": 4294967296,
+    "filename": "/mnt/e/Bean/hcmut/documents(real)/Computer Network/tvi-enterprise-network/lab/runtime/image-acquisition/vios_l2-adventerprisek9-m.ssa.high_iron_20200929.qcow2",
+    "cluster-size": 65536,
+    "format": "qcow2",
+    "actual-size": 90411008,
+    "format-specific": {
+      "type": "qcow2",
+      "data": {
+        "compat": "1.1",
+        "compression-type": "zlib",
+        "lazy-refcounts": false,
+        "refcount-bits": 16,
+        "corrupt": false,
+        "extended-l2": false
+      }
+    },
+    "dirty-flag": false
+  },
+  "installed_base_image": "/var/lib/tvi-gns3/images/QEMU/vios_l2-adventerprisek9-m.ssa.high_iron_20200929.qcow2",
+  "base_image_mode": "0440",
+  "template_id": "5523e930-b867-4a27-b016-cd834123aeb2",
+  "template_name": "Cisco IOSvL2 2020 - 16 ports - 1 GiB",
+  "ram_mib_per_switch": 1024,
+  "cpus_per_switch": 1,
+  "adapter_type": "e1000",
+  "adapters_per_switch": 16,
+  "project_id": "ec551951-118e-4078-8f7e-3f4314302073",
+  "nodes": [
+    {
+      "name": "LAB-DIST01",
+      "node_id": "7ea12310-3d7e-425e-9063-e488f5dcb0dc",
+      "status": "stopped",
+      "console": 5005,
+      "console_host": "0.0.0.0"
+    },
+    {
+      "name": "LAB-DIST02",
+      "node_id": "513fac91-676c-446f-8c4a-74ed71f45431",
+      "status": "stopped",
+      "console": 5007,
+      "console_host": "0.0.0.0"
+    },
+    {
+      "name": "LAB-ACC01",
+      "node_id": "f6439f0f-a08d-4d4d-9358-8b0c7d6ca732",
+      "status": "stopped",
+      "console": 5009,
+      "console_host": "0.0.0.0"
+    }
+  ],
+  "boot_test": "NOT_RUN_BY_IMPORT",
+  "feature_tests": "NOT_RUN_MEMBER2"
+}

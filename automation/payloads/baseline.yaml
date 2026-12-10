@@ -1,8 +1,22 @@
-# Draft only; owner: Person 4. Do not apply before review.
+# Member 4 handoff v1, 2026-12-02. Desired-state DRAFT, not deployment approval.
+# Endpoint addresses: D18 pins TVI-HQ-SRV01/TVI-HQ-SRV02 in the canonical IP plan.
+# Generated rows retain the design's DRAFT status; both services remain planned.
+# Allocation supplied by the host owner on 2026-12-03 and recorded in the IP plan.
+# IPv4 endpoints below are desired settings; services have not been deployed yet.
+# IPv6 service addresses are in the canonical plan; adapters need Member 5 review
+# before enabling IPv6 baseline commands. Preserve the existing YAML structure.
+# Validate with: python lab/validate_member4.py
+# See configurations/services/README.md and docs/member4-handoff.md.
 status: draft
-ntp_servers: []
-syslog_servers: []
+ntp_servers:
+  - "10.10.2.11"
+  - "10.10.2.12"
+syslog_servers:
+  - "10.10.2.11"
+  - "10.10.2.12"
 banner: "Authorized TVI lab access only."
 aaa:
+  # Keep disabled until console/local fallback is proven and Member 5 reviews
+  # platform-specific commands. Credentials are supplied outside this repository.
   approved: false
   commands: []

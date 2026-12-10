@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-12-03T04:25:00.311298+00:00",
+  "authorization": "User explicitly confirmed both old VMs and their guest data are disposable.",
+  "removed_vms": [
+    {
+      "name": "Ubuntu",
+      "state": "UNREGISTERED_AND_APPROVED_FOLDER_REMOVED"
+    },
+    {
+      "name": "NetApp-EndHost",
+      "state": "UNREGISTERED_AND_APPROVED_FOLDER_REMOVED"
+    }
+  ],
+  "registered_virtualbox_vms_after_deletion": 0,
+  "registered_hard_disks_after_deletion": 0,
+  "guest_disks_and_saved_sessions_deleted": true,
+  "host_data_outside_approved_vm_folders_preserved": true,
+  "configuration_records_only": "Private metadata copies exist; these are not backups of deleted guest data.",
+  "before_free_bytes": {
+    "C": 23369433088,
+    "E": 8787484672
+  },
+  "after_vm_deletion_free_bytes": {
+    "C": 23829180416,
+    "E": 23381114880
+  },
+  "c_gib_recovered_at_deletion": 0.43,
+  "e_gib_recovered_at_deletion": 13.59,
+  "full_lab_free_space_target_gib": 30,
+  "next_step": "Canary footprint assessment only; full-lab storage target remains separate."
+}

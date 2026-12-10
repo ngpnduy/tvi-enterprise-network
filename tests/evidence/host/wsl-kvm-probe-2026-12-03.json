@@ -1,0 +1,50 @@
+{
+  "recorded_at_utc": "2026-12-03T15:53:51.455921+00:00",
+  "scope": "Existing Ubuntu WSL2 capability diagnostic; not the active GNS3 server and not an IOSvL2 boot",
+  "distribution": "Ubuntu",
+  "os": "Ubuntu 26.04 LTS",
+  "kernel": "6.18.33.1-microsoft-standard-WSL2",
+  "kvm_device_present": true,
+  "cpu_vmx_visible": true,
+  "probe_user": "root",
+  "default_user_had_kvm_read_write_access": false,
+  "probe_source": "lab/scripts/kvm-smoke.c",
+  "probe_source_sha256": "3081cbc404380a5204f4ec93f2fc286cf26001d8124433639c13f90656cfd4e8",
+  "compiler": "existing /usr/bin/cc; no package installation",
+  "result": {
+    "kvm_api_version": 12,
+    "create_vm": "PASS",
+    "create_vcpu": "PASS",
+    "guest_instructions_executed": true,
+    "io_exit_value": 42,
+    "halt_exit": true,
+    "result": "PASS"
+  },
+  "guest_program": {
+    "bytes": 5,
+    "instructions": [
+      "mov al,42",
+      "out 0x10,al",
+      "hlt"
+    ],
+    "ram_bytes": 4096,
+    "disks": 0,
+    "network_devices": 0,
+    "timeout_seconds": 5
+  },
+  "active_gns3_backend": "VirtualBox GNS3 VM; unchanged",
+  "gns3_deployed_to_wsl": false,
+  "qemu_in_wsl_available": false,
+  "iosvl2_boot_status": "NOT_RUN; image unavailable",
+  "windows_security_or_boot_settings_changed": false,
+  "research_files_or_existing_packages_changed": false,
+  "remaining_for_wsl_compute": [
+    "Isolated GNS3/QEMU setup and KVM permissions for its service account",
+    "Networking/console and resource checks",
+    "Image suitable for the agreed lab environment and actual switch boot"
+  ],
+  "references": [
+    "https://docs.kernel.org/virt/kvm/api.html",
+    "https://learn.microsoft.com/en-us/windows/wsl/wsl-config"
+  ]
+}

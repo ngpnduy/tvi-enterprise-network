@@ -1,0 +1,138 @@
+{
+  "checked_at_utc": "2026-12-03T20:02:55.703394+00:00",
+  "scope": "Actual host self-test after IOSvL2 recovery; not remote Member2/5 acceptance",
+  "endpoint": "http://100.119.42.5:80",
+  "version": {
+    "local": false,
+    "version": "2.2.61"
+  },
+  "nodes": [
+    {
+      "name": "LAB-DIST01",
+      "console": 5005,
+      "status": "started",
+      "console_result": "PASS",
+      "evidence": "tests/evidence/host/lab-dist01-health-2026-12-04.json",
+      "adapters": 16,
+      "ram_mib": 1024
+    },
+    {
+      "name": "LAB-DIST02",
+      "console": 5007,
+      "status": "started",
+      "console_result": "PASS",
+      "evidence": "tests/evidence/host/lab-dist02-health-2026-12-04.json",
+      "adapters": 16,
+      "ram_mib": 1024
+    },
+    {
+      "name": "LAB-ACC01",
+      "console": 5009,
+      "status": "started",
+      "console_result": "PASS",
+      "evidence": "tests/evidence/host/lab-acc01-health-2026-12-04.json",
+      "adapters": 16,
+      "ram_mib": 1024
+    },
+    {
+      "name": "PC1",
+      "console": 5000,
+      "status": "started",
+      "console_result": "PASS",
+      "output": "show ip\r\n\r\nNAME        : PC1[1]\r\nIP/MASK     : 0.0.0.0/0\r\nGATEWAY     : 0.0.0.0\r\nDNS         : \r\nMAC         : 00:50:79:66:68:00\r\nLPORT       : 20002\r\nRHOST:PORT  : 127.0.0.1:20003\r\nMTU         : 1500\r\n\r\n\rPC1> "
+    },
+    {
+      "name": "PC2",
+      "console": 5002,
+      "status": "started",
+      "console_result": "PASS",
+      "output": "show ip\r\n\r\nNAME        : PC2[1]\r\nIP/MASK     : 0.0.0.0/0\r\nGATEWAY     : 0.0.0.0\r\nDNS         : \r\nMAC         : 00:50:79:66:68:01\r\nLPORT       : 20004\r\nRHOST:PORT  : 127.0.0.1:20005\r\nMTU         : 1500\r\n\r\n\rPC2> "
+    }
+  ],
+  "api_authenticated": 200,
+  "api_unauthenticated": 401,
+  "resources": "MemoryCurrent=1536614400\nCPUQuotaPerSecUSec=4s\nMemoryMax=4294967296\n",
+  "management_bridge": [
+    {
+      "ifindex": 6,
+      "ifname": "tvi-mgmt0",
+      "flags": [
+        "BROADCAST",
+        "MULTICAST",
+        "UP",
+        "LOWER_UP"
+      ],
+      "mtu": 1500,
+      "qdisc": "noqueue",
+      "operstate": "UP",
+      "group": "default",
+      "txqlen": 1000,
+      "link_type": "ether",
+      "address": "9a:af:96:a1:31:ed",
+      "broadcast": "ff:ff:ff:ff:ff:ff",
+      "addr_info": [
+        {
+          "family": "inet6",
+          "local": "fe80::98af:96ff:fea1:31ed",
+          "prefixlen": 64,
+          "scope": "link",
+          "protocol": "kernel_ll",
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        }
+      ]
+    }
+  ],
+  "management_links": [
+    {
+      "capture_compute_id": null,
+      "capture_file_name": null,
+      "capture_file_path": null,
+      "capturing": false,
+      "filters": {},
+      "link_id": "31f13c92-68dd-411e-948a-bba407ff0974",
+      "link_style": {},
+      "link_type": "ethernet",
+      "nodes": [
+        {
+          "adapter_number": 0,
+          "label": {
+            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+            "text": "0/0"
+          },
+          "node_id": "bdf9722d-bb7c-46d8-8e6f-00c64aba0487",
+          "port_number": 0
+        },
+        {
+          "adapter_number": 8,
+          "label": {
+            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+            "text": "8/0"
+          },
+          "node_id": "f6439f0f-a08d-4d4d-9358-8b0c7d6ca732",
+          "port_number": 0
+        }
+      ],
+      "project_id": "ec551951-118e-4078-8f7e-3f4314302073",
+      "suspend": false
+    }
+  ],
+  "templates": [
+    {
+      "template_id": "5523e930-b867-4a27-b016-cd834123aeb2",
+      "name": "Cisco IOSvL2 2020 - 16 ports - 1 GiB",
+      "adapters": 16,
+      "ram": 1024
+    }
+  ],
+  "tailnet": {
+    "BackendState": "Running",
+    "TailscaleIPs": [
+      "100.119.42.5",
+      "fd7a:115c:a1e0::6936:2a06"
+    ],
+    "Health": []
+  },
+  "advertised_routes": null,
+  "result": "PASS_HOST_PREPARED_FOR_MEMBER2_CONFIGURATION"
+}

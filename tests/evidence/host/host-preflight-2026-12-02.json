@@ -1,0 +1,91 @@
+{
+  "observed_at_utc": "2026-12-02T15:52:32.1239030+00:00",
+  "observed_at_vietnam": "2026-12-02T22:52:32.1239030+07:00",
+  "host": {
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "cores": 8,
+    "logical_processors": 12,
+    "total_ram_gib": 15.71,
+    "free_ram_gib": 5.11,
+    "os": "Microsoft Windows 11 Home Single Language",
+    "hypervisor_present": true,
+    "firmware_virtualization_reported": false,
+    "nested_acceleration_boot_test": "NOT_RUN"
+  },
+  "storage": {
+    "lab_path": "E:\\Bean\\hcmut\\documents(real)\\Computer Network",
+    "selected_volume": "E:\\",
+    "required_free_gib": 30,
+    "free_bytes": 3543502848,
+    "free_gib": 3.3,
+    "gate": "BLOCKED",
+    "volumes": [
+      {
+        "volume": "C:\\",
+        "total_bytes": 281534263296,
+        "free_bytes": 14110773248,
+        "free_gib": 13.14
+      },
+      {
+        "volume": "E:\\",
+        "total_bytes": 205344731136,
+        "free_bytes": 3543502848,
+        "free_gib": 3.3
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "gns3_gui",
+      "path": "C:\\Program Files\\GNS3\\gns3.exe",
+      "found": false,
+      "version": null
+    },
+    {
+      "name": "gns3_server",
+      "path": "C:\\Program Files\\GNS3\\gns3server.exe",
+      "found": false,
+      "version": null
+    },
+    {
+      "name": "vmware_vmrun",
+      "path": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmrun.exe",
+      "found": false,
+      "version": null
+    },
+    {
+      "name": "tailscale_windows",
+      "path": "C:\\Program Files\\Tailscale\\tailscale.exe",
+      "found": false,
+      "version": null
+    },
+    {
+      "name": "virtualbox",
+      "path": "C:\\Program Files\\Oracle\\VirtualBox\\VBoxManage.exe",
+      "found": true,
+      "version": "7.2.6.172322"
+    }
+  ],
+  "registered_installations": [
+    {
+      "DisplayName": "Oracle VirtualBox 7.2.6",
+      "DisplayVersion": "7.2.6",
+      "InstallLocation": ""
+    }
+  ],
+  "existing_virtual_machines": [
+    "Ubuntu",
+    "NetApp-EndHost"
+  ],
+  "running_lab_processes": [
+    {
+      "name": "VBoxSDS",
+      "working_set_bytes": 15085568
+    },
+    {
+      "name": "VBoxSVC",
+      "working_set_bytes": 23130112
+    }
+  ],
+  "read_errors": []
+}

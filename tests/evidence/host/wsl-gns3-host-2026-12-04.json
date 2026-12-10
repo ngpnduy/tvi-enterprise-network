@@ -1,0 +1,87 @@
+{
+  "checked_at_utc": "2026-12-03T17:26:55.626919+00:00",
+  "scope": "HOST_SELF_TEST; NOT_MEMBER2_REMOTE_CONSOLE_OR_MEMBER5_MAC_SSH",
+  "endpoint": "http://100.119.42.5:80",
+  "version": {
+    "local": false,
+    "version": "2.2.61"
+  },
+  "backend": "Ubuntu WSL2; VirtualBox old host powered off",
+  "api_authentication": {
+    "unauthenticated": 401,
+    "authenticated": 200,
+    "result": "PASS"
+  },
+  "qemu_kvm": {
+    "result": "PASS",
+    "node_name": "KVM-SMOKE-NOT-IOSVL2",
+    "adapters": 16,
+    "adapter_type": "e1000",
+    "ram_mib": 768,
+    "console_port": 5006,
+    "console_contains_marker": true,
+    "console_excerpt": "TVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QEMU_READY\r\nTVI_KVM_QE",
+    "processes": [
+      {
+        "pid": 1062,
+        "command": "/usr/bin/qemu-system-x86_64 -name KVM-SMOKE-NOT-IOSVL2 -m 768M -smp cpus=1,sockets=1 -enable-kvm -machine smm=off -boot order=c -drive file=/var/lib/tvi-gns3/projects/49cf322a-83ee-4466-882e-c4205fb22987/project-files/qemu/3153800e-3db1-4856-8f53-e5a01cbd8d9e/hda_disk.qcow2,if=ide,index=0,media=disk,id=drive0 -uuid 3153800e-3db1-4856-8f53-e5a01cbd8d9e -serial telnet:127.0.0.1:5007,server,nowait -monitor tcp:127.0.0.1:44325,server,nowait -net none -device e1000,mac=0c:53:80:0e:00:00,netdev=gns3-0 -netdev socket,id=gns3-0,udp=127.0.0.1:20005,localaddr=127.0.0.1:20004 -device e1000,mac=0c:53:80:0e:00:01,netdev=gns3-1 -netdev socket,id=gns3-1,udp=127.0.0.1:20007,localaddr=127.0.0.1:20006 -device e1000,mac=0c:53:80:0e:00:02,netdev=gns3-2 -netdev socket,id=gns3-2,udp=127.0.0.1:20009,localaddr=127.0.0.1:20008 -device e1000,mac=0c:53:80:0e:00:03,netdev=gns3-3 -netdev socket,id=gns3-3,udp=127.0.0.1:20011,localaddr=127.0.0.1:20010 -device e1000,mac=0c:53:80:0e:00:04,netdev=gns3-4 -netdev socket,id=gns3-4,udp=127.0.0.1:20013,localaddr=127.0.0.1:20012 -device e1000,mac=0c:53:80:0e:00:05,netdev=gns3-5 -netdev socket,id=gns3-5,udp=127.0.0.1:20015,localaddr=127.0.0.1:20014 -device e1000,mac=0c:53:80:0e:00:06,netdev=gns3-6 -netdev socket,id=gns3-6,udp=127.0.0.1:20017,localaddr=127.0.0.1:20016 -device e1000,mac=0c:53:80:0e:00:07,netdev=gns3-7 -netdev socket,id=gns3-7,udp=127.0.0.1:20019,localaddr=127.0.0.1:20018 -device e1000,mac=0c:53:80:0e:00:08,netdev=gns3-8 -netdev socket,id=gns3-8,udp=127.0.0.1:20021,localaddr=127.0.0.1:20020 -device e1000,mac=0c:53:80:0e:00:09,netdev=gns3-9 -netdev socket,id=gns3-9,udp=127.0.0.1:20023,localaddr=127.0.0.1:20022 -device e1000,mac=0c:53:80:0e:00:0a,netdev=gns3-10 -netdev socket,id=gns3-10,udp=127.0.0.1:20025,localaddr=127.0.0.1:20024 -device e1000,mac=0c:53:80:0e:00:0b,netdev=gns3-11 -netdev socket,id=gns3-11,udp=127.0.0.1:20027,localaddr=127.0.0.1:20026 -device e1000,mac=0c:53:80:0e:00:0c,netdev=gns3-12 -netdev socket,id=gns3-12,udp=127.0.0.1:20029,localaddr=127.0.0.1:20028 -device e1000,mac=0c:53:80:0e:00:0d,netdev=gns3-13 -netdev socket,id=gns3-13,udp=127.0.0.1:20031,localaddr=127.0.0.1:20030 -device e1000,mac=0c:53:80:0e:00:0e,netdev=gns3-14 -netdev socket,id=gns3-14,udp=127.0.0.1:20033,localaddr=127.0.0.1:20032 -device e1000,mac=0c:53:80:0e:00:0f,netdev=gns3-15 -netdev socket,id=gns3-15,udp=127.0.0.1:20035,localaddr=127.0.0.1:20034 -display none ",
+        "kvm_fds": [
+          "/var/lib/tvi-gns3/images/QEMU/tvi-kvm-smoke.img",
+          "/dev/kvm",
+          "anon_inode:kvm-vm",
+          "anon_inode:kvm-vcpu:0",
+          "anon_inode:kvm-vcpu-stats:0"
+        ],
+        "resource_status": [
+          "Uid:\t999\t999\t999\t999",
+          "VmSize:\t 1133292 kB",
+          "VmRSS:\t   58736 kB",
+          "Threads:\t5"
+        ]
+      }
+    ],
+    "actual_cisco_switch": "NOT_RUN_IMAGE_MISSING"
+  },
+  "n2_dev": {
+    "project_id": "ec551951-118e-4078-8f7e-3f4314302073",
+    "vpcs_console_checks": [
+      {
+        "name": "PC1",
+        "console": 5000,
+        "address": "100.119.42.5:5000",
+        "result": "PASS",
+        "output": "show ip\r\n\r\nNAME        : PC1[1]\r\nIP/MASK     : 0.0.0.0/0\r\nGATEWAY     : 0.0.0.0\r\nDNS         : \r\nMAC         : 00:50:79:66:68:00\r\nLPORT       : 20000\r\nRHOST:PORT  : 127.0.0.1:20001\r\nMTU         : 1500\r\n\r\n\rPC1> "
+      },
+      {
+        "name": "PC2",
+        "console": 5002,
+        "address": "100.119.42.5:5002",
+        "result": "PASS",
+        "output": "show ip\r\n\r\nNAME        : PC2[1]\r\nIP/MASK     : 0.0.0.0/0\r\nGATEWAY     : 0.0.0.0\r\nDNS         : \r\nMAC         : 00:50:79:66:68:01\r\nLPORT       : 20002\r\nRHOST:PORT  : 127.0.0.1:20003\r\nMTU         : 1500\r\n\r\n\rPC2> "
+      }
+    ],
+    "missing_nodes": [
+      "LAB-DIST01",
+      "LAB-DIST02",
+      "LAB-ACC01"
+    ],
+    "nodes_left_running_for_console_check": true
+  },
+  "tailscale": {
+    "BackendState": "Running",
+    "TailscaleIPs": [
+      "100.119.42.5",
+      "fd7a:115c:a1e0::6936:2a06"
+    ],
+    "advertised_routes": null
+  },
+  "services": [
+    "active",
+    "active",
+    "active",
+    "active"
+  ],
+  "memory": "               total        used        free      shared  buff/cache   available\nMem:            7792         685        5752           3        1511        7107\nSwap:           2048           0        2048\n",
+  "bridge": "[{\"ifindex\":6,\"ifname\":\"tvi-mgmt0\",\"flags\":[\"NO-CARRIER\",\"BROADCAST\",\"MULTICAST\",\"UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"DOWN\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"9a:af:96:a1:31:ed\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[]}]\n",
+  "result": "PASS_WITH_IMAGE_AND_PEER_ACCEPTANCE_PENDING"
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "scope": "Member 4 image handoff and shared-host canary, 2026-12-02",
+  "checks": {
+    "policy_review": {
+      "status": "BLOCKED",
+      "owner": "Member 1/2/3 review; Member 4 resolves enforcement",
+      "checked_at": null,
+      "evidence": [],
+      "blocker": "M4-B01/M4-B08",
+      "notes": "Server IPv4/IPv6 and management IPv4 prefixes are supplied. Policy review, remaining prefixes and actual enforcement interfaces are pending."
+    },
+    "baseline_review": {
+      "status": "BLOCKED",
+      "owner": "Member 5 with Member 4",
+      "checked_at": null,
+      "evidence": [],
+      "blocker": "M4-B08",
+      "notes": "Both planned IPv4 NTP/Syslog endpoints are supplied and reconciled. Member 5 schema/platform review remains pending; AAA stays disabled."
+    },
+    "host_boot": {
+      "status": "PASS",
+      "owner": "Member 4; Member 2 appliance witness",
+      "checked_at": "2026-12-03T19:48:36.826481+00:00",
+      "evidence": [
+        "tests/evidence/host/iosvl2-image-2026-12-04.json",
+        "tests/evidence/host/lab-dist01-boot-2026-12-04.json",
+        "tests/evidence/host/lab-dist02-boot-2026-12-04.json",
+        "tests/evidence/host/lab-acc01-boot-2026-12-04.json"
+      ],
+      "blocker": null,
+      "notes": "All three actual IOSvL2 2020 nodes booted under WSL KVM, each 16 e1000/1024 MiB, read-only show commands verified and resources recorded. Default startup configs saved. Member2 feature/peer console acceptance is separate."
+    },
+    "tailnet_route_review": {
+      "status": "BLOCKED",
+      "owner": "Member 4 and tailnet administrator",
+      "checked_at": "2026-12-03T17:26:55.626919+00:00",
+      "evidence": [
+        "tests/evidence/host/member2-handoff-2026-12-03.json",
+        "tests/evidence/host/wsl-gns3-host-2026-12-04.json",
+        "tests/evidence/host/management-cloud-2026-12-04.json"
+      ],
+      "blocker": "M4-B01/M4-B05",
+      "notes": "Cloud connected via TAP/isolated bridge to verified ACC01 Gi2/0. VLAN99/device IP/bridge reserved IP and AUTO01 owner pending; no management routes advertised."
+    },
+    "remote_console": {
+      "status": "BLOCKED",
+      "owner": "Member 4 and a remote teammate",
+      "checked_at": "2026-12-03T17:26:55.626919+00:00",
+      "evidence": [
+        "tests/evidence/host/member2-handoff-2026-12-03.json",
+        "tests/evidence/host/wsl-gns3-host-2026-12-04.json"
+      ],
+      "blocker": "M4-B05",
+      "notes": "Host self-test reached actual IOSvL2 at tailnet consoles 5005/5007/5009 and VPCS5000/5002. Member2 peer authenticated project/console still needs a real check."
+    },
+    "mac_ssh": {
+      "status": "BLOCKED",
+      "owner": "Member 5 on Mac; Member 2 SSH; Member 4 access path",
+      "checked_at": "2026-12-03T04:54:05.718321+00:00",
+      "evidence": [
+        "tests/evidence/host/gns3-canary-2026-12-03.json"
+      ],
+      "blocker": "M4-B06",
+      "notes": "Local Linux appliance SSH was used for measurement; it does not pass Mac-to-network-device SSH."
+    },
+    "restore": {
+      "status": "BLOCKED",
+      "owner": "Member 4 with Member 2/5",
+      "checked_at": "2026-12-03T19:55:02.392338+00:00",
+      "evidence": [
+        "tests/evidence/host/gns3-canary-2026-12-03.json",
+        "tests/evidence/host/wsl-gns3-host-2026-12-04.json",
+        "tests/evidence/host/wsl-recovery-2026-12-04.json",
+        "tests/evidence/host/wsl-service-restart-2026-12-04.json",
+        "tests/evidence/host/iosvl2-recovery-2026-12-04.json"
+      ],
+      "blocker": "M4-B07",
+      "notes": "Actual IOSvL2 export/reimport boot, saved startup-config and controller template persistence passed locally. Device management SSH is not configured, so Mac device SSH recovery remains pending."
+    },
+    "host_schedule": {
+      "status": "BLOCKED",
+      "owner": "Member 4 / host owner",
+      "checked_at": null,
+      "evidence": [],
+      "blocker": "M4-B09"
+    }
+  }
+}

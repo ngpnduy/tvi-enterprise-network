@@ -1,0 +1,20 @@
+{
+  "started_at_utc": "2026-12-03T19:53:05.654771+00:00",
+  "scope": "Actual IOSvL2 saved default config export/reimport; not device SSH or Member2 feature tests",
+  "original_project_id": "ec551951-118e-4078-8f7e-3f4314302073",
+  "export": {
+    "path": "lab/runtime/image-acquisition/N2-dev-IOSvL2-2026-12-04.gns3project",
+    "bytes": 262291,
+    "sha256": "710c6fd80f918f3613e60dcb6e384b275bfa3c309a5b33c6df3dee589bb7f4c4",
+    "includes_base_vendor_image": false,
+    "external_base_image_sha256": "24c79d9cc59a40d44bca3bb47f9ecc3020429fc20f6950011d9cf045882c5deb",
+    "git_ignored": true
+  },
+  "template_persisted_after_service_restart": true,
+  "restored_project_id": "c28eabe3-7f58-457b-81ae-18b38ab0f9be",
+  "saved_config_sha256": "94ff67554821bff4e3b720634b91bbc7de349fef79fed3a2557d01b00b715477",
+  "restore_boot_and_saved_config": "PASS",
+  "finished_at_utc": "2026-12-03T19:55:02.392338+00:00",
+  "result": "PASS_ACTUAL_IOSVL2_REIMPORT_BOOT_AND_SAVED_CONFIG",
+  "device_ssh_recovery": "NOT_RUN; no device SSH configured"
+}

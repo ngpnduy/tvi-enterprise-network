@@ -1,0 +1,263 @@
+{
+  "at_utc": "2026-12-09T18:23:08.875355+00:00",
+  "scope": "Host preparation only; no routing/service/EVPN policies applied",
+  "images": [
+    {
+      "filename": "vios-adventerprisek9-m.spa.159-3.m6.qcow2",
+      "sha256": "3a1aac6ea18d641206a8ccb511122b3ae25b71f139c90b2a9a3d02350ff8d857",
+      "bytes": 57309696,
+      "qemu_img_info": {
+        "children": [
+          {
+            "name": "file",
+            "info": {
+              "children": [],
+              "virtual-size": 57309696,
+              "filename": "/mnt/e/Bean/hcmut/documents(real)/Computer Network/tvi-enterprise-network/lab/runtime/host-prep-2026-12-10/assets/virtioa.qcow2",
+              "format": "file",
+              "actual-size": 57311232,
+              "format-specific": {
+                "type": "file",
+                "data": {}
+              },
+              "dirty-flag": false
+            }
+          }
+        ],
+        "virtual-size": 2147483648,
+        "filename": "/mnt/e/Bean/hcmut/documents(real)/Computer Network/tvi-enterprise-network/lab/runtime/host-prep-2026-12-10/assets/virtioa.qcow2",
+        "cluster-size": 65536,
+        "format": "qcow2",
+        "actual-size": 57311232,
+        "format-specific": {
+          "type": "qcow2",
+          "data": {
+            "compat": "1.1",
+            "compression-type": "zlib",
+            "lazy-refcounts": false,
+            "refcount-bits": 16,
+            "corrupt": false,
+            "extended-l2": false
+          }
+        },
+        "dirty-flag": false
+      }
+    },
+    {
+      "filename": "ubuntu-noble-20261017.qcow2",
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "bytes": 621284352,
+      "qemu_img_info": {
+        "children": [
+          {
+            "name": "file",
+            "info": {
+              "children": [],
+              "virtual-size": 621284352,
+              "filename": "/mnt/e/Bean/hcmut/documents(real)/Computer Network/tvi-enterprise-network/lab/runtime/host-prep-2026-12-10/assets/noble-server-cloudimg-amd64.qcow2",
+              "format": "file",
+              "actual-size": 621285376,
+              "format-specific": {
+                "type": "file",
+                "data": {}
+              },
+              "dirty-flag": false
+            }
+          }
+        ],
+        "virtual-size": 3758096384,
+        "filename": "/mnt/e/Bean/hcmut/documents(real)/Computer Network/tvi-enterprise-network/lab/runtime/host-prep-2026-12-10/assets/noble-server-cloudimg-amd64.qcow2",
+        "cluster-size": 65536,
+        "format": "qcow2",
+        "actual-size": 621285376,
+        "format-specific": {
+          "type": "qcow2",
+          "data": {
+            "compat": "1.1",
+            "compression-type": "zlib",
+            "lazy-refcounts": false,
+            "refcount-bits": 16,
+            "corrupt": false,
+            "extended-l2": false
+          }
+        },
+        "dirty-flag": false
+      }
+    },
+    {
+      "filename": "veos-4.29.2F-community.qcow2",
+      "sha256": "f6d90cd479ddcdd7a3751985b699a27c9ff587117fcc795c66e4a946b5bc66b8",
+      "bytes": 548929536,
+      "qemu_img_info": {
+        "children": [
+          {
+            "name": "file",
+            "info": {
+              "children": [],
+              "virtual-size": 548929536,
+              "filename": "/mnt/e/Bean/hcmut/documents(real)/Computer Network/tvi-enterprise-network/lab/runtime/host-prep-2026-12-10/assets/hda.qcow2",
+              "format": "file",
+              "actual-size": 548929536,
+              "format-specific": {
+                "type": "file",
+                "data": {}
+              },
+              "dirty-flag": false
+            }
+          }
+        ],
+        "virtual-size": 4301258752,
+        "filename": "/mnt/e/Bean/hcmut/documents(real)/Computer Network/tvi-enterprise-network/lab/runtime/host-prep-2026-12-10/assets/hda.qcow2",
+        "cluster-size": 65536,
+        "format": "qcow2",
+        "actual-size": 548929536,
+        "format-specific": {
+          "type": "qcow2",
+          "data": {
+            "compat": "1.1",
+            "compression-type": "zlib",
+            "lazy-refcounts": false,
+            "refcount-bits": 16,
+            "corrupt": false,
+            "extended-l2": false
+          }
+        },
+        "dirty-flag": false
+      }
+    },
+    {
+      "filename": "Aboot-veos-community.iso",
+      "sha256": "a1d2c3a751619feb3e3367a7e0c660ebc34b8c72e51b6a05498169d70d7953f4",
+      "bytes": 6291456,
+      "qemu_img_info": null
+    }
+  ],
+  "templates": [
+    {
+      "name": "Cisco IOSv 15.9(3)M6 - 6 ports - 768 MiB",
+      "template_id": "a5d0232e-2650-4be6-a1b8-faa07b2b40d6"
+    },
+    {
+      "name": "Ubuntu 24.04 LTS - console - 1 GiB",
+      "template_id": "76960276-516e-4574-9f37-13fa9e8628a2"
+    },
+    {
+      "name": "Arista vEOS 4.29.2F - 6 ports - 2 GiB",
+      "template_id": "70e13f06-4c94-4652-a1c3-60f3d9c206a4"
+    }
+  ],
+  "projects": [
+    {
+      "name": "M4-OSPF-ready",
+      "project_id": "5da0c466-c27d-42e1-8e31-52fc0d2e1fba",
+      "nodes": [
+        {
+          "name": "LAB-OSPF-R01",
+          "node_id": "3c22d3cb-1950-496b-9b86-bb83cc1e22f7",
+          "status": "stopped",
+          "console": 5060,
+          "console_host": "0.0.0.0",
+          "node_type": "qemu"
+        },
+        {
+          "name": "LAB-OSPF-R02",
+          "node_id": "0f38efae-7db4-46b1-b173-d25984c576dc",
+          "status": "stopped",
+          "console": 5062,
+          "console_host": "0.0.0.0",
+          "node_type": "qemu"
+        }
+      ]
+    },
+    {
+      "name": "M4-WAN-ready",
+      "project_id": "addcac20-0bcd-45ee-b58b-88b21130e1b7",
+      "nodes": [
+        {
+          "name": "TVI-ISPA-R01",
+          "node_id": "9b7187eb-ceae-4d6d-8927-34cf8e00c923",
+          "status": "stopped",
+          "console": 5064,
+          "console_host": "0.0.0.0",
+          "node_type": "qemu"
+        },
+        {
+          "name": "TVI-HQ-EDGE01",
+          "node_id": "d269c0c1-552f-47ab-9f86-5592d6684822",
+          "status": "stopped",
+          "console": 5066,
+          "console_host": "0.0.0.0",
+          "node_type": "qemu"
+        },
+        {
+          "name": "TVI-HN-EDGE01",
+          "node_id": "f8ee9241-67c5-4bc8-9a13-de06c217725b",
+          "status": "stopped",
+          "console": 5068,
+          "console_host": "0.0.0.0",
+          "node_type": "qemu"
+        }
+      ]
+    },
+    {
+      "name": "M4-services-ready",
+      "project_id": "a5beb890-b46a-483c-b091-46c63d352ee5",
+      "nodes": [
+        {
+          "name": "TVI-HQ-SRV01",
+          "node_id": "f7748d82-8ef3-4a9d-becb-8c40c5a3f651",
+          "status": "stopped",
+          "console": 5070,
+          "console_host": "0.0.0.0",
+          "node_type": "qemu"
+        },
+        {
+          "name": "LAB-DHCP-DNS-CLIENT",
+          "node_id": "7a365415-0296-4761-a16c-fabafcd7c713",
+          "status": "stopped",
+          "console": 5072,
+          "console_host": "0.0.0.0",
+          "node_type": "qemu"
+        }
+      ]
+    },
+    {
+      "name": "M4-DC-2leaf-ready",
+      "project_id": "b15d80fb-c222-436d-96f0-c234f38018eb",
+      "nodes": [
+        {
+          "name": "TVI-HQ-LEAF01",
+          "node_id": "b050e8b9-3b79-4643-94d2-dfdcb656e053",
+          "status": "stopped",
+          "console": 5074,
+          "console_host": "0.0.0.0",
+          "node_type": "qemu"
+        },
+        {
+          "name": "TVI-HQ-LEAF02",
+          "node_id": "dea41535-bb3f-41ef-b277-2d87899a1f0e",
+          "status": "stopped",
+          "console": 5076,
+          "console_host": "0.0.0.0",
+          "node_type": "qemu"
+        },
+        {
+          "name": "TVI-HQ-DCHOST01",
+          "node_id": "46835cc0-9878-499e-a01a-0ab27d8aa54d",
+          "status": "stopped",
+          "console": 5078,
+          "console_host": "0.0.0.0",
+          "node_type": "vpcs"
+        },
+        {
+          "name": "TVI-HQ-DCHOST02",
+          "node_id": "f8aaddb4-a94a-485c-ac1c-c148d8410762",
+          "status": "stopped",
+          "console": 5080,
+          "console_host": "0.0.0.0",
+          "node_type": "vpcs"
+        }
+      ]
+    }
+  ]
+}

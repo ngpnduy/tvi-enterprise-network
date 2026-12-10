@@ -1,0 +1,11 @@
+{
+  "at_utc": "2026-12-09T18:52:19.565215+00:00",
+  "python_syntax": "PASS",
+  "csv_shape": "PASS",
+  "git_conflicts": "NONE",
+  "secret_scan_public_files": "PASS",
+  "canonical_ip_plan": "UNCHANGED",
+  "baseline_yaml_and_pinned_endpoints": "PASS",
+  "aaa_approved": false,
+  "scope": "File integrity and structural checks only, not policy/protocol acceptance"
+}

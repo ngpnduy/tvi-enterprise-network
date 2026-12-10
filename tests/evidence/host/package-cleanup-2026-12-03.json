@@ -1,0 +1,21 @@
+{
+  "checked_at_utc": "2026-12-03T03:16:32.555776+00:00",
+  "scope": "Selected reinstallable package files and duplicate extracted installer only",
+  "node_dependency_installations_removed": 4,
+  "node_restore_dry_runs": "PASS",
+  "original_node_manifest_hashes": "UNCHANGED",
+  "python_package_installations_removed": 14,
+  "python_package_installations_preserved_due_to_modification": 2,
+  "python_record_hash_verification": "PASS for all removed package-owned files",
+  "duplicate_installer_files_verified_against_preserved_zip": 300,
+  "original_zip_sha256_verified_after_cleanup": true,
+  "e_free_bytes_before": 3488133120,
+  "e_free_bytes_after": 8792981504,
+  "net_free_space_increase_gib": 4.94,
+  "e_free_gib": 8.19,
+  "required_free_gib": 30,
+  "additional_gib_needed": 21.81,
+  "host_installation_gate": "BLOCKED_STORAGE",
+  "data_preservation": "Source/configuration outside dependency targets, datasets, model checkpoints and VM files preserved; modified/unrecorded Python files and tracked/unknown dependency folders preserved.",
+  "recovery_guide": "lab/runtime/cleanup/RESTORE.md (local only; ignored by Git)"
+}

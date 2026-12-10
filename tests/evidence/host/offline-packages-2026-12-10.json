@@ -1,0 +1,672 @@
+{
+  "source": "Ubuntu Noble archive/update/security InRelease signatures verified by APT",
+  "requested_packages": [
+    "dnsutils",
+    "isc-dhcp-client",
+    "curl",
+    "openssh-server",
+    "jq",
+    "kea-dhcp4-server",
+    "kea-ctrl-agent",
+    "bind9",
+    "chrony",
+    "rsyslog"
+  ],
+  "packages": [
+    {
+      "filename": "adduser_3.137ubuntu1_all.deb",
+      "bytes": 100872,
+      "sha256": "542aff2395eb912a56833e11a78076342779689d8fede7adcf08d1d6b0d0cd8b"
+    },
+    {
+      "filename": "bind9-dnsutils_1%3a9.18.39-0ubuntu0.24.04.9_amd64.deb",
+      "bytes": 155980,
+      "sha256": "edb46901460a673ebb73c8d6742a2c0243fee673dff70a53f6ade420ba260f09"
+    },
+    {
+      "filename": "bind9-host_1%3a9.18.39-0ubuntu0.24.04.9_amd64.deb",
+      "bytes": 50472,
+      "sha256": "6230d7e1f6d7a5b356fc1dde8afb3e65574a760ffec4c51018dcfad79a1bc98e"
+    },
+    {
+      "filename": "bind9-libs_1%3a9.18.39-0ubuntu0.24.04.9_amd64.deb",
+      "bytes": 1263158,
+      "sha256": "8398995816db0090f7320717b6fade84f4c7ea353a04282fd4b29d1183b5b2b9"
+    },
+    {
+      "filename": "bind9-utils_1%3a9.18.39-0ubuntu0.24.04.9_amd64.deb",
+      "bytes": 158614,
+      "sha256": "061bf42d6753e5700c32f4a9e60c2b7df3b3759b8136f986b7b2e02de3eff552"
+    },
+    {
+      "filename": "bind9_1%3a9.18.39-0ubuntu0.24.04.9_amd64.deb",
+      "bytes": 258112,
+      "sha256": "0c0d0bdbb9c96bcd4771c8e9693cd7906f60af1c6bde5dffd616256345aac485"
+    },
+    {
+      "filename": "chrony_4.5-1ubuntu4.2_amd64.deb",
+      "bytes": 316380,
+      "sha256": "434f9fda4bf0de2d0c89c132a0b2c1ddda2fdd50c2b0338e1422d015c45d72d2"
+    },
+    {
+      "filename": "curl_8.5.0-2ubuntu10.16_amd64.deb",
+      "bytes": 226386,
+      "sha256": "3c5ca6af64370cfb0fac85876d8025563005cbd399fcaf7e34bbde9051058ae0"
+    },
+    {
+      "filename": "debconf_1.5.86ubuntu1_all.deb",
+      "bytes": 124096,
+      "sha256": "bb390da466a7461bfc87aa3e6b7cd145dae84af3e26bf437f2c0c218ba226294"
+    },
+    {
+      "filename": "debianutils_5.17build1_amd64.deb",
+      "bytes": 89890,
+      "sha256": "1047a9a57018e18531f76e5b00e226a68554b6f1d147f2a5c1b32518c7b20636"
+    },
+    {
+      "filename": "dns-root-data_2024071801~ubuntu0.24.04.1_all.deb",
+      "bytes": 5918,
+      "sha256": "ee4617a269ec00257bb56ea28eb0eca3b1d4248d02ff65f79d4d40244f732df4"
+    },
+    {
+      "filename": "dnsutils_1%3a9.18.39-0ubuntu0.24.04.9_all.deb",
+      "bytes": 3684,
+      "sha256": "37e9293f35bdd8b75daf010726ab264b2e9b2f57c4629c647ac71153653f1626"
+    },
+    {
+      "filename": "dpkg_1.22.6ubuntu6.6_amd64.deb",
+      "bytes": 1282284,
+      "sha256": "ceb6aa4da59fbcb8a3b0549b4280c60b7d849b519859797c8668bdfbe378fb3b"
+    },
+    {
+      "filename": "gcc-14-base_14.2.0-4ubuntu2~24.04.1_amd64.deb",
+      "bytes": 51014,
+      "sha256": "b95c172411a7fdae70307cf33a9f5320ba5e056b556454543dd5b679d5ce1c4f"
+    },
+    {
+      "filename": "init-system-helpers_1.66ubuntu1_all.deb",
+      "bytes": 39402,
+      "sha256": "8eb801f9ce084dab9bf4cbc3ec0ee5ac75516a4cc1f25e3f92298c632e75b700"
+    },
+    {
+      "filename": "iproute2_6.1.0-1ubuntu6.4_amd64.deb",
+      "bytes": 1119922,
+      "sha256": "f6c91ec6dba02f8965c88f901205c7db72bc8bf38ef1fdfaaee51030dfa145ea"
+    },
+    {
+      "filename": "isc-dhcp-client_4.4.3-P1-4ubuntu2_amd64.deb",
+      "bytes": 329090,
+      "sha256": "25d570da506bde02231d6df8b17bd34c26a07dfbda0f21d53fe820d5a0c27a5e"
+    },
+    {
+      "filename": "jq_1.7.1-3ubuntu0.24.04.3_amd64.deb",
+      "bytes": 65786,
+      "sha256": "da7ab71a9a6f83fa43578bc73cb04c215c5d505cdd49e3a50d488d439d7cafbf"
+    },
+    {
+      "filename": "kea-common_2.4.1-3ubuntu0.2_amd64.deb",
+      "bytes": 3622048,
+      "sha256": "2846c3154f1ee62a8f24d8aa90ad1401dee50d2c21ee1b0fa64f69deffd18a07"
+    },
+    {
+      "filename": "kea-ctrl-agent_2.4.1-3ubuntu0.2_amd64.deb",
+      "bytes": 134810,
+      "sha256": "a827700d55ae542b1c13c0464a2e81858448fa4b6acc18388571ebe8dbd80e2c"
+    },
+    {
+      "filename": "kea-dhcp4-server_2.4.1-3ubuntu0.2_amd64.deb",
+      "bytes": 370400,
+      "sha256": "0dc5184551ab3a5f34c22cbb7318f32c8ff0f214a0e7f9dd2a5d0f9f4ba57c55"
+    },
+    {
+      "filename": "libacl1_2.3.2-1build1.1_amd64.deb",
+      "bytes": 16792,
+      "sha256": "f2bfd3f8f00413d5f1f04fc723063803c56ac0f1e0efae3bc41f2d7276972ec3"
+    },
+    {
+      "filename": "libaudit-common_1%3a3.1.2-2.1ubuntu0.1_all.deb",
+      "bytes": 5948,
+      "sha256": "b1b6fca3f7ed86db971c073352a6741f1f60f4a94eeb2c1eb0aca8a7e4b11660"
+    },
+    {
+      "filename": "libaudit1_1%3a3.1.2-2.1ubuntu0.1_amd64.deb",
+      "bytes": 47082,
+      "sha256": "326a55fce45a620f12b98baf581fb037eb0fcea1ab3969c54cf177f51be8abfe"
+    },
+    {
+      "filename": "libbpf1_1%3a1.3.0-2build2_amd64.deb",
+      "bytes": 165734,
+      "sha256": "5654cbb145c2b299472cd208dd06c7dc09bf06cad4c4663fc42a865a51a0d96f"
+    },
+    {
+      "filename": "libbrotli1_1.1.0-2ubuntu0.1_amd64.deb",
+      "bytes": 330968,
+      "sha256": "70b188a86d81f30d7510aab30e25d638ed5037dded6691af1533952b71ac61de"
+    },
+    {
+      "filename": "libbsd0_0.12.1-1build1.1_amd64.deb",
+      "bytes": 41238,
+      "sha256": "f3857b0863ac5cfd4263e9bf6cfb1d4be88d5321e4070d5bc2b62b0949e6c86f"
+    },
+    {
+      "filename": "libbz2-1.0_1.0.8-5.1ubuntu0.1_amd64.deb",
+      "bytes": 34562,
+      "sha256": "36ee08b00b1ee5018b2fce02881b7d2d73c9b4e32990bde3388400d86c48126a"
+    },
+    {
+      "filename": "libc6_2.39-0ubuntu8.13_amd64.deb",
+      "bytes": 3265412,
+      "sha256": "e6fe66bfd5bbb40043020611458689937464965f928832128bb952deb6c4e37f"
+    },
+    {
+      "filename": "libcap-ng0_0.8.4-2build2_amd64.deb",
+      "bytes": 15180,
+      "sha256": "cf1e9437ac7ddf6539dbe87b68858cbdef84d78c6aac243ab3b6e564a52ed930"
+    },
+    {
+      "filename": "libcap2-bin_1%3a2.66-5ubuntu2.4_amd64.deb",
+      "bytes": 34134,
+      "sha256": "a8c875e1711a7a101e995814e6500c826cb658551660ef967ec15fbda79a3997"
+    },
+    {
+      "filename": "libcap2_1%3a2.66-5ubuntu2.4_amd64.deb",
+      "bytes": 30500,
+      "sha256": "23c627c77c66552a658e62852f244f4946dc543898e0ec5428d5dc6bffde2d6a"
+    },
+    {
+      "filename": "libcbor0.10_0.10.2-1.2ubuntu2_amd64.deb",
+      "bytes": 25844,
+      "sha256": "6ae45862612eb5d9918a005b882a67b722428cfde06d56bb651d3c04a47f4d2d"
+    },
+    {
+      "filename": "libcom-err2_1.47.0-2.4~exp1ubuntu4.1_amd64.deb",
+      "bytes": 22982,
+      "sha256": "7ab24d3057dabf86db8f771ad6e43f073ed86b6b950d6e8ba22cb9fe6707bbc9"
+    },
+    {
+      "filename": "libcrypt1_1%3a4.4.36-4build1_amd64.deb",
+      "bytes": 82302,
+      "sha256": "9474785cd6f398512bf8c305c3901dbb111569dccb6f5832002373c0a8ac5832"
+    },
+    {
+      "filename": "libcurl4t64_8.5.0-2ubuntu10.16_amd64.deb",
+      "bytes": 344412,
+      "sha256": "8196381b41f0078083a2a52b43f7e7ca9b0b79e5325451bf3948e4af7693cd8d"
+    },
+    {
+      "filename": "libdb5.3t64_5.3.28+dfsg2-7_amd64.deb",
+      "bytes": 734100,
+      "sha256": "a78a25c8fad8fdd0b7bc6b297da5d5685579be1e57732aa47870830e4a13161e"
+    },
+    {
+      "filename": "libedit2_3.1-20230828-1build1_amd64.deb",
+      "bytes": 97586,
+      "sha256": "3afbc8ddf835049dd4d88275b9d13680e4c4cdd59e191cbd63424152cc08e00e"
+    },
+    {
+      "filename": "libelf1t64_0.190-1.1ubuntu0.2_amd64.deb",
+      "bytes": 58042,
+      "sha256": "5c801e4dcaa377b8d122f55551d9a1b846c75f126608ab053636c1472b44a008"
+    },
+    {
+      "filename": "libestr0_0.1.11-1build1_amd64.deb",
+      "bytes": 7802,
+      "sha256": "b3f55d93a7391e2c1ce5ef6765461fe3124e9f08fde90db25e1a14981c67672f"
+    },
+    {
+      "filename": "libexpat1_2.6.1-2ubuntu0.9_amd64.deb",
+      "bytes": 103734,
+      "sha256": "a0e034d5f62655f7176c888da29ce30578513d8fdfebccad7d0bc3decae224c2"
+    },
+    {
+      "filename": "libfastjson4_1.2304.0-1build1_amd64.deb",
+      "bytes": 23106,
+      "sha256": "5ee94f099a0188055b0df3a151119aed95ba69c682955eb01661c0517df62ff9"
+    },
+    {
+      "filename": "libffi8_3.4.6-1build1_amd64.deb",
+      "bytes": 24718,
+      "sha256": "637e6a7744de08cd331a41f4efd0d24e6ea9064843dea9d1c6ca87bdb5f038a2"
+    },
+    {
+      "filename": "libfido2-1_1.14.0-1build3_amd64.deb",
+      "bytes": 83526,
+      "sha256": "1dfed970b870e3c949b983f2bcc28e33e1a1207c6cf5a60ee2cb226bb02b1da7"
+    },
+    {
+      "filename": "libgcc-s1_14.2.0-4ubuntu2~24.04.1_amd64.deb",
+      "bytes": 78392,
+      "sha256": "aa7fadbe33b78bcf99885318040601c550c208929565b179891d9a3cc2aa68cd"
+    },
+    {
+      "filename": "libgcrypt20_1.10.3-2ubuntu0.2_amd64.deb",
+      "bytes": 536494,
+      "sha256": "957b9eeaa83cf6f2d5d5d76dbb8aa31d3297e6781d8a02fa08dcc897ae650a0b"
+    },
+    {
+      "filename": "libgmp10_2%3a6.3.0+dfsg-2ubuntu6.1_amd64.deb",
+      "bytes": 253460,
+      "sha256": "285f8a505dfa8e1b33f357a9d8d3477ad35bf18c0b34771a6df4c25923f3ae0d"
+    },
+    {
+      "filename": "libgnutls30t64_3.8.3-1.1ubuntu3.6_amd64.deb",
+      "bytes": 1002902,
+      "sha256": "b8944756260c5ea6b7fac019745f931f905aa7a4df0763676b1b25c911b692e2"
+    },
+    {
+      "filename": "libgpg-error0_1.47-3build2.1_amd64.deb",
+      "bytes": 70092,
+      "sha256": "93654ee8180a73a0363f25c51dc673d67cbabcbecd164187b8a2deb54d007aef"
+    },
+    {
+      "filename": "libgssapi-krb5-2_1.20.1-6ubuntu2.12_amd64.deb",
+      "bytes": 142820,
+      "sha256": "c55fd903e1906f38fc9ccf7ecc4f1f38c72a9a417ae2a4642cdcbfd53b3b7677"
+    },
+    {
+      "filename": "libhogweed6t64_3.9.1-2.2build1.1_amd64.deb",
+      "bytes": 198548,
+      "sha256": "a9b5f7e9d49ba9060e1c933567046fbc6feab6096799cbf550b7214dc9b0f49b"
+    },
+    {
+      "filename": "libicu74_74.2-1ubuntu3.3_amd64.deb",
+      "bytes": 10860936,
+      "sha256": "8f7ffb2b03dbad52edd6244b80ea17a08c6ac72852a0755c799cfa0ad29548d0"
+    },
+    {
+      "filename": "libidn2-0_2.3.7-2build1.1_amd64.deb",
+      "bytes": 66242,
+      "sha256": "46bfd10df095a23b65f58115de47a547c9a2d14627749bd0423ae78c14be77d3"
+    },
+    {
+      "filename": "libjq1_1.7.1-3ubuntu0.24.04.3_amd64.deb",
+      "bytes": 142802,
+      "sha256": "57b6846719ac84caf7b3949f98d0f9177bba5eb7c13d23d13cdb301efbd4eeff"
+    },
+    {
+      "filename": "libjson-c5_0.17-1build1_amd64.deb",
+      "bytes": 35340,
+      "sha256": "3ac608d78e9e981e14ba7ceb141a46e3dd3ae8d6dbb3a7ecafd2698fe9930584"
+    },
+    {
+      "filename": "libk5crypto3_1.20.1-6ubuntu2.12_amd64.deb",
+      "bytes": 81932,
+      "sha256": "418e89e180a4869997c1e67c3a60c0288e47ff2c86da64a48acc6a2ae87a1622"
+    },
+    {
+      "filename": "libkeyutils1_1.6.3-3build1_amd64.deb",
+      "bytes": 9490,
+      "sha256": "0679f198b0128179e46cdf956fb2022c23c758664c00bc8efa0382d509683a8a"
+    },
+    {
+      "filename": "libkrb5-3_1.20.1-6ubuntu2.12_amd64.deb",
+      "bytes": 347734,
+      "sha256": "54b88e9bb6a98d6f4792948d6d87a1fdcfbcfef2b98498b59d71208c3cdf2c66"
+    },
+    {
+      "filename": "libkrb5support0_1.20.1-6ubuntu2.12_amd64.deb",
+      "bytes": 35984,
+      "sha256": "f13093e6ef78a4af392ae67106a329783b2703fa51b5b32d25f7ec335fc15f76"
+    },
+    {
+      "filename": "libldap2_2.6.10+dfsg-0ubuntu0.24.04.1_amd64.deb",
+      "bytes": 197620,
+      "sha256": "7f3f8e565401256f21d5aa562c9f92dbb63537b73aaea6283e4db5264f1598f4"
+    },
+    {
+      "filename": "liblmdb0_0.9.31-1build1_amd64.deb",
+      "bytes": 48066,
+      "sha256": "3439a5b9fd358df1619f7dca2d611195f22a7d7d83a3a968428ac1440f713b4e"
+    },
+    {
+      "filename": "liblog4cplus-2.0.5t64_2.0.8-1.1ubuntu3_amd64.deb",
+      "bytes": 188256,
+      "sha256": "9499a60524d53be9660fcb72d4d0c08086354e934c813a1c54866b0145201b70"
+    },
+    {
+      "filename": "liblz4-1_1.9.4-1build1.1_amd64.deb",
+      "bytes": 63062,
+      "sha256": "319331270d5cc52d5ebffe51c941d7b01b432bc402c2924b557209a64d4ecbad"
+    },
+    {
+      "filename": "liblzma5_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb",
+      "bytes": 127704,
+      "sha256": "5bcf5da2339331e21d3f42a831e82c61c54c6b2f29804010e8d59abd0ae52167"
+    },
+    {
+      "filename": "libmaxminddb0_1.9.1-1build1_amd64.deb",
+      "bytes": 24382,
+      "sha256": "7e0251548b110e498d9f695c2212b4241af611aec5f1d99c564e6abc7ec2df0b"
+    },
+    {
+      "filename": "libmd0_1.1.0-2build1.1_amd64.deb",
+      "bytes": 26976,
+      "sha256": "e5ba01d3c41f256aaf57ec59aa0554857162e3e7f97cdfbff1ed2c0e8d720ee7"
+    },
+    {
+      "filename": "libmnl0_1.0.5-2build1_amd64.deb",
+      "bytes": 12272,
+      "sha256": "5170658bf0eaf54a8c7d53061ca6b47a6cf33a83543a75fa521de7046cb7197a"
+    },
+    {
+      "filename": "libmysqlclient21_8.0.46-0ubuntu0.24.04.6_amd64.deb",
+      "bytes": 1255690,
+      "sha256": "9e6a51a9c5cfb34301567efcb40822a46cb04d130079ca2382eb815437982caf"
+    },
+    {
+      "filename": "libncursesw6_6.4+20240113-1ubuntu2.2_amd64.deb",
+      "bytes": 147816,
+      "sha256": "579c9488755d1ddd70f66480cafd2f68776f68314d15d9cf4b5449d0de0fc968"
+    },
+    {
+      "filename": "libnettle8t64_3.9.1-2.2build1.1_amd64.deb",
+      "bytes": 181636,
+      "sha256": "6d97fbc1972633083f08f51ccab433606c97bbceb897c631c66495117ca3406f"
+    },
+    {
+      "filename": "libnghttp2-14_1.59.0-1ubuntu0.5_amd64.deb",
+      "bytes": 74682,
+      "sha256": "6df9ad33bf0962b5a1c290cf463920e5f1ca99a127e0084611faf8ddfa31d3c9"
+    },
+    {
+      "filename": "libonig5_6.9.9-1build1_amd64.deb",
+      "bytes": 172336,
+      "sha256": "605f42287d2bcb6c84f5a02377c7cd777090c5e857259a4030a571989f19dde2"
+    },
+    {
+      "filename": "libp11-kit0_0.25.3-4ubuntu2.2_amd64.deb",
+      "bytes": 297270,
+      "sha256": "e7c58aeac19d89f5f1492dfaa52b8623bcd56edc40983f5243ad56d94f477bf2"
+    },
+    {
+      "filename": "libpam-modules-bin_1.5.3-5ubuntu5.7_amd64.deb",
+      "bytes": 51866,
+      "sha256": "e6753b038042cd007843cbc79a81e732d82d0d2415bcf78ff2120c50b5e54f82"
+    },
+    {
+      "filename": "libpam-modules_1.5.3-5ubuntu5.7_amd64.deb",
+      "bytes": 286418,
+      "sha256": "c8e86ef52e3a743dc67d90f4c6654f7f529deafa6a523fe9076e809785aeea18"
+    },
+    {
+      "filename": "libpam-runtime_1.5.3-5ubuntu5.7_all.deb",
+      "bytes": 40754,
+      "sha256": "879a23df25b1ba28801c9caf73f1ac36724bdff9834b5a0db7d0ac5ba6f8e191"
+    },
+    {
+      "filename": "libpam0g_1.5.3-5ubuntu5.7_amd64.deb",
+      "bytes": 68124,
+      "sha256": "1d7f54e77f0455ab5e607cd5e78b576801d8efdc66115e02cf3c6e708d093667"
+    },
+    {
+      "filename": "libpcre2-8-0_10.42-4ubuntu2.2_amd64.deb",
+      "bytes": 228546,
+      "sha256": "f41da7cb7e979d6b037ea92650c72ec8ec532ec3c93aa8d5b997207de56695ea"
+    },
+    {
+      "filename": "libpq5_16.16-0ubuntu0.24.04.1_amd64.deb",
+      "bytes": 154610,
+      "sha256": "d6277585db71a9e280b94129cd391df0f983c2dbc970da7c845e8f81e4cd6fe3"
+    },
+    {
+      "filename": "libproc2-0_2%3a4.0.4-4ubuntu3.3_amd64.deb",
+      "bytes": 58876,
+      "sha256": "8a73e2656ddcdb078e06e20abb5a92b182145e12376a9a9282db8374da34d228"
+    },
+    {
+      "filename": "libpsl5t64_0.21.2-1.1build1_amd64.deb",
+      "bytes": 57072,
+      "sha256": "a6c85d1303ae90b6a3209d73c4f047f82c27cdc963c48adfd95dd7abca64f039"
+    },
+    {
+      "filename": "libpython3-stdlib_3.12.3-0ubuntu2.1_amd64.deb",
+      "bytes": 10080,
+      "sha256": "57ebb378c59d2f9ef479bee0abc933c560878cc10e2c3af8e05d6fdb2ed63da4"
+    },
+    {
+      "filename": "libpython3.12-minimal_3.12.3-1ubuntu0.18_amd64.deb",
+      "bytes": 840094,
+      "sha256": "d79b8b27a0c92f47658ee72dd5c120063dba237c7d2e54c3748496ec867b17db"
+    },
+    {
+      "filename": "libpython3.12-stdlib_3.12.3-1ubuntu0.18_amd64.deb",
+      "bytes": 2070686,
+      "sha256": "25749b7d11d40a3ee0b0acb8d6def294e9cdf5910a11d10ddb9a0114bfeaa1f9"
+    },
+    {
+      "filename": "libreadline8t64_8.2-4build1_amd64.deb",
+      "bytes": 152856,
+      "sha256": "563977a16df03b611f5239cc1e9a0426e86479fcc616b5c9e200ea32063119e5"
+    },
+    {
+      "filename": "librtmp1_2.4+20151223.gitfa8646d.1-2build7_amd64.deb",
+      "bytes": 56342,
+      "sha256": "967a39dbc14236d1580ede01d80fd78444668572e716734e1ac66c175052594e"
+    },
+    {
+      "filename": "libsasl2-2_2.1.28+dfsg1-5ubuntu3.2_amd64.deb",
+      "bytes": 53198,
+      "sha256": "6e9e95a9ff7b71109f059d0521663b6057e588409d76953e964276a82e06c8cb"
+    },
+    {
+      "filename": "libsasl2-modules-db_2.1.28+dfsg1-5ubuntu3.2_amd64.deb",
+      "bytes": 20518,
+      "sha256": "1c45409d23646a2526f88ac894e415ea8a111e967a0f4904632b66262b3bb536"
+    },
+    {
+      "filename": "libseccomp2_2.5.5-1ubuntu3.1_amd64.deb",
+      "bytes": 50424,
+      "sha256": "33fc96f1e008d27c042a3db9bcd16f7f4d49e866f7a3141b758a799328dbdc3f"
+    },
+    {
+      "filename": "libselinux1_3.5-2ubuntu2.1_amd64.deb",
+      "bytes": 79660,
+      "sha256": "6abaa6c26f46ef17764c4a753e0e84de1cdadde5634fd2987621fdc617988d19"
+    },
+    {
+      "filename": "libsemanage-common_3.5-1build5_all.deb",
+      "bytes": 10144,
+      "sha256": "e10cd93f0b6941566de04b860b723df57ca3fe4a9255a73b2be0d1dc7df2850e"
+    },
+    {
+      "filename": "libsemanage2_3.5-1build5_amd64.deb",
+      "bytes": 93178,
+      "sha256": "56102dcbd410416d03c5ffb80958f54ac63936f4d9eb3f6a98964e680a82ce37"
+    },
+    {
+      "filename": "libsepol2_3.5-2build1_amd64.deb",
+      "bytes": 302950,
+      "sha256": "47272bab0c2fcc350431f9a8ae63afc49ce6d7e71e63c914639fbda6b1ca9f6a"
+    },
+    {
+      "filename": "libsqlite3-0_3.45.1-1ubuntu2.12_amd64.deb",
+      "bytes": 703124,
+      "sha256": "37f8c86a04ede6f07344b78c1d8f49c5af06ceafd74f92f35e9db9275bef9ea4"
+    },
+    {
+      "filename": "libssh-4_0.10.6-2ubuntu0.6_amd64.deb",
+      "bytes": 191214,
+      "sha256": "f9b019abe7ccae2d618108305f2f14eec8e52377623cbee1bcb11494a93156e2"
+    },
+    {
+      "filename": "libssl3t64_3.0.13-0ubuntu3.18_amd64.deb",
+      "bytes": 1944668,
+      "sha256": "c2c941886904b537c1ce781eb0f6a4ff212c57daa699a1c721863693422049b9"
+    },
+    {
+      "filename": "libstdc++6_14.2.0-4ubuntu2~24.04.1_amd64.deb",
+      "bytes": 792064,
+      "sha256": "a51f8de7829211db961a31f02158058ad1a95f92ac6d0a5dff6350e2821c54c0"
+    },
+    {
+      "filename": "libsystemd0_255.4-1ubuntu8.19_amd64.deb",
+      "bytes": 436534,
+      "sha256": "341983d7034366a9c2f34c2288805404802f2011032ffcdbcadb3194edbf161e"
+    },
+    {
+      "filename": "libtasn1-6_4.19.0-3ubuntu0.24.04.2_amd64.deb",
+      "bytes": 44468,
+      "sha256": "f82c9ad142f952ea523bda5bfca7bb0802af3a50b8c0f0dd9ec18cdfa104bde7"
+    },
+    {
+      "filename": "libtinfo6_6.4+20240113-1ubuntu2.2_amd64.deb",
+      "bytes": 108086,
+      "sha256": "b67a6df2bdab61d273eabebd208bb6a3fb12618a390a067e1ee305a409ff03d9"
+    },
+    {
+      "filename": "libudev1_255.4-1ubuntu8.19_amd64.deb",
+      "bytes": 178270,
+      "sha256": "bab9dc308d71f6a5d7b91a50503ff3de70d49bcdad5e3aacfcbf951c88bb9260"
+    },
+    {
+      "filename": "libunistring5_1.1-2build1.1_amd64.deb",
+      "bytes": 535554,
+      "sha256": "203d7657b5f54633fba1a9c9b784d556ef83c9f6787b3185ba55a88e07b865a3"
+    },
+    {
+      "filename": "libuuid1_2.39.3-9ubuntu6.7_amd64.deb",
+      "bytes": 36680,
+      "sha256": "43c6f2ea80e8042f0635ba60e1d0aae78e83a07388ac6258befc938d492379a0"
+    },
+    {
+      "filename": "libuv1t64_1.48.0-1.1build1_amd64.deb",
+      "bytes": 97288,
+      "sha256": "72a1856b30af1e533494ab90742a2446f4491b15ddebcade6661a6e8d61b4359"
+    },
+    {
+      "filename": "libwrap0_7.6.q-33_amd64.deb",
+      "bytes": 47874,
+      "sha256": "36118b862539868408ee056411d6e470068d14c46e5296b29bfb744770f5d2ce"
+    },
+    {
+      "filename": "libxml2_2.9.14+dfsg-1.3ubuntu3.10_amd64.deb",
+      "bytes": 763592,
+      "sha256": "c5a065f85c1e6f605741e365e40cad71c3ceb0e85e2791400bd35b8896e12ad1"
+    },
+    {
+      "filename": "libxtables12_1.8.10-3ubuntu2_amd64.deb",
+      "bytes": 35704,
+      "sha256": "c94063499d1b0b336f39607107efb7de95d52a5d4e7e6a9368a5f7308f05b714"
+    },
+    {
+      "filename": "libzstd1_1.5.5+dfsg2-2ubuntu0.1_amd64.deb",
+      "bytes": 299934,
+      "sha256": "e1fde746dfc7e66f0606c2d4e2c55c8f1f430f37ac3a634680ba77e73c114bdb"
+    },
+    {
+      "filename": "lsb-base_11.6_all.deb",
+      "bytes": 4606,
+      "sha256": "08a563e3c1984acdb295f12b77b4ec18d2ccf52fd03280a5bea29e506a3350ee"
+    },
+    {
+      "filename": "media-types_10.1.0_all.deb",
+      "bytes": 27474,
+      "sha256": "31bfb7eec55ab6d34a50ba995150e1498d4cb897714085d8025e330d3b529747"
+    },
+    {
+      "filename": "mysql-common_5.8+1.1.0build1_all.deb",
+      "bytes": 6746,
+      "sha256": "2a9ed286f4a78849bb0231b11a9ababf8c8694667caf986cd2563a6b67f939bc"
+    },
+    {
+      "filename": "netbase_6.4_all.deb",
+      "bytes": 13112,
+      "sha256": "8cdbc9c3dca01e660759bf9d840f72e45ac72faf5d19ca1faecacaf6a60c1a87"
+    },
+    {
+      "filename": "openssh-client_1%3a9.6p1-3ubuntu13.20_amd64.deb",
+      "bytes": 908792,
+      "sha256": "5fb4429e9eff60a5b4ddb68ccf0c46ee67066b445794ede5fe181e64c4a8b795"
+    },
+    {
+      "filename": "openssh-server_1%3a9.6p1-3ubuntu13.20_amd64.deb",
+      "bytes": 511546,
+      "sha256": "5d0d5eb672ddc27601e2da4e8465c5736dc73375a21bc1cd1834fcb08fb155bf"
+    },
+    {
+      "filename": "openssh-sftp-server_1%3a9.6p1-3ubuntu13.20_amd64.deb",
+      "bytes": 37350,
+      "sha256": "111fb22cab9abf220b681f97eefa195ccfacef7d85561772ecef22e88db2d7bb"
+    },
+    {
+      "filename": "passwd_1%3a4.13+dfsg1-4ubuntu3.2_amd64.deb",
+      "bytes": 844580,
+      "sha256": "139b51228c8065eefa3051f649d8480eb986f1cf629448e49d2eaf9813318412"
+    },
+    {
+      "filename": "procps_2%3a4.0.4-4ubuntu3.3_amd64.deb",
+      "bytes": 707170,
+      "sha256": "08d7baeff0285804178a8ed99b49514f210d38881bd118157cd9e222646c17a5"
+    },
+    {
+      "filename": "python3-kea-connector_2.4.1-3ubuntu0.2_all.deb",
+      "bytes": 16466,
+      "sha256": "44d8fcd2bd185eee0fcf5e1cac28fb9b5f415ecf9eddeff7421195f5fb94dbd9"
+    },
+    {
+      "filename": "python3-minimal_3.12.3-0ubuntu2.1_amd64.deb",
+      "bytes": 27442,
+      "sha256": "9ba5dd55cdcf6121c147dc5cb87403169b5933e3a56da0de57774f2ce819cf06"
+    },
+    {
+      "filename": "python3.12-minimal_3.12.3-1ubuntu0.18_amd64.deb",
+      "bytes": 2337872,
+      "sha256": "b39f263f2d9e91a82b118b24d3ff16ddd4d1739b9c885972d52ca01185c21d2d"
+    },
+    {
+      "filename": "python3.12_3.12.3-1ubuntu0.18_amd64.deb",
+      "bytes": 650734,
+      "sha256": "c5e74c035c59dfd74179f2a3490b34095728e1f5eac43c09adf50f6e5e3f2d4b"
+    },
+    {
+      "filename": "python3_3.12.3-0ubuntu2.1_amd64.deb",
+      "bytes": 23004,
+      "sha256": "e691b9cc40841c41bbdc50bd794c876cb1b1801306ea27b06e9a1458180df1e9"
+    },
+    {
+      "filename": "readline-common_8.2-4build1_all.deb",
+      "bytes": 56484,
+      "sha256": "879bfd7f8a9bc4c0f7cdc777cdd8bc6de5f8c4a2ac80c060322a1b22f13504bb"
+    },
+    {
+      "filename": "rsyslog_8.2312.0-3ubuntu9.6_amd64.deb",
+      "bytes": 513070,
+      "sha256": "d5ad5e99d3aea0840e2e28f0838ad3778caae6801eef70c92f3b7553b9a32051"
+    },
+    {
+      "filename": "sensible-utils_0.0.22_all.deb",
+      "bytes": 22462,
+      "sha256": "410c29ff82c6916d14e235b511287e67a45cb78d509b19aab48608acdc941254"
+    },
+    {
+      "filename": "sysvinit-utils_3.08-6ubuntu3_amd64.deb",
+      "bytes": 34170,
+      "sha256": "03cf5c9c28a5d186fb7f5214e464f831ff28177695cbb61e66083237267a047e"
+    },
+    {
+      "filename": "tar_1.35+dfsg-3ubuntu0.4_amd64.deb",
+      "bytes": 256392,
+      "sha256": "fdf41a87936824e50c8ac11b0b22d1395aeb0754feef2dae5575b5d5a93793ec"
+    },
+    {
+      "filename": "tzdata-legacy_2026f-0ubuntu0.24.04.1_all.deb",
+      "bytes": 95298,
+      "sha256": "104f558c93c59c221c2ea5543f9bf9f36ac55f9062e84f299dac1be9ec70a011"
+    },
+    {
+      "filename": "tzdata_2026f-0ubuntu0.24.04.1_all.deb",
+      "bytes": 283204,
+      "sha256": "9e6592d18ebbe2ac04f931089bb1d01836fc9702eb2514e3ad4a65eac5b50ca3"
+    },
+    {
+      "filename": "ucf_3.0043+nmu1_all.deb",
+      "bytes": 56522,
+      "sha256": "397e541af11db776ed7facf1674ee37b56e7de51348c9f077d7a283912c4b458"
+    },
+    {
+      "filename": "zlib1g_1%3a1.3.dfsg-3.1ubuntu2.3_amd64.deb",
+      "bytes": 63158,
+      "sha256": "376249c8de139568221dbb242318cc8cb8f02299e3a62b7432948e1754fbddf9"
+    }
+  ]
+}

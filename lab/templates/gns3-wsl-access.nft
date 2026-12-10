@@ -1,0 +1,14 @@
+# GNS3 input only. Leave research services and lab forwarding unchanged.
+add table inet tvi_gns3_wsl
+flush table inet tvi_gns3_wsl
+table inet tvi_gns3_wsl {
+    chain input {
+        type filter hook input priority -10; policy accept;
+        ct state established,related accept
+        iifname "lo" accept
+        iifname "tailscale0" meta l4proto { icmp, ipv6-icmp } accept
+        iifname "tailscale0" tcp dport { 80, 5000-5099 } accept
+        iifname "tailscale0" drop
+        tcp dport { 80, 5000-5099 } drop
+    }
+}

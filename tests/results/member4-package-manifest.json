@@ -1,0 +1,295 @@
+{
+  "created_at_utc": "2026-12-03T20:03:05.387056+00:00",
+  "type": "DOCUMENT_HANDOFF_PLUS_ACTUAL_IOSVL2_BOOT_RECOVERY; NOT_PEER_OR_FEATURE_ACCEPTANCE",
+  "readiness": "BLOCKED",
+  "document_validation": "PASS",
+  "base_commit": "02d6ba5c0e09552cd9a59284d63343a6c0911a47",
+  "checks": {
+    "regression_tests_passed": 14,
+    "strict_readiness_exit": 2,
+    "powershell_syntax": "PASS",
+    "markdown_local_links": "PASS",
+    "test_matrix_columns": "PASS",
+    "git_diff_whitespace": "PASS",
+    "private_runtime_and_installers_excluded": "PASS",
+    "credential_scan": "PASS",
+    "local_vpcs_export_import": "PASS",
+    "nested_kvm_acceleration": "PASS_THREE_ACTUAL_IOSVL2",
+    "actual_iosvl2_boot": "PASS",
+    "actual_iosvl2_saved_config_recovery": "PASS",
+    "template_persistence": "PASS",
+    "shell_python_nft_syntax": "PASS",
+    "wsl_service_restart": "PASS",
+    "shared_switch_remote_acceptance": "BLOCKED"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "efcc0b208d69e3cf7b6289d3ebc3ae7e34fff75c84bf835f75d02cadecd7eb3b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e6a9b94d6f17146f8bf67489bc3e39af82ac76de71d0167bbfd5a87adabc2072"
+    },
+    {
+      "path": "automation/README.md",
+      "sha256": "c3b13d728f55d9c02f0a00a302a6ae422e6e6623da9c9262e3892e2aaa42de2c"
+    },
+    {
+      "path": "automation/inventory.yaml",
+      "sha256": "4b72cc3b82f8f19fbd10775f07a06371441db00eecc5bd2cf3ca32584047e08c"
+    },
+    {
+      "path": "automation/payloads/baseline.yaml",
+      "sha256": "40cd8e02b702ef7361a0a819880ad57a9e1acc44e7cef75e476ceb7f88263338"
+    },
+    {
+      "path": "automation/requirements.txt",
+      "sha256": "b2946aedfd306d4d4c1b38e8fe3444c6757cc1ee9f235405332edbd335ea28c9"
+    },
+    {
+      "path": "configurations/README.md",
+      "sha256": "c7c45eff089cba72f40e2de0da8cb04383ebbf8425ffa9f9b6ba25824714a455"
+    },
+    {
+      "path": "configurations/services/README.md",
+      "sha256": "532f19563cd26d5fbf2439b3023480d5ec628d55c66cde788fdd180d45f4b92c"
+    },
+    {
+      "path": "design/README.md",
+      "sha256": "414838160d43ae8bbaf7319741daf9d1b25f76c24435096e0347df8810a29b82"
+    },
+    {
+      "path": "design/access-policy.csv",
+      "sha256": "b7e069506a65000a62e2f7053f6ec076c87aa73329afec41acb73c40c083a3d6"
+    },
+    {
+      "path": "design/ip-plan.csv",
+      "sha256": "9774157213758bfb6bf664ab07b6dd8149a4557b77051526e705182a33514a27"
+    },
+    {
+      "path": "design/link-map.csv",
+      "sha256": "13032577fabdf8fb14482339b1ec597aa7c78076143e83f3829337ba85200350"
+    },
+    {
+      "path": "docs/member2-host-handoff.md",
+      "sha256": "86b0ed3b02f73381bf3b2161c67c4bcdd8fa71839f290b731aa5f23509a74721"
+    },
+    {
+      "path": "docs/member4-handoff.md",
+      "sha256": "18dbc6d652d7fa32fecdf57f426f6f418ee0a471292e3e92698a1fed0b4e4608"
+    },
+    {
+      "path": "lab/README.md",
+      "sha256": "a0e22105789816610ef8e5e03c047481e6906dc83abc2fdc00ea411df5bbc8e1"
+    },
+    {
+      "path": "lab/environment.md",
+      "sha256": "691e5f9b4a0adc04d6c1314368d3995d7ea0d1f7adcf7f726cc5da4dcd30be3b"
+    },
+    {
+      "path": "lab/exports/M4-WSL-VPCS-recovery-2.2.61-2026-12-04.gns3project",
+      "sha256": "b281355daf66de3849b90deddae618bcc6e03379f4c393422b9226b3e2a9f953"
+    },
+    {
+      "path": "lab/exports/M4-local-vpcs-canary-2.2.61-2026-12-03.gns3project",
+      "sha256": "5d4acbcfc6ce9dabbbeee2ba0c5b2722bfb820d01c592ad3be23a2256e7f48db"
+    },
+    {
+      "path": "lab/exports/N2-dev-preimage-2.2.61-2026-12-04.gns3project",
+      "sha256": "1a413c15e27b3f8070ef864be12a197c31bab3c892de11d9980a09bc1f39e940"
+    },
+    {
+      "path": "lab/host-downloads.json",
+      "sha256": "e04d9ad414c889dddf068dab4c2dd6f2c5f868a32ffb6697200bc641c0f9a9a5"
+    },
+    {
+      "path": "lab/host-runbook.md",
+      "sha256": "dbf3b35e2b98124674cee981337191a558743df73b64b4fc50edf12759834324"
+    },
+    {
+      "path": "lab/scripts/activate-wsl-gns3.sh",
+      "sha256": "27a977f5afb510e41b17f34ec6e10deb210a5581919b61444d0bae52939b52be"
+    },
+    {
+      "path": "lab/scripts/host-preflight.ps1",
+      "sha256": "a2ea1b4a9b8ba96df40d2d07304637bcf53b9da1a5dcaf949a2e8876e22fd9d8"
+    },
+    {
+      "path": "lab/scripts/import-iosvl2.py",
+      "sha256": "d41d0c660b103444083d0f8fc30f9b6d4534956358f0fb6796367ca378c877c3"
+    },
+    {
+      "path": "lab/scripts/kvm-qemu-boot.S",
+      "sha256": "f535646d41e40ddf32148ae9a9866f7acf7f0720b7dac908b2892ef4bb9a35b3"
+    },
+    {
+      "path": "lab/scripts/kvm-smoke.c",
+      "sha256": "3081cbc404380a5204f4ec93f2fc286cf26001d8124433639c13f90656cfd4e8"
+    },
+    {
+      "path": "lab/scripts/management-bridge.sh",
+      "sha256": "3a28850ecf1fbd37ae8395103c8752a4ebc83a9bb749a0121399cc8132b0f3dc"
+    },
+    {
+      "path": "lab/scripts/prepare_member2_lab.py",
+      "sha256": "71a374d074e677bc534c0508bccf27f8231564cf255c15c8694583db1a22fd80"
+    },
+    {
+      "path": "lab/scripts/setup-wsl-gns3.sh",
+      "sha256": "2f455d04477f463623568af72f2c40b5beb8206fe50f9b566973325e857a8321"
+    },
+    {
+      "path": "lab/scripts/stage-host-assets.ps1",
+      "sha256": "0552dfe79bf0a9c95680cedcc53c370f114a68fa119a6eec8d39c94b5a5f287f"
+    },
+    {
+      "path": "lab/scripts/start-gns3-host.ps1",
+      "sha256": "1f5cb6b674a0affe232721a6601fd71be586a9760b9aeda3d3780e1b3d65c834"
+    },
+    {
+      "path": "lab/scripts/verify-wsl-host.py",
+      "sha256": "e651f432e4f854187d434efe001b9fce77a4fed6870f7809684a515ce4abb8c3"
+    },
+    {
+      "path": "lab/templates/README.md",
+      "sha256": "5132a7d3672d75b060082c4e34c4e992cf7c0a973c9f4da388e09696c97ddd83"
+    },
+    {
+      "path": "lab/templates/cisco-iosvl2.gns3a",
+      "sha256": "efdae714349fc87ed25b740cb17d450d4994c6802887604bbd7e9ecc5691ff2a"
+    },
+    {
+      "path": "lab/templates/gns3-tailnet.nft",
+      "sha256": "875c9186a9341a797d3beb37ad9bf8132f0703e079224cf8ec916953c8a848bc"
+    },
+    {
+      "path": "lab/templates/gns3-wsl-access.nft",
+      "sha256": "d947d4ba2bc7e33bc7d46531625dd267dce5f837bd729814eb1fdbe5dab43ab3"
+    },
+    {
+      "path": "lab/test_validate_member4.py",
+      "sha256": "25f8c951c5e60695362eefb1ee8d42badd30d7c54b3e5d8255c2bdf3bb8310c4"
+    },
+    {
+      "path": "lab/validate_member4.py",
+      "sha256": "db958974c9f52c17e05c5026837363bc36e2db468f1b9f6020c0d078b6d55dbc"
+    },
+    {
+      "path": "lab/wsl-host-runbook.md",
+      "sha256": "fef520634b5512905953e24609cd0b00318414e758938b80252657982ef597d7"
+    },
+    {
+      "path": "task_assignment.md",
+      "sha256": "805849382f6fbacfa298d92eab9e006a69ddb793ddbdc2787c35e7a9a20050e9"
+    },
+    {
+      "path": "tests/README.md",
+      "sha256": "f4ba8a4bd2c6f9756826dc7d08792a6c6c99c6d439e6e5282363061f2253fbbb"
+    },
+    {
+      "path": "tests/evidence/host/gns3-canary-2026-12-03.json",
+      "sha256": "a5a3154785361efb1f2f5849a8d68146783ddb047e75e0c0d69d62ab7aba5298"
+    },
+    {
+      "path": "tests/evidence/host/host-preflight-2026-12-02.json",
+      "sha256": "90bc022b9a76f88c96a81887e365cbbdad7150efe91f3be0366569002b914c5b"
+    },
+    {
+      "path": "tests/evidence/host/host-preflight-2026-12-03.json",
+      "sha256": "9a082262ef988d576c715de36bd6949c7851fc7426bd8e83ec81c8eb0d73d8c1"
+    },
+    {
+      "path": "tests/evidence/host/host-preflight-2026-12-04.json",
+      "sha256": "571f75d647a0599d2af0f234793f104db49d313b72cdede0867af84c0a893ae8"
+    },
+    {
+      "path": "tests/evidence/host/iosvl2-image-2026-12-04.json",
+      "sha256": "69f8f749a8da33807c92f2aad0369370eccdb868597a1caea3868b11a02d9a51"
+    },
+    {
+      "path": "tests/evidence/host/iosvl2-recovery-2026-12-04.json",
+      "sha256": "ec79bae87b40bdeaf669da01ad06ab299f8c296abdffdcc033d19e15b6e8044f"
+    },
+    {
+      "path": "tests/evidence/host/lab-acc01-boot-2026-12-04.json",
+      "sha256": "9af01fd3435bddaf2847723ea1cca7a04583941626144bbf8efca947d75e4697"
+    },
+    {
+      "path": "tests/evidence/host/lab-acc01-health-2026-12-04.json",
+      "sha256": "3ffad389184c251ed54f4215259b8bb270877a99215fdde4c60340c1e9d7a3fb"
+    },
+    {
+      "path": "tests/evidence/host/lab-acc01-restore-2026-12-04.json",
+      "sha256": "ec3ac2df08b558c196faf7d0b4cb54cf62fa0239b3c61545492cbbf3f0cef9f7"
+    },
+    {
+      "path": "tests/evidence/host/lab-dist01-boot-2026-12-04.json",
+      "sha256": "021d0317cc114dc8195cea88040b1b7b087b7d0588940e6b0f5b3abe23d0ffd7"
+    },
+    {
+      "path": "tests/evidence/host/lab-dist01-health-2026-12-04.json",
+      "sha256": "452e7e8067ea3dbf377a41d7fd6fb50a29eacd026a8bef363378e9ea32aadf59"
+    },
+    {
+      "path": "tests/evidence/host/lab-dist02-boot-2026-12-04.json",
+      "sha256": "e67254e6d06fbfdad02aba15a6bff0d2fcf2e76700a861e5492474415705c261"
+    },
+    {
+      "path": "tests/evidence/host/lab-dist02-health-2026-12-04.json",
+      "sha256": "861d10a988f255a89a6639b6bb6a171491c10273023293c9a80830e94ae97fa7"
+    },
+    {
+      "path": "tests/evidence/host/management-cloud-2026-12-04.json",
+      "sha256": "e86df6544134d0dae3e92c88a60ec3b414b3a6b08857befd5b8e49c7289513ae"
+    },
+    {
+      "path": "tests/evidence/host/member2-handoff-2026-12-03.json",
+      "sha256": "5a259c0844e50cc5113a2f209ecfa9e20cbd9eb7241befe06fa3da2deb26eb74"
+    },
+    {
+      "path": "tests/evidence/host/member2-ready-2026-12-04.json",
+      "sha256": "0d243b1e9620b32caa60243bf98e01fe88c9c9c41de38e6dd82a07b51d4d0f56"
+    },
+    {
+      "path": "tests/evidence/host/old-vm-removal-2026-12-03.json",
+      "sha256": "a8a47f701bb02a1331025b96ca78ec1bbb392d41985d3a2913d38cacaee9e02b"
+    },
+    {
+      "path": "tests/evidence/host/package-cleanup-2026-12-03.json",
+      "sha256": "d1935c1f58d77967291f786e82b786a9565445c22a358baaae5c0ad2c530110d"
+    },
+    {
+      "path": "tests/evidence/host/package-cleanup-c-2026-12-03.json",
+      "sha256": "39de8df4e0ca23ec88e45e48d23dff93b9d8a415e3dddbab25f46aa28ca071f3"
+    },
+    {
+      "path": "tests/evidence/host/wsl-gns3-host-2026-12-04.json",
+      "sha256": "97cf2f2afd582bcdf2634fdbb166cfb3f21767760a1068e4b7104c0c707c3498"
+    },
+    {
+      "path": "tests/evidence/host/wsl-kvm-probe-2026-12-03.json",
+      "sha256": "d13d4fe6fc2736d83a73af3224e2fb16e0af709d2bcf9caba15d3dc114ae71dc"
+    },
+    {
+      "path": "tests/evidence/host/wsl-recovery-2026-12-04.json",
+      "sha256": "ed830c91c5c908d967dca2e9755d1e99dcd1146eb56c631c355a5ff94d5769d8"
+    },
+    {
+      "path": "tests/evidence/host/wsl-service-restart-2026-12-04.json",
+      "sha256": "ecc1dcf806c45b2992d15eac1267f9e4b5e1d01428d6ed7de4fea6e2fb4bad57"
+    },
+    {
+      "path": "tests/results/member4-acceptance.json",
+      "sha256": "1155ac3f0cbd24ff76b79af4fb18ed5dd6426ac9ed6413dcc0cdf014149100e3"
+    },
+    {
+      "path": "tests/results/member4-validation.json",
+      "sha256": "e44609462ae2ab792ede26d1b202006fbb53066361f7a11e6a89ad03fd143b2f"
+    },
+    {
+      "path": "tests/test-matrix.csv",
+      "sha256": "8e8e646d7a3de6f73ead6e0689ae6f988474923107bbf9e4fea276f9abaf858a"
+    }
+  ]
+}

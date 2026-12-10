@@ -2,7 +2,9 @@
 
 Assignment 2: thiết kế và mô phỏng mạng doanh nghiệp TechViet Innovations tại HQ, Hanoi và Da Nang.
 
-**Trạng thái:** bộ khung ban đầu; chưa có lab chạy, cấu hình thiết bị hoàn chỉnh hoặc automation triển khai. Các bảng chưa điền và test NOT_RUN không phải kết quả đã nghiệm thu.
+**Trạng thái 04/12:** tài liệu Member 4 còn DRAFT. GNS3 2.2.61 trên WSL2 KVM giữ endpoint `100.119.42.5:80`; IOSvL2 2020 đã tải/khớp registry, ba switch trong N2-dev boot và đủ 16 cổng. Cloud nối LAB-ACC01 Gi2/0; export/reimport switch và template persistence đã kiểm tra. Người 2 có thể cấu hình/test LAN; feature tests, remote peer console và Mac→device SSH vẫn chờ nghiệm thu. [Bàn giao Người 2](docs/member2-host-handoff.md), [runbook](lab/wsl-host-runbook.md).
+
+**Bàn giao Người 4 ngày 02/12, tiếp tục 03/12:** đã chuẩn bị access policy v1 DRAFT, kế hoạch dịch vụ HQ có địa chỉ server, baseline có endpoint dự kiến và runbook host/Tailscale. [Bàn giao và blocker](docs/member4-handoff.md) phân biệt đầu vào địa chỉ đã nhận, kết quả local canary và các acceptance test còn thiếu. Người 1 bổ sung phần IP plan còn thiếu và link map; Người 5 có thể review baseline ngay.
 
 Đọc [phân công](task_assignment.md) trước khi làm. Phạm vi đã chốt ở phần 2; phần client–server trang 5 thuộc Assignment 1 và không nằm trong dự án này.
 

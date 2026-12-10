@@ -1,0 +1,111 @@
+{
+  "project": "M4-DC-2leaf-ready",
+  "project_id": "b15d80fb-c222-436d-96f0-c234f38018eb",
+  "started_at_utc": "2026-12-09T18:37:29.367887+00:00",
+  "scope": "Host boot/read-only console readiness, not protocol/service acceptance",
+  "nodes": [],
+  "resources": [
+    {
+      "at_utc": "2026-12-09T18:37:29.368321+00:00",
+      "service_bytes": 572891136,
+      "wsl_available_kib": 6825272,
+      "swap_used_kib": 384260,
+      "qemu": []
+    },
+    {
+      "at_utc": "2026-12-09T18:37:34.370774+00:00",
+      "service_bytes": 715259904,
+      "wsl_available_kib": 6698424,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6601,
+          "rss_kib": 142960,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:37:39.376371+00:00",
+      "service_bytes": 785756160,
+      "wsl_available_kib": 6655264,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6601,
+          "rss_kib": 188148,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:37:44.377663+00:00",
+      "service_bytes": 2619711488,
+      "wsl_available_kib": 5718876,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6601,
+          "rss_kib": 1126384,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:37:49.379453+00:00",
+      "service_bytes": 2916196352,
+      "wsl_available_kib": 5632860,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6601,
+          "rss_kib": 1210460,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:37:54.382277+00:00",
+      "service_bytes": 2954207232,
+      "wsl_available_kib": 5630244,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6601,
+          "rss_kib": 1212508,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:37:59.383945+00:00",
+      "service_bytes": 3024461824,
+      "wsl_available_kib": 5553608,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6601,
+          "rss_kib": 1263716,
+          "kvm": true
+        }
+      ]
+    }
+  ],
+  "result": "FAILED",
+  "error": "Console disconnected: TVI-HQ-LEAF01",
+  "finished_at_utc": "2026-12-09T18:37:59.637458+00:00",
+  "peak_service_mib": 2884.4,
+  "last_sample": {
+    "at_utc": "2026-12-09T18:37:59.383945+00:00",
+    "service_bytes": 3024461824,
+    "wsl_available_kib": 5553608,
+    "swap_used_kib": 384260,
+    "qemu": [
+      {
+        "pid": 6601,
+        "rss_kib": 1263716,
+        "kvm": true
+      }
+    ]
+  }
+}

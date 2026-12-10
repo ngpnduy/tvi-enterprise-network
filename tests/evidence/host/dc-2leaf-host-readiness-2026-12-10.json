@@ -1,0 +1,1005 @@
+{
+  "project": "M4-DC-2leaf-ready",
+  "project_id": "b15d80fb-c222-436d-96f0-c234f38018eb",
+  "started_at_utc": "2026-12-09T18:40:49.649229+00:00",
+  "scope": "Host boot/read-only console readiness, not protocol/service acceptance",
+  "cache_reclaim_enabled": true,
+  "nodes": [],
+  "resources": [
+    {
+      "at_utc": "2026-12-09T18:40:49.649780+00:00",
+      "service_bytes": 663035904,
+      "service_anon_bytes": 70737920,
+      "service_file_cache_bytes": 583774208,
+      "wsl_available_kib": 6828564,
+      "swap_used_kib": 384260,
+      "qemu": [],
+      "file_cache_reclaim_requested_bytes": 315338752
+    },
+    {
+      "at_utc": "2026-12-09T18:40:50.657849+00:00",
+      "service_bytes": 478703616,
+      "service_anon_bytes": 173068288,
+      "service_file_cache_bytes": 299393024,
+      "wsl_available_kib": 6709364,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 124236,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:40:51.659245+00:00",
+      "service_bytes": 491085824,
+      "service_anon_bytes": 185335808,
+      "service_file_cache_bytes": 299393024,
+      "wsl_available_kib": 6700060,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 136136,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:40:52.660537+00:00",
+      "service_bytes": 491151360,
+      "service_anon_bytes": 185331712,
+      "service_file_cache_bytes": 299393024,
+      "wsl_available_kib": 6700980,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 136136,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:40:53.661889+00:00",
+      "service_bytes": 496152576,
+      "service_anon_bytes": 189976576,
+      "service_file_cache_bytes": 299708416,
+      "wsl_available_kib": 6698156,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 140668,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:40:54.664407+00:00",
+      "service_bytes": 496406528,
+      "service_anon_bytes": 189976576,
+      "service_file_cache_bytes": 299708416,
+      "wsl_available_kib": 6698548,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 140672,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:40:55.670008+00:00",
+      "service_bytes": 496656384,
+      "service_anon_bytes": 189976576,
+      "service_file_cache_bytes": 299708416,
+      "wsl_available_kib": 6700672,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 140760,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:40:56.676518+00:00",
+      "service_bytes": 496541696,
+      "service_anon_bytes": 189976576,
+      "service_file_cache_bytes": 299708416,
+      "wsl_available_kib": 6701656,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 140768,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:40:57.682201+00:00",
+      "service_bytes": 496537600,
+      "service_anon_bytes": 190078976,
+      "service_file_cache_bytes": 299712512,
+      "wsl_available_kib": 6702376,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 140768,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:40:58.687396+00:00",
+      "service_bytes": 536760320,
+      "service_anon_bytes": 230076416,
+      "service_file_cache_bytes": 299782144,
+      "wsl_available_kib": 6662668,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 179828,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:40:59.688613+00:00",
+      "service_bytes": 541110272,
+      "service_anon_bytes": 234274816,
+      "service_file_cache_bytes": 299782144,
+      "wsl_available_kib": 6660092,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 183928,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:00.689963+00:00",
+      "service_bytes": 540876800,
+      "service_anon_bytes": 234274816,
+      "service_file_cache_bytes": 299782144,
+      "wsl_available_kib": 6660824,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 183944,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:01.691378+00:00",
+      "service_bytes": 540737536,
+      "service_anon_bytes": 234291200,
+      "service_file_cache_bytes": 299782144,
+      "wsl_available_kib": 6661348,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 183948,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:02.694482+00:00",
+      "service_bytes": 587284480,
+      "service_anon_bytes": 251392000,
+      "service_file_cache_bytes": 328699904,
+      "wsl_available_kib": 6642052,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 200644,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:03.695920+00:00",
+      "service_bytes": 604762112,
+      "service_anon_bytes": 251392000,
+      "service_file_cache_bytes": 346165248,
+      "wsl_available_kib": 6642960,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 200644,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:04.697138+00:00",
+      "service_bytes": 749948928,
+      "service_anon_bytes": 345767936,
+      "service_file_cache_bytes": 397066240,
+      "wsl_available_kib": 6549052,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 292808,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:05.698447+00:00",
+      "service_bytes": 874635264,
+      "service_anon_bytes": 404516864,
+      "service_file_cache_bytes": 462966784,
+      "wsl_available_kib": 6496416,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 350180,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:06.699654+00:00",
+      "service_bytes": 1040531456,
+      "service_anon_bytes": 536666112,
+      "service_file_cache_bytes": 496373760,
+      "wsl_available_kib": 6365592,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 479232,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:07.700920+00:00",
+      "service_bytes": 1156485120,
+      "service_anon_bytes": 593494016,
+      "service_file_cache_bytes": 555274240,
+      "wsl_available_kib": 6307352,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 534728,
+          "kvm": true
+        }
+      ],
+      "file_cache_reclaim_requested_bytes": 286838784
+    },
+    {
+      "at_utc": "2026-12-09T18:41:08.713999+00:00",
+      "service_bytes": 954974208,
+      "service_anon_bytes": 654311424,
+      "service_file_cache_bytes": 293122048,
+      "wsl_available_kib": 6248284,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 594120,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:09.715469+00:00",
+      "service_bytes": 1017380864,
+      "service_anon_bytes": 687865856,
+      "service_file_cache_bytes": 321986560,
+      "wsl_available_kib": 6219144,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 626888,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:10.716665+00:00",
+      "service_bytes": 1081679872,
+      "service_anon_bytes": 742391808,
+      "service_file_cache_bytes": 331534336,
+      "wsl_available_kib": 6166524,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 680136,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:11.717911+00:00",
+      "service_bytes": 1218355200,
+      "service_anon_bytes": 817893376,
+      "service_file_cache_bytes": 392577024,
+      "wsl_available_kib": 6092860,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 753868,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:12.719061+00:00",
+      "service_bytes": 1320747008,
+      "service_anon_bytes": 880812032,
+      "service_file_cache_bytes": 431792128,
+      "wsl_available_kib": 6029664,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 815312,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:13.720263+00:00",
+      "service_bytes": 1397829632,
+      "service_anon_bytes": 935342080,
+      "service_file_cache_bytes": 454225920,
+      "wsl_available_kib": 5975172,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 868564,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:14.721436+00:00",
+      "service_bytes": 1459544064,
+      "service_anon_bytes": 991965184,
+      "service_file_cache_bytes": 458911744,
+      "wsl_available_kib": 5923504,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 923860,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:15.722693+00:00",
+      "service_bytes": 1558024192,
+      "service_anon_bytes": 1075851264,
+      "service_file_cache_bytes": 473563136,
+      "wsl_available_kib": 5837336,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1005780,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:16.723912+00:00",
+      "service_bytes": 1622306816,
+      "service_anon_bytes": 1134571520,
+      "service_file_cache_bytes": 479293440,
+      "wsl_available_kib": 5782244,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1063124,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:17.725144+00:00",
+      "service_bytes": 1683349504,
+      "service_anon_bytes": 1191198720,
+      "service_file_cache_bytes": 483438592,
+      "wsl_available_kib": 5729164,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1118424,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:18.726496+00:00",
+      "service_bytes": 1734828032,
+      "service_anon_bytes": 1233141760,
+      "service_file_cache_bytes": 492544000,
+      "wsl_available_kib": 5687956,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1159384,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:19.727688+00:00",
+      "service_bytes": 1789808640,
+      "service_anon_bytes": 1279279104,
+      "service_file_cache_bytes": 501493760,
+      "wsl_available_kib": 5643964,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1204440,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:20.729070+00:00",
+      "service_bytes": 1838239744,
+      "service_anon_bytes": 1327517696,
+      "service_file_cache_bytes": 501575680,
+      "wsl_available_kib": 5595020,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1251548,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:21.730329+00:00",
+      "service_bytes": 1879134208,
+      "service_anon_bytes": 1365266432,
+      "service_file_cache_bytes": 504754176,
+      "wsl_available_kib": 5561744,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1288412,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:22.731530+00:00",
+      "service_bytes": 1921060864,
+      "service_anon_bytes": 1407213568,
+      "service_file_cache_bytes": 504864768,
+      "wsl_available_kib": 5520628,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1329376,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:23.732714+00:00",
+      "service_bytes": 1982140416,
+      "service_anon_bytes": 1463836672,
+      "service_file_cache_bytes": 508768256,
+      "wsl_available_kib": 5460076,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1384672,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:24.733914+00:00",
+      "service_bytes": 2012794880,
+      "service_anon_bytes": 1493196800,
+      "service_file_cache_bytes": 510169088,
+      "wsl_available_kib": 5430588,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1413344,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:25.735087+00:00",
+      "service_bytes": 2047660032,
+      "service_anon_bytes": 1526751232,
+      "service_file_cache_bytes": 511217664,
+      "wsl_available_kib": 5397960,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1446112,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:26.736420+00:00",
+      "service_bytes": 2058145792,
+      "service_anon_bytes": 1537236992,
+      "service_file_cache_bytes": 511217664,
+      "wsl_available_kib": 5385672,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1456352,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:27.739377+00:00",
+      "service_bytes": 2058145792,
+      "service_anon_bytes": 1537236992,
+      "service_file_cache_bytes": 511217664,
+      "wsl_available_kib": 5385976,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1456352,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:28.746076+00:00",
+      "service_bytes": 2058145792,
+      "service_anon_bytes": 1537236992,
+      "service_file_cache_bytes": 511217664,
+      "wsl_available_kib": 5386164,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1456352,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:29.753301+00:00",
+      "service_bytes": 2058145792,
+      "service_anon_bytes": 1537236992,
+      "service_file_cache_bytes": 511217664,
+      "wsl_available_kib": 5385912,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1456352,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:30.761646+00:00",
+      "service_bytes": 2058145792,
+      "service_anon_bytes": 1537236992,
+      "service_file_cache_bytes": 511217664,
+      "wsl_available_kib": 5386120,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1456352,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:31.766665+00:00",
+      "service_bytes": 2058145792,
+      "service_anon_bytes": 1537236992,
+      "service_file_cache_bytes": 511217664,
+      "wsl_available_kib": 5386336,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1456352,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:32.767904+00:00",
+      "service_bytes": 2209665024,
+      "service_anon_bytes": 1688231936,
+      "service_file_cache_bytes": 511447040,
+      "wsl_available_kib": 5238404,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1603808,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:33.769247+00:00",
+      "service_bytes": 2316619776,
+      "service_anon_bytes": 1795186688,
+      "service_file_cache_bytes": 511447040,
+      "wsl_available_kib": 5136188,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1708256,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:34.770554+00:00",
+      "service_bytes": 2417496064,
+      "service_anon_bytes": 1895854080,
+      "service_file_cache_bytes": 511852544,
+      "wsl_available_kib": 5038052,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1806564,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:35.771834+00:00",
+      "service_bytes": 2546565120,
+      "service_anon_bytes": 2015395840,
+      "service_file_cache_bytes": 520572928,
+      "wsl_available_kib": 4919196,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 1923304,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:36.773097+00:00",
+      "service_bytes": 2635952128,
+      "service_anon_bytes": 2103476224,
+      "service_file_cache_bytes": 522063872,
+      "wsl_available_kib": 4837252,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2009320,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:37.774399+00:00",
+      "service_bytes": 2683121664,
+      "service_anon_bytes": 2149617664,
+      "service_file_cache_bytes": 522674176,
+      "wsl_available_kib": 4788596,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2054380,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:38.775689+00:00",
+      "service_bytes": 2737573888,
+      "service_anon_bytes": 2189467648,
+      "service_file_cache_bytes": 537067520,
+      "wsl_available_kib": 4752092,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2093296,
+          "kvm": true
+        }
+      ],
+      "file_cache_reclaim_requested_bytes": 268632064
+    },
+    {
+      "at_utc": "2026-12-09T18:41:39.786978+00:00",
+      "service_bytes": 2480033792,
+      "service_anon_bytes": 2197848064,
+      "service_file_cache_bytes": 271826944,
+      "wsl_available_kib": 4745028,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2101380,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:40.788796+00:00",
+      "service_bytes": 2480820224,
+      "service_anon_bytes": 2197848064,
+      "service_file_cache_bytes": 272429056,
+      "wsl_available_kib": 4744640,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2101380,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:41.790520+00:00",
+      "service_bytes": 2484944896,
+      "service_anon_bytes": 2197848064,
+      "service_file_cache_bytes": 276455424,
+      "wsl_available_kib": 4745236,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2101380,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:42.792494+00:00",
+      "service_bytes": 2490073088,
+      "service_anon_bytes": 2197848064,
+      "service_file_cache_bytes": 281411584,
+      "wsl_available_kib": 4746136,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2101380,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:43.794080+00:00",
+      "service_bytes": 2491543552,
+      "service_anon_bytes": 2197848064,
+      "service_file_cache_bytes": 282951680,
+      "wsl_available_kib": 4745884,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2101380,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:44.795874+00:00",
+      "service_bytes": 2491797504,
+      "service_anon_bytes": 2197868544,
+      "service_file_cache_bytes": 283004928,
+      "wsl_available_kib": 4745924,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2101380,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:45.799066+00:00",
+      "service_bytes": 2493108224,
+      "service_anon_bytes": 2197868544,
+      "service_file_cache_bytes": 284401664,
+      "wsl_available_kib": 4746156,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2101380,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:46.801901+00:00",
+      "service_bytes": 2493108224,
+      "service_anon_bytes": 2197868544,
+      "service_file_cache_bytes": 284401664,
+      "wsl_available_kib": 4746156,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2101380,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:47.804086+00:00",
+      "service_bytes": 2496430080,
+      "service_anon_bytes": 2199965696,
+      "service_file_cache_bytes": 285327360,
+      "wsl_available_kib": 4742060,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2103428,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:48.808821+00:00",
+      "service_bytes": 2500571136,
+      "service_anon_bytes": 2202062848,
+      "service_file_cache_bytes": 287551488,
+      "wsl_available_kib": 4742632,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2105476,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:49.812263+00:00",
+      "service_bytes": 2500268032,
+      "service_anon_bytes": 2202062848,
+      "service_file_cache_bytes": 287551488,
+      "wsl_available_kib": 4742996,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2105476,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:50.813535+00:00",
+      "service_bytes": 2505629696,
+      "service_anon_bytes": 2202062848,
+      "service_file_cache_bytes": 292823040,
+      "wsl_available_kib": 4742776,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2105476,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:51.814889+00:00",
+      "service_bytes": 2506149888,
+      "service_anon_bytes": 2202062848,
+      "service_file_cache_bytes": 293216256,
+      "wsl_available_kib": 4742904,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2105476,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:52.816261+00:00",
+      "service_bytes": 2506854400,
+      "service_anon_bytes": 2202062848,
+      "service_file_cache_bytes": 293216256,
+      "wsl_available_kib": 4743256,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2105476,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:41:53.817561+00:00",
+      "service_bytes": 2508500992,
+      "service_anon_bytes": 2202062848,
+      "service_file_cache_bytes": 295657472,
+      "wsl_available_kib": 4730100,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 6686,
+          "rss_kib": 2105476,
+          "kvm": true
+        }
+      ]
+    }
+  ],
+  "result": "FAILED",
+  "error": "Console disconnected: TVI-HQ-LEAF01",
+  "finished_at_utc": "2026-12-09T18:41:54.446562+00:00",
+  "peak_service_mib": 2610.8,
+  "last_sample": {
+    "at_utc": "2026-12-09T18:41:53.817561+00:00",
+    "service_bytes": 2508500992,
+    "service_anon_bytes": 2202062848,
+    "service_file_cache_bytes": 295657472,
+    "wsl_available_kib": 4730100,
+    "swap_used_kib": 384260,
+    "qemu": [
+      {
+        "pid": 6686,
+        "rss_kib": 2105476,
+        "kvm": true
+      }
+    ]
+  },
+  "interruption_reason": "WINDOWS_RAM_GUARD_STOPPED_MODULE_BELOW_1400_MIB_FREE",
+  "two_leaf_boot_acceptance": "BLOCKED_CAP_RAM",
+  "evpn_protocol_test": "NOT_RUN",
+  "image_availability": "BOTH_QCOW2_AND_ABOOT_INSTALLED; SOURCE_LABEL_EOS_4.29.2F; ABoot_8.0.1_observed_on_console"
+}

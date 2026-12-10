@@ -1,0 +1,968 @@
+{
+  "project": "M4-WAN-ready",
+  "project_id": "addcac20-0bcd-45ee-b58b-88b21130e1b7",
+  "started_at_utc": "2026-12-09T18:27:52.858608+00:00",
+  "scope": "Host boot/read-only console readiness, not protocol/service acceptance",
+  "nodes": [
+    {
+      "name": "TVI-ISPA-R01",
+      "console": 5064,
+      "console_endpoint": "100.119.42.5:5064",
+      "kind": "iosv",
+      "show_version": "show version\r\nCisco IOS Software, IOSv Software (VIOS-ADVENTERPRISEK9-M), Version 15.9(3)M6, RELEASE SOFTWARE (fc1)\r\nTechnical Support: http://www.cisco.com/techsupport\r\nCopyright (c) 1986-2022 by Cisco Systems, Inc.\r\nCompiled Mon 08-Aug-22 15:22 by mcpre\r\n\r\n\r\nROM: Bootstrap program is IOSv\r\n\r\nRouter uptime is 1 minute\r\nSystem returned to ROM by reload\r\nSystem image file is \"flash0:/vios-adventerprisek9-m\"\r\nLast reload reason: Unknown reason\r\n\r\n\r\n\r\nThis product contains cryptographic features and is subject to United\r\nStates and local country laws governing import, export, transfer and\r\nuse. Delivery of Cisco cryptographic products does not imply\r\nthird-party authority to import, export, distribute or use encryption.\r\nImporters, exporters, distributors and users are responsible for\r\ncompliance with U.S. and local country laws. By using this product you\r\nagree to comply with applicable laws and regulations. If you are unable\r\nto comply with U.S. and local laws, return this product immediately.\r\n\r\nA summary of U.S. laws governing Cisco cryptographic products may be found at:\r\nhttp://www.cisco.com/wwl/export/crypto/tool/stqrg.html\r\n\r\nIf you require further assistance please contact us by sending email to\r\nexport@cisco.com.\r\n\r\nCisco IOSv (revision 1.0) with  with 697589K/87040K bytes of memory.\r\nProcessor board ID 9KT7QM3CPW3NZAR1VO7LO\r\n6 Gigabit Ethernet interfaces\r\nDRAM configuration is 72 bits wide with parity disabled.\r\n256K bytes of non-volatile configuration memory.\r\n2097152K bytes of ATA System CompactFlash 0 (Read/Write)\r\n0K bytes of ATA CompactFlash 1 (Read/Write)\r\n0K bytes of ATA CompactFlash 2 (Read/Write)\r\n0K bytes of ATA CompactFlash 3 (Read/Write)\r\n\r\n\r\n\r\nConfiguration register is 0x0\r\n\r\nRouter#",
+      "show_ip_interface_brief": "show ip interface brief\r\nInterface                  IP-Address      OK? Method Status                Protocol\r\nGigabitEthernet0/0         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/1         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/2         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/3         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/4         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/5         unassigned      YES unset  administratively down down    \r\nRouter#",
+      "interfaces": [
+        "0/0",
+        "0/1",
+        "0/2",
+        "0/3",
+        "0/4",
+        "0/5"
+      ],
+      "result": "PASS_BOOT_AND_CONSOLE"
+    },
+    {
+      "name": "TVI-HQ-EDGE01",
+      "console": 5066,
+      "console_endpoint": "100.119.42.5:5066",
+      "kind": "iosv",
+      "show_version": "show version\r\nCisco IOS Software, IOSv Software (VIOS-ADVENTERPRISEK9-M), Version 15.9(3)M6, RELEASE SOFTWARE (fc1)\r\nTechnical Support: http://www.cisco.com/techsupport\r\nCopyright (c) 1986-2022 by Cisco Systems, Inc.\r\nCompiled Mon 08-Aug-22 15:22 by mcpre\r\n\r\n\r\nROM: Bootstrap program is IOSv\r\n\r\nRouter uptime is 2 minutes\r\nSystem returned to ROM by reload\r\nSystem image file is \"flash0:/vios-adventerprisek9-m\"\r\nLast reload reason: Unknown reason\r\n\r\n\r\n\r\nThis product contains cryptographic features and is subject to United\r\nStates and local country laws governing import, export, transfer and\r\nuse. Delivery of Cisco cryptographic products does not imply\r\nthird-party authority to import, export, distribute or use encryption.\r\nImporters, exporters, distributors and users are responsible for\r\ncompliance with U.S. and local country laws. By using this product you\r\nagree to comply with applicable laws and regulations. If you are unable\r\nto comply with U.S. and local laws, return this product immediately.\r\n\r\nA summary of U.S. laws governing Cisco cryptographic products may be found at:\r\nhttp://www.cisco.com/wwl/export/crypto/tool/stqrg.html\r\n\r\nIf you require further assistance please contact us by sending email to\r\nexport@cisco.com.\r\n\r\nCisco IOSv (revision 1.0) with  with 697589K/87040K bytes of memory.\r\nProcessor board ID 9ULC3X66FC9WDAA1SHCYX\r\n6 Gigabit Ethernet interfaces\r\nDRAM configuration is 72 bits wide with parity disabled.\r\n256K bytes of non-volatile configuration memory.\r\n2097152K bytes of ATA System CompactFlash 0 (Read/Write)\r\n0K bytes of ATA CompactFlash 1 (Read/Write)\r\n0K bytes of ATA CompactFlash 2 (Read/Write)\r\n0K bytes of ATA CompactFlash 3 (Read/Write)\r\n\r\n\r\n\r\nConfiguration register is 0x0\r\n\r\nRouter#",
+      "show_ip_interface_brief": "show ip interface brief\r\nInterface                  IP-Address      OK? Method Status                Protocol\r\nGigabitEthernet0/0         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/1         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/2         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/3         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/4         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/5         unassigned      YES unset  administratively down down    \r\nRouter#",
+      "interfaces": [
+        "0/0",
+        "0/1",
+        "0/2",
+        "0/3",
+        "0/4",
+        "0/5"
+      ],
+      "result": "PASS_BOOT_AND_CONSOLE"
+    },
+    {
+      "name": "TVI-HN-EDGE01",
+      "console": 5068,
+      "console_endpoint": "100.119.42.5:5068",
+      "kind": "iosv",
+      "show_version": "show version\r\nCisco IOS Software, IOSv Software (VIOS-ADVENTERPRISEK9-M), Version 15.9(3)M6, RELEASE SOFTWARE (fc1)\r\nTechnical Support: http://www.cisco.com/techsupport\r\nCopyright (c) 1986-2022 by Cisco Systems, Inc.\r\nCompiled Mon 08-Aug-22 15:22 by mcpre\r\n\r\n\r\nROM: Bootstrap program is IOSv\r\n\r\nRouter uptime is 2 minutes\r\nSystem returned to ROM by reload\r\nSystem image file is \"flash0:/vios-adventerprisek9-m\"\r\nLast reload reason: Unknown reason\r\n\r\n\r\n\r\nThis product contains cryptographic features and is subject to United\r\nStates and local country laws governing import, export, transfer and\r\nuse. Delivery of Cisco cryptographic products does not imply\r\nthird-party authority to import, export, distribute or use encryption.\r\nImporters, exporters, distributors and users are responsible for\r\ncompliance with U.S. and local country laws. By using this product you\r\nagree to comply with applicable laws and regulations. If you are unable\r\nto comply with U.S. and local laws, return this product immediately.\r\n\r\nA summary of U.S. laws governing Cisco cryptographic products may be found at:\r\nhttp://www.cisco.com/wwl/export/crypto/tool/stqrg.html\r\n\r\nIf you require further assistance please contact us by sending email to\r\nexport@cisco.com.\r\n\r\nCisco IOSv (revision 1.0) with  with 697589K/87040K bytes of memory.\r\nProcessor board ID 9VKUOMYOFVHWRMUZPYF5A\r\n6 Gigabit Ethernet interfaces\r\nDRAM configuration is 72 bits wide with parity disabled.\r\n256K bytes of non-volatile configuration memory.\r\n2097152K bytes of ATA System CompactFlash 0 (Read/Write)\r\n0K bytes of ATA CompactFlash 1 (Read/Write)\r\n0K bytes of ATA CompactFlash 2 (Read/Write)\r\n0K bytes of ATA CompactFlash 3 (Read/Write)\r\n\r\n\r\n\r\nConfiguration register is 0x0\r\n\r\nRouter#",
+      "show_ip_interface_brief": "show ip interface brief\r\nInterface                  IP-Address      OK? Method Status                Protocol\r\nGigabitEthernet0/0         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/1         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/2         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/3         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/4         unassigned      YES unset  administratively down down    \r\nGigabitEthernet0/5         unassigned      YES unset  administratively down down    \r\nRouter#",
+      "interfaces": [
+        "0/0",
+        "0/1",
+        "0/2",
+        "0/3",
+        "0/4",
+        "0/5"
+      ],
+      "result": "PASS_BOOT_AND_CONSOLE"
+    }
+  ],
+  "resources": [
+    {
+      "at_utc": "2026-12-09T18:27:52.859172+00:00",
+      "service_bytes": 90509312,
+      "wsl_available_kib": 6793112,
+      "swap_used_kib": 384260,
+      "qemu": []
+    },
+    {
+      "at_utc": "2026-12-09T18:27:57.861265+00:00",
+      "service_bytes": 305283072,
+      "wsl_available_kib": 6524476,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 174360,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 51448,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 51156,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:28:02.864223+00:00",
+      "service_bytes": 635551744,
+      "wsl_available_kib": 6221840,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 264268,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 172384,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 161884,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:28:07.867430+00:00",
+      "service_bytes": 834560000,
+      "wsl_available_kib": 6054000,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 264268,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 264396,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 264072,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:28:12.869507+00:00",
+      "service_bytes": 847126528,
+      "wsl_available_kib": 6073412,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 276708,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 264396,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 264072,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:28:17.871019+00:00",
+      "service_bytes": 971927552,
+      "wsl_available_kib": 5927376,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 370732,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 278740,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 276508,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:28:22.873600+00:00",
+      "service_bytes": 1169645568,
+      "wsl_available_kib": 5759012,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 379336,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 370964,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 368488,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:28:27.876160+00:00",
+      "service_bytes": 1190244352,
+      "wsl_available_kib": 5747644,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 379336,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379568,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379140,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:28:32.881847+00:00",
+      "service_bytes": 1190244352,
+      "wsl_available_kib": 5754044,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 379400,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379568,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379140,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:28:37.890065+00:00",
+      "service_bytes": 1189978112,
+      "wsl_available_kib": 5755924,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 379400,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379632,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:28:42.892678+00:00",
+      "service_bytes": 1189978112,
+      "wsl_available_kib": 5756148,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 379400,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379632,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:28:47.895520+00:00",
+      "service_bytes": 1189978112,
+      "wsl_available_kib": 5756408,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 379400,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379632,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:28:52.898582+00:00",
+      "service_bytes": 1189978112,
+      "wsl_available_kib": 5753184,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 379400,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379632,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:28:57.901751+00:00",
+      "service_bytes": 1189978112,
+      "wsl_available_kib": 5753196,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 379400,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379632,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:29:02.906496+00:00",
+      "service_bytes": 1189978112,
+      "wsl_available_kib": 5754328,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 379400,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379632,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:29:07.910057+00:00",
+      "service_bytes": 1192570880,
+      "wsl_available_kib": 5751584,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 381576,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379632,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:29:12.911453+00:00",
+      "service_bytes": 1192275968,
+      "wsl_available_kib": 5751900,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 381660,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379632,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:29:17.912902+00:00",
+      "service_bytes": 1192792064,
+      "wsl_available_kib": 5752240,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 381704,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379632,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:29:22.914354+00:00",
+      "service_bytes": 1192779776,
+      "wsl_available_kib": 5752240,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 381740,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379632,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:29:27.915893+00:00",
+      "service_bytes": 1193590784,
+      "wsl_available_kib": 5751908,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379632,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:29:32.918370+00:00",
+      "service_bytes": 1193566208,
+      "wsl_available_kib": 5751908,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379632,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:29:37.921520+00:00",
+      "service_bytes": 1193619456,
+      "wsl_available_kib": 5752264,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 379632,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:29:42.923743+00:00",
+      "service_bytes": 1196240896,
+      "wsl_available_kib": 5751180,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 381680,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:29:47.925137+00:00",
+      "service_bytes": 1196232704,
+      "wsl_available_kib": 5751988,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 381856,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:29:52.926601+00:00",
+      "service_bytes": 1196216320,
+      "wsl_available_kib": 5728476,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 381904,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:29:57.928303+00:00",
+      "service_bytes": 1196204032,
+      "wsl_available_kib": 5731768,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 381904,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:30:02.931336+00:00",
+      "service_bytes": 1196187648,
+      "wsl_available_kib": 5733204,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 381940,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:30:07.934163+00:00",
+      "service_bytes": 1196412928,
+      "wsl_available_kib": 5733412,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 382236,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:30:12.936702+00:00",
+      "service_bytes": 1197334528,
+      "wsl_available_kib": 5730952,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 382240,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:30:17.938799+00:00",
+      "service_bytes": 1197727744,
+      "wsl_available_kib": 5747824,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 382240,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 379204,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:30:22.942073+00:00",
+      "service_bytes": 1199824896,
+      "wsl_available_kib": 5746232,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 382240,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 381252,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:30:27.944325+00:00",
+      "service_bytes": 1200300032,
+      "wsl_available_kib": 5746236,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 382240,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 381472,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:30:32.945993+00:00",
+      "service_bytes": 1200771072,
+      "wsl_available_kib": 5749692,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 382240,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 381516,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:30:37.947431+00:00",
+      "service_bytes": 1201025024,
+      "wsl_available_kib": 5750584,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 382240,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 381548,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:30:42.948895+00:00",
+      "service_bytes": 1201262592,
+      "wsl_available_kib": 5750520,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 382240,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 381844,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:30:47.950531+00:00",
+      "service_bytes": 1201311744,
+      "wsl_available_kib": 5750072,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 382240,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 381844,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:30:52.953332+00:00",
+      "service_bytes": 1201369088,
+      "wsl_available_kib": 5749824,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 382240,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 381844,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:30:57.955738+00:00",
+      "service_bytes": 1201369088,
+      "wsl_available_kib": 5749592,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 382240,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 381844,
+          "kvm": true
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-12-09T18:31:02.960259+00:00",
+      "service_bytes": 1201369088,
+      "wsl_available_kib": 5749340,
+      "swap_used_kib": 384260,
+      "qemu": [
+        {
+          "pid": 5341,
+          "rss_kib": 382032,
+          "kvm": true
+        },
+        {
+          "pid": 5380,
+          "rss_kib": 382240,
+          "kvm": true
+        },
+        {
+          "pid": 5412,
+          "rss_kib": 381844,
+          "kvm": true
+        }
+      ]
+    }
+  ],
+  "result": "PASS_HOST_READINESS",
+  "finished_at_utc": "2026-12-09T18:31:03.801554+00:00",
+  "peak_service_mib": 1145.7,
+  "last_sample": {
+    "at_utc": "2026-12-09T18:31:02.960259+00:00",
+    "service_bytes": 1201369088,
+    "wsl_available_kib": 5749340,
+    "swap_used_kib": 384260,
+    "qemu": [
+      {
+        "pid": 5341,
+        "rss_kib": 382032,
+        "kvm": true
+      },
+      {
+        "pid": 5380,
+        "rss_kib": 382240,
+        "kvm": true
+      },
+      {
+        "pid": 5412,
+        "rss_kib": 381844,
+        "kvm": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "gns3_version": "2.2.61",
+  "source": "https://github.com/GNS3/gns3-gui/releases/tag/v2.2.61",
+  "checksum_source": "https://github.com/GNS3/gns3-gui/releases/expanded_assets/v2.2.61",
+  "state": "DOWNLOADED_AND_SHA256_VERIFIED; VIRTUALBOX_CANARY_TESTED; WINDOWS_GUI_AND_VMWARE_NOT_INSTALLED",
+  "storage_gate": "Full-lab staging default remains 30 GiB. Download-only CanaryAssessment uses a 10 GiB guard. The isolated canary used measured C: runtime and E: staging with separate reserves; it does not pass full-lab readiness.",
+  "artifacts": [
+    {
+      "file": "GNS3-2.2.61-all-in-one.exe",
+      "url": "https://github.com/GNS3/gns3-gui/releases/download/v2.2.61/GNS3-2.2.61-all-in-one.exe",
+      "sha256": "32956fb74b130f709ca09a18d05371cd5f7608215daa03f63f3ba745c809f765"
+    },
+    {
+      "file": "GNS3.VM.VMware.Workstation.2.2.61.zip",
+      "url": "https://github.com/GNS3/gns3-gui/releases/download/v2.2.61/GNS3.VM.VMware.Workstation.2.2.61.zip",
+      "sha256": "c898b5626404f9ab5d1b5725c73f34a278c016392ce8b1d03820e89c2ec8057b"
+    }
+  ],
+  "vmware_installation_source": "https://knowledge.broadcom.com/external/article/387947",
+  "tailscale_linux_installation_source": "https://tailscale.com/download/linux",
+  "notes": "Only the two explicitly disposable old VMs were removed with owner authorization. Other host data remains preserved. Vendor switch/router images are still Member 2/3 inputs.",
+  "virtualbox_canary_artifact": {
+    "file": "GNS3.VM.VirtualBox.2.2.61.zip",
+    "url": "https://github.com/GNS3/gns3-gui/releases/download/v2.2.61/GNS3.VM.VirtualBox.2.2.61.zip",
+    "sha256": "7d21999cbd85ac27b30036de03598ae24aefa71dbef2f27cb9a1bd21a7f74e55",
+    "bytes": 855777997,
+    "evidence": "tests/evidence/host/gns3-canary-2026-12-03.json"
+  }
+}
