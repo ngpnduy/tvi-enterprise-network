@@ -1,10 +1,10 @@
 # HQ services — Member 4 handoff v1
 
-**State: DESIGN DRAFT, updated 3 December 2026. No service deployment or failover test has passed.** The server allocation and management IPv4 prefixes supplied by the host owner are now recorded in the canonical `design/ip-plan.csv`, owned by Member 1. Policy/platform review and runtime acceptance remain open.
+**State: DESIGN DRAFT, updated 10 December 2026. No service deployment or failover test has passed.** The server allocation and management IPv4 prefixes supplied by the host owner are now recorded in the canonical `design/ip-plan.csv`, owned by Member 1. Policy/platform review and runtime acceptance remain open.
 
 ## Nodes and addressing contract
 
-Use two minimal Ubuntu Server 24.04 LTS nodes in GNS3, named `TVI-HQ-SRV01` and `TVI-HQ-SRV02`. Start with 1 vCPU and 512 MiB RAM each for later measurement; increase if the actual service workload needs it. Both are in HQ SERVERS VLAN 70, on distinct static addresses. Service redundancy on one physical host does not protect against that host failing.
+Use two minimal Ubuntu Server 24.04 LTS nodes in GNS3, named `TVI-HQ-SRV01` and `TVI-HQ-SRV02`. The prepared Linux server/client use 1 vCPU and 1024 MiB RAM each. SRV02 and the HA pair remain planned; measure the actual service workload before sizing deployment. Both are in HQ SERVERS VLAN 70, on distinct static addresses. Service redundancy on one physical host does not protect against that host failing.
 
 | Field | TVI-HQ-SRV01 | TVI-HQ-SRV02 | Source/owner |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Source: host owner's addressing handoff in this session on 3 December. Allocatio
 
 The IPv6 default gateway `fe80::1` is link-local: keep it exactly as supplied and bind the default route to the actual server-facing interface from the link map. Do not invent a global gateway or an interface name. [RFC 4861, router discovery](https://www.rfc-editor.org/rfc/rfc4861.html#section-6.3.4).
 
-Management IPv6 prefixes/gateways, management IPv4 gateways, device interface assignments, and DHCP client pools have not been supplied. Those fields remain unresolved. AUTO01 is a reserved management source address; Member 5 maintains the single device inventory and records actual reachable targets there. IPv6 documentation addresses remain inside the lab.
+Management prefixes/gateways, client ranges and interfaces are now present in the generated design-v1 files. They retain DRAFT review status; reconcile the exact scope/relay configuration with those canonical rows before deployment. AUTO01 is a reserved management source address; Member 5 maintains the single device inventory and records actual reachable targets there. IPv6 documentation addresses remain inside the lab.
 
 Both service nodes are planned DHCP relay destinations, DNS endpoints, NTP endpoints and Syslog collectors. Use `10.10.2.11` and `10.10.2.12` for the initial IPv4 baseline; IPv6 endpoints are `2001:db8:10:70::11` and `2001:db8:10:70::12`, pending platform command review and later reachability tests.
 

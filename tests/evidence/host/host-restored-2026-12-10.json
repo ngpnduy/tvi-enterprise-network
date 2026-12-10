@@ -1,0 +1,93 @@
+{
+  "observed_at_utc": "2026-12-10T06:01:06.691402+00:00",
+  "source": "Previously captured host restoration observation; not a fresh probe at publication",
+  "server": "100.119.42.5:80",
+  "gns3_version": "2.2.61",
+  "primary_project": "N2-dev",
+  "stable_node_count": 27,
+  "observation_seconds": 120,
+  "samples": [
+    {
+      "service_mib": 4983,
+      "swap_mib": 1502,
+      "memory_events": "low 0\nhigh 39204\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "main_pid": "4157",
+      "pressure": "some avg10=0.00 avg60=3.65 avg300=7.60 total=45479077\nfull avg10=0.00 avg60=2.69 avg300=5.75 total=34756209\n",
+      "started_nodes": 27,
+      "at_utc": "2026-12-10T05:58:52.458167+00:00",
+      "windows_free_mib": 1698
+    },
+    {
+      "service_mib": 5118,
+      "swap_mib": 1502,
+      "memory_events": "low 0\nhigh 39205\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "main_pid": "4157",
+      "pressure": "some avg10=0.00 avg60=2.53 avg300=7.05 total=45480427\nfull avg10=0.00 avg60=1.86 avg300=5.33 total=34757560\n",
+      "started_nodes": 27,
+      "at_utc": "2026-12-10T05:59:15.072317+00:00",
+      "windows_free_mib": 1632
+    },
+    {
+      "service_mib": 5120,
+      "swap_mib": 1498,
+      "memory_events": "low 0\nhigh 39237\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "main_pid": "4157",
+      "pressure": "some avg10=0.00 avg60=1.75 avg300=6.53 total=45482013\nfull avg10=0.00 avg60=1.29 avg300=4.94 total=34758539\n",
+      "started_nodes": 27,
+      "at_utc": "2026-12-10T05:59:37.060905+00:00",
+      "windows_free_mib": 1587
+    },
+    {
+      "service_mib": 5120,
+      "swap_mib": 1504,
+      "memory_events": "low 0\nhigh 39259\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "main_pid": "4157",
+      "pressure": "some avg10=0.00 avg60=1.21 avg300=6.05 total=45489588\nfull avg10=0.00 avg60=0.89 avg300=4.58 total=34764827\n",
+      "started_nodes": 27,
+      "at_utc": "2026-12-10T06:00:00.490900+00:00",
+      "windows_free_mib": 1587
+    },
+    {
+      "service_mib": 5119,
+      "swap_mib": 1519,
+      "memory_events": "low 0\nhigh 39276\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "main_pid": "4157",
+      "pressure": "some avg10=0.00 avg60=0.81 avg300=5.57 total=45503652\nfull avg10=0.00 avg60=0.59 avg300=4.21 total=34774618\n",
+      "started_nodes": 27,
+      "at_utc": "2026-12-10T06:00:22.462634+00:00",
+      "windows_free_mib": 1595
+    },
+    {
+      "service_mib": 5120,
+      "swap_mib": 1515,
+      "memory_events": "low 0\nhigh 39289\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "main_pid": "4157",
+      "pressure": "some avg10=0.00 avg60=0.56 avg300=5.16 total=45505593\nfull avg10=0.00 avg60=0.41 avg300=3.90 total=34776011\n",
+      "started_nodes": 27,
+      "at_utc": "2026-12-10T06:00:44.675224+00:00",
+      "windows_free_mib": 1588
+    },
+    {
+      "service_mib": 5120,
+      "swap_mib": 1511,
+      "memory_events": "low 0\nhigh 39301\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "main_pid": "4157",
+      "pressure": "some avg10=0.00 avg60=0.38 avg300=4.79 total=45506024\nfull avg10=0.00 avg60=0.28 avg300=3.62 total=34776397\n",
+      "started_nodes": 27,
+      "at_utc": "2026-12-10T06:01:06.691402+00:00",
+      "windows_free_mib": 1592
+    }
+  ],
+  "api_response_seconds": 0.02,
+  "ssh_banner": "SSH-2.0-Cisco-1.25; read-only banner test, no Mac authentication test repeated",
+  "resource_limits": {
+    "volatile_dropin": "/run/systemd/system/tvi-gns3.service.d/99-session-memory.conf",
+    "ram_max_gib": 6,
+    "ram_high_gib": 5,
+    "swap_max_mib": 1536,
+    "cpu_quota_percent": 600,
+    "survives_reboot": false,
+    "management_bridge_restored": "10.10.1.20/25 on tvi-mgmt0, runtime only; verified against the previous snapshot"
+  },
+  "extra_modules": "Stopped; schedule OSPF/WAN/services/DC separately"
+}

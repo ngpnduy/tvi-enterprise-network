@@ -1,9 +1,9 @@
 {
-  "checked_at_utc": "2026-12-03T20:03:04.680503+00:00",
+  "checked_at_utc": "2026-12-10T10:53:20.366175+00:00",
   "validation": "PASS",
   "readiness": "BLOCKED",
   "policy_rule_count": 56,
-  "approved_service_allocations": {
+  "canonical_service_allocations": {
     "TVI-HQ-SRV01": [
       "10.10.2.11",
       "2001:db8:10:70::11"
@@ -13,6 +13,11 @@
       "2001:db8:10:70::12"
     ]
   },
+  "approved_service_allocations": {},
+  "allocation_review_statuses": {
+    "TVI-HQ-SRV01": "DRAFT_ASSUMED_HOSTS",
+    "TVI-HQ-SRV02": "DRAFT_ASSUMED_HOSTS"
+  },
   "preflight_evidence": "tests/evidence/host/host-preflight-2026-12-04.json",
   "preflight_observed_at_utc": "2026-12-03T20:00:52.310624+00:00",
   "errors": [],
@@ -20,6 +25,18 @@
     {
       "id": "M4-B08",
       "detail": "Access policy is draft; review and actual interface resolution required"
+    },
+    {
+      "id": "M4-B01",
+      "detail": "TVI-HQ-SRV01 allocation is DRAFT_ASSUMED_HOSTS; deployment approval pending"
+    },
+    {
+      "id": "M4-B01",
+      "detail": "TVI-HQ-SRV02 allocation is DRAFT_ASSUMED_HOSTS; deployment approval pending"
+    },
+    {
+      "id": "M4-B01",
+      "detail": "Approved HQ management subnet is absent from the canonical IP plan"
     },
     {
       "id": "M4-B01",
@@ -46,16 +63,12 @@
       "detail": "Acceptance check remote_console: BLOCKED"
     },
     {
-      "id": "M4-B06",
-      "detail": "Acceptance check mac_ssh: BLOCKED"
-    },
-    {
       "id": "M4-B07",
       "detail": "Acceptance check restore: BLOCKED"
     },
     {
-      "id": "M4-B09",
-      "detail": "Acceptance check host_schedule: BLOCKED"
+      "id": "M4-B02",
+      "detail": "Newest preflight is stale or future-dated; rerun the host measurement"
     },
     {
       "id": "M4-B02",

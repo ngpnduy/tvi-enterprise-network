@@ -1,5 +1,7 @@
 # Bàn giao host và module — 10/12/2026
 
+**Cập nhật sau khôi phục:** [snapshot](../tests/evidence/host/host-restored-2026-12-10.json) ghi 27/27 node `N2-dev`, API và SSH HQ phản hồi. Các module mới dừng để chạy theo lượt. Phiên host dùng cap tạm max 6 GiB/high 5 GiB/swap 1536 MiB/CPUQuota600% trong `/run`; reboot mất override. Bảng số đo và các đoạn mô tả chuẩn bị dưới đây là snapshot rạng sáng cùng ngày, khi cap còn 4 GiB.
+
 Đã pull `main` đến `c9529d6`, giữ các thay đổi local và sao lưu project trước khi dựng module mới. Không sửa `N2-dev` hoặc project `M2-OSPF-Test` của thành viên khác. Lịch host: **24/7** theo xác nhận của owner; đã đặt không sleep khi cắm điện. Laptop cần cắm điện, có mạng và đăng nhập Windows.
 
 ## Vào host

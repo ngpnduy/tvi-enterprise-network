@@ -2,9 +2,9 @@
 
 Assignment 2: thiết kế và mô phỏng mạng doanh nghiệp TechViet Innovations tại HQ, Hanoi và Da Nang.
 
-**Trạng thái 04/12:** tài liệu Member 4 còn DRAFT. GNS3 2.2.61 trên WSL2 KVM giữ endpoint `100.119.42.5:80`; IOSvL2 2020 đã tải/khớp registry, ba switch trong N2-dev boot và đủ 16 cổng. Cloud nối LAB-ACC01 Gi2/0; export/reimport switch và template persistence đã kiểm tra. Người 2 có thể cấu hình/test LAN; feature tests, remote peer console và Mac→device SSH vẫn chờ nghiệm thu. [Bàn giao Người 2](docs/member2-host-handoff.md), [runbook](lab/wsl-host-runbook.md).
+**Cập nhật 10/12:** host GNS3 2.2.61 trên WSL2 KVM, Tailscale `100.119.42.5:80`. IOSv router 15.9(3)M6 và IOSvL2 2020 đã có image/template, Linux server/client đã boot và cài gói offline. vEOS/Aboot có file nhưng cặp leaf còn BLOCKED bởi RAM. [Template và môi trường](lab/environment.md), [project/node/console](docs/host-modules-handoff-2026-12-10.md).
 
-**Bàn giao Người 4 ngày 02/12, tiếp tục 03/12:** đã chuẩn bị access policy v1 DRAFT, kế hoạch dịch vụ HQ có địa chỉ server, baseline có endpoint dự kiến và runbook host/Tailscale. [Bàn giao và blocker](docs/member4-handoff.md) phân biệt đầu vào địa chỉ đã nhận, kết quả local canary và các acceptance test còn thiếu. Người 1 bổ sung phần IP plan còn thiếu và link map; Người 5 có thể review baseline ngay.
+**Bàn giao Người 4:** policy v1, kế hoạch dịch vụ HQ và baseline có endpoint D18 vẫn DRAFT, chờ review; AAA tắt. IP/link map canonical đã có từ generator, chưa chuyển APPROVED. [Deliverable và blocker](docs/member4-handoff.md). [SSH/Netmiko một switch từ Mac](tests/evidence/automation/M2_backup_TVI-HQ-DIST01_2026-12-10.md) đã có proof, không thay provisioning hoặc recovery.
 
 Đọc [phân công](task_assignment.md) trước khi làm. Phạm vi đã chốt ở phần 2; phần client–server trang 5 thuộc Assignment 1 và không nằm trong dự án này.
 
@@ -20,7 +20,7 @@ Assignment 2: thiết kế và mô phỏng mạng doanh nghiệp TechViet Innova
 
 ## Bắt đầu
 
-1. Người 1 hoàn thiện `design/ip-plan.csv` và `design/link-map.csv` theo quyết định trong kế hoạch.
+1. Người 1 quản lý generator và review `design/ip-plan.csv` / `design/link-map.csv` theo quyết định; không sửa tay CSV sinh tự động.
 2. Người 4 cài/vận hành host Windows 16 GB RAM và GNS3 VM, ghi môi trường vào `lab/environment.md`, phối hợp Người 2 bật SSH switch và bàn giao đường truy cập. Người 5 chạy Python/Netmiko trực tiếp trên macOS, điền thiết bị thật vào `automation/inventory.yaml`. Không tạo bản inventory thứ hai trong `design/`.
 3. Người 4 hoàn thiện policy/baseline; Người 2–3 thử module độc lập theo phần 5 của kế hoạch.
 4. Đặt config ở thư mục site tương ứng; cập nhật `tests/test-matrix.csv` và evidence sau khi test thật.

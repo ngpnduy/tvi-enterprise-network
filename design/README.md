@@ -15,9 +15,9 @@ Nguồn: bộ địa chỉ host owner gửi trong phiên làm việc. D18 trong 
 | TVI-HQ-SRV01 | `10.10.2.11/25` | `2001:db8:10:70::11/64` |
 | TVI-HQ-SRV02 | `10.10.2.12/25` | `2001:db8:10:70::12/64` |
 | HQ SERVERS, VLAN 70 | `10.10.2.0/25`, gateway `10.10.2.1` | `2001:db8:10:70::/64`, gateway link-local `fe80::1` |
-| HQ MANAGEMENT, VLAN 99 | `10.10.1.0/25`; AUTO01 `10.10.1.20` | Chưa cung cấp management IPv6/gateway |
-| HN MANAGEMENT, VLAN 99 | `10.20.1.0/25` | Chưa cung cấp management IPv6/gateway |
-| DN MANAGEMENT, VLAN 99 | `10.30.1.0/25` | Chưa cung cấp management IPv6/gateway |
+| HQ MANAGEMENT, VLAN 99 | `10.10.1.0/25`; AUTO01 `10.10.1.20` | Đối chiếu IP plan canonical hiện tại |
+| HN MANAGEMENT, VLAN 99 | `10.20.1.0/25` | Đối chiếu IP plan canonical hiện tại |
+| DN MANAGEMENT, VLAN 99 | `10.30.1.0/25` | Đối chiếu IP plan canonical hiện tại |
 
 Gateway management, VLAN client và link/interface đối chiếu design-v1 hiện tại; scope DHCP vẫn cần Người 4 và owner gateway thống nhất. `fe80::1` phải gắn đúng interface server khi triển khai; không đổi thành một gateway global tự suy ra. `AUTO01` là địa chỉ nguồn quản trị được giữ chỗ; không tự thêm nó làm thiết bị đích trong inventory của Người 5.
 
@@ -28,8 +28,8 @@ Gateway management, VLAN client và link/interface đối chiếu design-v1 hi�
 | Zone/object | Định nghĩa cần resolve theo design-v1 |
 |---|---|
 | CORP | VLAN 10/20/30 tại ba site; mỗi subnet lấy từ IP plan |
-| GUEST / IOT | VLAN 40 / các VLAN IoT đã được duyệt; prefix cụ thể còn chờ IP plan |
-| MANAGEMENT | IPv4: `10.10.1.0/25`, `10.20.1.0/25`, `10.30.1.0/25`; AUTO01 `10.10.1.20`; management IPv6 còn thiếu |
+| GUEST / IOT | VLAN 40 / các VLAN IoT đã được duyệt; prefix theo IP plan canonical, chờ review |
+| MANAGEMENT | IPv4: `10.10.1.0/25`, `10.20.1.0/25`, `10.30.1.0/25`; AUTO01 `10.10.1.20`; management IPv6 theo IP plan, chờ review |
 | HQ_SERVICE_NODES | IPv4 `10.10.2.11` và `10.10.2.12`; IPv6 `2001:db8:10:70::11` và `2001:db8:10:70::12`; chỉ các host này |
 | HQ_DHCP_SERVERS / HQ_DNS_SERVERS / HQ_NTP_SERVERS / HQ_SYSLOG_SERVERS | Hai endpoint dịch vụ trên HQ_SERVICE_NODES; IPv4/IPv6 tương ứng từng dòng |
 | DHCP_CLIENTS | Các VLAN có scope DHCPv4 được duyệt; bao gồm Guest; loại VLAN 999 |

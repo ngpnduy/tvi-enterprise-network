@@ -1,6 +1,6 @@
 # Host GNS3 WSL2 — 04/12/2026
 
-**Cập nhật 10/12:** xem [bàn giao module hiện tại](../docs/host-modules-handoff-2026-12-10.md) để lấy trạng thái, console và giới hạn RAM mới. Lịch host đã chốt 24/7 khi cắm điện, password API đã đổi. Nội dung ngày 04/12 bên dưới lưu lại thiết lập ban đầu.
+**Cập nhật 10/12:** [bàn giao module](../docs/host-modules-handoff-2026-12-10.md) và [môi trường](environment.md) là trạng thái hiện hành. Host đã có IOSv router/Linux, lịch 24/7, route management và Mac SSH một thiết bị. Phiên vận hành cap tạm 6 GiB/high 5 GiB/swap 1536 MiB/CPUQuota600% trong `/run`; reboot mất override. Phần ngày 04/12 dưới đây chỉ là lịch sử, không dùng lại wiring/địa chỉ cũ để ghi đè N2-dev hiện tại.
 
 Host đang dùng Ubuntu WSL2 sẵn có, GNS3 server **2.2.61**, QEMU **10.2.1**, uBridge **1.3.3**, VPCS **0.8.3**, Tailscale **1.106.3**. Windows GUI không cần cài để máy thành viên dùng remote client. Thay cho compute VirtualBox không có KVM và bị kernel soft-lockup; VM cũ giữ nguyên ổ đĩa, hiện poweroff. Không đổi BIOS, Hyper-V/VBS hoặc reboot Windows.
 

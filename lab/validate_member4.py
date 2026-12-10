@@ -151,7 +151,7 @@ def validate(root: Path) -> dict:
                     raise ValueError("duplicate server address")
                 used_addresses.add(value)
                 addresses.append(value)
-            except (KeyError, ValueError) as exc:
+            except (KeyError, TypeError, ValueError) as exc:
                 errors.append(f"{hostname} IPv{family}: {exc}")
         allocations[hostname] = addresses
         if len(addresses) == 2:

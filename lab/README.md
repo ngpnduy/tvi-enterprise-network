@@ -1,16 +1,13 @@
-# Lab
+# Lab — Người 4 quản lý host
 
-- `projects/`: thư mục làm việc GNS3 cục bộ, mặc định không commit dữ liệu sinh ra.
-- `exports/`: file topology/export nhẹ đã kiểm tra, không kèm vendor image.
-- `modules/wan/`, `modules/dc/`: topology thử riêng của Người 3; không ảnh hưởng bản tích hợp.
-- `environment.md`: phiên bản, tài nguyên, kết quả khả thi thực tế do Người 4 ghi và bàn giao cho Người 5.
-- `host-runbook.md`: kết quả/local endpoints canary, cài full host, Tailscale management path, vận hành và khôi phục; tách rõ procedure và evidence.
-- `scripts/host-preflight.ps1`: đọc thông số host/disk/install, xuất JSON; không cài đặt hoặc xóa dữ liệu.
-- `scripts/stage-host-assets.ps1`: full-lab gate 30 GiB; `-CanaryAssessment` cho download-only với gate 10 GiB. Tải đúng installer/VM 2.2.61 và đối chiếu SHA-256; không install/import/reboot. `installers/` và `runtime/` được Git ignore.
-- `validate_member4.py`: kiểm tra CSV/YAML và báo blocker của bàn giao Người 4; `--require-ready` không cho báo sẵn sàng khi thiếu đầu vào/evidence.
+Host hiện tại: **GNS3 2.2.61 trên WSL2 KVM**, Tailscale `100.119.42.5:80`. [Môi trường](environment.md), [runbook](wsl-host-runbook.md), [module/console](../docs/host-modules-handoff-2026-12-10.md).
 
-**Host hiện tại 04/12:** GNS3 2.2.61 chạy trên WSL2 có KVM, Tailscale `100.119.42.5:80`. [Runbook WSL](wsl-host-runbook.md), [bàn giao Người 2](../docs/member2-host-handoff.md). Ba IOSvL2 2020 đã boot KVM đủ 16 e1000, 1024 MiB mỗi node; Cloud vào ACC01 Gi2/0 và actual switch export/reimport đã đạt. Feature tests và kiểm tra từ máy thành viên vẫn chờ. VirtualBox cũ poweroff, không dùng đồng thời identity Tailscale. Export VPCS lịch sử vẫn giữ; không coi VPCS là switch acceptance PASS.
+- `templates/`: recipe/metadata và filter host, không có vendor image.
+- `scripts/`: dành cho host owner; setup/import/verify có thể tạo hoặc dừng node, không chạy lại khi thành viên đang cấu hình.
+- `exports/`: export VPCS nhỏ đã thử, không thay switch/service recovery.
+- `modules/wan/`, `modules/dc/`: config/procedure Người 3; host prep không thay cấu hình intended.
+- `validate_member4.py`: kiểm tra CSV/YAML, tách validation khỏi approval/runtime readiness.
 
-Người 4 phụ trách host Windows, VMware/GNS3 VM, image, bật/tắt, snapshot/export và đường truy cập. Người 2 cấu hình switch/SSH. Người 5 làm Python/Netmiko trực tiếp trên macOS và điều phối kiểm thử.
+IOSv 15.9(3)M6 có template 6 cổng/768 MiB; IOSvL2 2020 giữ 16 cổng/1024 MiB. Linux có console/kho gói offline. vEOS/Aboot có file nhưng cặp leaf chưa boot hoàn tất do RAM. Chạy module theo lượt.
 
-Bản bàn giao v1 và blocker: [docs/member4-handoff.md](../docs/member4-handoff.md). Kế hoạch dịch vụ HQ: [configurations/services/README.md](../configurations/services/README.md).
+Người 4 quản lý host/image/backup; Người 2 switching/SSH; Người 3 WAN/DC; Người 5 automation macOS và `automation/inventory.yaml` duy nhất. [Policy, service plan và baseline DRAFT](../docs/member4-handoff.md).

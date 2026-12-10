@@ -1,25 +1,20 @@
-# Template switch mẫu cho Người 2
+# Template và image metadata — 10/12/2026
 
-`cisco-iosvl2.gns3a` là template text từ [GNS3 registry chính thức](https://github.com/GNS3/gns3-registry/blob/master/appliances/cisco-iosvl2.gns3a), tải ngày 03/12/2026. Recipe không chứa image. Đến ngày 04/12, image IOSvL2 2020 đã tải/khớp registry và import lên host; các phiên bản khác trong recipe vẫn chỉ là danh sách được hỗ trợ, không phải file đã cài.
+Recipe chỉ chứa metadata, không chứa vendor image hay credential. Image đã được đặt trên compute của host. Dùng client GNS3 **2.2.61**, remote controller **100.119.42.5:80** và chọn template đúng tên.
 
-| Thuộc tính | Giá trị từ template |
-|---|---|
-| Adapter | 16, đáp ứng yêu cầu ít nhất 12 |
-| Adapter type | `e1000` |
-| RAM mỗi switch | 768 MiB |
-| Console | Telnet |
-| Port name | `Gi{1}/{0}`, mỗi nhóm 4 port |
-| KVM | `require` |
-| SHA-256 template | `efdae714349fc87ed25b740cb17d450d4994c6802887604bbd7e9ecc5691ff2a` |
+| Recipe | Template host | Cấu hình | Kết quả |
+|---|---|---|---|
+| `cisco-iosv.gns3a` | Cisco IOSv 15.9(3)M6 - 6 ports - 768 MiB | 768 MiB, 1 vCPU, 6 e1000 Gi0/0–Gi0/5 | Image khớp registry, boot/show version PASS |
+| `cisco-iosvl2.gns3a` | Cisco IOSvL2 2020 - 16 ports - 1 GiB | Runtime 1024 MiB/1 vCPU/16 e1000; recipe gốc 768 MiB | Giữ image 2020 đang dùng; không suy ra các version khác đã cài |
+| `arista-veos.gns3a` | Arista vEOS 4.29.2F - 6 ports - 2 GiB | 2048 MiB, 2 vCPU, 6 e1000, IDE + Aboot CD-ROM | Experimental: source label 4.29.2F, Aboot 8.0.1 đã thấy; cặp leaf/EVPN chưa PASS |
 
-Host WSL2 hiện đã chạy GNS3/QEMU KVM thật; [runbook](../wsl-host-runbook.md). VM VirtualBox cũ không có KVM và đã tắt. Việc lưu template chưa phải bằng chứng switch đã boot. Khi có file image ứng viên, Người 4 ghi tên/version/hash và import; Người 2 kiểm tra tính năng và bật SSH trên switch mẫu. Không yêu cầu Người 2 kiểm tra image trên host trước khi host có thể chạy nó.
+IOSv/vEOS được pin sang recipe registry v4 để phù hợp GNS3 2.2.61. Metadata registry master dùng v8 không nằm trong enum v1–7 của [schema GUI 2.2.61](https://github.com/GNS3/gns3-gui/blob/v2.2.61/gns3/schemas/appliance.json). Các recipe tùy biến dùng địa chỉ liên hệ placeholder `.invalid`; đây không phải email credential. Chưa chạy lại GUI import trong lượt công bố; template trên server đã được kiểm tra qua API.
 
-Đối chiếu tên cổng thực tế trước khi nối Cloud vào `LAB-ACC01 Gi2/0`. Người 2 giữ cấu hình cổng/VLAN; Người 4 giữ phần host và kết nối Cloud. GNS3 WSL có service memory cap 4 GiB; 3 switch x 768 MiB cần đo footprint thực, chạy module theo lượt khi cần. Chưa có image nên chưa đo ba IOSvL2 đồng thời.
+Nguồn IOSv/IOSvL2: [GNS3 registry](https://github.com/GNS3/gns3-registry/tree/master/appliances). IOSv M6 MD5/size khớp image chính thức trong registry. vEOS/Aboot là file mirror cộng đồng, hash riêng theo [provenance host](../../tests/evidence/host/host-modules-prepared-2026-12-10.json), không phải tuyên bố đối chiếu checksum vendor.
 
-`gns3-tailnet.nft` là input filter của GNS3 VM: chỉ tác động `tailscale0`, cho TCP 80, TCP 5000–10000 và ICMP control traffic, cả IPv4/IPv6. Bảng riêng `inet tvi_gns3_tailnet` không sửa bảng của Docker/libvirt/Tailscale và không thay forwarding. Đã kiểm tra cú pháp và cài qua `tvi-gns3-tailnet.service`; trạng thái active/enabled nằm trong evidence bàn giao Người 2. SSH thiết bị lab vẫn cần management connection/route riêng.
+- [IOSv hiện có](../../tests/evidence/host/iosv-template-check-2026-12-10.json), [router boot](../../tests/evidence/host/wan-host-readiness-2026-12-10.json).
+- [IOSvL2 image](../../tests/evidence/host/iosvl2-image-2026-12-04.json), [switch boot](../../tests/evidence/host/lab-acc01-boot-2026-12-04.json).
+- `gns3-wsl-access.nft`: filter hiện hành, API TCP80 và console5000–5099 nhận từ loopback/Tailscale.
+- `gns3-tailnet.nft`: recipe lịch sử VirtualBox canary; không áp đồng thời thay filter WSL.
 
-`gns3-wsl-access.nft` là filter của host WSL hiện tại: API TCP 80 và console 5000–5099 chỉ nhận trên loopback/Tailscale. `gns3-tailnet.nft` phía trên giữ làm lịch sử VirtualBox, không phải filter hiện hành.
-
-## Image đã import — 04/12
-
-IOSvL2 2020 đã tải từ mirror cộng đồng và khớp MD5/size registry; [provenance](../../tests/evidence/host/iosvl2-image-2026-12-04.json). Template runtime dùng **1024 MiB/1 vCPU**, 16 e1000 (recipe gốc 768 MiB giữ nguyên để đối chiếu). Cả ba node boot đủ Gi0/0–Gi3/3; feature probes do Người 2 thực hiện. [Thông tin truy cập hiện tại](../../docs/member2-host-handoff.md).
+[Console/project và image filenames](../../docs/host-modules-handoff-2026-12-10.md). Nếu không thấy template trong client, kiểm tra đang dùng đúng remote controller; template của controller khác không tự trở thành template trên host này.
