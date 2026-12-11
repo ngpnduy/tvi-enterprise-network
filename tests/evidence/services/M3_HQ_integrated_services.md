@@ -79,3 +79,7 @@ PASS for delivery and persistence of the tagged DIST01 message at the primary co
 PC10 completed DORA and reported 10.10.20.21/23, gateway 10.10.20.1, DNS and DHCP server 10.10.2.11, and domain lab.tvi.test. At 09:38:39 Kea recorded two DHCP4_LEASE_ALLOC lines with the same transaction ID (0x45cdb024), MAC (00:50:79:66:68:00), address and 3600-second lifetime. These observations confirm one client lease. Renewal and DNS with this lease remain to be verified for HQ. T04 also requires HN and DN results.
 
 HQ VLAN 10 client retest: VPCS dhcp -r reported DORA and returned the same address, 10.10.20.21/23. PC10 showed 3594 seconds remaining of a 3600-second lease, gateway 10.10.20.1, DHCP/DNS server 10.10.2.11 and domain lab.tvi.test. It resolved tvi-hq-srv01.lab.tvi.test to 10.10.2.11 and received 5/5 ping replies. PASS for this client-requested lease refresh and DNS lookup at HQ. Automatic T1 renewal was not observed. HN and DN still require their own T04 evidence.
+
+## Hanoi VLAN 10 reachability before enabling DHCP relay
+
+The operator reported 5/5 IPv4 echo replies from SRV01 (10.10.2.11) to the probe sourced from HN-DIST01 Vlan10 (10.20.14.2). HN-PC10 also reached SRV01 with its static configuration. This confirms the routed path before the Hanoi DHCP test.
