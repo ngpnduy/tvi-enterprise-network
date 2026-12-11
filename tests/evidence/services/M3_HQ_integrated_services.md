@@ -55,3 +55,7 @@ PC10 reported VPCS 0.8.3 and also failed with a trailing dot. The BIND primary h
 SRV01 also returned an authoritative A answer over TCP for tvi-hq-srv01.lab.tvi.test. (10.10.2.11, TTL 300). A query for missing.lab.tvi.test. returned authoritative NXDOMAIN with the zone SOA serial 2026121002. Both queries targeted 10.10.2.11 from SRV01.
 
 Member 4 handoff: update VPCS on the GNS3 compute running N2-dev / TVI-HQ-PC10 to version 0.8.5 or later. After restarting PC10, check the version and DNS setting (10.10.2.11), then retry ping by the server's full DNS name.
+
+### PC10 retest after the host update
+
+PC10 reported VPCS 0.8.5. Its ping command resolved tvi-hq-srv01.lab.tvi.test to 10.10.2.11 and received all five IPv4 echo replies (TTL 63). PASS for client-side A record resolution and IPv4 reachability from HQ VLAN 10 to SRV01 in VLAN 70. This closes the PC10 retest requested above.
