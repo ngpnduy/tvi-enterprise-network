@@ -49,3 +49,5 @@ PASS for authoritative lookups from the server itself over IPv4 and IPv6. A clie
 ## HQ VLAN 10 DNS query from PC10
 
 PC10 used 10.10.2.11 as its manually configured DNS server and reported "Cannot resolve tvi-hq-srv01.lab.tvi.test". On its access link, the capture recorded query ID 9472 from 10.10.20.11:55386 and a matching authoritative A answer (10.10.2.11) addressed to 10.10.20.11:55386 and PC10's Ethernet address 00:50:79:66:68:00. Both UDP checksums validated. DNS request and reply delivery to the PC10 link passed. Name resolution in VPCS remains unresolved.
+
+PC10 reported VPCS 0.8.3 and also failed with a trailing dot. The BIND primary has recursion disabled. This matches the VPCS resolver issue fixed in [GNS3/vpcs PR 65](https://github.com/GNS3/vpcs/pull/65) and released in [v0.8.5](https://github.com/GNS3/vpcs/releases/tag/v0.8.5). Retesting on a patched client remains pending.
