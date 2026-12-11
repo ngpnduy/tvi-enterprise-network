@@ -1,0 +1,19 @@
+terminal length 0
+show clock
+show version
+show ip interface brief
+show ipv6 interface brief
+show ip ospf neighbor
+show ipv6 ospf neighbor
+show ip route ospf
+show ipv6 route ospf
+show ip protocols
+show ipv6 protocols
+show ip ospf interface GigabitEthernet0/0
+show ipv6 ospf interface GigabitEthernet0/0
+show ip ospf interface Loopback0
+show ipv6 ospf interface Loopback0
+show running-config | section router ospf
+show running-config | section ipv6 router ospf
+ping 10.10.0.1 source Loopback0 repeat 10
+ping ipv6 2001:DB8:10:FFFF::1 source Loopback0 repeat 10

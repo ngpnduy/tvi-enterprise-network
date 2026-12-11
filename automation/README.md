@@ -1,24 +1,14 @@
-# Automation — Người 5
+# Automation from the VS Code terminal
 
-Python + Netmiko + PyYAML, chạy trực tiếp trên macOS của Người 5 trong venv. Người 4 quản lý host Windows/GNS3 VM; chỉ chạy test thiết bị sau khi xác nhận đường SSH từ Mac tới management IP. Đây là scaffold, chưa có logic kết nối/provision/backup; `auto_provision.py` chủ động dừng với exit code 2 để không báo thành công giả.
+Run commands at the repository root with the existing Python environment.
 
-## Chuẩn bị môi trường
-
-Chạy từ thư mục gốc dự án:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r automation/requirements.txt
+```sh
+.venv/bin/python automation/backup_device.py --device TVI-HQ-DIST01
+.venv/bin/python automation/auto_provision.py --device TVI-HQ-DIST01
 ```
 
-Sau khi test trên môi trường nhóm, ghi/pin phiên bản dependency đã kiểm chứng. Hiện chưa cài hay khóa phiên bản.
+The first command captures one device. The second reads the verified HQ IOS canary and prints a change plan. The SSH username/password are entered privately. Both use inventory.yaml and verified SSH host keys. The plan run creates private before snapshots, plan.txt and summary.log under automation/backups/<run-id>. Share the plan and final status only. Raw configurations can contain credentials.
 
-- `inventory.yaml`: nguồn thiết bị duy nhất; điền IP quản trị thực sau khi IP plan được khóa.
-- `payloads/baseline.yaml`: Người 4 cung cấp NTP/Syslog/banner/AAA; hiện là draft, AAA chưa được phép đẩy.
-- `payloads/vlans.yaml`: VLAN chuẩn, Người 5 xử lý theo site/role, không provision VLAN lên ISP/router.
-- `.env.example`: tên biến môi trường tham khảo, không chứa secret. Code tương lai dùng `os.environ` hoặc `getpass`; không tự nạp `.env` nếu chưa hiện thực.
-- `src/`: module Python sẽ được Người 5 bổ sung; `tests/`: test logic/error handling khi có implementation.
-- `backups/`, `logs/`: output runtime không commit mặc định. Chép evidence đã lọc secret sang `tests/evidence/automation/` khi cần.
+Compare the plan with the HQ VLAN catalog and approved NTP/syslog/banner policy. Keep AAA disabled. For a one-switch review, use --apply --reviewed-run RUN_ID after inspecting that plan. A different nonempty live plan requires a new review. The same reviewed run can verify a no-change repeat. Global payload approval remains separate. Verify the console recovery path beforehand. The apply run captures before/after running configuration, interface state and VLAN state. It saves only after desired-state verification when changes were issued. Repeat with --apply to collect VERIFIED_NO_CHANGE. A failed run may have changed running configuration. Inspect the snapshots and reverse only the affected lines through the console before a retry. The M3 entry point targets the single HQ IOS switch in inventory.
 
-Yêu cầu chi tiết và luồng trước–sau ở phần 7 của `../task_assignment.md`.
+Raw files under backups/ and logs/ are private. Keep reviewed evidence under tests/evidence/automation/.

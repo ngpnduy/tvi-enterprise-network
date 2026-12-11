@@ -1,0 +1,57 @@
+Source: user-provided console output in chat on 2026-12-10.
+Selected verbatim excerpts, not a complete session capture.
+
+R1 BEFORE FIX (excerpt):
+    No Hellos (Passive interface) 
+  Neighbor Count is 0, Adjacent neighbor count is 0 
+
+R1 FIX:
+OSPF-R1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+OSPF-R1(config)#ipv6 router ospf 10
+OSPF-R1(config-rtr)#no passive-interface GigabitEthernet0/0
+OSPF-R1(config-rtr)#end
+
+R1 AFTER FIX:
+OSPF-R1#show running-config | section ipv6 router ospf
+ipv6 router ospf 10
+ router-id 10.10.0.1
+ passive-interface default
+ no passive-interface GigabitEthernet0/0
+OSPF-R1#show ipv6 ospf neighbor
+
+            OSPFv3 Router with ID (10.10.0.1) (Process ID 10)
+
+Neighbor ID     Pri   State           Dead Time   Interface ID    Interface
+10.10.0.2         0   FULL/  -        00:00:38    2               GigabitEthernet0/0
+OSPF-R1#ping ipv6 2001:DB8:10:FFFF::2 source Loopback0 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 2001:DB8:10:FFFF::2, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 1/1/2 ms
+
+R2 AFTER FIX:
+OSPF-R2#show running-config | section ipv6 router ospf
+ipv6 router ospf 10
+ router-id 10.10.0.2
+ passive-interface default
+ no passive-interface GigabitEthernet0/0
+OSPF-R2#show ipv6 ospf neighbor
+
+            OSPFv3 Router with ID (10.10.0.2) (Process ID 10)
+
+Neighbor ID     Pri   State           Dead Time   Interface ID    Interface
+10.10.0.1         0   FULL/  -        00:00:37    2               GigabitEthernet0/0
+OSPF-R2#ping ipv6 2001:DB8:10:FFFF::2 source Loopback0 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 2001:DB8:10:FFFF::2, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 1/1/1 ms
+OSPF-R2#ping ipv6 2001:DB8:10:FFFF::1 source Loopback0 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 2001:DB8:10:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 1/1/2 ms

@@ -53,9 +53,8 @@ def load_device(path, hostname=None):
     return selected[0]
 
 
-def capture(device, username, password, output_dir, logger):
-    """Read state and configuration; do not provision or save device configuration."""
-    with ConnectHandler(
+def connect(device, username, password):
+    return ConnectHandler(
         device_type=device["device_type"], host=device["host"], port=device["port"],
         username=username, password=password, use_keys=False, allow_agent=False,
         ssh_strict=True, system_host_keys=True,
@@ -65,7 +64,12 @@ def capture(device, username, password, output_dir, logger):
             "diffie-hellman-group-exchange-sha1",
         ]},
         conn_timeout=10, auth_timeout=20, banner_timeout=60,
-    ) as connection:
+    )
+
+
+def capture(device, username, password, output_dir, logger):
+    """Read state and configuration; do not provision or save device configuration."""
+    with connect(device, username, password) as connection:
         if connection.find_prompt().strip() != f"{device['hostname']}#":
             raise RuntimeError("Unexpected device identity or insufficient privilege.")
         logger.info("CONNECTED device=%s", device["hostname"])

@@ -1,0 +1,4 @@
+zone "lab.tvi.test" {
+    type primary;
+    file "/etc/bind/db.lab.tvi.test";
+};
