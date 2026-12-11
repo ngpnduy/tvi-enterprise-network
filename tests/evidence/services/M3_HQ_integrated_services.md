@@ -59,3 +59,7 @@ Member 4 handoff: update VPCS on the GNS3 compute running N2-dev / TVI-HQ-PC10 t
 ### PC10 retest after the host update
 
 PC10 reported VPCS 0.8.5. Its ping command resolved tvi-hq-srv01.lab.tvi.test to 10.10.2.11 and received all five IPv4 echo replies (TTL 63). PASS for client-side A record resolution and IPv4 reachability from HQ VLAN 10 to SRV01 in VLAN 70. This closes the PC10 retest requested above.
+
+## HQ NTP from the DIST01 management VLAN
+
+SRV01 ran chrony 4.5-1ubuntu4.2, listened on 10.10.2.11:123/UDP and reported local reference stratum 10. DIST01 selected 10.10.2.11 as its system peer and reported synchronized at stratum 11. At 09:25:36 the SRV01 lab0 capture recorded an NTPv4 client request from 10.10.1.2:123 to 10.10.2.11:123 and a server reply in the reverse direction. Chrony recorded 8 NTP requests and 0 drops for 10.10.1.2. PASS for HQ lab time distribution from SRV01 to DIST01 via Vlan99. The secondary server and external time accuracy were not tested.
