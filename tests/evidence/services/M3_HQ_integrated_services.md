@@ -73,3 +73,7 @@ Rsyslog listened on 10.10.2.11:514/UDP. DIST01 reported informational trap loggi
 ```
 
 PASS for delivery and persistence of the tagged DIST01 message at the primary collector. The recorded sender is the DIST01 VLAN 99 address 10.10.1.2.
+
+## First DHCPv4 lease on HQ VLAN 10
+
+PC10 completed DORA and reported 10.10.20.21/23, gateway 10.10.20.1, DNS and DHCP server 10.10.2.11, and domain lab.tvi.test. At 09:38:39 Kea recorded two DHCP4_LEASE_ALLOC lines with the same transaction ID (0x45cdb024), MAC (00:50:79:66:68:00), address and 3600-second lifetime. These observations confirm one client lease. Renewal and DNS with this lease remain to be verified for HQ. T04 also requires HN and DN results.
