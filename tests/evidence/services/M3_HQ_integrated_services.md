@@ -87,3 +87,7 @@ The operator reported 5/5 IPv4 echo replies from SRV01 (10.10.2.11) to the probe
 HN-PC10 (00:50:79:66:68:03) completed DORA and received 10.20.14.21/25 from HQ Kea at 10.10.2.11. The client reported gateway 10.20.14.1, DNS 10.10.2.11, domain lab.tvi.test and 3598 seconds remaining on a 3600-second lease. It resolved tvi-hq-srv01.lab.tvi.test to 10.10.2.11 and received 5/5 IPv4 echo replies. PASS for the first Hanoi VLAN 10 lease and DNS lookup across the WAN. Client-requested lease refresh is pending.
 
 HN-PC10 ran dhcp -r and reported DORA with the same address (10.20.14.21/25). Its lease showed 3595 seconds remaining of 3600, gateway 10.20.14.1 and DNS/DHCP server 10.10.2.11. It resolved tvi-hq-srv01.lab.tvi.test to 10.10.2.11 and received all five replies. PASS for the Hanoi VLAN 10 client-requested refresh and DNS lookup. Da Nang remains pending for T04.
+
+## Da Nang VLAN 10
+
+The operator reported that DN-DIST01 reached SRV01 from 10.30.15.2 (5/5) and DN-PC10 also reached SRV01 using its static address. Both the initial DHCP request and the client-requested refresh then returned DORA with 10.30.15.21/25 and gateway 10.30.15.1. The operator reported that the final hostname ping succeeded and that the DN-DIST01 relay configuration was saved. Post-refresh show ip output is pending to verify the client DNS option, DHCP server identifier and lease lifetime.
