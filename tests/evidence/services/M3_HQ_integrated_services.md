@@ -91,3 +91,5 @@ HN-PC10 ran dhcp -r and reported DORA with the same address (10.20.14.21/25). It
 ## Da Nang VLAN 10
 
 The operator reported that DN-DIST01 reached SRV01 from 10.30.15.2 (5/5) and DN-PC10 also reached SRV01 using its static address. Both the initial DHCP request and the client-requested refresh then returned DORA with 10.30.15.21/25 and gateway 10.30.15.1. The operator reported that the final hostname ping succeeded and that the DN-DIST01 relay configuration was saved. Post-refresh show ip output is pending to verify the client DNS option, DHCP server identifier and lease lifetime.
+
+Final DN-PC10 readback: DNS 10.10.2.11, DHCP SERVER 10.10.2.11, DHCP LEASE 3474 remaining with lifetime/T1/T2 of 3600/1800/3150 seconds. T04 PASS for client-requested lease refresh, gateway, DNS options and server hostname resolution on VLAN 10 at HQ, Hanoi and Da Nang.
