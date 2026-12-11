@@ -83,3 +83,5 @@ HQ VLAN 10 client retest: VPCS dhcp -r reported DORA and returned the same addre
 ## Hanoi VLAN 10 reachability before enabling DHCP relay
 
 The operator reported 5/5 IPv4 echo replies from SRV01 (10.10.2.11) to the probe sourced from HN-DIST01 Vlan10 (10.20.14.2). HN-PC10 also reached SRV01 with its static configuration. This confirms the routed path before the Hanoi DHCP test.
+
+HN-PC10 (00:50:79:66:68:03) completed DORA and received 10.20.14.21/25 from HQ Kea at 10.10.2.11. The client reported gateway 10.20.14.1, DNS 10.10.2.11, domain lab.tvi.test and 3598 seconds remaining on a 3600-second lease. It resolved tvi-hq-srv01.lab.tvi.test to 10.10.2.11 and received 5/5 IPv4 echo replies. PASS for the first Hanoi VLAN 10 lease and DNS lookup across the WAN. Client-requested lease refresh is pending.
