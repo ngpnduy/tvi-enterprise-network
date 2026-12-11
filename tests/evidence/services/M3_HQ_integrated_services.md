@@ -34,3 +34,14 @@ Three unicast Neighbor Solicitations to the virtual MAC also appeared without a 
 The VLAN 70 trunk capture on ACC01 Gi0/0 to DIST01 Gi0/3 showed four matching loopback echo replies (ID 9026, sequences 0–3) addressed to 0000.5e00.0246. With DIST02 offline, SRV01 reached the EDGE01 loopback 0/5 via fe80::1 and 5/5 via fe80::2. The temporary host route was removed.
 
 After DIST02 started, DIST01 remained MASTER and DIST02 reported BACKUP on VLANs 10 and 70. PC10 reached EDGE01 5/5. SRV01 initially reached EDGE01 4/5 via fe80::1. In the final probes SRV01 reached DIST01 Loopback0 (2001:db8:10:ffff::1) and EDGE01 Loopback0 (2001:db8:10:ffff::3) 10/10 each. PASS for these two IPv6 paths with both switches online. The cause of the failure with DIST02 offline remains open. Service acceptance is pending.
+
+## Authoritative DNS on SRV01
+
+BIND9 was installed and named reported active. On SRV01, dig queried tvi-hq-srv01.lab.tvi.test. with recursion disabled. Both responses returned NOERROR with the aa flag, one answer and a TTL of 300 seconds.
+
+| DNS endpoint | Record | Answer |
+|---|---|---|
+| 10.10.2.11 | A | 10.10.2.11 |
+| 2001:db8:10:70::11 | AAAA | 2001:db8:10:70::11 |
+
+PASS for authoritative lookups from the server itself over IPv4 and IPv6. A client lookup from another VLAN is pending.
