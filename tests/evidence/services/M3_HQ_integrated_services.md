@@ -63,3 +63,13 @@ PC10 reported VPCS 0.8.5. Its ping command resolved tvi-hq-srv01.lab.tvi.test to
 ## HQ NTP from the DIST01 management VLAN
 
 SRV01 ran chrony 4.5-1ubuntu4.2, listened on 10.10.2.11:123/UDP and reported local reference stratum 10. DIST01 selected 10.10.2.11 as its system peer and reported synchronized at stratum 11. At 09:25:36 the SRV01 lab0 capture recorded an NTPv4 client request from 10.10.1.2:123 to 10.10.2.11:123 and a server reply in the reverse direction. Chrony recorded 8 NTP requests and 0 drops for 10.10.1.2. PASS for HQ lab time distribution from SRV01 to DIST01 via Vlan99. The secondary server and external time accuracy were not tested.
+
+## HQ syslog from DIST01 to SRV01
+
+Rsyslog listened on 10.10.2.11:514/UDP. DIST01 reported informational trap logging. The collector recorded the test message in /var/log/tvi-campus.log:
+
+```text
+2026-12-11T09:30:44.995462+00:00 10.10.1.2 114: Dec 11 09:30:35.934: %SYS-6-USERLOG_INFO: Message from tty0(user id: ): TVI-SYSLOG-HQ-DIST01-TEST01
+```
+
+PASS for delivery and persistence of the tagged DIST01 message at the primary collector. The recorded sender is the DIST01 VLAN 99 address 10.10.1.2.
