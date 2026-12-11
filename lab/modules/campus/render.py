@@ -14,7 +14,7 @@ NODES = [f"TVI-{site}-{role}" for site in PROCESSES
          for role in ("DIST01", "DIST02", "EDGE01", "EDGE02")]
 
 
-def ospf(node):
+def ospf(node, dist_pair=False):
     rows = [r for r in PLAN if r["device"] == node]
     loop, = [r for r in rows if r["interface"] == "Loopback0"]
     process = PROCESSES[loop["site"]]
@@ -22,21 +22,32 @@ def ospf(node):
     links = [r for r in rows if r["purpose"].startswith("P2P ")]
     if len(links) != 3:
         raise ValueError(f"Expected three campus transit links for {node}")
+    if dist_pair:
+        if "-DIST" not in node:
+            raise ValueError("Select a distribution switch for the DIST pair stage")
+        peer, = [r for r in links if r["purpose"] == f"P2P {loop['site']}-L3-01"]
+        links = [peer]
     commands = ["configure terminal", "ip routing", "ipv6 unicast-routing"]
+    # Establish routed ports before referencing them as OSPF hello interfaces.
+    if "-DIST" in node:
+        for r in links:
+            commands.extend(["interface " + r["interface"], " no switchport", " exit"])
     for stanza in ("router ospf", "ipv6 router ospf"):
         commands.extend([f"{stanza} {process}", f" router-id {rid}", " passive-interface default"])
-        commands.extend(f" no passive-interface {r['interface']}" for r in links)
         commands.append(" exit")
     for r in [loop, *links, *(r for r in rows if r["interface"].startswith("Vlan") and r["device_ipv4"])]:
         commands.append("interface " + r["interface"])
-        if r in links and "-DIST" in node:
-            commands.append(" no switchport")
         if r == loop or r in links:
             addr = ipaddress.ip_interface(r["device_ipv4"])
             commands.extend([f" ip address {addr.ip} {addr.netmask}", " ipv6 address " + r["device_ipv6"]])
         if r in links:
             commands.extend([" ip ospf network point-to-point", " ipv6 ospf network point-to-point", " no shutdown"])
         commands.extend([f" ip ospf {process} area 0", f" ipv6 ospf {process} area 0", " exit"])
+    # Apply transit exceptions after the interfaces have joined both processes.
+    for stanza in ("router ospf", "ipv6 router ospf"):
+        commands.append(f"{stanza} {process}")
+        commands.extend(f" no passive-interface {r['interface']}" for r in links)
+        commands.append(" exit")
     return "\n".join([*commands, "end"])
 
 
@@ -79,7 +90,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="mode", required=True)
     for mode in ("ospf", "relay"):
-        subs.add_parser(mode).add_argument("node", choices=NODES)
+        command = subs.add_parser(mode)
+        command.add_argument("node", choices=NODES)
+        if mode == "ospf":
+            command.add_argument("--dist-pair", action="store_true",
+                                 help="Configure the DIST peer link, loopback and passive SVIs only")
     subs.add_parser("kea")
     args = parser.parse_args()
-    print(kea() if args.mode == "kea" else {"ospf": ospf, "relay": relay}[args.mode](args.node))
+    print(kea() if args.mode == "kea" else relay(args.node) if args.mode == "relay" else ospf(args.node, args.dist_pair))

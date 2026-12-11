@@ -63,13 +63,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", required=True, choices=[CANARY])
     parser.add_argument("--apply", action="store_true", help="Apply reviewed, approved payloads and verify before saving")
+    parser.add_argument("--reviewed-run", help="Apply only the commands reviewed in this device's PLAN_ONLY run")
     args = parser.parse_args()
     device = load_device(BASE / "inventory.yaml", args.device)
     baseline, catalog = [yaml.safe_load((BASE / "payloads" / f"{name}.yaml").read_text())
                          for name in ("baseline", "vlans")]
     if device["site"] != "HQ" or device["role"] not in catalog["allowed_roles"]:
         parser.error("Inventory entry is outside the HQ switch canary scope")
-    if args.apply and any(p["status"] != "approved" for p in (baseline, catalog)):
+    reviewed = None
+    if args.reviewed_run:
+        if not args.apply or not re.fullmatch(r"[0-9]{8}T[0-9]{6}_[0-9]{6}Z", args.reviewed_run):
+            parser.error("Supply a valid plan run ID with --apply")
+        previous = BASE / "backups" / args.reviewed_run
+        try:
+            summary = (previous / "summary.log").read_text().splitlines()
+            reviewed = (previous / "plan.txt").read_text().splitlines()
+        except OSError:
+            parser.error("Cannot read the reviewed run")
+        if summary != [f"START {args.reviewed_run} {args.device}", "PLAN_ONLY"]:
+            parser.error("The reviewed run must be a completed plan for this device")
+    if args.apply and reviewed is None and any(p["status"] != "approved" for p in (baseline, catalog)):
         parser.error("Review both payloads against the plan and record approval before applying")
     os.umask(0o077)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
@@ -90,6 +103,8 @@ def main():
             print("\n".join(commands) or "No changes required")
             status = "PLAN_ONLY"
             if args.apply:
+                if reviewed is not None and commands and commands != reviewed:
+                    raise RuntimeError("Live plan changed since review")
                 if commands:
                     output = conn.send_config_set(commands, cmd_verify=False, read_timeout=90)
                     if re.search(r"^\s*%", output, re.M):
