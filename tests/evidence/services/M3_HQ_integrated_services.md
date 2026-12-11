@@ -45,3 +45,7 @@ BIND9 was installed and named reported active. On SRV01, dig queried tvi-hq-srv0
 | 2001:db8:10:70::11 | AAAA | 2001:db8:10:70::11 |
 
 PASS for authoritative lookups from the server itself over IPv4 and IPv6. A client lookup from another VLAN is pending.
+
+## HQ VLAN 10 DNS query from PC10
+
+PC10 used 10.10.2.11 as its manually configured DNS server and reported "Cannot resolve tvi-hq-srv01.lab.tvi.test". On its access link, the capture recorded query ID 9472 from 10.10.20.11:55386 and a matching authoritative A answer (10.10.2.11) addressed to 10.10.20.11:55386 and PC10's Ethernet address 00:50:79:66:68:00. Both UDP checksums validated. DNS request and reply delivery to the PC10 link passed. Name resolution in VPCS remains unresolved.
