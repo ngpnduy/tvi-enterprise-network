@@ -32,3 +32,28 @@ devices:
     device_type: cisco_ios
     site: DN
     role: access
+  # HN VLAN 99 confirmed on console, 2026-12-12. SSH login pending.
+  - hostname: TVI-HN-DIST01
+    host: 10.20.1.2
+    port: 22
+    device_type: cisco_ios
+    site: HN
+    role: distribution
+  - hostname: TVI-HN-DIST02
+    host: 10.20.1.3
+    port: 22
+    device_type: cisco_ios
+    site: HN
+    role: distribution
+  - hostname: TVI-HN-ACC01
+    host: 10.20.1.11
+    port: 22
+    device_type: cisco_ios
+    site: HN
+    role: access
+  - hostname: TVI-HN-ACC02
+    host: 10.20.1.12
+    port: 22
+    device_type: cisco_ios
+    site: HN
+    role: access
