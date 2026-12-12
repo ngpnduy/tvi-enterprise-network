@@ -1,4 +1,4 @@
-# Manual SSH and Netmiko capture from macOS verified on 2026-12-10.
+# TVI-HQ-DIST01 only: manual SSH and Netmiko capture from macOS verified on 2026-12-10.
 # Credentials are supplied interactively or through environment variables.
 devices:
   - hostname: TVI-HQ-DIST01
@@ -7,3 +7,28 @@ devices:
     device_type: cisco_ios
     site: HQ
     role: distribution
+  # DN VLAN 99 addresses confirmed on console 2026-12-12. SSH login pending.
+  - hostname: TVI-DN-DIST01
+    host: 10.30.1.2
+    port: 22
+    device_type: cisco_ios
+    site: DN
+    role: distribution
+  - hostname: TVI-DN-DIST02
+    host: 10.30.1.3
+    port: 22
+    device_type: cisco_ios
+    site: DN
+    role: distribution
+  - hostname: TVI-DN-ACC01
+    host: 10.30.1.11
+    port: 22
+    device_type: cisco_ios
+    site: DN
+    role: access
+  - hostname: TVI-DN-ACC02
+    host: 10.30.1.12
+    port: 22
+    device_type: cisco_ios
+    site: DN
+    role: access
