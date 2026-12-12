@@ -1,4 +1,4 @@
-# HQ and HN: macOS Netmiko backups verified on 2026-12-12.
+# HQ, HN and DN: macOS Netmiko backups verified on 2026-12-12.
 # Credentials are supplied interactively or through environment variables.
 devices:
   - hostname: TVI-HQ-DIST01
@@ -25,7 +25,6 @@ devices:
     device_type: cisco_ios
     site: HQ
     role: access
-  # DN VLAN 99 addresses confirmed on console 2026-12-12. Intra-site SSH verified, macOS access pending.
   - hostname: TVI-DN-DIST01
     host: 10.30.1.2
     port: 22
