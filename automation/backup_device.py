@@ -67,14 +67,15 @@ def connect(device, username, password):
     )
 
 
-def capture(device, username, password, output_dir, logger):
+def capture(device, username, password, output_dir, logger, read_timeout=90):
     """Read state and configuration; do not provision or save device configuration."""
     with connect(device, username, password) as connection:
         if connection.find_prompt().strip() != f"{device['hostname']}#":
             raise RuntimeError("Unexpected device identity or insufficient privilege.")
         logger.info("CONNECTED device=%s", device["hostname"])
         for label, command in COMMANDS.items():
-            output = connection.send_command(command, read_timeout=90)
+            logger.info("READING command=%s timeout_seconds=%d", command, read_timeout)
+            output = connection.send_command(command, read_timeout=read_timeout)
             if not output.strip() or CLI_ERRORS.search(output):
                 raise RuntimeError("Empty output or a device command error.")
             if label == "running-config":
@@ -92,7 +93,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", type=Path, default=BASE / "inventory.yaml")
     parser.add_argument("--device", help="Inventory hostname to capture")
+    parser.add_argument("--read-timeout", type=int, default=90, metavar="SECONDS",
+                        help="Time to wait for each show command (default: 90 seconds)")
     args = parser.parse_args()
+    if args.read_timeout <= 0:
+        parser.error("--read-timeout must be positive")
     try:
         device = load_device(args.inventory, args.device)
     except (OSError, ValueError, yaml.YAMLError) as exc:
@@ -116,7 +121,7 @@ def main():
     try:
         username = os.environ.get("NET_USERNAME") or input("SSH username [duy]: ").strip() or "duy"
         password = os.environ.get("NET_PASSWORD") or getpass("SSH password: ")
-        capture(device, username, password, output_dir, logger)
+        capture(device, username, password, output_dir, logger, read_timeout=args.read_timeout)
     except (Exception, KeyboardInterrupt) as exc:
         # Raw exceptions and CLI output may contain sensitive data; never log them.
         logger.error("FAILED error_type=%s; output files may be partial", type(exc).__name__)

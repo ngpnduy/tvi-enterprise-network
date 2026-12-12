@@ -20,3 +20,5 @@ Run `.venv/bin/python automation/verify_host_key.py DEVICE SHA256:...` using the
 For a planned RSA change, keep the device console open and add `--rotate-from OLD_SHA256_FINGERPRINT` to the verification command. Supply the new console fingerprint as the positional fingerprint. Rotation requires one plain, dedicated RSA entry with the expected previous key. The helper saves a private backup next to known_hosts and replaces the file atomically. Repeating a successful run reports VERIFIED_EXISTING. Verify a fresh SSH backup before saving the switch configuration.
 
 Run offline tests with `PYTHONPATH=automation .venv/bin/python -m unittest discover -s automation/tests -v`.
+
+For slow remote consoles, add `--read-timeout 240` to backup_device.py to allow up to 240 seconds per show command. The default remains 90 seconds. The last READING event identifies the command in progress. Retry the affected device in a fresh run and review all three files before recording success.
