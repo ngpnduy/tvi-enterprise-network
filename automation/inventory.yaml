@@ -32,7 +32,7 @@ devices:
     device_type: cisco_ios
     site: DN
     role: access
-  # HN VLAN 99 confirmed on console, 2026-12-12. SSH login pending.
+  # HN VLAN 99 and intra-site SSH verified on 2026-12-12. macOS access pending.
   - hostname: TVI-HN-DIST01
     host: 10.20.1.2
     port: 22
