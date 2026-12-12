@@ -24,3 +24,5 @@ For a planned RSA change, keep the device console open and add `--rotate-from OL
 Run offline tests with `PYTHONPATH=automation .venv/bin/python -m unittest discover -s automation/tests -v`.
 
 For slow remote consoles, add `--read-timeout 240` to backup_device.py to allow up to 240 seconds per show command. The default remains 90 seconds. The last READING event identifies the command in progress. Retry the affected device in a fresh run and review all three files before recording success.
+
+For sequential backups, use `.venv/bin/python automation/backup_batch.py TVI-HN-ACC01 TVI-HQ-ACC02`. Each device prompts separately and keeps its own capture log. A device failure is recorded in the batch log and the next device still runs. The batch exits 1 if any device failed. The default read timeout is 240 seconds per command. For the T13 continuation check, use this pair only while HN-ACC01 is already stopped and HQ-ACC02 is available. Review the individual logs and successful capture before recording the result.
