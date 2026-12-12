@@ -1,6 +1,6 @@
 test_id,test,owner,test_type,prerequisites,procedure,expected_result,status,evidence_path,notes
 T01,IP/VLSM/IPv6,Người 1,lab_test,,,"Không overlap, đủ capacity, bảng đúng cấu hình",NOT_RUN,,
-T02,VLAN/trunk/STP/LACP,Người 2,lab_test,,,Root/allowed VLAN/port-channel đúng; mất member vẫn thông,NOT_RUN,,
+T02,VLAN/trunk/STP/LACP,Người 2,lab_test,,,Root/allowed VLAN/port-channel đúng; mất member vẫn thông,FAIL,tests/evidence/lan/T02-T03_HN-DN_2026-12-05.md,B4 tắt riêng Gi0/1 tại DIST02 ở HN và ĐN đạt 0/10 khi cổng tắt. B5 đạt cả ba site.
 T03,FHRP IPv4/IPv6,Người 2,lab_test,,,"Active/standby đúng, đổi gateway khi lỗi, đo packet loss/thời gian",NOT_RUN,,
 T04,DHCP/DNS tại 3 site,Người 4,lab_test,,,Renew lease đúng scope/gateway/DNS; query thành công,PASS,tests/evidence/services/M3_HQ_integrated_services.md,VLAN 10 tại HQ/HN/DN; PC10 cấp lại lease và phân giải tên SRV01
 T05,OSPF và loopback,Người 1,lab_test,,,"Adjacency, route, ping IPv4/IPv6 từng site",PASS,docs/report/M3_campus_routing_EN.md,OSPFv2/v3 và ping loopback nội bộ tại HQ/HN/DN
