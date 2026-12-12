@@ -7,6 +7,25 @@ devices:
     device_type: cisco_ios
     site: HQ
     role: distribution
+  # HQ DIST02 and both access switches: VLAN 99 verified 2026-12-12, SSH login pending.
+  - hostname: TVI-HQ-DIST02
+    host: 10.10.1.3
+    port: 22
+    device_type: cisco_ios
+    site: HQ
+    role: distribution
+  - hostname: TVI-HQ-ACC01
+    host: 10.10.1.11
+    port: 22
+    device_type: cisco_ios
+    site: HQ
+    role: access
+  - hostname: TVI-HQ-ACC02
+    host: 10.10.1.12
+    port: 22
+    device_type: cisco_ios
+    site: HQ
+    role: access
   # DN VLAN 99 addresses confirmed on console 2026-12-12. Intra-site SSH verified, macOS access pending.
   - hostname: TVI-DN-DIST01
     host: 10.30.1.2
