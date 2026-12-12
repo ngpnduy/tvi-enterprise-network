@@ -24,3 +24,7 @@ Manual SSH screenshot: `M2_ssh_mac_TVI-HQ-DIST01_2026-12-10.png`.
 Environment: Netmiko 4.8.0, Paramiko 4.0.0. The IOSv image requires legacy SSH algorithms removed in Paramiko 5; requirements constrain Paramiko to the 4.x series. Host-key verification remains enabled.
 
 This evidence does not establish provisioning, idempotency, multi-device error handling, or completion of the full T13 acceptance test.
+
+## Post-restart verification on 2026-12-12
+
+Mac TCP/22 checks succeeded for all four HQ switches. Only DIST01 had a known host key at this point. Netmiko run `20261212T093033_466641Z` for TVI-HQ-DIST01 passed review. The log recorded CONNECTED, three CAPTURED events and CAPTURE_COMPLETE. The running configuration identified TVI-HQ-DIST01 and included the final end marker. The version output identified Cisco IOSv L2. Vlan99 was up/up at 10.10.1.2. All three captures and the log are excluded from Git.

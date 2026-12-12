@@ -55,3 +55,41 @@ PC10 reported VPCS 0.8.3 and also failed with a trailing dot. The BIND primary h
 SRV01 also returned an authoritative A answer over TCP for tvi-hq-srv01.lab.tvi.test. (10.10.2.11, TTL 300). A query for missing.lab.tvi.test. returned authoritative NXDOMAIN with the zone SOA serial 2026121002. Both queries targeted 10.10.2.11 from SRV01.
 
 Member 4 handoff: update VPCS on the GNS3 compute running N2-dev / TVI-HQ-PC10 to version 0.8.5 or later. After restarting PC10, check the version and DNS setting (10.10.2.11), then retry ping by the server's full DNS name.
+
+### PC10 retest after the host update
+
+PC10 reported VPCS 0.8.5. Its ping command resolved tvi-hq-srv01.lab.tvi.test to 10.10.2.11 and received all five IPv4 echo replies (TTL 63). PASS for client-side A record resolution and IPv4 reachability from HQ VLAN 10 to SRV01 in VLAN 70. This closes the PC10 retest requested above.
+
+## HQ NTP from the DIST01 management VLAN
+
+SRV01 ran chrony 4.5-1ubuntu4.2, listened on 10.10.2.11:123/UDP and reported local reference stratum 10. DIST01 selected 10.10.2.11 as its system peer and reported synchronized at stratum 11. At 09:25:36 the SRV01 lab0 capture recorded an NTPv4 client request from 10.10.1.2:123 to 10.10.2.11:123 and a server reply in the reverse direction. Chrony recorded 8 NTP requests and 0 drops for 10.10.1.2. PASS for HQ lab time distribution from SRV01 to DIST01 via Vlan99. The secondary server and external time accuracy were not tested.
+
+## HQ syslog from DIST01 to SRV01
+
+Rsyslog listened on 10.10.2.11:514/UDP. DIST01 reported informational trap logging. The collector recorded the test message in /var/log/tvi-campus.log:
+
+```text
+2026-12-11T09:30:44.995462+00:00 10.10.1.2 114: Dec 11 09:30:35.934: %SYS-6-USERLOG_INFO: Message from tty0(user id: ): TVI-SYSLOG-HQ-DIST01-TEST01
+```
+
+PASS for delivery and persistence of the tagged DIST01 message at the primary collector. The recorded sender is the DIST01 VLAN 99 address 10.10.1.2.
+
+## First DHCPv4 lease on HQ VLAN 10
+
+PC10 completed DORA and reported 10.10.20.21/23, gateway 10.10.20.1, DNS and DHCP server 10.10.2.11, and domain lab.tvi.test. At 09:38:39 Kea recorded two DHCP4_LEASE_ALLOC lines with the same transaction ID (0x45cdb024), MAC (00:50:79:66:68:00), address and 3600-second lifetime. These observations confirm one client lease. Renewal and DNS with this lease remain to be verified for HQ. T04 also requires HN and DN results.
+
+HQ VLAN 10 client retest: VPCS dhcp -r reported DORA and returned the same address, 10.10.20.21/23. PC10 showed 3594 seconds remaining of a 3600-second lease, gateway 10.10.20.1, DHCP/DNS server 10.10.2.11 and domain lab.tvi.test. It resolved tvi-hq-srv01.lab.tvi.test to 10.10.2.11 and received 5/5 ping replies. PASS for this client-requested lease refresh and DNS lookup at HQ. Automatic T1 renewal was not observed. HN and DN still require their own T04 evidence.
+
+## Hanoi VLAN 10 reachability before enabling DHCP relay
+
+The operator reported 5/5 IPv4 echo replies from SRV01 (10.10.2.11) to the probe sourced from HN-DIST01 Vlan10 (10.20.14.2). HN-PC10 also reached SRV01 with its static configuration. This confirms the routed path before the Hanoi DHCP test.
+
+HN-PC10 (00:50:79:66:68:03) completed DORA and received 10.20.14.21/25 from HQ Kea at 10.10.2.11. The client reported gateway 10.20.14.1, DNS 10.10.2.11, domain lab.tvi.test and 3598 seconds remaining on a 3600-second lease. It resolved tvi-hq-srv01.lab.tvi.test to 10.10.2.11 and received 5/5 IPv4 echo replies. PASS for the first Hanoi VLAN 10 lease and DNS lookup across the WAN. Client-requested lease refresh is pending.
+
+HN-PC10 ran dhcp -r and reported DORA with the same address (10.20.14.21/25). Its lease showed 3595 seconds remaining of 3600, gateway 10.20.14.1 and DNS/DHCP server 10.10.2.11. It resolved tvi-hq-srv01.lab.tvi.test to 10.10.2.11 and received all five replies. PASS for the Hanoi VLAN 10 client-requested refresh and DNS lookup. Da Nang remains pending for T04.
+
+## Da Nang VLAN 10
+
+The operator reported that DN-DIST01 reached SRV01 from 10.30.15.2 (5/5) and DN-PC10 also reached SRV01 using its static address. Both the initial DHCP request and the client-requested refresh then returned DORA with 10.30.15.21/25 and gateway 10.30.15.1. The operator reported that the final hostname ping succeeded and that the DN-DIST01 relay configuration was saved. Post-refresh show ip output is pending to verify the client DNS option, DHCP server identifier and lease lifetime.
+
+Final DN-PC10 readback: DNS 10.10.2.11, DHCP SERVER 10.10.2.11, DHCP LEASE 3474 remaining with lifetime/T1/T2 of 3600/1800/3150 seconds. T04 PASS for client-requested lease refresh, gateway, DNS options and server hostname resolution on VLAN 10 at HQ, Hanoi and Da Nang.

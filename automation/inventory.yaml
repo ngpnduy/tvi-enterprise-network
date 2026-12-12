@@ -1,4 +1,4 @@
-# Manual SSH and Netmiko capture from macOS verified on 2026-12-10.
+# HQ, HN and DN: macOS Netmiko backups verified on 2026-12-12.
 # Credentials are supplied interactively or through environment variables.
 devices:
   - hostname: TVI-HQ-DIST01
@@ -7,3 +7,69 @@ devices:
     device_type: cisco_ios
     site: HQ
     role: distribution
+  - hostname: TVI-HQ-DIST02
+    host: 10.10.1.3
+    port: 22
+    device_type: cisco_ios
+    site: HQ
+    role: distribution
+  - hostname: TVI-HQ-ACC01
+    host: 10.10.1.11
+    port: 22
+    device_type: cisco_ios
+    site: HQ
+    role: access
+  - hostname: TVI-HQ-ACC02
+    host: 10.10.1.12
+    port: 22
+    device_type: cisco_ios
+    site: HQ
+    role: access
+  - hostname: TVI-DN-DIST01
+    host: 10.30.1.2
+    port: 22
+    device_type: cisco_ios
+    site: DN
+    role: distribution
+  - hostname: TVI-DN-DIST02
+    host: 10.30.1.3
+    port: 22
+    device_type: cisco_ios
+    site: DN
+    role: distribution
+  - hostname: TVI-DN-ACC01
+    host: 10.30.1.11
+    port: 22
+    device_type: cisco_ios
+    site: DN
+    role: access
+  - hostname: TVI-DN-ACC02
+    host: 10.30.1.12
+    port: 22
+    device_type: cisco_ios
+    site: DN
+    role: access
+  - hostname: TVI-HN-DIST01
+    host: 10.20.1.2
+    port: 22
+    device_type: cisco_ios
+    site: HN
+    role: distribution
+  - hostname: TVI-HN-DIST02
+    host: 10.20.1.3
+    port: 22
+    device_type: cisco_ios
+    site: HN
+    role: distribution
+  - hostname: TVI-HN-ACC01
+    host: 10.20.1.11
+    port: 22
+    device_type: cisco_ios
+    site: HN
+    role: access
+  - hostname: TVI-HN-ACC02
+    host: 10.20.1.12
+    port: 22
+    device_type: cisco_ios
+    site: HN
+    role: access

@@ -1,6 +1,6 @@
 # Bảo mật L2 trên ACC (Người 2, bản soạn, chưa bật)
 
-Mỗi file là config cho các ACC của một site: `hq_l2_security.txt`, `hanoi_l2_security.txt`, `danang_l2_security.txt`. Dán đè lên config ACC đang chạy.
+Mỗi file là config cho các ACC của một site: `hq_l2_security.txt`, `hanoi_l2_security.txt`, `danang_l2_security.txt`. Không dán toàn bộ khi các VLAN còn dùng IP tĩnh. Dùng [quy trình VLAN 10](ACC01-VLAN10.md) để thử riêng PC10.
 
 | Tính năng | Áp dụng |
 |---|---|
