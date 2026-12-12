@@ -7,4 +7,4 @@ Run 20261210T160854_584269Z reached TVI-HQ-DIST01 over SSH and ended PLAN_ONLY. 
 | 20261210T161023_112285Z | VERIFIED_SAVED | Five reviewed baseline commands before apply, zero pending after apply. The script received the IOS save acknowledgement. |
 | 20261210T161053_325896Z | VERIFIED_NO_CHANGE | Zero pending commands in both snapshots. The script sent no configuration commands. |
 
-Both runs recorded running configuration, IP interface brief and VLAN table before and after. VLAN 99 was present in each interface capture. The catalog already matched, so VLAN creation or renaming was not exercised. PASS for baseline apply, save and repeatability on this single IOS switch. Full T13 remains outside this result.
+Both runs recorded running configuration, IP interface brief and VLAN table before and after. VLAN 99 was present in each interface capture. The catalog already matched, so VLAN creation or renaming was not exercised. PASS for baseline apply, save and repeatability on this single IOS switch. See the [separate T13 batch test](T13_batch_2026-12-12.md) for failure handling.
