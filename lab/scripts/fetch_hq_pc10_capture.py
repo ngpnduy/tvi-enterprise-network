@@ -1,5 +1,8 @@
-"""Save the PC10 access-link capture from the N2-dev GNS3 controller."""
+"""Save the PC10 access-link or HQ uplink capture from the N2-dev GNS3 controller."""
+import argparse
 import base64
+from datetime import datetime, timezone
+from stop_hq_uplink_capture import ENDPOINTS
 import json
 import shutil
 import sys
@@ -14,6 +17,11 @@ TARGET = {"TVI-HQ-PC10", "TVI-HQ-ACC01"}
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--hq-uplink", action="store_true",
+                        help="Stop and download the active ACC01 Gi0/0 to DIST01 Gi0/3 capture")
+    args = parser.parse_args()
+    label = "TVI-HQ-ACC01 Gi0/0 <-> TVI-HQ-DIST01 Gi0/3" if args.hq_uplink else "TVI-HQ-PC10 <-> TVI-HQ-ACC01"
     username = input("GNS3 API username: ").strip()
     password = getpass("GNS3 API password: ")
     token = base64.b64encode(f"{username}:{password}".encode()).decode()
@@ -29,23 +37,33 @@ def main():
     project, = [p for p in get_json("/projects") if p["name"] == "N2-dev"]
     root = "/projects/" + project["project_id"]
     names = {n["node_id"]: n["name"] for n in get_json(root + "/nodes")}
-    link, = [link for link in get_json(root + "/links")
-             if {names[n["node_id"]] for n in link["nodes"]} == TARGET]
+    def matches(link):
+        if args.hq_uplink:
+            return {(names[n["node_id"]], n["adapter_number"], n["port_number"])
+                    for n in link["nodes"]} == ENDPOINTS
+        return {names[n["node_id"]] for n in link["nodes"]} == TARGET
+
+    link, = [item for item in get_json(root + "/links") if matches(item)]
     path = root + "/links/" + link["link_id"]
     link = get_json(path)
+    if not matches(link) or (args.hq_uplink and not link["capturing"]):
+        sys.exit("Target changed or no active uplink capture. No stop request sent.")
     filename = link.get("capture_file_path") or link.get("capture_file_name")
     if link["capturing"]:
         with request(path + "/stop_capture", b"{}"):
             pass
         link = get_json(path)
         if link["capturing"]:
-            sys.exit("Capture is still running on the PC10 link.")
+            sys.exit("Capture is still running on the selected link.")
     filename = filename or link.get("capture_file_path") or link.get("capture_file_name")
     if not filename:
-        sys.exit("Controller returned no capture filename for PC10.")
+        sys.exit("Controller returned no capture filename for the selected link.")
     name = PurePosixPath(filename).name
-    print("N2-dev / TVI-HQ-PC10 <-> TVI-HQ-ACC01:", name)
+    print("N2-dev /", label, name)
     dest = Path(__file__).resolve().parents[1] / "runtime/captures/hq-pc10-dns.pcap"
+    if args.hq_uplink:
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
+        dest = dest.with_name(f"hq-ipv6-uplink-{stamp}.pcap")
     dest.parent.mkdir(exist_ok=True, parents=True)
     with request(root + "/files/project-files/captures/" + quote(name, safe="")) as response:
         with NamedTemporaryFile(dir=dest.parent, delete=False) as tmp:
