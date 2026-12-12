@@ -18,7 +18,10 @@ TARGET = {"TVI-HQ-PC10", "TVI-HQ-ACC01"}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--hq-uplink", action="store_true",
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--pc10-ipv6", action="store_true",
+                      help="Stop and download the active PC10 access capture to a new IPv6 file")
+    mode.add_argument("--hq-uplink", action="store_true",
                         help="Stop and download the active ACC01 Gi0/0 to DIST01 Gi0/3 capture")
     args = parser.parse_args()
     label = "TVI-HQ-ACC01 Gi0/0 <-> TVI-HQ-DIST01 Gi0/3" if args.hq_uplink else "TVI-HQ-PC10 <-> TVI-HQ-ACC01"
@@ -46,8 +49,8 @@ def main():
     link, = [item for item in get_json(root + "/links") if matches(item)]
     path = root + "/links/" + link["link_id"]
     link = get_json(path)
-    if not matches(link) or (args.hq_uplink and not link["capturing"]):
-        sys.exit("Target changed or no active uplink capture. No stop request sent.")
+    if not matches(link) or ((args.hq_uplink or args.pc10_ipv6) and not link["capturing"]):
+        sys.exit("Target changed or no active capture. No stop request sent.")
     filename = link.get("capture_file_path") or link.get("capture_file_name")
     if link["capturing"]:
         with request(path + "/stop_capture", b"{}"):
@@ -61,9 +64,10 @@ def main():
     name = PurePosixPath(filename).name
     print("N2-dev /", label, name)
     dest = Path(__file__).resolve().parents[1] / "runtime/captures/hq-pc10-dns.pcap"
-    if args.hq_uplink:
+    if args.hq_uplink or args.pc10_ipv6:
+        location = "uplink" if args.hq_uplink else "pc10"
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
-        dest = dest.with_name(f"hq-ipv6-uplink-{stamp}.pcap")
+        dest = dest.with_name(f"hq-ipv6-{location}-{stamp}.pcap")
     dest.parent.mkdir(exist_ok=True, parents=True)
     with request(root + "/files/project-files/captures/" + quote(name, safe="")) as response:
         with NamedTemporaryFile(dir=dest.parent, delete=False) as tmp:
