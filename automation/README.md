@@ -16,3 +16,7 @@ Raw files under backups/ and logs/ are private. Keep reviewed evidence under tes
 ### Verify a switch before its first backup
 
 Run `.venv/bin/python automation/verify_host_key.py DEVICE SHA256:...` using the inventory hostname and a fingerprint calculated independently from the trusted GNS3 console public key. The helper performs SSH key exchange without user authentication. It appends a matching new key to ~/.ssh/known_hosts and refuses conflicts. On mismatch, check the IP and active key in the console before proceeding. Keep the strict checks in backup_device.py enabled.
+
+For a planned RSA change, keep the device console open and add `--rotate-from OLD_SHA256_FINGERPRINT` to the verification command. Supply the new console fingerprint as the positional fingerprint. Rotation requires one plain, dedicated RSA entry with the expected previous key. The helper saves a private backup next to known_hosts and replaces the file atomically. Repeating a successful run reports VERIFIED_EXISTING. Verify a fresh SSH backup before saving the switch configuration.
+
+Run offline tests with `PYTHONPATH=automation .venv/bin/python -m unittest discover -s automation/tests -v`.
