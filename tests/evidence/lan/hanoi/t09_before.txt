@@ -1,0 +1,136 @@
+
+===== 2026-12-14 13:01:32 100.119.42.5:5029 =====
+show interfaces status
+
+Port      Name               Status       Vlan       Duplex  Speed Type 
+Gi0/0     TRUNK-TO-TVI-HN-DI connected    trunk      a-full   auto RJ45
+Gi0/1     TRUNK-TO-TVI-HN-DI connected    trunk      a-full   auto RJ45
+Gi0/2                        disabled     999          auto   auto RJ45
+Gi0/3                        disabled     999          auto   auto RJ45
+Gi1/0     TVI-HN-PC10        connected    10         a-full   auto RJ45
+Gi1/1     TVI-HN-PC20        connected    20         a-full   auto RJ45
+Gi1/2     TVI-HN-PC40        notconnect   40         a-full   auto RJ45
+Gi1/3                        disabled     999          auto   auto RJ45
+Gi2/0                        disabled     999          auto   auto RJ45
+Gi2/1                        disabled     999          auto   auto RJ45
+Gi2/2                        disabled     999          auto   auto RJ45
+Gi2/3                        disabled     999          auto   auto RJ45
+Gi3/0                        disabled     999          auto   auto RJ45
+Gi3/1                        disabled     999          auto   auto RJ45
+Gi3/2                        disabled     999          auto   auto RJ45
+Gi3/3                        disabled     999          auto   auto RJ45
+TVI-HN-ACC01#
+===== 2026-12-14 13:01:48 100.119.42.5:5029 =====
+show run interface Gi1/0
+Building configuration...
+
+Current configuration : 159 bytes
+!
+interface GigabitEthernet1/0
+ description TVI-HN-PC10
+ switchport access vlan 10
+ switchport mode access
+ negotiation auto
+ spanning-tree portfast edge
+end
+
+TVI-HN-ACC01#show run interface Gi0/0
+Building configuration...
+
+Current configuration : 269 bytes
+!
+interface GigabitEthernet0/0
+ description TRUNK-TO-TVI-HN-DIST01
+ switchport trunk allowed vlan 10,20,30,40,50,60,99,150-152
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+end
+
+TVI-HN-ACC01#show run interface Gi0/1
+Building configuration...
+
+Current configuration : 269 bytes
+!
+interface GigabitEthernet0/1
+ description TRUNK-TO-TVI-HN-DIST02
+ switchport trunk allowed vlan 10,20,30,40,50,60,99,150-152
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+end
+
+TVI-HN-ACC01#show run | include snooping|arp inspection|port-security
+TVI-HN-ACC01#show ip dhcp snooping
+Switch DHCP snooping is disabled
+Switch DHCP gleaning is disabled
+DHCP snooping is configured on following VLANs:
+none
+DHCP snooping is operational on following VLANs:
+none
+DHCP snooping is configured on the following L3 Interfaces:
+
+Insertion of option 82 is enabled
+   circuit-id default format: vlan-mod-port
+   remote-id: 0c67.7eff.0000 (MAC)
+Option 82 on untrusted port is not allowed
+Verification of hwaddr field is enabled
+Verification of giaddr field is enabled
+DHCP snooping trust/rate is configured on the following Interfaces:
+
+Interface                  Trusted    Allow option    Rate limit (pps)
+-----------------------    -------    ------------    ----------------   
+TVI-HN-ACC01#show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/0       on               802.1q         trunking      999
+Gi0/1       on               802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gi0/0       10,20,30,40,50,60,99,150-152
+Gi0/1       10,20,30,40,50,60,99,150-152
+
+Port        Vlans allowed and active in management domain
+Gi0/0       10,20,30,40,50,60,99,150-152
+Gi0/1       10,20,30,40,50,60,99,150-152
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/0       10,20,30,40,50,60,99,150-152
+Gi0/1       none
+TVI-HN-ACC01#
+===== 2026-12-14 13:05:13 100.119.42.5:5033 =====
+show ip
+
+NAME        : TVI-HN-PC10[1]
+IP/MASK     : 10.20.14.22/25
+GATEWAY     : 10.20.14.1
+DNS         : 10.10.2.11  
+DHCP SERVER : 10.10.2.11
+DHCP LEASE  : 3568, 3600/1800/3150
+DOMAIN NAME : lab.tvi.test
+MAC         : 00:50:79:66:68:05
+LPORT       : 20326
+RHOST:PORT  : 127.0.0.1:20327
+MTU         : 1500
+
+TVI-HN-PC10> ping 10.20.14.1
+
+84 bytes from 10.20.14.1 icmp_seq=1 ttl=255 time=51.402 ms
+84 bytes from 10.20.14.1 icmp_seq=2 ttl=255 time=182.672 ms
+84 bytes from 10.20.14.1 icmp_seq=3 ttl=255 time=89.995 ms
+84 bytes from 10.20.14.1 icmp_seq=4 ttl=255 time=126.401 ms
+84 bytes from 10.20.14.1 icmp_seq=5 ttl=255 time=172.871 ms
+
+TVI-HN-PC10> ping 10.10.2.11
+
+84 bytes from 10.10.2.11 icmp_seq=1 ttl=60 time=948.354 ms
+84 bytes from 10.10.2.11 icmp_seq=2 ttl=60 time=685.251 ms
+84 bytes from 10.10.2.11 icmp_seq=3 ttl=60 time=798.713 ms
+84 bytes from 10.10.2.11 icmp_seq=4 ttl=60 time=804.787 ms
+84 bytes from 10.10.2.11 icmp_seq=5 ttl=60 time=610.143 ms
+
+TVI-HN-PC10> 

@@ -1,4 +1,4 @@
-# Bảo mật L2 trên ACC (Người 2, bản soạn, chưa bật)
+# Bảo mật L2 trên ACC (Người 2)
 
 Mỗi file là config cho các ACC của một site: `hq_l2_security.txt`, `hanoi_l2_security.txt`, `danang_l2_security.txt`. Không dán toàn bộ khi các VLAN còn dùng IP tĩnh. Dùng [quy trình VLAN 10](ACC01-VLAN10.md) để thử riêng PC10.
 
@@ -17,5 +17,5 @@ Mỗi file là config cho các ACC của một site: `hq_l2_security.txt`, `hano
 
 ## Chưa làm
 
-- Chưa dán thử lên switch.
+- VLAN 10 đã bật trên ACC01 ở HQ và HN ([kết quả 14/12](../../tests/evidence/lan/T09_ACC01_2026-12-14.md)). ĐN và các VLAN khác chưa bật.
 - Chưa có bảo vệ phía IPv6 (RA guard, DHCPv6 guard).
