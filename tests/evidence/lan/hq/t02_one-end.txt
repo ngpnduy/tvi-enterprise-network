@@ -1,0 +1,52 @@
+### HQ: chi shutdown Gi0/1 tren DIST02
+
+===== 2026-12-14 15:46:11 100.119.42.5:5011 =====
+ping 10.10.1.3 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 10.10.1.3, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 5/6/8 ms
+TVI-HQ-DIST01#
+===== 2026-12-14 15:46:13 100.119.42.5:5013 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST02(config)#interface Gi0/1
+TVI-HQ-DIST02(config-if)#shutdown
+TVI-HQ-DIST02(config-if)#end
+TVI-HQ-DIST02#
+===== 2026-12-14 15:48:09 100.119.42.5:5011 =====
+show etherchannel summary | begin Group
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(s)    
+
+TVI-HQ-DIST01#show interfaces Gi0/1 | include line protocol|packets output
+GigabitEthernet0/1 is up, line protocol is down (suspended) 
+     33780 packets output, 3951801 bytes, 0 underruns
+TVI-HQ-DIST01#ping 10.10.1.3 repeat 10 timeout 1 size 1000
+Type escape sequence to abort.
+Sending 10, 1000-byte ICMP Echos to 10.10.1.3, timeout is 1 seconds:
+..........
+Success rate is 0 percent (0/10)
+TVI-HQ-DIST01#show interfaces Gi0/1 | include packets output
+     33790 packets output, 3961981 bytes, 0 underruns
+TVI-HQ-DIST01#
+===== 2026-12-14 15:48:23 100.119.42.5:5013 =====
+show etherchannel summary | begin Group
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(D)    
+
+TVI-HQ-DIST02#ping 10.10.1.2 repeat 10 timeout 1
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 10.10.1.2, timeout is 1 seconds:
+..........
+Success rate is 0 percent (0/10)
+TVI-HQ-DIST02#
+===== 2026-12-14 15:48:36 100.119.42.5:5013 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST02(config)#interface Gi0/1
+TVI-HQ-DIST02(config-if)#no shutdown
+TVI-HQ-DIST02(config-if)#end
+TVI-HQ-DIST02#
