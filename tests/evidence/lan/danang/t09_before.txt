@@ -1,0 +1,119 @@
+
+===== 2026-12-14 14:30:57 100.119.42.5:5043 =====
+show interfaces status
+
+Port      Name               Status       Vlan       Duplex  Speed Type 
+Gi0/0     TRUNK-TO-TVI-DN-DI connected    trunk      a-full   auto RJ45
+Gi0/1     TRUNK-TO-TVI-DN-DI connected    trunk      a-full   auto RJ45
+Gi0/2                        disabled     999          auto   auto RJ45
+Gi0/3                        disabled     999          auto   auto RJ45
+Gi1/0     TVI-DN-PC10        connected    10         a-full   auto RJ45
+Gi1/1     TVI-DN-PC20        connected    20         a-full   auto RJ45
+Gi1/2     TVI-DN-PC40        notconnect   40         a-full   auto RJ45
+Gi1/3                        disabled     999          auto   auto RJ45
+Gi2/0                        disabled     999          auto   auto RJ45
+Gi2/1                        disabled     999          auto   auto RJ45
+Gi2/2                        disabled     999          auto   auto RJ45
+Gi2/3                        disabled     999          auto   auto RJ45
+Gi3/0                        disabled     999          auto   auto RJ45
+Gi3/1                        disabled     999          auto   auto RJ45
+Gi3/2                        disabled     999          auto   auto RJ45
+Gi3/3                        disabled     999          auto   auto RJ45
+TVI-DN-ACC01#
+===== 2026-12-14 14:31:00 100.119.42.5:5043 =====
+show run interface Gi1/0
+Building configuration...
+
+Current configuration : 159 bytes
+!
+interface GigabitEthernet1/0
+ description TVI-DN-PC10
+ switchport access vlan 10
+ switchport mode access
+ negotiation auto
+ spanning-tree portfast edge
+end
+
+TVI-DN-ACC01#show run interface Gi0/0
+Building configuration...
+
+Current configuration : 269 bytes
+!
+interface GigabitEthernet0/0
+ description TRUNK-TO-TVI-DN-DIST01
+ switchport trunk allowed vlan 10,20,30,40,50,60,99,150-152
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+end
+
+TVI-DN-ACC01#show run interface Gi0/1
+Building configuration...
+
+Current configuration : 269 bytes
+!
+interface GigabitEthernet0/1
+ description TRUNK-TO-TVI-DN-DIST02
+ switchport trunk allowed vlan 10,20,30,40,50,60,99,150-152
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+end
+
+TVI-DN-ACC01#show run | include snooping|arp inspection|port-security
+TVI-DN-ACC01#show ip dhcp snooping
+Switch DHCP snooping is disabled
+Switch DHCP gleaning is disabled
+DHCP snooping is configured on following VLANs:
+none
+DHCP snooping is operational on following VLANs:
+none
+DHCP snooping is configured on the following L3 Interfaces:
+
+Insertion of option 82 is enabled
+   circuit-id default format: vlan-mod-port
+   remote-id: 0cea.3e0d.0000 (MAC)
+Option 82 on untrusted port is not allowed
+Verification of hwaddr field is enabled
+Verification of giaddr field is enabled
+DHCP snooping trust/rate is configured on the following Interfaces:
+
+Interface                  Trusted    Allow option    Rate limit (pps)
+-----------------------    -------    ------------    ----------------   
+TVI-DN-ACC01#
+===== 2026-12-14 14:31:12 100.119.42.5:5047 =====
+show ip
+
+NAME        : TVI-DN-PC10[1]
+IP/MASK     : 10.30.15.21/25
+GATEWAY     : 10.30.15.1
+DNS         : 10.10.2.11  
+DHCP SERVER : 10.10.2.11
+DHCP LEASE  : 3599, 3600/1800/3150
+DOMAIN NAME : lab.tvi.test
+MAC         : 00:50:79:66:68:0a
+LPORT       : 20436
+RHOST:PORT  : 127.0.0.1:20437
+MTU         : 1500
+
+TVI-DN-PC10> ping 10.30.15.1 -w 4000
+
+84 bytes from 10.30.15.1 icmp_seq=1 ttl=255 time=11.541 ms
+84 bytes from 10.30.15.1 icmp_seq=2 ttl=255 time=24.457 ms
+84 bytes from 10.30.15.1 icmp_seq=3 ttl=255 time=7.419 ms
+84 bytes from 10.30.15.1 icmp_seq=4 ttl=255 time=14.723 ms
+84 bytes from 10.30.15.1 icmp_seq=5 ttl=255 time=4.563 ms
+
+TVI-DN-PC10> ping 10.10.2.11 -w 4000
+
+10.10.2.11 icmp_seq=1 timeout
+84 bytes from 10.10.2.11 icmp_seq=2 ttl=60 time=24.793 ms
+84 bytes from 10.10.2.11 icmp_seq=3 ttl=60 time=17.853 ms
+84 bytes from 10.10.2.11 icmp_seq=4 ttl=60 time=33.055 ms
+84 bytes from 10.10.2.11 icmp_seq=5 ttl=60 time=19.816 ms
+
+TVI-DN-PC10> 
