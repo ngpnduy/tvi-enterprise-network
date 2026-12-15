@@ -1,0 +1,420 @@
+### F. SRV01 thanh DHCP server tren cong untrusted (tam bat snooping VLAN 70)
+
+===== 2026-12-14 12:53:56 100.119.42.5:5015 =====
+clear ip dhcp snooping statistics
+TVI-HQ-ACC01#
+===== 2026-12-14 12:53:57 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#ip dhcp snooping vlan 70
+TVI-HQ-ACC01(config)#end
+TVI-HQ-ACC01#
+===== 2026-12-14 12:53:59 100.119.42.5:5019 =====
+ip dhcp
+DDD
+Can't find dhcp server
+
+TVI-HQ-PC10> 
+===== 2026-12-14 12:54:13 100.119.42.5:5015 =====
+show ip dhcp snooping statistics detail
+ Packets Processed by DHCP Snooping                    = 9
+ Packets Dropped Because 
+   IDB not known                                       = 0
+   Queue full                                          = 0
+   Interface is in errdisabled                         = 0
+   Rate limit exceeded                                 = 0
+   Received on untrusted ports                         = 0
+   Nonzero giaddr                                      = 0
+   Source mac not equal to chaddr                      = 0
+   No binding entry                                    = 0
+   Insertion of opt82 fail                             = 0
+   Unknown packet                                      = 0
+   Interface Down                                      = 0
+   Unknown output interface                            = 0
+   Misdirected Packets                                 = 0
+   Packets with Invalid Size                           = 0
+   Packets with Invalid Option                         = 0
+TVI-HQ-ACC01#show logging | include DHCP_SNOOPING-
+TVI-HQ-ACC01#
+===== 2026-12-14 12:54:16 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#no ip dhcp snooping vlan 70
+TVI-HQ-ACC01(config)#end
+TVI-HQ-ACC01#
+===== 2026-12-14 12:54:19 100.119.42.5:5019 =====
+ip dhcp
+DORA IP 10.10.20.21/23 GW 10.10.20.1
+
+TVI-HQ-PC10> ping 10.10.20.1
+
+84 bytes from 10.10.20.1 icmp_seq=1 ttl=255 time=3.170 ms
+84 bytes from 10.10.20.1 icmp_seq=2 ttl=255 time=3.468 ms
+84 bytes from 10.10.20.1 icmp_seq=3 ttl=255 time=3.902 ms
+84 bytes from 10.10.20.1 icmp_seq=4 ttl=255 time=3.503 ms
+84 bytes from 10.10.20.1 icmp_seq=5 ttl=255 time=3.046 ms
+
+TVI-HQ-PC10> ### G. MAC la (tam chi cho phep MAC 0000.0000.0001)
+
+===== 2026-12-14 12:54:30 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#interface Gi1/0
+TVI-HQ-ACC01(config-if)#switchport port-security mac-address 0000.0000.0001
+TVI-HQ-ACC01(config-if)#do clear port-security dynamic interface Gi1/0
+                                   ^
+% Invalid input detected at '^' marker.
+
+TVI-HQ-ACC01(config-if)#switchport port-security maximum 1
+Maximum is less than number of currently secured mac-addresses.
+TVI-HQ-ACC01(config-if)#end
+TVI-HQ-ACC01#
+===== 2026-12-14 12:54:34 100.119.42.5:5015 =====
+show port-security interface Gi1/0
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 2
+Total MAC Addresses        : 2
+Configured MAC Addresses   : 1
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0050.7966.6806:10
+Security Violation Count   : 0
+
+TVI-HQ-ACC01#show port-security address
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)    
+----    -----------       ----                          -----   -------------
+  10    0000.0000.0001    SecureConfigured              Gi1/0        -
+  10    0050.7966.6806    SecureDynamic                 Gi1/0        -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 1
+Max Addresses limit in System (excluding one mac per port) : 4096
+TVI-HQ-ACC01#
+===== 2026-12-14 12:54:37 100.119.42.5:5019 =====
+clear arp
+
+TVI-HQ-PC10> ping 10.10.20.1
+
+84 bytes from 10.10.20.1 icmp_seq=1 ttl=255 time=3.667 ms
+84 bytes from 10.10.20.1 icmp_seq=2 ttl=255 time=7.153 ms
+84 bytes from 10.10.20.1 icmp_seq=3 ttl=255 time=4.238 ms
+84 bytes from 10.10.20.1 icmp_seq=4 ttl=255 time=2.885 ms
+84 bytes from 10.10.20.1 icmp_seq=5 ttl=255 time=8.490 ms
+
+TVI-HQ-PC10> 
+===== 2026-12-14 12:54:43 100.119.42.5:5015 =====
+show port-security interface Gi1/0
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 2
+Total MAC Addresses        : 2
+Configured MAC Addresses   : 1
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0050.7966.6806:10
+Security Violation Count   : 0
+
+TVI-HQ-ACC01#show logging | include PORT_SECURITY
+TVI-HQ-ACC01#
+===== 2026-12-14 12:54:46 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#interface Gi1/0
+TVI-HQ-ACC01(config-if)#switchport port-security maximum 2
+TVI-HQ-ACC01(config-if)#no switchport port-security mac-address 0000.0000.000$rt port-security mac-address 0000.0000.0001         
+TVI-HQ-ACC01(config-if)#end
+TVI-HQ-ACC01#
+===== 2026-12-14 12:54:49 100.119.42.5:5019 =====
+ip dhcp
+DORA IP 10.10.20.21/23 GW 10.10.20.1
+
+TVI-HQ-PC10> show ip
+
+NAME        : TVI-HQ-PC10[1]
+IP/MASK     : 10.10.20.21/23
+GATEWAY     : 10.10.20.1
+DNS         : 10.10.2.11  
+DHCP SERVER : 10.10.2.11
+DHCP LEASE  : 3600, 3600/1800/3150
+DOMAIN NAME : lab.tvi.test
+MAC         : 00:50:79:66:68:06
+LPORT       : 20192
+RHOST:PORT  : 127.0.0.1:20193
+MTU         : 1500
+
+TVI-HQ-PC10> clear arp
+
+TVI-HQ-PC10> ping 10.10.20.1
+
+84 bytes from 10.10.20.1 icmp_seq=1 ttl=255 time=4.806 ms
+84 bytes from 10.10.20.1 icmp_seq=2 ttl=255 time=4.411 ms
+84 bytes from 10.10.20.1 icmp_seq=3 ttl=255 time=3.923 ms
+84 bytes from 10.10.20.1 icmp_seq=4 ttl=255 time=3.968 ms
+84 bytes from 10.10.20.1 icmp_seq=5 ttl=255 time=5.445 ms
+
+TVI-HQ-PC10> ping tvi-hq-srv01.lab.tvi.test
+tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
+
+84 bytes from 10.10.2.11 icmp_seq=1 ttl=63 time=5.589 ms
+84 bytes from 10.10.2.11 icmp_seq=2 ttl=63 time=5.533 ms
+84 bytes from 10.10.2.11 icmp_seq=3 ttl=63 time=7.739 ms
+84 bytes from 10.10.2.11 icmp_seq=4 ttl=63 time=7.930 ms
+84 bytes from 10.10.2.11 icmp_seq=5 ttl=63 time=8.922 ms
+
+TVI-HQ-PC10> 
+===== 2026-12-14 12:55:06 100.119.42.5:5015 =====
+show run interface Gi1/0
+Building configuration...
+
+Current configuration : 319 bytes
+!
+interface GigabitEthernet1/0
+ description TVI-HQ-PC10
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security mac-address 0000.0000.0001
+ switchport port-security
+ negotiation auto
+ spanning-tree portfast edge
+end
+
+TVI-HQ-ACC01#show run interface Gi0/0
+Building configuration...
+
+Current configuration : 317 bytes
+!
+interface GigabitEthernet0/0
+ description TRUNK-TO-TVI-HQ-DIST01
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99,150
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ ip arp inspection trust
+ negotiation auto
+ ip dhcp snooping trust
+end
+
+TVI-HQ-ACC01#show run | include snooping|arp inspection
+ip arp inspection vlan 10
+ip dhcp snooping vlan 10
+no ip dhcp snooping information option
+ip dhcp snooping
+ ip arp inspection trust
+ ip dhcp snooping trust
+ ip arp inspection trust
+ ip dhcp snooping trust
+TVI-HQ-ACC01#show port-security interface Gi1/0
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 2
+Total MAC Addresses        : 0
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0050.7966.6806:10
+Security Violation Count   : 0
+
+TVI-HQ-ACC01#show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+00:50:79:66:68:06   10.10.20.21      3579        dhcp-snooping   10    GigabitEthernet1/0
+Total number of bindings: 1
+
+TVI-HQ-ACC01#show ip arp inspection vlan 10
+
+Source Mac Validation      : Disabled
+Destination Mac Validation : Disabled
+IP Address Validation      : Disabled
+
+ Vlan     Configuration    Operation   ACL Match          Static ACL
+ ----     -------------    ---------   ---------          ----------
+   10     Enabled          Active                         
+
+ Vlan     ACL Logging      DHCP Logging      Probe Logging
+ ----     -----------      ------------      -------------
+   10     Deny             Deny              Off          
+TVI-HQ-ACC01#### F1. Snooping VLAN 70, Gi1/3 untrusted
+
+===== 2026-12-14 12:55:25 100.119.42.5:5015 =====
+debug ip dhcp snooping packet
+DHCP Snooping Packet debugging is on
+TVI-HQ-ACC01#
+===== 2026-12-14 12:55:27 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#ip dhcp snooping vlan 70
+TVI-HQ-ACC01(config)#end
+TVI-HQ-ACC01#
+===== 2026-12-14 12:55:30 100.119.42.5:5019 =====
+ip dhcp
+DDD
+Can't find dhcp server
+
+TVI-HQ-PC10> 
+===== 2026-12-14 12:55:44 100.119.42.5:5015 =====
+show ip dhcp snooping statistics
+ Packets Forwarded                                     = 30
+ Packets Dropped                                       = 0
+ Packets Dropped From untrusted ports                  = 0
+TVI-HQ-ACC01#### F2. Doi chung: Gi1/3 trusted
+
+===== 2026-12-14 12:55:45 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#interface Gi1/3
+TVI-HQ-ACC01(config-if)#ip dhcp snooping trust
+TVI-HQ-ACC01(config-if)#end
+TVI-HQ-ACC01#
+===== 2026-12-14 12:55:48 100.119.42.5:5019 =====
+ip dhcp
+DORA IP 10.10.20.21/23 GW 10.10.20.1
+
+TVI-HQ-PC10> ### F3. Bo trust lai
+
+===== 2026-12-14 12:56:05 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#interface Gi1/3
+TVI-HQ-ACC01(config-if)#no ip dhcp snooping trust
+TVI-HQ-ACC01(config-if)#end
+TVI-HQ-ACC01#
+===== 2026-12-14 12:56:07 100.119.42.5:5019 =====
+ip dhcp
+DDD
+Can't find dhcp server
+
+TVI-HQ-PC10> 
+===== 2026-12-14 12:56:21 100.119.42.5:5015 =====
+undebug all
+All possible debugging has been turned off
+TVI-HQ-ACC01#show logging | include DHCP_SNOOP
+*Dec 14 05:55:42.771: DHCP_SNOOPING: process new DHCP packet, message type: DHCPACK, input interface: Gi0/0, MAC da: 0050.7966.6806, MAC sa: 0c8d.a768.800a, IP da: 10.10.20.21, IP sa: 10.10.20.2, DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 10.10.20.21, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.2, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:55:42.772: DHCP_SNOOPING: message type : DHCPACK DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 10.10.20.21, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.2, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:55:42.772: DHCP_SNOOPING: direct forward dhcp replyto output port: GigabitEthernet1/0.
+*Dec 14 05:55:42.776: DHCP_SNOOPING: received new DHCP packet from input interface (GigabitEthernet0/0)
+*Dec 14 05:55:42.777: DHCP_SNOOPING: process new DHCP packet, message type: DHCPACK, input interface: Gi0/0, MAC da: 0050.7966.6806, MAC sa: 0c41.7c1a.800a, IP da: 10.10.20.21, IP sa: 10.10.20.3, DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 10.10.20.21, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.3, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:55:42.777: DHCP_SNOOPING: message type : DHCPACK DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 10.10.20.21, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.3, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:55:42.778: DHCP_SNOOPING: direct forward dhcp replyto output port: GigabitEthernet1/0.
+*Dec 14 05:56:00.748: DHCP_SNOOPING: received new DHCP packet from input interface (GigabitEthernet1/0)
+*Dec 14 05:56:00.749: DHCP_SNOOPING: process new DHCP packet, message type: DHCPDISCOVER, input interface: Gi1/0, MAC da: ffff.ffff.ffff, MAC sa: 0050.7966.6806, IP da: 255.255.255.255, IP sa: 0.0.0.0, DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 0.0.0.0, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:00.749: DHCP_SNOOPING: message type : DHCPDISCOVER DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 0.0.0.0, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:00.750: DHCP_SNOOPING_SW: bridge packet get invalid mat entry: FFFF.FFFF.FFFF, packet is flooded to ingress VLAN: (10)
+*Dec 14 05:56:00.750: DHCP_SNOOPING_SW: bridge packet send packet to port: GigabitEthernet0/0, vlan 10.
+*Dec 14 05:56:00.754: DHCP_SNOOPING: received new DHCP packet from input interface (GigabitEthernet0/0)
+*Dec 14 05:56:00.755: DHCP_SNOOPING: received new DHCP packet from input interface (GigabitEthernet0/0)
+*Dec 14 05:56:00.756: DHCP_SNOOPING: process new DHCP packet, message type: DHCPDISCOVER, input interface: Gi0/0, MAC da: 5254.0012.3400, MAC sa: 0c8d.a768.8046, IP da: 10.10.2.11, IP sa: 10.10.20.2, DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.2, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:00.756: DHCP_SNOOPING: message type : DHCPDISCOVER DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.2, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:00.756: DHCP_SNOOPING_SW: bridge packet output port set is null, packet is dropped.
+*Dec 14 05:56:00.757: DHCP_SNOOPING: process new DHCP packet, message type: DHCPDISCOVER, input interface: Gi0/0, MAC da: 5254.0012.3400, MAC sa: 0c41.7c1a.8046, IP da: 10.10.2.11, IP sa: 10.10.20.3, DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.3, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:00.757: DHCP_SNOOPING: message type : DHCPDISCOVER DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.3, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:00.757: DHCP_SNOOPING_SW: bridge packet output port set is null, packet is dropped.
+*Dec 14 05:56:01.744: DHCP_SNOOPING: received new DHCP packet from input interface (GigabitEthernet1/0)
+*Dec 14 05:56:01.745: DHCP_SNOOPING: process new DHCP packet, message type: DHCPDISCOVER, input interface: Gi1/0, MAC da: ffff.ffff.ffff, MAC sa: 0050.7966.6806, IP da: 255.255.255.255, IP sa: 0.0.0.0, DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 0.0.0.0, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:01.745: DHCP_SNOOPING: message type : DHCPDISCOVER DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 0.0.0.0, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:01.745: DHCP_SNOOPING_SW: bridge packet get invalid mat entry: FFFF.FFFF.FFFF, packet is flooded to ingress VLAN: (10)
+*Dec 14 05:56:01.745: DHCP_SNOOPING_SW: bridge packet send packet to port: GigabitEthernet0/0, vlan 10.
+*Dec 14 05:56:01.749: DHCP_SNOOPING: received new DHCP packet from input interface (GigabitEthernet0/0)
+*Dec 14 05:56:01.750: DHCP_SNOOPING: received new DHCP packet from input interface (GigabitEthernet0/0)
+*Dec 14 05:56:01.753: DHCP_SNOOPING: process new DHCP packet, message type: DHCPDISCOVER, input interface: Gi0/0, MAC da: 5254.0012.3400, MAC sa: 0c8d.a768.8046, IP da: 10.10.2.11, IP sa: 10.10.20.2, DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.2, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:01.753: DHCP_SNOOPING: message type : DHCPDISCOVER DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.2, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:01.753: DHCP_SNOOPING_SW: bridge packet output port set is null, packet is dropped.
+*Dec 14 05:56:01.754: DHCP_SNOOPING: process new DHCP packet, message type: DHCPDISCOVER, input interface: Gi0/0, MAC da: 5254.0012.3400, MAC sa: 0c41.7c1a.8046, IP da: 10.10.2.11, IP sa: 10.10.20.3, DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.3, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:01.754: DHCP_SNOOPING: message type : DHCPDISCOVER DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.3, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:01.754: DHCP_SNOOPING_SW: bridge packet output port set is null, packet is dropped.
+*Dec 14 05:56:04.709: DHCP_SNOOPING: received new DHCP packet from input interface (GigabitEthernet1/0)
+*Dec 14 05:56:04.712: DHCP_SNOOPING: process new DHCP packet, message type: DHCPDISCOVER, input interface: Gi1/0, MAC da: ffff.ffff.ffff, MAC sa: 0050.7966.6806, IP da: 255.255.255.255, IP sa: 0.0.0.0, DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 0.0.0.0, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:04.712: DHCP_SNOOPING: message type : DHCPDISCOVER DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 0.0.0.0, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:04.712: DHCP_SNOOPING_SW: bridge packet get invalid mat entry: FFFF.FFFF.FFFF, packet is flooded to ingress VLAN: (10)
+*Dec 14 05:56:04.712: DHCP_SNOOPING_SW: bridge packet send packet to port: GigabitEthernet0/0, vlan 10.
+*Dec 14 05:56:04.715: DHCP_SNOOPING: received new DHCP packet from input interface (GigabitEthernet0/0)
+*Dec 14 05:56:04.716: DHCP_SNOOPING: received new DHCP packet from input interface (GigabitEthernet0/0)
+*Dec 14 05:56:04.717: DHCP_SNOOPING: process new DHCP packet, message type: DHCPDISCOVER, input interface: Gi0/0, MAC da: 5254.0012.3400, MAC sa: 0c8d.a768.8046, IP da: 10.10.2.11, IP sa: 10.10.20.2, DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.2, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:04.717: DHCP_SNOOPING: message type : DHCPDISCOVER DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.2, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:04.717: DHCP_SNOOPING_SW: bridge packet output port set is null, packet is dropped.
+*Dec 14 05:56:04.717: DHCP_SNOOPING: process new DHCP packet, message type: DHCPDISCOVER, input interface: Gi0/0, MAC da: 5254.0012.3400, MAC sa: 0c41.7c1a.8046, IP da: 10.10.2.11, IP sa: 10.10.20.3, DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.3, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:04.717: DHCP_SNOOPING: message type : DHCPDISCOVER DHCP ciaddr: 0.0.0.0, DHCP yiaddr: 0.0.0.0, DHCP siaddr: 0.0.0.0, DHCP giaddr: 10.10.20.3, DHCP chaddr: 0050.7966.6806
+*Dec 14 05:56:04.717: DHCP_SNOOPING_SW: bridge packet output port set is null, packet is dropped.
+TVI-HQ-ACC01#
+===== 2026-12-14 12:56:34 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#no ip dhcp snooping vlan 70
+TVI-HQ-ACC01(config)#end
+TVI-HQ-ACC01#### G. Port security
+
+===== 2026-12-14 12:56:36 100.119.42.5:5015 =====
+
+TVI-HQ-ACC01(config)#interface Gi1/0
+TVI-HQ-ACC01(config-if)#shutdown
+TVI-HQ-ACC01(config-if)#no switchport port-security mac-address 0000.0000.000$rt port-security mac-address 0000.0000.0001         
+TVI-HQ-ACC01(config-if)#end
+TVI-HQ-ACC01#
+===== 2026-12-14 12:56:59 100.119.42.5:5015 =====
+
+TVI-HQ-ACC01#
+===== 2026-12-14 12:57:21 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#interface Gi1/0
+TVI-HQ-ACC01(config-if)#switchport port-security maximum 1
+TVI-HQ-ACC01(config-if)#switchport port-security mac-address 0000.0000.0001
+TVI-HQ-ACC01(config-if)#no shutdown
+TVI-HQ-ACC01(config-if)#end
+TVI-HQ-ACC01#
+===== 2026-12-14 12:57:29 100.119.42.5:5015 =====
+show port-security interface Gi1/0
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 1
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0000.0000.0000:0
+Security Violation Count   : 0
+
+TVI-HQ-ACC01#
+===== 2026-12-14 12:57:31 100.119.42.5:5019 =====
+clear arp
+
+TVI-HQ-PC10> ping 10.10.20.1
+
+host (10.10.20.1) not reachable
+
+TVI-HQ-PC10> 
+===== 2026-12-14 12:57:36 100.119.42.5:5015 =====
+show port-security interface Gi1/0
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 1
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0050.7966.6806:10
+Security Violation Count   : 3
+
+TVI-HQ-ACC01#show logging | include PORT_SECURITY
+*Dec 14 05:57:24.596: %PORT_SECURITY-2-PSECURE_VIOLATION: Security violation occurred, caused by MAC address 0050.7966.6806 on port GigabitEthernet1/0.
+TVI-HQ-ACC01#

@@ -1,0 +1,177 @@
+
+===== 2026-12-14 12:51:15 100.119.42.5:5015 =====
+show clock
+*05:51:13.320 UTC Mon Dec 14 2026
+TVI-HQ-ACC01#
+===== 2026-12-14 12:51:17 100.119.42.5:5015 =====
+show interfaces status
+
+Port      Name               Status       Vlan       Duplex  Speed Type 
+Gi0/0     TRUNK-TO-TVI-HQ-DI connected    trunk      a-full   auto RJ45
+Gi0/1     TRUNK-TO-TVI-HQ-DI connected    trunk      a-full   auto RJ45
+Gi0/2                        disabled     999          auto   auto RJ45
+Gi0/3                        disabled     999          auto   auto RJ45
+Gi1/0     TVI-HQ-PC10        connected    10         a-full   auto RJ45
+Gi1/1     TVI-HQ-PC20        connected    20         a-full   auto RJ45
+Gi1/2     TVI-HQ-PC40        notconnect   40         a-full   auto RJ45
+Gi1/3     TVI-HQ-SRV01       connected    70         a-full   auto RJ45
+Gi2/0     TVI-HQ-AUTO01      connected    99         a-full   auto RJ45
+Gi2/1                        disabled     999          auto   auto RJ45
+Gi2/2                        disabled     999          auto   auto RJ45
+Gi2/3                        disabled     999          auto   auto RJ45
+Gi3/0                        disabled     999          auto   auto RJ45
+Gi3/1                        disabled     999          auto   auto RJ45
+Gi3/2                        disabled     999          auto   auto RJ45
+Gi3/3                        disabled     999          auto   auto RJ45
+TVI-HQ-ACC01#show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/0       on               802.1q         trunking      999
+Gi0/1       on               802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gi0/0       10,20,30,40,50,60,70,99,150
+Gi0/1       10,20,30,40,50,60,70,99,150
+
+Port        Vlans allowed and active in management domain
+Gi0/0       10,20,30,40,50,60,70,99,150
+Gi0/1       10,20,30,40,50,60,70,99,150
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/0       10,20,30,40,50,60,70,99,150
+Gi0/1       none
+TVI-HQ-ACC01#show run interface Gi1/0
+Building configuration...
+
+Current configuration : 159 bytes
+!
+interface GigabitEthernet1/0
+ description TVI-HQ-PC10
+ switchport access vlan 10
+ switchport mode access
+ negotiation auto
+ spanning-tree portfast edge
+end
+
+TVI-HQ-ACC01#show run interface Gi0/0
+Building configuration...
+
+Current configuration : 268 bytes
+!
+interface GigabitEthernet0/0
+ description TRUNK-TO-TVI-HQ-DIST01
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99,150
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+end
+
+TVI-HQ-ACC01#show run interface Gi0/1
+Building configuration...
+
+Current configuration : 268 bytes
+!
+interface GigabitEthernet0/1
+ description TRUNK-TO-TVI-HQ-DIST02
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99,150
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+end
+
+TVI-HQ-ACC01#show run | include snooping|arp inspection|port-security
+TVI-HQ-ACC01#show ip dhcp snooping
+Switch DHCP snooping is disabled
+Switch DHCP gleaning is disabled
+DHCP snooping is configured on following VLANs:
+none
+DHCP snooping is operational on following VLANs:
+none
+DHCP snooping is configured on the following L3 Interfaces:
+
+Insertion of option 82 is enabled
+   circuit-id default format: vlan-mod-port
+   remote-id: 0c2f.bed5.0000 (MAC)
+Option 82 on untrusted port is not allowed
+Verification of hwaddr field is enabled
+Verification of giaddr field is enabled
+DHCP snooping trust/rate is configured on the following Interfaces:
+
+Interface                  Trusted    Allow option    Rate limit (pps)
+-----------------------    -------    ------------    ----------------   
+TVI-HQ-ACC01#show mac address-table vlan 10
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+  10    0000.0c9f.f00a    DYNAMIC     Gi0/0
+  10    0000.5e00.020a    DYNAMIC     Gi0/0
+  10    0c41.7c1a.800a    DYNAMIC     Gi0/0
+  10    0c8d.a768.0003    DYNAMIC     Gi0/0
+  10    0c8d.a768.800a    DYNAMIC     Gi0/0
+Total Mac Addresses for this criterion: 5
+TVI-HQ-ACC01#show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    
+10   EXEC_FINANCE                     active    Gi1/0
+20   RND_ENGINEERING                  active    Gi1/1
+30   LOGISTICS_OPS                    active    
+40   GUEST                            active    Gi1/2
+50   IOT                              active    
+60   VOICE                            active    
+70   SERVERS                          active    Gi1/3
+99   MANAGEMENT                       active    Gi2/0
+150  IOT_Z2                           active    
+999  BLACKHOLE                        active    Gi0/2, Gi0/3, Gi2/1, Gi2/2
+                                                Gi2/3, Gi3/0, Gi3/1, Gi3/2
+                                                Gi3/3
+1002 fddi-default                     act/unsup 
+1003 token-ring-default               act/unsup 
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup 
+TVI-HQ-ACC01#
+===== 2026-12-14 12:51:28 100.119.42.5:5019 =====
+show ip
+
+NAME        : TVI-HQ-PC10[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:06
+LPORT       : 20192
+RHOST:PORT  : 127.0.0.1:20193
+MTU         : 1500
+
+TVI-HQ-PC10> ip dhcp
+DORA IP 10.10.20.21/23 GW 10.10.20.1
+
+TVI-HQ-PC10> show ip
+
+NAME        : TVI-HQ-PC10[1]
+IP/MASK     : 10.10.20.21/23
+GATEWAY     : 10.10.20.1
+DNS         : 10.10.2.11  
+DHCP SERVER : 10.10.2.11
+DHCP LEASE  : 3599, 3600/1800/3150
+DOMAIN NAME : lab.tvi.test
+MAC         : 00:50:79:66:68:06
+LPORT       : 20192
+RHOST:PORT  : 127.0.0.1:20193
+MTU         : 1500
+
+TVI-HQ-PC10> ping 10.10.20.1
+
+84 bytes from 10.10.20.1 icmp_seq=1 ttl=255 time=3.642 ms
+84 bytes from 10.10.20.1 icmp_seq=2 ttl=255 time=3.970 ms
+84 bytes from 10.10.20.1 icmp_seq=3 ttl=255 time=4.494 ms
+84 bytes from 10.10.20.1 icmp_seq=4 ttl=255 time=5.075 ms
+84 bytes from 10.10.20.1 icmp_seq=5 ttl=255 time=6.074 ms
+
+TVI-HQ-PC10> 

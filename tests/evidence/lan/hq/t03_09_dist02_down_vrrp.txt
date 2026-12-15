@@ -1,0 +1,106 @@
+### Cau hinh goc (VRRPv3). Tat SVI 10,20 tren DIST02 (BACKUP)
+
+===== 2026-12-15 23:15:39 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  71589 generated, 41425 forwarded
+TVI-HQ-DIST01#show vrrp brief | include Vl10|Vl20
+  Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl20                20 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+TVI-HQ-DIST01#
+===== 2026-12-15 23:15:41 100.119.42.5:5013 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST02(config)#interface range Vlan10 , Vlan20
+TVI-HQ-DIST02(config-if-range)#shutdown
+TVI-HQ-DIST02(config-if-range)#end
+TVI-HQ-DIST02#
+===== 2026-12-15 23:15:49 100.119.42.5:5019 =====
+ping 2001:db8:10:20::11 -c 15
+
+2001:db8:10:20::11 icmp6_seq=1 timeout
+2001:db8:10:20::11 icmp6_seq=2 timeout
+2001:db8:10:20::11 icmp6_seq=3 timeout
+2001:db8:10:20::11 icmp6_seq=4 timeout
+2001:db8:10:20::11 icmp6_seq=5 timeout
+2001:db8:10:20::11 icmp6_seq=6 timeout
+2001:db8:10:20::11 icmp6_seq=7 timeout
+2001:db8:10:20::11 icmp6_seq=8 timeout
+2001:db8:10:20::11 icmp6_seq=9 timeout
+2001:db8:10:20::11 icmp6_seq=10 timeout
+2001:db8:10:20::11 icmp6_seq=11 timeout
+2001:db8:10:20::11 icmp6_seq=12 timeout
+2001:db8:10:20::11 icmp6_seq=13 timeout
+2001:db8:10:20::11 icmp6_seq=14 timeout
+2001:db8:10:20::11 icmp6_seq=15 timeout
+
+TVI-HQ-PC10> ping 10.10.4.11 -c 10
+
+84 bytes from 10.10.4.11 icmp_seq=1 ttl=63 time=5.867 ms
+84 bytes from 10.10.4.11 icmp_seq=2 ttl=63 time=7.482 ms
+84 bytes from 10.10.4.11 icmp_seq=3 ttl=63 time=6.637 ms
+84 bytes from 10.10.4.11 icmp_seq=4 ttl=63 time=4.171 ms
+84 bytes from 10.10.4.11 icmp_seq=5 ttl=63 time=5.159 ms
+84 bytes from 10.10.4.11 icmp_seq=6 ttl=63 time=6.811 ms
+84 bytes from 10.10.4.11 icmp_seq=7 ttl=63 time=12.975 ms
+84 bytes from 10.10.4.11 icmp_seq=8 ttl=63 time=4.574 ms
+84 bytes from 10.10.4.11 icmp_seq=9 ttl=63 time=9.478 ms
+84 bytes from 10.10.4.11 icmp_seq=10 ttl=63 time=4.930 ms
+
+TVI-HQ-PC10> 
+===== 2026-12-15 23:16:29 100.119.42.5:5021 =====
+ping 2001:db8:10:10:2050:79ff:fe66:6801 -c 10
+
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=1 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=2 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=3 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=4 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=5 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=6 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=7 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=8 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=9 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=10 timeout
+
+TVI-HQ-PC20> 
+===== 2026-12-15 23:16:49 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  72306 generated, 41425 forwarded
+TVI-HQ-DIST01#show vrrp brief | include Vl10|Vl20
+  Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl20                20 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+TVI-HQ-DIST01#### Bat lai SVI DIST02
+
+===== 2026-12-15 23:16:51 100.119.42.5:5013 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST02(config)#interface range Vlan10 , Vlan20
+TVI-HQ-DIST02(config-if-range)#no shutdown
+TVI-HQ-DIST02(config-if-range)#end
+TVI-HQ-DIST02#
+===== 2026-12-15 23:17:14 100.119.42.5:5019 =====
+ping 2001:db8:10:20::11 -c 10
+
+2001:db8:10:20::11 icmp6_seq=1 timeout
+2001:db8:10:20::11 icmp6_seq=2 timeout
+2001:db8:10:20::11 icmp6_seq=3 ttl=62 time=21.224 ms
+2001:db8:10:20::11 icmp6_seq=4 ttl=62 time=14.883 ms
+2001:db8:10:20::11 icmp6_seq=5 ttl=62 time=58.036 ms
+2001:db8:10:20::11 icmp6_seq=6 ttl=62 time=8.279 ms
+2001:db8:10:20::11 icmp6_seq=7 ttl=62 time=7.539 ms
+2001:db8:10:20::11 icmp6_seq=8 ttl=62 time=11.970 ms
+2001:db8:10:20::11 icmp6_seq=9 ttl=62 time=7.922 ms
+2001:db8:10:20::11 icmp6_seq=10 ttl=62 time=10.518 ms
+
+TVI-HQ-PC10> 
+===== 2026-12-15 23:17:26 100.119.42.5:5013 =====
+show vrrp brief | include Vl10|Vl20
+  Vl10                10 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+  Vl20                20 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+TVI-HQ-DIST02#show standby brief | include Vl10|Vl20
+Vl10        10   100 P Standby 10.10.20.2      local           10.10.20.1
+Vl20        20   100 P Standby 10.10.4.2       local           10.10.4.1
+TVI-HQ-DIST02#show archive config differences nvram:startup-config system:run$e config differences nvram:startup-config system:runn         ing-confiifferences nvram:startup-config system:running-config         
+!Contextual Config Diffs:
+!No changes were found
+
+TVI-HQ-DIST02#

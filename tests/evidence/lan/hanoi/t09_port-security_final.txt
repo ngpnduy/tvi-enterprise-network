@@ -1,0 +1,173 @@
+### G. MAC la
+
+===== 2026-12-14 13:07:27 100.119.42.5:5029 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HN-ACC01(config)#interface Gi1/0
+TVI-HN-ACC01(config-if)#shutdown
+TVI-HN-ACC01(config-if)#switchport port-security maximum 1
+TVI-HN-ACC01(config-if)#switchport port-security mac-address 0000.0000.0001
+TVI-HN-ACC01(config-if)#no shutdown
+TVI-HN-ACC01(config-if)#end
+TVI-HN-ACC01#
+===== 2026-12-14 13:07:39 100.119.42.5:5033 =====
+clear arp
+
+TVI-HN-PC10> ping 10.20.14.1 -w 4000
+
+host (10.20.14.1) not reachable
+
+TVI-HN-PC10> 
+===== 2026-12-14 13:07:44 100.119.42.5:5029 =====
+show port-security interface Gi1/0
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 1
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0050.7966.6805:10
+Security Violation Count   : 3
+
+TVI-HN-ACC01#show logging | include PORT_SECURITY
+*Dec 14 06:05:56.923: %PORT_SECURITY-2-PSECURE_VIOLATION: Security violation occurred, caused by MAC address 0050.7966.6805 on port GigabitEthernet1/0.
+TVI-HN-ACC01#
+===== 2026-12-14 13:07:46 100.119.42.5:5029 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HN-ACC01(config)#interface Gi1/0
+TVI-HN-ACC01(config-if)# shutdown
+TVI-HN-ACC01(config-if)# no switchport port-security mac-address 0000.0000.00$ort port-security mac-address 0000.0000.000         1
+TVI-HN-ACC01(config-if)# switchport port-security maximum 2
+TVI-HN-ACC01(config-if)# no shutdown
+TVI-HN-ACC01(config-if)#end
+TVI-HN-ACC01#
+===== 2026-12-14 13:08:01 100.119.42.5:5033 =====
+ip dhcp
+DORA IP 10.20.14.22/25 GW 10.20.14.1
+
+TVI-HN-PC10> show ip
+
+NAME        : TVI-HN-PC10[1]
+IP/MASK     : 10.20.14.22/25
+GATEWAY     : 10.20.14.1
+DNS         : 10.10.2.11  
+DHCP SERVER : 10.10.2.11
+DHCP LEASE  : 3599, 3600/1800/3150
+DOMAIN NAME : lab.tvi.test
+MAC         : 00:50:79:66:68:05
+LPORT       : 20326
+RHOST:PORT  : 127.0.0.1:20327
+MTU         : 1500
+
+TVI-HN-PC10> clear arp
+
+TVI-HN-PC10> ping 10.20.14.1 -w 4000
+
+84 bytes from 10.20.14.1 icmp_seq=1 ttl=255 time=4.396 ms
+84 bytes from 10.20.14.1 icmp_seq=2 ttl=255 time=6.845 ms
+84 bytes from 10.20.14.1 icmp_seq=3 ttl=255 time=14.035 ms
+84 bytes from 10.20.14.1 icmp_seq=4 ttl=255 time=9.352 ms
+84 bytes from 10.20.14.1 icmp_seq=5 ttl=255 time=8.811 ms
+
+TVI-HN-PC10> ping tvi-hq-srv01.lab.tvi.test -w 4000
+tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
+
+84 bytes from 10.10.2.11 icmp_seq=1 ttl=60 time=21.670 ms
+84 bytes from 10.10.2.11 icmp_seq=2 ttl=60 time=23.757 ms
+84 bytes from 10.10.2.11 icmp_seq=3 ttl=60 time=27.756 ms
+84 bytes from 10.10.2.11 icmp_seq=4 ttl=60 time=30.045 ms
+84 bytes from 10.10.2.11 icmp_seq=5 ttl=60 time=33.983 ms
+
+TVI-HN-PC10> 
+===== 2026-12-14 13:08:18 100.119.42.5:5029 =====
+show run interface Gi1/0
+Building configuration...
+
+Current configuration : 266 bytes
+!
+interface GigabitEthernet1/0
+ description TVI-HN-PC10
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security
+ negotiation auto
+ spanning-tree portfast edge
+end
+
+TVI-HN-ACC01#show run | include snooping|arp inspection
+ip arp inspection vlan 10
+ip dhcp snooping vlan 10
+no ip dhcp snooping information option
+ip dhcp snooping
+ ip arp inspection trust
+ ip dhcp snooping trust
+ ip arp inspection trust
+ ip dhcp snooping trust
+TVI-HN-ACC01#show port-security interface Gi1/0
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 2
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0050.7966.6805:10
+Security Violation Count   : 3
+
+TVI-HN-ACC01#show port-security address
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)    
+----    -----------       ----                          -----   -------------
+  10    0050.7966.6805    SecureDynamic                 Gi1/0        -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 4096
+TVI-HN-ACC01#show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+00:50:79:66:68:05   10.20.14.22      3579        dhcp-snooping   10    GigabitEthernet1/0
+Total number of bindings: 1
+
+TVI-HN-ACC01#show ip arp inspection statistics vlan 10
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10             27              6              6              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   10             12              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   10                   0                        0                       0
+TVI-HN-ACC01#
+===== 2026-12-14 13:08:35 100.119.42.5:5029 =====
+write memory
+Building configuration...
+Compressed configuration from 5568 bytes to 2863 bytes[OK]
+TVI-HN-ACC01#show startup-config | include snooping|arp inspection|port-secur$p-config | include snooping|arp inspection|port-securi         ty
+ip arp inspection vlan 10
+ip dhcp snooping vlan 10
+no ip dhcp snooping information option
+ip dhcp snooping
+ ip arp inspection trust
+ ip dhcp snooping trust
+ ip arp inspection trust
+ ip dhcp snooping trust
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security
+TVI-HN-ACC01#

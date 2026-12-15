@@ -1,0 +1,281 @@
+
+===== 2026-12-14 14:31:34 100.119.42.5:5043 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-DN-ACC01(config)#interface range Gi0/0 - 1
+TVI-DN-ACC01(config-if-range)# ip dhcp snooping trust
+TVI-DN-ACC01(config-if-range)# ip arp inspection trust
+TVI-DN-ACC01(config-if-range)# exit
+TVI-DN-ACC01(config)#interface Gi1/0
+TVI-DN-ACC01(config-if)# switchport port-security maximum 2
+TVI-DN-ACC01(config-if)# switchport port-security violation restrict
+TVI-DN-ACC01(config-if)# switchport port-security
+TVI-DN-ACC01(config-if)# exit
+TVI-DN-ACC01(config)#no ip dhcp snooping information option
+TVI-DN-ACC01(config)#ip dhcp snooping vlan 10
+TVI-DN-ACC01(config)#ip dhcp snooping
+TVI-DN-ACC01(config)#end
+TVI-DN-ACC01#
+===== 2026-12-14 14:31:44 100.119.42.5:5047 =====
+ip dhcp
+DORA IP 10.30.15.21/25 GW 10.30.15.1
+
+TVI-DN-PC10> show ip
+
+NAME        : TVI-DN-PC10[1]
+IP/MASK     : 10.30.15.21/25
+GATEWAY     : 10.30.15.1
+DNS         : 10.10.2.11  
+DHCP SERVER : 10.10.2.11
+DHCP LEASE  : 3599, 3600/1800/3150
+DOMAIN NAME : lab.tvi.test
+MAC         : 00:50:79:66:68:0a
+LPORT       : 20436
+RHOST:PORT  : 127.0.0.1:20437
+MTU         : 1500
+
+TVI-DN-PC10> 
+===== 2026-12-14 14:31:50 100.119.42.5:5043 =====
+show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+00:50:79:66:68:0A   10.30.15.21      3594        dhcp-snooping   10    GigabitEthernet1/0
+Total number of bindings: 1
+
+TVI-DN-ACC01#### A. Chua bat DAI: IP gia
+
+===== 2026-12-14 14:31:52 100.119.42.5:5047 =====
+ip 10.30.15.50/25 10.30.15.1
+Checking for duplicate address...
+TVI-DN-PC10 : 10.30.15.50 255.255.255.128 gateway 10.30.15.1
+
+TVI-DN-PC10> clear arp
+
+TVI-DN-PC10> ping 10.30.15.1 -w 4000
+
+84 bytes from 10.30.15.1 icmp_seq=1 ttl=255 time=6.448 ms
+84 bytes from 10.30.15.1 icmp_seq=2 ttl=255 time=12.299 ms
+84 bytes from 10.30.15.1 icmp_seq=3 ttl=255 time=9.291 ms
+84 bytes from 10.30.15.1 icmp_seq=4 ttl=255 time=23.091 ms
+84 bytes from 10.30.15.1 icmp_seq=5 ttl=255 time=17.796 ms
+
+TVI-DN-PC10> ### Xin lai DHCP
+
+===== 2026-12-14 14:32:02 100.119.42.5:5047 =====
+ip dhcp
+DORA IP 10.30.15.21/25 GW 10.30.15.1
+
+TVI-DN-PC10> show ip
+
+NAME        : TVI-DN-PC10[1]
+IP/MASK     : 10.30.15.21/25
+GATEWAY     : 10.30.15.1
+DNS         : 10.10.2.11  
+DHCP SERVER : 10.10.2.11
+DHCP LEASE  : 3599, 3600/1800/3150
+DOMAIN NAME : lab.tvi.test
+MAC         : 00:50:79:66:68:0a
+LPORT       : 20436
+RHOST:PORT  : 127.0.0.1:20437
+MTU         : 1500
+
+TVI-DN-PC10> 
+===== 2026-12-14 14:32:08 100.119.42.5:5043 =====
+show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+00:50:79:66:68:0A   10.30.15.21      3594        dhcp-snooping   10    GigabitEthernet1/0
+Total number of bindings: 1
+
+TVI-DN-ACC01#### B. Bat DAI
+
+===== 2026-12-14 14:32:10 100.119.42.5:5043 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-DN-ACC01(config)#ip arp inspection vlan 10
+TVI-DN-ACC01(config)#end
+TVI-DN-ACC01#### C. IP hop le
+
+===== 2026-12-14 14:32:14 100.119.42.5:5047 =====
+dhcp -r
+DORA IP 10.30.15.21/25 GW 10.30.15.1
+
+TVI-DN-PC10> show ip
+
+NAME        : TVI-DN-PC10[1]
+IP/MASK     : 10.30.15.21/25
+GATEWAY     : 10.30.15.1
+DNS         : 10.10.2.11  
+DHCP SERVER : 10.10.2.11
+DHCP LEASE  : 3600, 3600/1800/3150
+DOMAIN NAME : lab.tvi.test
+MAC         : 00:50:79:66:68:0a
+LPORT       : 20436
+RHOST:PORT  : 127.0.0.1:20437
+MTU         : 1500
+
+TVI-DN-PC10> clear arp
+
+TVI-DN-PC10> ping 10.30.15.1 -w 4000
+
+84 bytes from 10.30.15.1 icmp_seq=1 ttl=255 time=7.138 ms
+84 bytes from 10.30.15.1 icmp_seq=2 ttl=255 time=12.696 ms
+84 bytes from 10.30.15.1 icmp_seq=3 ttl=255 time=3.712 ms
+84 bytes from 10.30.15.1 icmp_seq=4 ttl=255 time=3.569 ms
+84 bytes from 10.30.15.1 icmp_seq=5 ttl=255 time=18.136 ms
+
+TVI-DN-PC10> ping tvi-hq-srv01.lab.tvi.test -w 4000
+tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
+
+84 bytes from 10.10.2.11 icmp_seq=1 ttl=60 time=21.027 ms
+84 bytes from 10.10.2.11 icmp_seq=2 ttl=60 time=22.692 ms
+84 bytes from 10.10.2.11 icmp_seq=3 ttl=60 time=29.566 ms
+84 bytes from 10.10.2.11 icmp_seq=4 ttl=60 time=23.134 ms
+84 bytes from 10.10.2.11 icmp_seq=5 ttl=60 time=35.040 ms
+
+TVI-DN-PC10> 
+===== 2026-12-14 14:32:32 100.119.42.5:5043 =====
+show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+00:50:79:66:68:0A   10.30.15.21      3584        dhcp-snooping   10    GigabitEthernet1/0
+Total number of bindings: 1
+
+TVI-DN-ACC01#show ip arp inspection vlan 10
+
+Source Mac Validation      : Disabled
+Destination Mac Validation : Disabled
+IP Address Validation      : Disabled
+
+ Vlan     Configuration    Operation   ACL Match          Static ACL
+ ----     -------------    ---------   ---------          ----------
+   10     Enabled          Active                         
+
+ Vlan     ACL Logging      DHCP Logging      Probe Logging
+ ----     -----------      ------------      -------------
+   10     Deny             Deny              Off          
+TVI-DN-ACC01#show ip arp inspection statistics vlan 10
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10              9              0              0              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   10              4              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   10                   0                        0                       0
+TVI-DN-ACC01#show port-security interface Gi1/0
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 2
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0050.7966.680a:10
+Security Violation Count   : 0
+
+TVI-DN-ACC01#### D. Da bat DAI: IP gia
+
+===== 2026-12-14 14:32:37 100.119.42.5:5047 =====
+ip 10.30.15.50/25 10.30.15.1
+Checking for duplicate address...
+TVI-DN-PC10 : 10.30.15.50 255.255.255.128 gateway 10.30.15.1
+
+TVI-DN-PC10> clear arp
+
+TVI-DN-PC10> ping 10.30.15.1 -w 4000
+
+host (10.30.15.1) not reachable
+
+TVI-DN-PC10> 
+===== 2026-12-14 14:32:44 100.119.42.5:5043 =====
+
+TVI-DN-ACC01#show logging | include DHCP_SNOOPING_DENY
+*Dec 14 07:32:14.037: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Req) on Gi1/0, vlan 10.([0050.7966.680a/10.30.15.50/ffff.ffff.ffff/10.30.15.50/07:32:13 UTC Mon Dec 14 2026])
+*Dec 14 07:32:15.038: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Req) on Gi1/0, vlan 10.([0050.7966.680a/10.30.15.50/ffff.ffff.ffff/10.30.15.50/07:32:14 UTC Mon Dec 14 2026])
+*Dec 14 07:32:16.045: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Req) on Gi1/0, vlan 10.([0050.7966.680a/10.30.15.50/ffff.ffff.ffff/10.30.15.50/07:32:15 UTC Mon Dec 14 2026])
+*Dec 14 07:32:18.046: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Req) on Gi1/0, vlan 10.([0050.7966.680a/10.30.15.50/ffff.ffff.ffff/10.30.15.1/07:32:17 UTC Mon Dec 14 2026])
+*Dec 14 07:32:19.046: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Req) on Gi1/0, vlan 10.([0050.7966.680a/10.30.15.50/ffff.ffff.ffff/10.30.15.1/07:32:18 UTC Mon Dec 14 2026])
+*Dec 14 07:32:20.046: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Req) on Gi1/0, vlan 10.([0050.7966.680a/10.30.15.50/ffff.ffff.ffff/10.30.15.1/07:32:19 UTC Mon Dec 14 2026])
+TVI-DN-ACC01#### E. Tra ve DHCP
+
+===== 2026-12-14 14:33:08 100.119.42.5:5047 =====
+ip dhcp
+DORA IP 10.30.15.21/25 GW 10.30.15.1
+
+TVI-DN-PC10> show ip
+
+NAME        : TVI-DN-PC10[1]
+IP/MASK     : 10.30.15.21/25
+GATEWAY     : 10.30.15.1
+DNS         : 10.10.2.11  
+DHCP SERVER : 10.10.2.11
+DHCP LEASE  : 3600, 3600/1800/3150
+DOMAIN NAME : lab.tvi.test
+MAC         : 00:50:79:66:68:0a
+LPORT       : 20436
+RHOST:PORT  : 127.0.0.1:20437
+MTU         : 1500
+
+TVI-DN-PC10> clear arp
+
+TVI-DN-PC10> ping 10.30.15.1 -w 4000
+
+84 bytes from 10.30.15.1 icmp_seq=1 ttl=255 time=10.611 ms
+84 bytes from 10.30.15.1 icmp_seq=2 ttl=255 time=5.494 ms
+84 bytes from 10.30.15.1 icmp_seq=3 ttl=255 time=13.622 ms
+84 bytes from 10.30.15.1 icmp_seq=4 ttl=255 time=8.958 ms
+84 bytes from 10.30.15.1 icmp_seq=5 ttl=255 time=4.479 ms
+
+TVI-DN-PC10> ping tvi-hq-srv01.lab.tvi.test -w 4000
+tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
+
+84 bytes from 10.10.2.11 icmp_seq=1 ttl=60 time=22.194 ms
+84 bytes from 10.10.2.11 icmp_seq=2 ttl=60 time=19.953 ms
+84 bytes from 10.10.2.11 icmp_seq=3 ttl=60 time=35.877 ms
+84 bytes from 10.10.2.11 icmp_seq=4 ttl=60 time=23.028 ms
+84 bytes from 10.10.2.11 icmp_seq=5 ttl=60 time=22.470 ms
+
+TVI-DN-PC10> 
+===== 2026-12-14 14:33:25 100.119.42.5:5043 =====
+show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+00:50:79:66:68:0A   10.30.15.21      3584        dhcp-snooping   10    GigabitEthernet1/0
+Total number of bindings: 1
+
+TVI-DN-ACC01#show ip arp inspection statistics vlan 10
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10             18              6              6              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   10              8              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   10                   0                        0                       0
+TVI-DN-ACC01#show port-security interface Gi1/0
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 2
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0050.7966.680a:10
+Security Violation Count   : 0
+
+TVI-DN-ACC01#

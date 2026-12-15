@@ -1,0 +1,15 @@
+Dem goi tu pcap trong project-files/captures cua N2-dev (host GNS3), gio may tram UTC+7.
+Moi luot: ngat day -> bat goi 12 giay tren ca hai day -> noi lai.
+
+HN, shutdown mot dau Gi0/1 tren DIST02 (t02_hn_one-end_*, bat tu truoc khi shutdown)
+  Gi0/0: echo .3>.2 10 | echo .2>.4 19, reply .4>.2 19
+  Gi0/1: echo .2>.3 39, reply .3>.2 9 (truoc khi shutdown) | reply .2>.3 10 | echo .2>.5 19
+
+Ngat day o ca hai dau, VLAN 99 echo/reply
+Site Day     Ngat      Noi lai   pcap Gi0/0   pcap Gi0/1
+HN   Gi0/1   15:24:17  15:26:22  1624/1623    0/0 (file rong)
+HN   Gi0/0   15:28:02  15:30:07  0/0 (rong)   1488/1489
+DN   Gi0/1   15:31:52  15:33:52  1511/1510    0/0 (rong)
+DN   Gi0/0   15:35:32  15:37:37  0/0 (rong)   1278/1279
+HQ   Gi0/1   15:39:17  15:41:22  1487/1487    0/0 (rong)
+HQ   Gi0/0   15:43:02  15:45:07  0/0 (rong)   1513/1513
