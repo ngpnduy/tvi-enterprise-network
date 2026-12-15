@@ -1,0 +1,787 @@
+
+===== 2026-12-15 23:07:07 100.119.42.5:5011 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST01(config)#interface range Vlan10 , Vlan20
+TVI-HQ-DIST01(config-if-range)# no standby use-bia
+TVI-HQ-DIST01(config-if-range)#interface Vlan10
+TVI-HQ-DIST01(config-if)# no standby 1010
+TVI-HQ-DIST01(config-if)# vrrp 10 address-family ipv6
+TVI-HQ-DIST01(config-if-vrrp)#  priority 110
+TVI-HQ-DIST01(config-if-vrrp)#  preempt delay minimum 60
+TVI-HQ-DIST01(config-if-vrrp)#  address FE80::1 primary
+TVI-HQ-DIST01(config-if-vrrp)#  address 2001:DB8:10:10::1/64
+TVI-HQ-DIST01(config-if-vrrp)#  exit-vrrp
+TVI-HQ-DIST01(config-if)#interface Vlan20
+TVI-HQ-DIST01(config-if)#
+.Dec 15 16:03:37.332: %VRRP-6-STATE: Vlan10 IPv6 group 10 state INIT -> BACKUP no standby 1020
+TVI-HQ-DIST01(config-if)# vrrp 20 address-family ipv6
+TVI-HQ-DIST01(config-if-vrrp)#  priority 110
+TVI-HQ-DIST01(config-if-vrrp)#  preempt delay minimum 60
+TVI-HQ-DIST01(config-if-vrrp)#  address FE80::1 primary
+TVI-HQ-DIST01(config-if-vrrp)#  address 2001:DB8:10:20::1/64
+TVI-HQ-DIST01(config-if-vrrp)#  exit-vrrp
+TVI-HQ-DIST01(config-if)#end
+TVI-HQ-DIST01#
+===== 2026-12-15 23:07:18 100.119.42.5:5013 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST02(config)#interface range Vlan10 , Vlan20
+TVI-HQ-DIST02(config-if-range)# no standby use-bia
+TVI-HQ-DIST02(config-if-range)#interface Vlan10
+TVI-HQ-DIST02(config-if)# no standby 1010
+TVI-HQ-DIST02(config-if)# vrrp 10 address-family ipv6
+TVI-HQ-DIST02(config-if-vrrp)#  preempt delay minimum 60
+TVI-HQ-DIST02(config-if-vrrp)#  address FE80::1 primary
+TVI-HQ-DIST02(config-if-vrrp)#  address 2001:DB8:10:10::1/64
+TVI-HQ-DIST02(config-if-vrrp)#  exit-vrrp
+TVI-HQ-DIST02(config-if)#interface Vlan20
+TVI-HQ-DIST02(config-if)# no standby 1020
+TVI-HQ-DIST02(config-if)# vrrp 20 address-family ipv6
+TVI-HQ-DIST02(config-if-vrrp)#  preempt delay minimum 60
+TVI-HQ-DIST02(config-if-vrrp)#  address FE80::1 primary
+TVI-HQ-DIST02(config-if-vrrp)#  address 2001:DB8:10:20::1/64
+TVI-HQ-DIST02(config-if-vrrp)#  exit-vrrp
+TVI-HQ-DIST02(config-if)#end
+TVI-HQ-DIST02#
+===== 2026-12-15 23:08:42 100.119.42.5:5011 =====
+show archive config differences nvram:startup-config system:run$e config differences nvram:startup-config system:runn         ing-confiifferences nvram:startup-config system:running-config         
+!Contextual Config Diffs:
+!No changes were found
+
+TVI-HQ-DIST01#show vrrp brief | include Vl10|Vl20
+  Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl20                20 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+TVI-HQ-DIST01#show standby brief | include Vl10|Vl20
+Vl10        10   110 P Active  local           10.10.20.3      10.10.20.1
+Vl20        20   110 P Active  local           10.10.4.3       10.10.4.1
+TVI-HQ-DIST01#
+===== 2026-12-15 23:08:48 100.119.42.5:5013 =====
+show archive config differences nvram:startup-config system:run$e config differences nvram:startup-config system:runn         ing-confiifferences nvram:startup-config system:running-config         
+!Contextual Config Diffs:
+!No changes were found
+
+TVI-HQ-DIST02#show vrrp brief | include Vl10|Vl20
+  Vl10                10 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+  Vl20                20 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+TVI-HQ-DIST02#show standby brief | include Vl10|Vl20
+Vl10        10   100 P Standby 10.10.20.2      local           10.10.20.1
+Vl20        20   100 P Standby 10.10.4.2       local           10.10.4.1
+TVI-HQ-DIST02#
+===== 2026-12-15 23:08:53 100.119.42.5:5019 =====
+ip auto
+GLOBAL SCOPE      : 2001:db8:10:10:2050:79ff:fe66:6801/64
+ROUTER LINK-LAYER : 00:00:5e:00:02:0a
+
+TVI-HQ-PC10> show arp
+
+00:00:0c:9f:f0:0a  10.10.20.1 expires in 18 seconds 
+
+TVI-HQ-PC10> 
+===== 2026-12-15 23:08:55 100.119.42.5:5021 =====
+ip 2001:db8:10:20::11/64
+PC1 : 2001:db8:10:20::11/64 
+
+TVI-HQ-PC20> show ipv6
+
+NAME              : TVI-HQ-PC20[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6807/64
+GLOBAL SCOPE      : 2001:db8:10:20::11/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:14
+MAC               : 00:50:79:66:68:07
+LPORT             : 20194
+RHOST:PORT        : 127.0.0.1:20195
+MTU:              : 1500
+
+TVI-HQ-PC20> ### 23:09:21 DIST01 shutdown Vlan10, Vlan20
+### 23:10:16 DIST01 no shutdown Vlan10, Vlan20
+
+### PC10 -> PC20 IPv4 23:09:01-23:11:47: nhan 156/160, mat seq [22, 23, 142, 143]
+ping 10.10.4.11 -c 160
+
+84 bytes from 10.10.4.11 icmp_seq=1 ttl=63 time=32.030 ms
+84 bytes from 10.10.4.11 icmp_seq=2 ttl=63 time=5.363 ms
+84 bytes from 10.10.4.11 icmp_seq=3 ttl=63 time=23.989 ms
+84 bytes from 10.10.4.11 icmp_seq=4 ttl=63 time=6.158 ms
+84 bytes from 10.10.4.11 icmp_seq=5 ttl=63 time=9.731 ms
+84 bytes from 10.10.4.11 icmp_seq=6 ttl=63 time=9.963 ms
+84 bytes from 10.10.4.11 icmp_seq=7 ttl=63 time=5.893 ms
+84 bytes from 10.10.4.11 icmp_seq=8 ttl=63 time=4.866 ms
+84 bytes from 10.10.4.11 icmp_seq=9 ttl=63 time=4.982 ms
+84 bytes from 10.10.4.11 icmp_seq=10 ttl=63 time=7.224 ms
+84 bytes from 10.10.4.11 icmp_seq=11 ttl=63 time=6.531 ms
+84 bytes from 10.10.4.11 icmp_seq=12 ttl=63 time=10.867 ms
+84 bytes from 10.10.4.11 icmp_seq=13 ttl=63 time=6.899 ms
+84 bytes from 10.10.4.11 icmp_seq=14 ttl=63 time=4.765 ms
+84 bytes from 10.10.4.11 icmp_seq=15 ttl=63 time=11.792 ms
+84 bytes from 10.10.4.11 icmp_seq=16 ttl=63 time=5.381 ms
+84 bytes from 10.10.4.11 icmp_seq=17 ttl=63 time=6.199 ms
+84 bytes from 10.10.4.11 icmp_seq=18 ttl=63 time=4.658 ms
+84 bytes from 10.10.4.11 icmp_seq=19 ttl=63 time=6.858 ms
+84 bytes from 10.10.4.11 icmp_seq=20 ttl=63 time=4.848 ms
+84 bytes from 10.10.4.11 icmp_seq=21 ttl=63 time=5.331 ms
+10.10.4.11 icmp_seq=22 timeout
+10.10.4.11 icmp_seq=23 timeout
+84 bytes from 10.10.4.11 icmp_seq=24 ttl=63 time=9.413 ms
+84 bytes from 10.10.4.11 icmp_seq=25 ttl=63 time=7.754 ms
+84 bytes from 10.10.4.11 icmp_seq=26 ttl=63 time=6.705 ms
+84 bytes from 10.10.4.11 icmp_seq=27 ttl=63 time=34.460 ms
+84 bytes from 10.10.4.11 icmp_seq=28 ttl=63 time=6.510 ms
+84 bytes from 10.10.4.11 icmp_seq=29 ttl=63 time=11.651 ms
+84 bytes from 10.10.4.11 icmp_seq=30 ttl=63 time=8.992 ms
+84 bytes from 10.10.4.11 icmp_seq=31 ttl=63 time=14.410 ms
+84 bytes from 10.10.4.11 icmp_seq=32 ttl=63 time=8.695 ms
+84 bytes from 10.10.4.11 icmp_seq=33 ttl=63 time=8.232 ms
+84 bytes from 10.10.4.11 icmp_seq=34 ttl=63 time=8.656 ms
+84 bytes from 10.10.4.11 icmp_seq=35 ttl=63 time=9.878 ms
+84 bytes from 10.10.4.11 icmp_seq=36 ttl=63 time=6.364 ms
+84 bytes from 10.10.4.11 icmp_seq=37 ttl=63 time=6.791 ms
+84 bytes from 10.10.4.11 icmp_seq=38 ttl=63 time=6.754 ms
+84 bytes from 10.10.4.11 icmp_seq=39 ttl=63 time=6.652 ms
+84 bytes from 10.10.4.11 icmp_seq=40 ttl=63 time=6.747 ms
+84 bytes from 10.10.4.11 icmp_seq=41 ttl=63 time=10.056 ms
+84 bytes from 10.10.4.11 icmp_seq=42 ttl=63 time=8.607 ms
+84 bytes from 10.10.4.11 icmp_seq=43 ttl=63 time=33.086 ms
+84 bytes from 10.10.4.11 icmp_seq=44 ttl=63 time=11.097 ms
+84 bytes from 10.10.4.11 icmp_seq=45 ttl=63 time=6.188 ms
+84 bytes from 10.10.4.11 icmp_seq=46 ttl=63 time=9.852 ms
+84 bytes from 10.10.4.11 icmp_seq=47 ttl=63 time=10.748 ms
+84 bytes from 10.10.4.11 icmp_seq=48 ttl=63 time=22.265 ms
+84 bytes from 10.10.4.11 icmp_seq=49 ttl=63 time=6.441 ms
+84 bytes from 10.10.4.11 icmp_seq=50 ttl=63 time=10.732 ms
+84 bytes from 10.10.4.11 icmp_seq=51 ttl=63 time=8.898 ms
+84 bytes from 10.10.4.11 icmp_seq=52 ttl=63 time=7.081 ms
+84 bytes from 10.10.4.11 icmp_seq=53 ttl=63 time=8.192 ms
+84 bytes from 10.10.4.11 icmp_seq=54 ttl=63 time=7.552 ms
+84 bytes from 10.10.4.11 icmp_seq=55 ttl=63 time=6.831 ms
+84 bytes from 10.10.4.11 icmp_seq=56 ttl=63 time=8.938 ms
+84 bytes from 10.10.4.11 icmp_seq=57 ttl=63 time=8.063 ms
+84 bytes from 10.10.4.11 icmp_seq=58 ttl=63 time=6.986 ms
+84 bytes from 10.10.4.11 icmp_seq=59 ttl=63 time=7.850 ms
+84 bytes from 10.10.4.11 icmp_seq=60 ttl=63 time=7.346 ms
+84 bytes from 10.10.4.11 icmp_seq=61 ttl=63 time=15.562 ms
+84 bytes from 10.10.4.11 icmp_seq=62 ttl=63 time=6.304 ms
+84 bytes from 10.10.4.11 icmp_seq=63 ttl=63 time=14.271 ms
+84 bytes from 10.10.4.11 icmp_seq=64 ttl=63 time=7.146 ms
+84 bytes from 10.10.4.11 icmp_seq=65 ttl=63 time=7.609 ms
+84 bytes from 10.10.4.11 icmp_seq=66 ttl=63 time=7.218 ms
+84 bytes from 10.10.4.11 icmp_seq=67 ttl=63 time=7.448 ms
+84 bytes from 10.10.4.11 icmp_seq=68 ttl=63 time=6.899 ms
+84 bytes from 10.10.4.11 icmp_seq=69 ttl=63 time=7.369 ms
+84 bytes from 10.10.4.11 icmp_seq=70 ttl=63 time=7.658 ms
+84 bytes from 10.10.4.11 icmp_seq=71 ttl=63 time=7.503 ms
+84 bytes from 10.10.4.11 icmp_seq=72 ttl=63 time=11.215 ms
+84 bytes from 10.10.4.11 icmp_seq=73 ttl=63 time=11.253 ms
+84 bytes from 10.10.4.11 icmp_seq=74 ttl=63 time=8.653 ms
+84 bytes from 10.10.4.11 icmp_seq=75 ttl=63 time=39.261 ms
+84 bytes from 10.10.4.11 icmp_seq=76 ttl=63 time=9.257 ms
+84 bytes from 10.10.4.11 icmp_seq=77 ttl=63 time=8.911 ms
+84 bytes from 10.10.4.11 icmp_seq=78 ttl=63 time=9.217 ms
+84 bytes from 10.10.4.11 icmp_seq=79 ttl=63 time=15.144 ms
+84 bytes from 10.10.4.11 icmp_seq=80 ttl=63 time=11.025 ms
+84 bytes from 10.10.4.11 icmp_seq=81 ttl=63 time=17.164 ms
+84 bytes from 10.10.4.11 icmp_seq=82 ttl=63 time=8.786 ms
+84 bytes from 10.10.4.11 icmp_seq=83 ttl=63 time=11.181 ms
+84 bytes from 10.10.4.11 icmp_seq=84 ttl=63 time=11.709 ms
+84 bytes from 10.10.4.11 icmp_seq=85 ttl=63 time=19.395 ms
+84 bytes from 10.10.4.11 icmp_seq=86 ttl=63 time=7.295 ms
+84 bytes from 10.10.4.11 icmp_seq=87 ttl=63 time=9.559 ms
+84 bytes from 10.10.4.11 icmp_seq=88 ttl=63 time=7.856 ms
+84 bytes from 10.10.4.11 icmp_seq=89 ttl=63 time=10.017 ms
+84 bytes from 10.10.4.11 icmp_seq=90 ttl=63 time=6.896 ms
+84 bytes from 10.10.4.11 icmp_seq=91 ttl=63 time=6.560 ms
+84 bytes from 10.10.4.11 icmp_seq=92 ttl=63 time=12.006 ms
+84 bytes from 10.10.4.11 icmp_seq=93 ttl=63 time=7.173 ms
+84 bytes from 10.10.4.11 icmp_seq=94 ttl=63 time=9.081 ms
+84 bytes from 10.10.4.11 icmp_seq=95 ttl=63 time=8.140 ms
+84 bytes from 10.10.4.11 icmp_seq=96 ttl=63 time=6.765 ms
+84 bytes from 10.10.4.11 icmp_seq=97 ttl=63 time=5.628 ms
+84 bytes from 10.10.4.11 icmp_seq=98 ttl=63 time=4.944 ms
+84 bytes from 10.10.4.11 icmp_seq=99 ttl=63 time=7.081 ms
+84 bytes from 10.10.4.11 icmp_seq=100 ttl=63 time=14.469 ms
+84 bytes from 10.10.4.11 icmp_seq=101 ttl=63 time=8.772 ms
+84 bytes from 10.10.4.11 icmp_seq=102 ttl=63 time=11.390 ms
+84 bytes from 10.10.4.11 icmp_seq=103 ttl=63 time=8.388 ms
+84 bytes from 10.10.4.11 icmp_seq=104 ttl=63 time=6.464 ms
+84 bytes from 10.10.4.11 icmp_seq=105 ttl=63 time=5.842 ms
+84 bytes from 10.10.4.11 icmp_seq=106 ttl=63 time=7.170 ms
+84 bytes from 10.10.4.11 icmp_seq=107 ttl=63 time=7.353 ms
+84 bytes from 10.10.4.11 icmp_seq=108 ttl=63 time=5.131 ms
+84 bytes from 10.10.4.11 icmp_seq=109 ttl=63 time=8.702 ms
+84 bytes from 10.10.4.11 icmp_seq=110 ttl=63 time=8.862 ms
+84 bytes from 10.10.4.11 icmp_seq=111 ttl=63 time=7.953 ms
+84 bytes from 10.10.4.11 icmp_seq=112 ttl=63 time=9.449 ms
+84 bytes from 10.10.4.11 icmp_seq=113 ttl=63 time=7.589 ms
+84 bytes from 10.10.4.11 icmp_seq=114 ttl=63 time=10.564 ms
+84 bytes from 10.10.4.11 icmp_seq=115 ttl=63 time=5.423 ms
+84 bytes from 10.10.4.11 icmp_seq=116 ttl=63 time=48.452 ms
+84 bytes from 10.10.4.11 icmp_seq=117 ttl=63 time=21.484 ms
+84 bytes from 10.10.4.11 icmp_seq=118 ttl=63 time=9.112 ms
+84 bytes from 10.10.4.11 icmp_seq=119 ttl=63 time=8.560 ms
+84 bytes from 10.10.4.11 icmp_seq=120 ttl=63 time=11.004 ms
+84 bytes from 10.10.4.11 icmp_seq=121 ttl=63 time=10.927 ms
+84 bytes from 10.10.4.11 icmp_seq=122 ttl=63 time=22.950 ms
+84 bytes from 10.10.4.11 icmp_seq=123 ttl=63 time=6.237 ms
+84 bytes from 10.10.4.11 icmp_seq=124 ttl=63 time=9.366 ms
+84 bytes from 10.10.4.11 icmp_seq=125 ttl=63 time=11.097 ms
+84 bytes from 10.10.4.11 icmp_seq=126 ttl=63 time=11.958 ms
+84 bytes from 10.10.4.11 icmp_seq=127 ttl=63 time=10.700 ms
+84 bytes from 10.10.4.11 icmp_seq=128 ttl=63 time=46.599 ms
+84 bytes from 10.10.4.11 icmp_seq=129 ttl=63 time=8.956 ms
+84 bytes from 10.10.4.11 icmp_seq=130 ttl=63 time=5.975 ms
+84 bytes from 10.10.4.11 icmp_seq=131 ttl=63 time=6.376 ms
+84 bytes from 10.10.4.11 icmp_seq=132 ttl=63 time=12.237 ms
+84 bytes from 10.10.4.11 icmp_seq=133 ttl=63 time=6.762 ms
+84 bytes from 10.10.4.11 icmp_seq=134 ttl=63 time=16.985 ms
+84 bytes from 10.10.4.11 icmp_seq=135 ttl=63 time=6.787 ms
+84 bytes from 10.10.4.11 icmp_seq=136 ttl=63 time=8.896 ms
+84 bytes from 10.10.4.11 icmp_seq=137 ttl=63 time=8.156 ms
+84 bytes from 10.10.4.11 icmp_seq=138 ttl=63 time=9.963 ms
+84 bytes from 10.10.4.11 icmp_seq=139 ttl=63 time=7.047 ms
+84 bytes from 10.10.4.11 icmp_seq=140 ttl=63 time=6.132 ms
+84 bytes from 10.10.4.11 icmp_seq=141 ttl=63 time=12.763 ms
+10.10.4.11 icmp_seq=142 timeout
+10.10.4.11 icmp_seq=143 timeout
+84 bytes from 10.10.4.11 icmp_seq=144 ttl=63 time=7.533 ms
+84 bytes from 10.10.4.11 icmp_seq=145 ttl=63 time=7.028 ms
+84 bytes from 10.10.4.11 icmp_seq=146 ttl=63 time=7.143 ms
+84 bytes from 10.10.4.11 icmp_seq=147 ttl=63 time=5.936 ms
+84 bytes from 10.10.4.11 icmp_seq=148 ttl=63 time=5.791 ms
+84 bytes from 10.10.4.11 icmp_seq=149 ttl=63 time=8.922 ms
+84 bytes from 10.10.4.11 icmp_seq=150 ttl=63 time=5.871 ms
+84 bytes from 10.10.4.11 icmp_seq=151 ttl=63 time=5.450 ms
+84 bytes from 10.10.4.11 icmp_seq=152 ttl=63 time=6.626 ms
+84 bytes from 10.10.4.11 icmp_seq=153 ttl=63 time=5.291 ms
+84 bytes from 10.10.4.11 icmp_seq=154 ttl=63 time=4.559 ms
+84 bytes from 10.10.4.11 icmp_seq=155 ttl=63 time=4.248 ms
+84 bytes from 10.10.4.11 icmp_seq=156 ttl=63 time=4.778 ms
+84 bytes from 10.10.4.11 icmp_seq=157 ttl=63 time=7.351 ms
+84 bytes from 10.10.4.11 icmp_seq=158 ttl=63 time=6.195 ms
+84 bytes from 10.10.4.11 icmp_seq=159 ttl=63 time=3.670 ms
+84 bytes from 10.10.4.11 icmp_seq=160 ttl=63 time=8.118 ms
+
+TVI-HQ-PC10> 
+
+### PC20 -> PC10 IPv6 23:09:01-23:11:50: nhan 152/160, mat seq [11, 12, 49, 50, 87, 88, 125, 126]
+ping 2001:db8:10:10:2050:79ff:fe66:6801 -c 160
+
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=1 ttl=62 time=30.587 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=2 ttl=62 time=9.829 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=3 ttl=62 time=26.234 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=4 ttl=62 time=7.911 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=5 ttl=62 time=6.334 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=6 ttl=62 time=8.057 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=7 ttl=62 time=9.478 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=8 ttl=62 time=7.288 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=9 ttl=62 time=8.905 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=10 ttl=62 time=15.341 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=11 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=12 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=13 ttl=62 time=15.305 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=14 ttl=62 time=7.723 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=15 ttl=62 time=7.735 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=16 ttl=62 time=7.792 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=17 ttl=62 time=7.360 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=18 ttl=62 time=12.511 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=19 ttl=62 time=9.317 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=20 ttl=62 time=5.466 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=21 ttl=62 time=9.504 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=22 ttl=62 time=9.722 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=23 ttl=62 time=7.735 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=24 ttl=62 time=8.106 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=25 ttl=62 time=11.340 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=26 ttl=62 time=6.812 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=27 ttl=62 time=10.409 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=28 ttl=62 time=7.030 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=29 ttl=62 time=7.387 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=30 ttl=62 time=7.599 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=31 ttl=62 time=8.212 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=32 ttl=62 time=6.133 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=33 ttl=62 time=8.778 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=34 ttl=62 time=8.778 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=35 ttl=62 time=25.782 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=36 ttl=62 time=9.884 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=37 ttl=62 time=8.433 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=38 ttl=62 time=10.127 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=39 ttl=62 time=7.104 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=40 ttl=62 time=7.212 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=41 ttl=62 time=6.663 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=42 ttl=62 time=5.932 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=43 ttl=62 time=8.158 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=44 ttl=62 time=5.776 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=45 ttl=62 time=7.380 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=46 ttl=62 time=5.168 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=47 ttl=62 time=9.468 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=48 ttl=62 time=16.763 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=49 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=50 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=51 ttl=62 time=10.110 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=52 ttl=62 time=8.424 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=53 ttl=62 time=9.067 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=54 ttl=62 time=7.176 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=55 ttl=62 time=5.262 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=56 ttl=62 time=9.281 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=57 ttl=62 time=8.760 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=58 ttl=62 time=9.144 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=59 ttl=62 time=13.523 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=60 ttl=62 time=7.643 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=61 ttl=62 time=8.475 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=62 ttl=62 time=12.108 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=63 ttl=62 time=7.720 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=64 ttl=62 time=11.009 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=65 ttl=62 time=24.776 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=66 ttl=62 time=8.673 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=67 ttl=62 time=7.983 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=68 ttl=62 time=10.274 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=69 ttl=62 time=10.160 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=70 ttl=62 time=10.666 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=71 ttl=62 time=13.458 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=72 ttl=62 time=8.650 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=73 ttl=62 time=40.084 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=74 ttl=62 time=12.647 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=75 ttl=62 time=7.901 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=76 ttl=62 time=7.502 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=77 ttl=62 time=15.646 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=78 ttl=62 time=9.772 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=79 ttl=62 time=16.594 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=80 ttl=62 time=9.794 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=81 ttl=62 time=10.723 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=82 ttl=62 time=12.601 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=83 ttl=62 time=18.766 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=84 ttl=62 time=7.810 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=85 ttl=62 time=9.082 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=86 ttl=62 time=7.697 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=87 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=88 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=89 ttl=62 time=7.780 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=90 ttl=62 time=7.293 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=91 ttl=62 time=7.213 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=92 ttl=62 time=30.363 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=93 ttl=62 time=7.272 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=94 ttl=62 time=7.038 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=95 ttl=62 time=5.866 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=96 ttl=62 time=22.430 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=97 ttl=62 time=8.913 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=98 ttl=62 time=6.909 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=99 ttl=62 time=8.254 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=100 ttl=62 time=9.768 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=101 ttl=62 time=9.464 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=102 ttl=62 time=8.688 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=103 ttl=62 time=9.709 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=104 ttl=62 time=6.127 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=105 ttl=62 time=7.794 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=106 ttl=62 time=6.758 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=107 ttl=62 time=8.646 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=108 ttl=62 time=8.906 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=109 ttl=62 time=9.490 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=110 ttl=62 time=8.947 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=111 ttl=62 time=6.360 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=112 ttl=62 time=50.093 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=113 ttl=62 time=22.037 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=114 ttl=62 time=8.859 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=115 ttl=62 time=8.140 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=116 ttl=62 time=10.760 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=117 ttl=62 time=10.260 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=118 ttl=62 time=23.912 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=119 ttl=62 time=6.807 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=120 ttl=62 time=9.382 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=121 ttl=62 time=10.266 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=122 ttl=62 time=11.716 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=123 ttl=62 time=10.385 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=124 ttl=62 time=47.704 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=125 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=126 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=127 ttl=62 time=9.433 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=128 ttl=62 time=11.706 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=129 ttl=62 time=6.794 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=130 ttl=62 time=7.153 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=131 ttl=62 time=10.154 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=132 ttl=62 time=6.632 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=133 ttl=62 time=7.607 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=134 ttl=62 time=7.676 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=135 ttl=62 time=6.190 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=136 ttl=62 time=12.595 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=137 ttl=62 time=25.212 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=138 ttl=62 time=29.161 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=139 ttl=62 time=8.824 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=140 ttl=62 time=7.706 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=141 ttl=62 time=5.550 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=142 ttl=62 time=7.612 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=143 ttl=62 time=7.157 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=144 ttl=62 time=6.819 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=145 ttl=62 time=34.679 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=146 ttl=62 time=8.289 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=147 ttl=62 time=7.398 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=148 ttl=62 time=8.701 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=149 ttl=62 time=25.489 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=150 ttl=62 time=35.971 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=151 ttl=62 time=9.699 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=152 ttl=62 time=10.359 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=153 ttl=62 time=10.885 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=154 ttl=62 time=8.581 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=155 ttl=62 time=34.356 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=156 ttl=62 time=24.786 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=157 ttl=62 time=10.530 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=158 ttl=62 time=7.657 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=159 ttl=62 time=9.751 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=160 ttl=62 time=9.025 ms
+
+TVI-HQ-PC20> 
+
+### DIST01 log
+show logging | include STANDBY|LINEPROTO.*Vlan[12]0
+.Dec 15 16:01:10.737: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan10, changed state to up
+.Dec 15 16:01:10.748: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan20, changed state to up
+.Dec 15 16:05:48.616: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan10, changed state to down
+.Dec 15 16:05:48.636: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan20, changed state to down
+Dec 15 16:10:18.504: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan10, changed state to up
+Dec 15 16:10:18.515: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan20, changed state to up
+TVI-HQ-DIST01#### 23:12:53 DIST01 shutdown Vlan10, Vlan20
+### 23:13:44 DIST01 no shutdown Vlan10, Vlan20
+
+### PC10 -> PC20 IPv4 23:12:33-23:15:19: nhan 156/160, mat seq [22, 23, 139, 140]
+ping 10.10.4.11 -c 160
+
+84 bytes from 10.10.4.11 icmp_seq=1 ttl=63 time=5.451 ms
+84 bytes from 10.10.4.11 icmp_seq=2 ttl=63 time=6.181 ms
+84 bytes from 10.10.4.11 icmp_seq=3 ttl=63 time=4.608 ms
+84 bytes from 10.10.4.11 icmp_seq=4 ttl=63 time=3.712 ms
+84 bytes from 10.10.4.11 icmp_seq=5 ttl=63 time=4.063 ms
+84 bytes from 10.10.4.11 icmp_seq=6 ttl=63 time=5.707 ms
+84 bytes from 10.10.4.11 icmp_seq=7 ttl=63 time=12.164 ms
+84 bytes from 10.10.4.11 icmp_seq=8 ttl=63 time=16.768 ms
+84 bytes from 10.10.4.11 icmp_seq=9 ttl=63 time=3.732 ms
+84 bytes from 10.10.4.11 icmp_seq=10 ttl=63 time=7.324 ms
+84 bytes from 10.10.4.11 icmp_seq=11 ttl=63 time=5.331 ms
+84 bytes from 10.10.4.11 icmp_seq=12 ttl=63 time=5.181 ms
+84 bytes from 10.10.4.11 icmp_seq=13 ttl=63 time=6.561 ms
+84 bytes from 10.10.4.11 icmp_seq=14 ttl=63 time=4.594 ms
+84 bytes from 10.10.4.11 icmp_seq=15 ttl=63 time=5.715 ms
+84 bytes from 10.10.4.11 icmp_seq=16 ttl=63 time=32.338 ms
+84 bytes from 10.10.4.11 icmp_seq=17 ttl=63 time=4.514 ms
+84 bytes from 10.10.4.11 icmp_seq=18 ttl=63 time=4.429 ms
+84 bytes from 10.10.4.11 icmp_seq=19 ttl=63 time=5.345 ms
+84 bytes from 10.10.4.11 icmp_seq=20 ttl=63 time=3.816 ms
+84 bytes from 10.10.4.11 icmp_seq=21 ttl=63 time=5.962 ms
+10.10.4.11 icmp_seq=22 timeout
+10.10.4.11 icmp_seq=23 timeout
+84 bytes from 10.10.4.11 icmp_seq=24 ttl=63 time=10.604 ms
+84 bytes from 10.10.4.11 icmp_seq=25 ttl=63 time=9.179 ms
+84 bytes from 10.10.4.11 icmp_seq=26 ttl=63 time=8.929 ms
+84 bytes from 10.10.4.11 icmp_seq=27 ttl=63 time=10.176 ms
+84 bytes from 10.10.4.11 icmp_seq=28 ttl=63 time=9.277 ms
+84 bytes from 10.10.4.11 icmp_seq=29 ttl=63 time=19.032 ms
+84 bytes from 10.10.4.11 icmp_seq=30 ttl=63 time=8.162 ms
+84 bytes from 10.10.4.11 icmp_seq=31 ttl=63 time=7.299 ms
+84 bytes from 10.10.4.11 icmp_seq=32 ttl=63 time=9.006 ms
+84 bytes from 10.10.4.11 icmp_seq=33 ttl=63 time=21.493 ms
+84 bytes from 10.10.4.11 icmp_seq=34 ttl=63 time=13.840 ms
+84 bytes from 10.10.4.11 icmp_seq=35 ttl=63 time=35.665 ms
+84 bytes from 10.10.4.11 icmp_seq=36 ttl=63 time=11.057 ms
+84 bytes from 10.10.4.11 icmp_seq=37 ttl=63 time=9.883 ms
+84 bytes from 10.10.4.11 icmp_seq=38 ttl=63 time=8.566 ms
+84 bytes from 10.10.4.11 icmp_seq=39 ttl=63 time=7.107 ms
+84 bytes from 10.10.4.11 icmp_seq=40 ttl=63 time=9.015 ms
+84 bytes from 10.10.4.11 icmp_seq=41 ttl=63 time=7.546 ms
+84 bytes from 10.10.4.11 icmp_seq=42 ttl=63 time=5.943 ms
+84 bytes from 10.10.4.11 icmp_seq=43 ttl=63 time=7.899 ms
+84 bytes from 10.10.4.11 icmp_seq=44 ttl=63 time=6.393 ms
+84 bytes from 10.10.4.11 icmp_seq=45 ttl=63 time=9.444 ms
+84 bytes from 10.10.4.11 icmp_seq=46 ttl=63 time=10.668 ms
+84 bytes from 10.10.4.11 icmp_seq=47 ttl=63 time=8.499 ms
+84 bytes from 10.10.4.11 icmp_seq=48 ttl=63 time=8.209 ms
+84 bytes from 10.10.4.11 icmp_seq=49 ttl=63 time=10.016 ms
+84 bytes from 10.10.4.11 icmp_seq=50 ttl=63 time=10.420 ms
+84 bytes from 10.10.4.11 icmp_seq=51 ttl=63 time=43.273 ms
+84 bytes from 10.10.4.11 icmp_seq=52 ttl=63 time=8.959 ms
+84 bytes from 10.10.4.11 icmp_seq=53 ttl=63 time=18.330 ms
+84 bytes from 10.10.4.11 icmp_seq=54 ttl=63 time=32.515 ms
+84 bytes from 10.10.4.11 icmp_seq=55 ttl=63 time=10.936 ms
+84 bytes from 10.10.4.11 icmp_seq=56 ttl=63 time=11.241 ms
+84 bytes from 10.10.4.11 icmp_seq=57 ttl=63 time=11.338 ms
+84 bytes from 10.10.4.11 icmp_seq=58 ttl=63 time=11.568 ms
+84 bytes from 10.10.4.11 icmp_seq=59 ttl=63 time=8.812 ms
+84 bytes from 10.10.4.11 icmp_seq=60 ttl=63 time=11.632 ms
+84 bytes from 10.10.4.11 icmp_seq=61 ttl=63 time=9.178 ms
+84 bytes from 10.10.4.11 icmp_seq=62 ttl=63 time=11.206 ms
+84 bytes from 10.10.4.11 icmp_seq=63 ttl=63 time=8.496 ms
+84 bytes from 10.10.4.11 icmp_seq=64 ttl=63 time=25.721 ms
+84 bytes from 10.10.4.11 icmp_seq=65 ttl=63 time=10.905 ms
+84 bytes from 10.10.4.11 icmp_seq=66 ttl=63 time=15.786 ms
+84 bytes from 10.10.4.11 icmp_seq=67 ttl=63 time=9.986 ms
+84 bytes from 10.10.4.11 icmp_seq=68 ttl=63 time=18.840 ms
+84 bytes from 10.10.4.11 icmp_seq=69 ttl=63 time=12.367 ms
+84 bytes from 10.10.4.11 icmp_seq=70 ttl=63 time=21.114 ms
+84 bytes from 10.10.4.11 icmp_seq=71 ttl=63 time=10.891 ms
+84 bytes from 10.10.4.11 icmp_seq=72 ttl=63 time=30.040 ms
+84 bytes from 10.10.4.11 icmp_seq=73 ttl=63 time=46.079 ms
+84 bytes from 10.10.4.11 icmp_seq=74 ttl=63 time=7.719 ms
+84 bytes from 10.10.4.11 icmp_seq=75 ttl=63 time=21.046 ms
+84 bytes from 10.10.4.11 icmp_seq=76 ttl=63 time=7.376 ms
+84 bytes from 10.10.4.11 icmp_seq=77 ttl=63 time=12.144 ms
+84 bytes from 10.10.4.11 icmp_seq=78 ttl=63 time=9.495 ms
+84 bytes from 10.10.4.11 icmp_seq=79 ttl=63 time=16.068 ms
+84 bytes from 10.10.4.11 icmp_seq=80 ttl=63 time=5.840 ms
+84 bytes from 10.10.4.11 icmp_seq=81 ttl=63 time=8.522 ms
+84 bytes from 10.10.4.11 icmp_seq=82 ttl=63 time=7.708 ms
+84 bytes from 10.10.4.11 icmp_seq=83 ttl=63 time=7.946 ms
+84 bytes from 10.10.4.11 icmp_seq=84 ttl=63 time=10.081 ms
+84 bytes from 10.10.4.11 icmp_seq=85 ttl=63 time=5.999 ms
+84 bytes from 10.10.4.11 icmp_seq=86 ttl=63 time=9.528 ms
+84 bytes from 10.10.4.11 icmp_seq=87 ttl=63 time=5.042 ms
+84 bytes from 10.10.4.11 icmp_seq=88 ttl=63 time=7.184 ms
+84 bytes from 10.10.4.11 icmp_seq=89 ttl=63 time=7.818 ms
+84 bytes from 10.10.4.11 icmp_seq=90 ttl=63 time=4.899 ms
+84 bytes from 10.10.4.11 icmp_seq=91 ttl=63 time=9.711 ms
+84 bytes from 10.10.4.11 icmp_seq=92 ttl=63 time=30.665 ms
+84 bytes from 10.10.4.11 icmp_seq=93 ttl=63 time=30.111 ms
+84 bytes from 10.10.4.11 icmp_seq=94 ttl=63 time=9.183 ms
+84 bytes from 10.10.4.11 icmp_seq=95 ttl=63 time=18.058 ms
+84 bytes from 10.10.4.11 icmp_seq=96 ttl=63 time=13.516 ms
+84 bytes from 10.10.4.11 icmp_seq=97 ttl=63 time=10.381 ms
+84 bytes from 10.10.4.11 icmp_seq=98 ttl=63 time=6.861 ms
+84 bytes from 10.10.4.11 icmp_seq=99 ttl=63 time=6.865 ms
+84 bytes from 10.10.4.11 icmp_seq=100 ttl=63 time=9.629 ms
+84 bytes from 10.10.4.11 icmp_seq=101 ttl=63 time=10.689 ms
+84 bytes from 10.10.4.11 icmp_seq=102 ttl=63 time=6.812 ms
+84 bytes from 10.10.4.11 icmp_seq=103 ttl=63 time=8.714 ms
+84 bytes from 10.10.4.11 icmp_seq=104 ttl=63 time=6.244 ms
+84 bytes from 10.10.4.11 icmp_seq=105 ttl=63 time=8.710 ms
+84 bytes from 10.10.4.11 icmp_seq=106 ttl=63 time=18.773 ms
+84 bytes from 10.10.4.11 icmp_seq=107 ttl=63 time=10.485 ms
+84 bytes from 10.10.4.11 icmp_seq=108 ttl=63 time=10.636 ms
+84 bytes from 10.10.4.11 icmp_seq=109 ttl=63 time=10.736 ms
+84 bytes from 10.10.4.11 icmp_seq=110 ttl=63 time=19.857 ms
+84 bytes from 10.10.4.11 icmp_seq=111 ttl=63 time=30.617 ms
+84 bytes from 10.10.4.11 icmp_seq=112 ttl=63 time=9.246 ms
+84 bytes from 10.10.4.11 icmp_seq=113 ttl=63 time=7.837 ms
+84 bytes from 10.10.4.11 icmp_seq=114 ttl=63 time=36.475 ms
+84 bytes from 10.10.4.11 icmp_seq=115 ttl=63 time=9.748 ms
+84 bytes from 10.10.4.11 icmp_seq=116 ttl=63 time=9.572 ms
+84 bytes from 10.10.4.11 icmp_seq=117 ttl=63 time=14.714 ms
+84 bytes from 10.10.4.11 icmp_seq=118 ttl=63 time=8.299 ms
+84 bytes from 10.10.4.11 icmp_seq=119 ttl=63 time=7.290 ms
+84 bytes from 10.10.4.11 icmp_seq=120 ttl=63 time=9.973 ms
+84 bytes from 10.10.4.11 icmp_seq=121 ttl=63 time=9.927 ms
+84 bytes from 10.10.4.11 icmp_seq=122 ttl=63 time=8.130 ms
+84 bytes from 10.10.4.11 icmp_seq=123 ttl=63 time=7.512 ms
+84 bytes from 10.10.4.11 icmp_seq=124 ttl=63 time=9.886 ms
+84 bytes from 10.10.4.11 icmp_seq=125 ttl=63 time=15.103 ms
+84 bytes from 10.10.4.11 icmp_seq=126 ttl=63 time=5.940 ms
+84 bytes from 10.10.4.11 icmp_seq=127 ttl=63 time=6.175 ms
+84 bytes from 10.10.4.11 icmp_seq=128 ttl=63 time=7.070 ms
+84 bytes from 10.10.4.11 icmp_seq=129 ttl=63 time=7.142 ms
+84 bytes from 10.10.4.11 icmp_seq=130 ttl=63 time=6.956 ms
+84 bytes from 10.10.4.11 icmp_seq=131 ttl=63 time=6.789 ms
+84 bytes from 10.10.4.11 icmp_seq=132 ttl=63 time=13.910 ms
+84 bytes from 10.10.4.11 icmp_seq=133 ttl=63 time=8.101 ms
+84 bytes from 10.10.4.11 icmp_seq=134 ttl=63 time=15.145 ms
+84 bytes from 10.10.4.11 icmp_seq=135 ttl=63 time=8.878 ms
+84 bytes from 10.10.4.11 icmp_seq=136 ttl=63 time=6.433 ms
+84 bytes from 10.10.4.11 icmp_seq=137 ttl=63 time=9.210 ms
+84 bytes from 10.10.4.11 icmp_seq=138 ttl=63 time=11.842 ms
+10.10.4.11 icmp_seq=139 timeout
+10.10.4.11 icmp_seq=140 timeout
+84 bytes from 10.10.4.11 icmp_seq=141 ttl=63 time=6.170 ms
+84 bytes from 10.10.4.11 icmp_seq=142 ttl=63 time=4.234 ms
+84 bytes from 10.10.4.11 icmp_seq=143 ttl=63 time=5.381 ms
+84 bytes from 10.10.4.11 icmp_seq=144 ttl=63 time=4.253 ms
+84 bytes from 10.10.4.11 icmp_seq=145 ttl=63 time=6.500 ms
+84 bytes from 10.10.4.11 icmp_seq=146 ttl=63 time=5.979 ms
+84 bytes from 10.10.4.11 icmp_seq=147 ttl=63 time=7.884 ms
+84 bytes from 10.10.4.11 icmp_seq=148 ttl=63 time=6.708 ms
+84 bytes from 10.10.4.11 icmp_seq=149 ttl=63 time=5.579 ms
+84 bytes from 10.10.4.11 icmp_seq=150 ttl=63 time=5.995 ms
+84 bytes from 10.10.4.11 icmp_seq=151 ttl=63 time=13.761 ms
+84 bytes from 10.10.4.11 icmp_seq=152 ttl=63 time=4.087 ms
+84 bytes from 10.10.4.11 icmp_seq=153 ttl=63 time=8.638 ms
+84 bytes from 10.10.4.11 icmp_seq=154 ttl=63 time=5.196 ms
+84 bytes from 10.10.4.11 icmp_seq=155 ttl=63 time=8.106 ms
+84 bytes from 10.10.4.11 icmp_seq=156 ttl=63 time=5.627 ms
+84 bytes from 10.10.4.11 icmp_seq=157 ttl=63 time=4.905 ms
+84 bytes from 10.10.4.11 icmp_seq=158 ttl=63 time=11.271 ms
+84 bytes from 10.10.4.11 icmp_seq=159 ttl=63 time=5.986 ms
+84 bytes from 10.10.4.11 icmp_seq=160 ttl=63 time=5.094 ms
+
+TVI-HQ-PC10> 
+
+### PC20 -> PC10 IPv6 23:12:33-23:15:24: nhan 150/160, mat seq [1, 2, 39, 40, 76, 77, 114, 115, 152, 153]
+ping 2001:db8:10:10:2050:79ff:fe66:6801 -c 160
+
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=1 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=2 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=3 ttl=62 time=7.717 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=4 ttl=62 time=10.237 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=5 ttl=62 time=13.912 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=6 ttl=62 time=20.676 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=7 ttl=62 time=5.664 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=8 ttl=62 time=15.221 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=9 ttl=62 time=13.829 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=10 ttl=62 time=8.529 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=11 ttl=62 time=7.040 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=12 ttl=62 time=7.428 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=13 ttl=62 time=6.679 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=14 ttl=62 time=10.532 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=15 ttl=62 time=7.093 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=16 ttl=62 time=5.996 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=17 ttl=62 time=7.201 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=18 ttl=62 time=6.635 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=19 ttl=62 time=7.018 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=20 ttl=62 time=9.637 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=21 ttl=62 time=7.381 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=22 ttl=62 time=14.066 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=23 ttl=62 time=26.437 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=24 ttl=62 time=31.520 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=25 ttl=62 time=8.452 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=26 ttl=62 time=7.758 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=27 ttl=62 time=9.167 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=28 ttl=62 time=10.435 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=29 ttl=62 time=7.698 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=30 ttl=62 time=9.304 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=31 ttl=62 time=6.857 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=32 ttl=62 time=10.011 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=33 ttl=62 time=8.115 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=34 ttl=62 time=26.926 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=35 ttl=62 time=6.364 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=36 ttl=62 time=9.496 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=37 ttl=62 time=8.954 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=38 ttl=62 time=7.707 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=39 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=40 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=41 ttl=62 time=7.815 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=42 ttl=62 time=9.858 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=43 ttl=62 time=7.509 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=44 ttl=62 time=8.335 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=45 ttl=62 time=8.869 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=46 ttl=62 time=7.695 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=47 ttl=62 time=5.917 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=48 ttl=62 time=10.766 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=49 ttl=62 time=28.118 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=50 ttl=62 time=7.339 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=51 ttl=62 time=15.440 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=52 ttl=62 time=33.743 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=53 ttl=62 time=9.445 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=54 ttl=62 time=11.409 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=55 ttl=62 time=10.996 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=56 ttl=62 time=10.691 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=57 ttl=62 time=10.704 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=58 ttl=62 time=12.570 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=59 ttl=62 time=9.454 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=60 ttl=62 time=11.377 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=61 ttl=62 time=8.684 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=62 ttl=62 time=26.620 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=63 ttl=62 time=8.737 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=64 ttl=62 time=16.510 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=65 ttl=62 time=9.140 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=66 ttl=62 time=18.976 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=67 ttl=62 time=12.904 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=68 ttl=62 time=25.747 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=69 ttl=62 time=9.794 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=70 ttl=62 time=31.844 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=71 ttl=62 time=43.928 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=72 ttl=62 time=8.033 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=73 ttl=62 time=17.777 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=74 ttl=62 time=8.400 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=75 ttl=62 time=11.176 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=76 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=77 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=78 ttl=62 time=9.953 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=79 ttl=62 time=14.581 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=80 ttl=62 time=8.238 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=81 ttl=62 time=30.405 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=82 ttl=62 time=8.738 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=83 ttl=62 time=7.651 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=84 ttl=62 time=9.131 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=85 ttl=62 time=8.466 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=86 ttl=62 time=7.381 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=87 ttl=62 time=9.072 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=88 ttl=62 time=28.841 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=89 ttl=62 time=33.541 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=90 ttl=62 time=10.161 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=91 ttl=62 time=21.554 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=92 ttl=62 time=10.488 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=93 ttl=62 time=9.139 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=94 ttl=62 time=6.807 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=95 ttl=62 time=7.637 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=96 ttl=62 time=10.596 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=97 ttl=62 time=11.852 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=98 ttl=62 time=6.181 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=99 ttl=62 time=8.381 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=100 ttl=62 time=6.013 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=101 ttl=62 time=7.990 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=102 ttl=62 time=20.309 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=103 ttl=62 time=9.545 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=104 ttl=62 time=9.913 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=105 ttl=62 time=11.310 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=106 ttl=62 time=17.964 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=107 ttl=62 time=35.456 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=108 ttl=62 time=7.184 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=109 ttl=62 time=5.937 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=110 ttl=62 time=36.217 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=111 ttl=62 time=12.572 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=112 ttl=62 time=8.556 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=113 ttl=62 time=12.456 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=114 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=115 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=116 ttl=62 time=8.423 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=117 ttl=62 time=33.048 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=118 ttl=62 time=9.378 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=119 ttl=62 time=12.853 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=120 ttl=62 time=11.076 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=121 ttl=62 time=6.534 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=122 ttl=62 time=8.295 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=123 ttl=62 time=10.562 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=124 ttl=62 time=8.661 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=125 ttl=62 time=7.337 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=126 ttl=62 time=14.068 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=127 ttl=62 time=8.669 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=128 ttl=62 time=17.889 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=129 ttl=62 time=5.257 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=130 ttl=62 time=7.114 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=131 ttl=62 time=8.832 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=132 ttl=62 time=9.535 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=133 ttl=62 time=11.223 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=134 ttl=62 time=7.408 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=135 ttl=62 time=6.964 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=136 ttl=62 time=9.436 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=137 ttl=62 time=7.040 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=138 ttl=62 time=8.105 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=139 ttl=62 time=6.313 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=140 ttl=62 time=9.308 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=141 ttl=62 time=11.083 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=142 ttl=62 time=7.289 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=143 ttl=62 time=11.526 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=144 ttl=62 time=11.589 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=145 ttl=62 time=24.786 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=146 ttl=62 time=6.935 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=147 ttl=62 time=6.849 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=148 ttl=62 time=9.792 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=149 ttl=62 time=8.168 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=150 ttl=62 time=8.085 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=151 ttl=62 time=10.581 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=152 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=153 timeout
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=154 ttl=62 time=9.197 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=155 ttl=62 time=7.067 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=156 ttl=62 time=10.037 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=157 ttl=62 time=13.755 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=158 ttl=62 time=7.568 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=159 ttl=62 time=8.273 ms
+2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=160 ttl=62 time=6.708 ms
+
+TVI-HQ-PC20> 
+
+### DIST01 log
+show logging | include STANDBY|LINEPROTO.*Vlan[12]0
+.Dec 15 16:01:10.737: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan10, changed state to up
+.Dec 15 16:01:10.748: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan20, changed state to up
+.Dec 15 16:05:48.616: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan10, changed state to down
+.Dec 15 16:05:48.636: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan20, changed state to down
+Dec 15 16:10:18.504: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan10, changed state to up
+Dec 15 16:10:18.515: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan20, changed state to up
+Dec 15 16:12:52.467: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan10, changed state to down
+Dec 15 16:12:52.491: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan20, changed state to down
+Dec 15 16:13:43.330: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan10, changed state to up
+Dec 15 16:13:43.331: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan20, changed state to up
+TVI-HQ-DIST01#

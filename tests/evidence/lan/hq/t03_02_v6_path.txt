@@ -1,0 +1,68 @@
+
+===== 2026-12-15 22:18:24 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  2276 generated, 0 forwarded
+TVI-HQ-DIST01#show interfaces Vlan10 | include packets input|packets output
+     88 packets input, 8458 bytes, 0 no buffer
+     315 packets output, 29740 bytes, 0 underruns
+TVI-HQ-DIST01#
+===== 2026-12-15 22:18:26 100.119.42.5:5013 =====
+show ipv6 traffic | include forwarded
+	Sent:  348 generated, 15 forwarded
+TVI-HQ-DIST02#
+===== 2026-12-15 22:18:28 100.119.42.5:5019 =====
+ping 2001:db8:10:20::11 -c 20
+
+2001:db8:10:20::11 icmp6_seq=1 timeout
+2001:db8:10:20::11 icmp6_seq=2 timeout
+2001:db8:10:20::11 icmp6_seq=3 ttl=62 time=9.390 ms
+2001:db8:10:20::11 icmp6_seq=4 ttl=62 time=7.909 ms
+2001:db8:10:20::11 icmp6_seq=5 ttl=62 time=8.066 ms
+2001:db8:10:20::11 icmp6_seq=6 ttl=62 time=12.793 ms
+2001:db8:10:20::11 icmp6_seq=7 ttl=62 time=12.635 ms
+2001:db8:10:20::11 icmp6_seq=8 ttl=62 time=10.420 ms
+2001:db8:10:20::11 icmp6_seq=9 ttl=62 time=7.430 ms
+2001:db8:10:20::11 icmp6_seq=10 ttl=62 time=7.574 ms
+2001:db8:10:20::11 icmp6_seq=11 ttl=62 time=9.676 ms
+2001:db8:10:20::11 icmp6_seq=12 ttl=62 time=42.332 ms
+2001:db8:10:20::11 icmp6_seq=13 ttl=62 time=21.060 ms
+2001:db8:10:20::11 icmp6_seq=14 ttl=62 time=15.519 ms
+2001:db8:10:20::11 icmp6_seq=15 ttl=62 time=11.656 ms
+2001:db8:10:20::11 icmp6_seq=16 ttl=62 time=10.734 ms
+2001:db8:10:20::11 icmp6_seq=17 ttl=62 time=7.454 ms
+2001:db8:10:20::11 icmp6_seq=18 ttl=62 time=21.207 ms
+2001:db8:10:20::11 icmp6_seq=19 ttl=62 time=7.274 ms
+2001:db8:10:20::11 icmp6_seq=20 ttl=62 time=9.171 ms
+
+TVI-HQ-PC10> trace 2001:db8:10:20::11 -P 58
+
+trace to 2001:db8:10:20::11, 58 hops max
+ 1 2001:db8:10:10::3   5.116 ms  3.551 ms  3.396 ms
+ 2 2001:db8:10:20::11   8.486 ms  6.423 ms  11.077 ms
+
+TVI-HQ-PC10> 
+===== 2026-12-15 22:18:50 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  2544 generated, 0 forwarded
+TVI-HQ-DIST01#show interfaces Vlan10 | include packets input|packets output
+     99 packets input, 9450 bytes, 0 no buffer
+     353 packets output, 33336 bytes, 0 underruns
+TVI-HQ-DIST01#
+===== 2026-12-15 22:18:52 100.119.42.5:5013 =====
+show ipv6 traffic | include forwarded
+	Sent:  373 generated, 63 forwarded
+TVI-HQ-DIST02#
+### Dem goi tu pcap (project-files/captures tren host GNS3), luot ping 20 goi PC10 -> PC20 IPv6
+### so goi  VLAN  loai  MAC nguon > MAC dich  Hop Limit
+t03_v6flow_acc.pcap (ACC01 Gi0/0 - DIST01 Gi0/3)
+  20  v10 EchoReq 0050.7966.6801>0000.5e00.020a hl64
+  18  v10 EchoRep 0c41.7c1a.800a>0050.7966.6801 hl62
+  19  v20 EchoReq 0c41.7c1a.8014>0050.7966.6807 hl63
+  19  v20 EchoRep 0050.7966.6807>0000.5e00.0214 hl63
+t03_v6flow_m0.pcap (Po1 member Gi0/0 DIST01 - DIST02)
+  20  v10 EchoReq 0050.7966.6801>0000.5e00.020a hl64
+  18  v10 EchoRep 0c41.7c1a.800a>0050.7966.6801 hl62
+  19  v20 EchoReq 0c41.7c1a.8014>0050.7966.6807 hl63
+  19  v20 EchoRep 0050.7966.6807>0000.5e00.0214 hl63
+t03_v6flow_m1.pcap (Po1 member Gi0/1): khong co goi ICMPv6 cua luong nay
+0c41.7c1a.800a / 0c41.7c1a.8014 la MAC SVI Vlan10 / Vlan20 cua TVI-HQ-DIST02.

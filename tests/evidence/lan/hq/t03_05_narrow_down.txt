@@ -1,0 +1,679 @@
+
+===== 2026-12-15 22:29:19 100.119.42.5:5011 =====
+show ipv6 cef 2001:db8:10:20::11 detail
+2001:DB8:10:20::/64, epoch 0, flags [attached, connected]
+  attached to Vlan20
+TVI-HQ-DIST01#show ipv6 cef 2001:db8:10:10:2050:79ff:fe66:6801 detail
+2001:DB8:10:10::/64, epoch 0, flags [attached, connected]
+  attached to Vlan10
+TVI-HQ-DIST01#show ipv6 route 2001:db8:10:20::11
+Routing entry for 2001:DB8:10:20::/64
+  Known via "connected", distance 0, metric 0, type connected
+  Route count is 1/1, share count 0
+  Routing paths:
+    directly connected via Vlan20
+      Last updated 00:13:59 ago
+
+TVI-HQ-DIST01#show ipv6 cef summary
+IPv6 CEF is enabled and running centrally.
+VRF Default
+ 39 prefixes (39/0 fwd/non-fwd)
+ Table id 0x1E000000
+ Database epoch:        0 (39 entries at this epoch)
+
+TVI-HQ-DIST01#show ip cef summary | include prefix
+ 67 prefixes (67/0 fwd/non-fwd)
+TVI-HQ-DIST01#show sdm prefer
+                     ^
+% Invalid input detected at '^' marker.
+
+TVI-HQ-DIST01#show ipv6 interface Vlan20 | include CEF|forward|disabled|enabl$nterface Vlan20 | include CEF|forward|disabled|enable         d
+  IPv6 is enabled, link-local address is FE80::2 [UNA]
+  ICMP redirects are enabled
+  ND DAD is enabled, number of DAD attempts: 1
+TVI-HQ-DIST01#show ipv6 traffic | include forwarded|no route|not a router|err$raffic | include forwarded|no route|not a router|erro         rs|discarnclude forwarded|no route|not a router|errors|discard         
+	       0 format errors, 0 hop count exceeded
+	       0 unknown protocol, 0 not a router
+	Sent:  8443 generated, 0 forwarded
+	       0 encapsulation failed, 0 no route, 0 too big
+	Rcvd: 261 input, 0 checksum errors, 0 too short
+  Rcvd: 265 input, 0 checksum errors, 0 length errors
+  Rcvd: 0 input, 0 checksum errors
+TVI-HQ-DIST01#
+===== 2026-12-15 22:29:25 100.119.42.5:5013 =====
+show ipv6 cef 2001:db8:10:20::11 detail
+2001:DB8:10:20::11/128, epoch 0, flags [attached]
+  Adj source: IPV6 adj out of Vlan20, addr 2001:DB8:10:20::11 189A5F40
+    Dependent covered prefix type adjfib, cover 2001:DB8:10:20::/64
+  attached to Vlan20
+TVI-HQ-DIST02#show ipv6 cef 2001:db8:10:10:2050:79ff:fe66:6801 detail
+2001:DB8:10:10:2050:79FF:FE66:6801/128, epoch 0, flags [attached]
+  Adj source: IPV6 adj out of Vlan10, addr 2001:DB8:10:10:2050:79FF:FE66:6801 189A5E00
+    Dependent covered prefix type adjfib, cover 2001:DB8:10:10::/64
+  attached to Vlan10
+TVI-HQ-DIST02#show ipv6 route 2001:db8:10:20::11
+Routing entry for 2001:DB8:10:20::/64
+  Known via "connected", distance 0, metric 0, type connected
+  Route count is 1/1, share count 0
+  Routing paths:
+    directly connected via Vlan20
+      Last updated 00:13:58 ago
+
+TVI-HQ-DIST02#show ipv6 cef summary
+IPv6 CEF is enabled and running centrally.
+VRF Default
+ 32 prefixes (32/0 fwd/non-fwd)
+ Table id 0x1E000000
+ Database epoch:        0 (32 entries at this epoch)
+
+TVI-HQ-DIST02#show ip cef summary | include prefix
+ 60 prefixes (60/0 fwd/non-fwd)
+TVI-HQ-DIST02#show sdm prefer
+                     ^
+% Invalid input detected at '^' marker.
+
+TVI-HQ-DIST02#show ipv6 interface Vlan20 | include CEF|forward|disabled|enabl$nterface Vlan20 | include CEF|forward|disabled|enable         d
+  IPv6 is enabled, link-local address is FE80::3 [UNA]
+  ICMP redirects are enabled
+  ND DAD is enabled, number of DAD attempts: 1
+TVI-HQ-DIST02#show ipv6 traffic | include forwarded|no route|not a router|err$raffic | include forwarded|no route|not a router|erro         rs|discarnclude forwarded|no route|not a router|errors|discard         
+	       0 format errors, 6 hop count exceeded
+	       0 unknown protocol, 0 not a router
+	Sent:  1252 generated, 1683 forwarded
+	       1 encapsulation failed, 160 no route, 0 too big
+	Rcvd: 337 input, 0 checksum errors, 0 too short
+  Rcvd: 266 input, 0 checksum errors, 0 length errors
+  Rcvd: 0 input, 0 checksum errors
+TVI-HQ-DIST02#### Tat tam SVI 10, 20 tren DIST02
+
+===== 2026-12-15 22:29:45 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded|Rcvd:.*input
+	Sent:  8642 generated, 0 forwarded
+	Rcvd: 267 input, 0 checksum errors, 0 too short
+  Rcvd: 283 input, 0 checksum errors, 0 length errors
+  Rcvd: 0 input, 0 checksum errors
+TVI-HQ-DIST01#
+===== 2026-12-15 22:29:47 100.119.42.5:5013 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST02(config)#interface range Vlan10 , Vlan20
+TVI-HQ-DIST02(config-if-range)#shutdown
+TVI-HQ-DIST02(config-if-range)#end
+TVI-HQ-DIST02#
+===== 2026-12-15 22:29:55 100.119.42.5:5019 =====
+ping 2001:db8:10:20::11 -c 15
+
+2001:db8:10:20::11 icmp6_seq=1 timeout
+2001:db8:10:20::11 icmp6_seq=2 timeout
+2001:db8:10:20::11 icmp6_seq=3 timeout
+2001:db8:10:20::11 icmp6_seq=4 timeout
+2001:db8:10:20::11 icmp6_seq=5 timeout
+2001:db8:10:20::11 icmp6_seq=6 timeout
+2001:db8:10:20::11 icmp6_seq=7 timeout
+2001:db8:10:20::11 icmp6_seq=8 timeout
+2001:db8:10:20::11 icmp6_seq=9 timeout
+2001:db8:10:20::11 icmp6_seq=10 timeout
+2001:db8:10:20::11 icmp6_seq=11 timeout
+2001:db8:10:20::11 icmp6_seq=12 timeout
+2001:db8:10:20::11 icmp6_seq=13 timeout
+2001:db8:10:20::11 icmp6_seq=14 timeout
+2001:db8:10:20::11 icmp6_seq=15 timeout
+
+TVI-HQ-PC10> ping 10.10.4.11 -c 5
+
+10.10.4.11 icmp_seq=1 timeout
+84 bytes from 10.10.4.11 icmp_seq=2 ttl=63 time=9.693 ms
+84 bytes from 10.10.4.11 icmp_seq=3 ttl=63 time=16.069 ms
+84 bytes from 10.10.4.11 icmp_seq=4 ttl=63 time=6.406 ms
+84 bytes from 10.10.4.11 icmp_seq=5 ttl=63 time=3.764 ms
+
+TVI-HQ-PC10> 
+===== 2026-12-15 22:30:31 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded|Rcvd:.*input
+	Sent:  9042 generated, 0 forwarded
+	Rcvd: 279 input, 0 checksum errors, 0 too short
+  Rcvd: 285 input, 0 checksum errors, 0 length errors
+  Rcvd: 0 input, 0 checksum errors
+TVI-HQ-DIST01#show standby brief | include Vl10|Vl20
+Vl10        10   110 P Active  local           unknown         10.10.20.1
+Vl10        1010 110 P Active  local           unknown         FE80::1
+Vl20        20   110 P Active  local           unknown         10.10.4.1
+Vl20        1020 110 P Active  local           unknown         FE80::1
+TVI-HQ-DIST01#### Bat lai
+
+===== 2026-12-15 22:30:33 100.119.42.5:5013 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST02(config)#interface range Vlan10 , Vlan20
+TVI-HQ-DIST02(config-if-range)#no shutdown
+TVI-HQ-DIST02(config-if-range)#end
+TVI-HQ-DIST02#### DIST02 tat SVI 10,20; ACC01 tat Gi0/0 (frame vao DIST01 qua Po1)
+
+===== 2026-12-15 22:31:04 100.119.42.5:5013 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST02(config)#interface range Vlan10 , Vlan20
+TVI-HQ-DIST02(config-if-range)#shutdown
+TVI-HQ-DIST02(config-if-range)#end
+TVI-HQ-DIST02#
+===== 2026-12-15 22:31:09 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#interface Gi0/0
+TVI-HQ-ACC01(config-if)#shutdown
+TVI-HQ-ACC01(config-if)#end
+TVI-HQ-ACC01#
+===== 2026-12-15 22:31:20 100.119.42.5:5015 =====
+show spanning-tree vlan 10 | begin Interface
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/1               Root FWD 4         128.2    P2p 
+Gi1/0               Desg FWD 4         128.5    P2p Edge 
+
+
+TVI-HQ-ACC01#
+===== 2026-12-15 22:31:22 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  9484 generated, 0 forwarded
+TVI-HQ-DIST01#
+===== 2026-12-15 22:31:23 100.119.42.5:5019 =====
+ping 2001:db8:10:20::11 -c 10
+
+2001:db8:10:20::11 icmp6_seq=1 timeout
+2001:db8:10:20::11 icmp6_seq=2 timeout
+2001:db8:10:20::11 icmp6_seq=3 timeout
+2001:db8:10:20::11 icmp6_seq=4 timeout
+2001:db8:10:20::11 icmp6_seq=5 timeout
+2001:db8:10:20::11 icmp6_seq=6 timeout
+2001:db8:10:20::11 icmp6_seq=7 timeout
+2001:db8:10:20::11 icmp6_seq=8 timeout
+2001:db8:10:20::11 icmp6_seq=9 timeout
+2001:db8:10:20::11 icmp6_seq=10 timeout
+
+TVI-HQ-PC10> 
+===== 2026-12-15 22:31:43 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  9670 generated, 0 forwarded
+TVI-HQ-DIST01#### Khoi phuc
+
+===== 2026-12-15 22:31:45 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#interface Gi0/0
+TVI-HQ-ACC01(config-if)#no shutdown
+TVI-HQ-ACC01(config-if)#end
+TVI-HQ-ACC01#
+===== 2026-12-15 22:31:47 100.119.42.5:5013 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST02(config)#interface range Vlan10 , Vlan20
+TVI-HQ-DIST02(config-if-range)#no shutdown
+TVI-HQ-DIST02(config-if-range)#end
+TVI-HQ-DIST02#
+===== 2026-12-15 22:32:00 100.119.42.5:5015 =====
+show spanning-tree vlan 10 | begin Interface
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/0               Root FWD 4         128.1    P2p 
+Gi0/1               Altn BLK 4         128.2    P2p 
+Gi1/0               Desg FWD 4         128.5    P2p Edge 
+
+
+TVI-HQ-ACC01#
+===== 2026-12-15 22:32:02 100.119.42.5:5013 =====
+show standby brief | include Vl10|Vl20
+Vl10        10   100 P Listen  10.10.20.2      unknown         10.10.20.1
+Vl10        1010 100 P Listen  FE80::2         unknown         FE80::1
+Vl20        20   100 P Listen  10.10.4.2       unknown         10.10.4.1
+Vl20        1020 100 P Listen  FE80::2         unknown         FE80::1
+TVI-HQ-DIST02#
+===== 2026-12-15 22:33:22 100.119.42.5:5013 =====
+show standby brief | include Vl10|Vl20
+Vl10        10   100 P Standby 10.10.20.2      local           10.10.20.1
+Vl10        1010 100 P Standby FE80::2         local           FE80::1
+Vl20        20   100 P Standby 10.10.4.2       local           10.10.4.1
+Vl20        1020 100 P Standby FE80::2         local           FE80::1
+TVI-HQ-DIST02#### DIST02 tam len Active cho IPv6 (priority 120)
+
+===== 2026-12-15 22:33:23 100.119.42.5:5013 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST02(config)#interface Vlan10
+TVI-HQ-DIST02(config-if)#standby 1010 priority 120
+TVI-HQ-DIST02(config-if)#interface Vlan20
+TVI-HQ-DIST02(config-if)#standby 1020 priority 120
+TVI-HQ-DIST02(config-if)#end
+TVI-HQ-DIST02#
+===== 2026-12-15 22:34:40 100.119.42.5:5013 =====
+show standby brief | include Vl10|Vl20
+Vl10        10   100 P Standby 10.10.20.2      local           10.10.20.1
+Vl10        1010 120 P Active  local           FE80::2         FE80::1
+Vl20        20   100 P Standby 10.10.4.2       local           10.10.4.1
+Vl20        1020 120 P Active  local           FE80::2         FE80::1
+TVI-HQ-DIST02#
+===== 2026-12-15 22:34:43 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  11247 generated, 0 forwarded
+TVI-HQ-DIST01#
+===== 2026-12-15 22:34:45 100.119.42.5:5013 =====
+show ipv6 traffic | include forwarded
+	Sent:  1780 generated, 1695 forwarded
+TVI-HQ-DIST02#
+===== 2026-12-15 22:34:47 100.119.42.5:5019 =====
+show ipv6
+
+NAME              : TVI-HQ-PC10[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6801/64
+GLOBAL SCOPE      : 2001:db8:10:10:2050:79ff:fe66:6801/64
+DNS               : 
+ROUTER LINK-LAYER : 00:05:73:a0:03:f2
+MAC               : 00:50:79:66:68:01
+LPORT             : 20192
+RHOST:PORT        : 127.0.0.1:20193
+MTU:              : 1500
+
+TVI-HQ-PC10> ping 2001:db8:10:20::11 -c 20
+
+2001:db8:10:20::11 icmp6_seq=1 timeout
+2001:db8:10:20::11 icmp6_seq=2 timeout
+2001:db8:10:20::11 icmp6_seq=3 ttl=62 time=10.286 ms
+2001:db8:10:20::11 icmp6_seq=4 ttl=62 time=9.008 ms
+2001:db8:10:20::11 icmp6_seq=5 ttl=62 time=9.431 ms
+2001:db8:10:20::11 icmp6_seq=6 ttl=62 time=7.923 ms
+2001:db8:10:20::11 icmp6_seq=7 ttl=62 time=8.694 ms
+2001:db8:10:20::11 icmp6_seq=8 ttl=62 time=11.514 ms
+2001:db8:10:20::11 icmp6_seq=9 ttl=62 time=9.398 ms
+2001:db8:10:20::11 icmp6_seq=10 ttl=62 time=9.541 ms
+2001:db8:10:20::11 icmp6_seq=11 ttl=62 time=10.093 ms
+2001:db8:10:20::11 icmp6_seq=12 ttl=62 time=7.541 ms
+2001:db8:10:20::11 icmp6_seq=13 ttl=62 time=10.634 ms
+2001:db8:10:20::11 icmp6_seq=14 ttl=62 time=11.595 ms
+2001:db8:10:20::11 icmp6_seq=15 ttl=62 time=7.372 ms
+2001:db8:10:20::11 icmp6_seq=16 ttl=62 time=6.393 ms
+2001:db8:10:20::11 icmp6_seq=17 ttl=62 time=6.675 ms
+2001:db8:10:20::11 icmp6_seq=18 ttl=62 time=12.597 ms
+2001:db8:10:20::11 icmp6_seq=19 ttl=62 time=6.690 ms
+2001:db8:10:20::11 icmp6_seq=20 ttl=62 time=7.316 ms
+
+TVI-HQ-PC10> trace 2001:db8:10:20::11 -P 58
+
+trace to 2001:db8:10:20::11, 58 hops max
+ 1 2001:db8:10:10::3   6.748 ms  4.890 ms  5.861 ms
+ 2 2001:db8:10:20::11   6.150 ms  8.070 ms  6.295 ms
+
+TVI-HQ-PC10> 
+===== 2026-12-15 22:35:09 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  11476 generated, 0 forwarded
+TVI-HQ-DIST01#
+===== 2026-12-15 22:35:11 100.119.42.5:5013 =====
+show ipv6 traffic | include forwarded
+	Sent:  1820 generated, 1743 forwarded
+TVI-HQ-DIST02#### Tra DIST02 ve priority 100, tat Vlan20 tren DIST02 de route toi VLAN 20 phai qua DIST01 (Gi0/2)
+
+===== 2026-12-15 22:35:27 100.119.42.5:5013 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST02(config)#interface Vlan10
+TVI-HQ-DIST02(config-if)#standby 1010 priority 100
+TVI-HQ-DIST02(config-if)#interface Vlan20
+TVI-HQ-DIST02(config-if)#standby 1020 priority 100
+TVI-HQ-DIST02(config-if)#shutdown
+TVI-HQ-DIST02(config-if)#end
+TVI-HQ-DIST02#
+===== 2026-12-15 22:35:46 100.119.42.5:5013 =====
+show ipv6 route 2001:db8:10:20::/64
+Routing entry for 2001:DB8:10:20::/64
+  Known via "ospf 10", distance 110, metric 2, type intra area
+  Route count is 1/1, share count 0
+  Routing paths:
+    FE80::E8D:A7FF:FE68:2, GigabitEthernet0/2
+      From FE80::E8D:A7FF:FE68:2
+      Last updated 00:00:11 ago
+
+TVI-HQ-DIST02#show ip route 10.10.4.0
+Routing entry for 10.10.4.0/22
+  Known via "ospf 10", distance 110, metric 2, type intra area
+  Last update from 10.10.0.33 on GigabitEthernet0/2, 00:00:12 ago
+  Routing Descriptor Blocks:
+  * 10.10.0.33, from 10.10.0.1, 00:00:12 ago, via GigabitEthernet0/2
+      Route metric is 2, traffic share count is 1
+TVI-HQ-DIST02#
+===== 2026-12-15 22:35:49 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  11835 generated, 0 forwarded
+TVI-HQ-DIST01#show ip traffic | include forwarded
+  Sent:  4363 generated, 9 forwarded
+  Sent: 4089 total, 0 forwarded broadcasts
+TVI-HQ-DIST01#
+===== 2026-12-15 22:35:51 100.119.42.5:5013 =====
+ping 2001:db8:10:20::11 source Vlan10 repeat 20
+Type escape sequence to abort.
+Sending 20, 100-byte ICMP Echos to 2001:DB8:10:20::11, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:10::3
+....................
+Success rate is 0 percent (0/20)
+TVI-HQ-DIST02#ping 10.10.4.11 source Vlan10 repeat 20
+Type escape sequence to abort.
+Sending 20, 100-byte ICMP Echos to 10.10.4.11, timeout is 2 seconds:
+Packet sent with a source address of 10.10.20.3 
+.!!!!!!!!!!!!!!!!!!!
+Success rate is 95 percent (19/20), round-trip min/avg/max = 2/3/7 ms
+TVI-HQ-DIST02#traceroute 2001:db8:10:20::11 source Vlan10
+                                            ^
+% Invalid input detected at '^' marker.
+
+TVI-HQ-DIST02#
+===== 2026-12-15 22:36:37 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  12261 generated, 20 forwarded
+TVI-HQ-DIST01#show ip traffic | include forwarded
+  Sent:  4530 generated, 49 forwarded
+  Sent: 4246 total, 0 forwarded broadcasts
+TVI-HQ-DIST01#show ipv6 neighbors Vlan20
+TVI-HQ-DIST01#### Khoi phuc Vlan20 DIST02
+
+===== 2026-12-15 22:36:39 100.119.42.5:5013 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST02(config)#interface Vlan20
+TVI-HQ-DIST02(config-if)#no shutdown
+TVI-HQ-DIST02(config-if)#end
+TVI-HQ-DIST02#
+===== 2026-12-15 22:36:58 100.119.42.5:5011 =====
+
+TVI-HQ-DIST01#debug ipv6 nd
+  ICMP Neighbor Discovery events debugging is on
+  ICMP ND HA events debugging is ON
+TVI-HQ-DIST01#ping 2001:db8:10:20::11 source Vlan20 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:DB8:10:20::11, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:20::2
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 2/3/10 ms
+TVI-HQ-DIST01#
+Dec 15 15:37:09.501: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) Resolution request
+Dec 15 15:37:09.501: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) DELETE -> INCMP
+Dec 15 15:37:09.501: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) Sending NS
+Dec 15 15:37:09.501: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) Queued data for resolution
+Dec 15 15:37:09.504: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) Received NA from 2001:DB8:10:20::11
+Dec 15 15:37:09.504: ICMPv6-ND: Validating ND packet options: valid
+Dec 15 15:37:09.504: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) LLA 0050.7966.6807
+Dec 15 15:37:09.504: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) INCMP -> REACHping 2001:db8:10:20::11 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:DB8:10:20::11, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/5 ms
+TVI-HQ-DIST01#
+Dec 15 15:37:09.506: ICMPv6-ND: (Vlan20,2001:DB8:10:20::2) Received NS from 2001:DB8:10:20::11
+Dec 15 15:37:09.506: ICMPv6-ND: Validating ND packet options: valid
+Dec 15 15:37:09.507: ICMPv6-ND: (Vlan20,2001:DB8:10:20::2) Sending NA to 2001:DB8:10:20::11
+Dec 15 15:37:13.863: ICMPv6-ND: (Vlan99,2001:DB8:10:99:1B3C:A030:15BF:E777) REACH -> show ipv6 neighbors Vlan20
+IPv6 Address                              Age Link-layer Addr State Interface
+2001:DB8:10:20::11                          0 0050.7966.6807  REACH Vl20
+
+TVI-HQ-DIST01#undebug all
+All possible debugging has been turned off
+TVI-HQ-DIST01#show logging | include ICMPv6|ND|IPV6
+Dec 15 15:37:09.501: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) Resolution request
+Dec 15 15:37:09.501: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) DELETE -> INCMP
+Dec 15 15:37:09.501: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) Sending NS
+Dec 15 15:37:09.501: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) Queued data for resolution
+Dec 15 15:37:09.504: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) Received NA from 2001:DB8:10:20::11
+Dec 15 15:37:09.504: ICMPv6-ND: Validating ND packet options: valid
+Dec 15 15:37:09.504: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) LLA 0050.7966.6807
+Dec 15 15:37:09.504: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) INCMP -> REACH
+Dec 15 15:37:09.506: ICMPv6-ND: (Vlan20,2001:DB8:10:20::2) Received NS from 2001:DB8:10:20::11
+Dec 15 15:37:09.506: ICMPv6-ND: Validating ND packet options: valid
+Dec 15 15:37:09.507: ICMPv6-ND: (Vlan20,2001:DB8:10:20::2) Sending NA to 2001:DB8:10:20::11
+Dec 15 15:37:13.863: ICMPv6-ND: (Vlan99,2001:DB8:10:99:1B3C:A030:15BF:E777) REACH -> STALE
+TVI-HQ-DIST01#show ipv6 interface Vlan20
+Vlan20 is up, line protocol is up
+  IPv6 is enabled, link-local address is FE80::2 [UNA]
+  Virtual link-local address(es):
+    FE80::1 [OOD]
+  Global unicast address(es):
+    2001:DB8:10:20::1, subnet is 2001:DB8:10:20::/64 [OOD/VIRT]
+    2001:DB8:10:20::2, subnet is 2001:DB8:10:20::/64 
+  Joined group address(es):
+    FF02::1
+    FF02::2
+    FF02::5
+    FF02::6
+    FF02::66
+    FF02::1:FF00:1
+    FF02::1:FF00:2
+  MTU is 1500 bytes
+  ICMP error messages limited to one every 100 milliseconds
+  ICMP redirects are enabled
+  ICMP unreachables are sent
+  ND DAD is enabled, number of DAD attempts: 1
+  ND reachable time is 30000 milliseconds (using 30000)
+  ND advertised reachable time is 0 (unspecified)
+  ND advertised retransmit interval is 0 (unspecified)
+  ND router advertisements are sent every 200 seconds
+  ND router advertisements live for 1800 seconds
+  ND advertised default router preference is Medium
+  Hosts use stateless autoconfig for addresses.
+TVI-HQ-DIST01#show interfaces Vlan20
+Vlan20 is up, line protocol is up 
+  Hardware is Ethernet SVI, address is 0c8d.a768.8014 (bia 0c8d.a768.8014)
+  Internet address is 10.10.4.2/22
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive not supported 
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input 00:00:00, output never, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue: 0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     898 packets input, 86350 bytes, 0 no buffer
+     Received 0 broadcasts (0 IP multicasts)
+     0 runts, 0 giants, 0 throttles 
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     1413 packets output, 138898 bytes, 0 underruns
+     0 output errors, 0 interface resets
+     0 unknown protocol drops
+     0 output buffer failures, 0 output buffers swapped out
+TVI-HQ-DIST01#
+===== 2026-12-15 22:38:04 100.119.42.5:5013 =====
+show standby brief | include Vl10|Vl20
+Vl10        10   100 P Standby 10.10.20.2      local           10.10.20.1
+Vl10        1010 100 P Standby FE80::2         local           FE80::1
+Vl20        20   100 P Standby 10.10.4.2       local           10.10.4.1
+Vl20        1020 100 P Standby FE80::2         local           FE80::1
+TVI-HQ-DIST02#
+===== 2026-12-15 22:38:05 100.119.42.5:5011 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST01(config)#interface Vlan10
+TVI-HQ-DIST01(config-if)#standby 1010 mac-address 0000.0c9f.f00a
+% Invalid MAC address.
+TVI-HQ-DIST01(config-if)#interface Vlan20
+TVI-HQ-DIST01(config-if)#standby 1020 mac-address 0000.0c9f.f014
+% Invalid MAC address.
+TVI-HQ-DIST01(config-if)#end
+TVI-HQ-DIST01#
+===== 2026-12-15 22:38:09 100.119.42.5:5013 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST02(config)#interface Vlan10
+TVI-HQ-DIST02(config-if)#standby 1010 mac-address 0000.0c9f.f00a
+% Invalid MAC address.
+TVI-HQ-DIST02(config-if)#interface Vlan20
+TVI-HQ-DIST02(config-if)#standby 1020 mac-address 0000.0c9f.f014
+% Invalid MAC address.
+TVI-HQ-DIST02(config-if)#end
+TVI-HQ-DIST02#
+===== 2026-12-15 22:38:25 100.119.42.5:5011 =====
+show standby Vlan10 1010 | include State|MAC|Active router
+  State is Active
+  Active virtual MAC address is 0005.73a0.03f2 (MAC In Use)
+    Local virtual MAC address is 0005.73a0.03f2 (v2 IPv6 default)
+  Active router is local
+TVI-HQ-DIST01#show standby brief | include Vl10|Vl20
+Vl10        10   110 P Active  local           10.10.20.3      10.10.20.1
+Vl10        1010 110 P Active  local           FE80::3         FE80::1
+Vl20        20   110 P Active  local           10.10.4.3       10.10.4.1
+Vl20        1020 110 P Active  local           FE80::3         FE80::1
+TVI-HQ-DIST01#
+===== 2026-12-15 22:38:27 100.119.42.5:5019 =====
+ip auto
+GLOBAL SCOPE      : 2001:db8:10:10:2050:79ff:fe66:6801/64
+ROUTER LINK-LAYER : 00:05:73:a0:03:f2
+
+TVI-HQ-PC10> show ipv6
+
+NAME              : TVI-HQ-PC10[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6801/64
+GLOBAL SCOPE      : 2001:db8:10:10:2050:79ff:fe66:6801/64
+DNS               : 
+ROUTER LINK-LAYER : 00:05:73:a0:03:f2
+MAC               : 00:50:79:66:68:01
+LPORT             : 20192
+RHOST:PORT        : 127.0.0.1:20193
+MTU:              : 1500
+
+TVI-HQ-PC10> 
+===== 2026-12-15 22:38:29 100.119.42.5:5021 =====
+ip 2001:db8:10:20::11/64
+PC1 : 2001:db8:10:20::11/64 
+
+TVI-HQ-PC20> show ipv6
+
+NAME              : TVI-HQ-PC20[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6807/64
+GLOBAL SCOPE      : 2001:db8:10:20::11/64
+DNS               : 
+ROUTER LINK-LAYER : 00:05:73:a0:03:fc
+MAC               : 00:50:79:66:68:07
+LPORT             : 20194
+RHOST:PORT        : 127.0.0.1:20195
+MTU:              : 1500
+
+TVI-HQ-PC20> 
+===== 2026-12-15 22:38:30 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  13262 generated, 20 forwarded
+TVI-HQ-DIST01#
+===== 2026-12-15 22:38:32 100.119.42.5:5013 =====
+show ipv6 traffic | include forwarded
+	Sent:  2164 generated, 1752 forwarded
+TVI-HQ-DIST02#
+===== 2026-12-15 22:38:33 100.119.42.5:5019 =====
+ping 2001:db8:10:20::11 -c 20
+
+2001:db8:10:20::11 icmp6_seq=1 timeout
+2001:db8:10:20::11 icmp6_seq=2 ttl=62 time=10.874 ms
+2001:db8:10:20::11 icmp6_seq=3 ttl=62 time=7.541 ms
+2001:db8:10:20::11 icmp6_seq=4 ttl=62 time=10.132 ms
+2001:db8:10:20::11 icmp6_seq=5 ttl=62 time=8.601 ms
+2001:db8:10:20::11 icmp6_seq=6 ttl=62 time=12.116 ms
+2001:db8:10:20::11 icmp6_seq=7 ttl=62 time=7.294 ms
+2001:db8:10:20::11 icmp6_seq=8 ttl=62 time=13.547 ms
+2001:db8:10:20::11 icmp6_seq=9 ttl=62 time=5.962 ms
+2001:db8:10:20::11 icmp6_seq=10 ttl=62 time=13.337 ms
+2001:db8:10:20::11 icmp6_seq=11 timeout
+2001:db8:10:20::11 icmp6_seq=12 ttl=62 time=8.927 ms
+2001:db8:10:20::11 icmp6_seq=13 ttl=62 time=9.147 ms
+2001:db8:10:20::11 icmp6_seq=14 ttl=62 time=20.221 ms
+2001:db8:10:20::11 icmp6_seq=15 ttl=62 time=12.010 ms
+2001:db8:10:20::11 icmp6_seq=16 ttl=62 time=9.010 ms
+2001:db8:10:20::11 icmp6_seq=17 ttl=62 time=8.161 ms
+2001:db8:10:20::11 icmp6_seq=18 ttl=62 time=7.161 ms
+2001:db8:10:20::11 icmp6_seq=19 ttl=62 time=7.520 ms
+2001:db8:10:20::11 icmp6_seq=20 ttl=62 time=9.882 ms
+
+TVI-HQ-PC10> trace 2001:db8:10:20::11 -P 58
+
+trace to 2001:db8:10:20::11, 58 hops max
+ 1 2001:db8:10:10::3   14.641 ms  6.240 ms  10.153 ms
+ 2 2001:db8:10:20::11   9.000 ms  6.626 ms  5.438 ms
+
+TVI-HQ-PC10> 
+===== 2026-12-15 22:38:56 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  13484 generated, 20 forwarded
+TVI-HQ-DIST01#
+===== 2026-12-15 22:38:57 100.119.42.5:5013 =====
+show ipv6 traffic | include forwarded
+	Sent:  2214 generated, 1803 forwarded
+TVI-HQ-DIST02#### Go tam HSRP IPv4 nhom 10 tren DIST01
+
+===== 2026-12-15 22:39:11 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  13613 generated, 20 forwarded
+TVI-HQ-DIST01#
+===== 2026-12-15 22:39:12 100.119.42.5:5011 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST01(config)#interface Vlan10
+TVI-HQ-DIST01(config-if)#no standby 10 ip 10.10.20.1
+TVI-HQ-DIST01(config-if)#end
+TVI-HQ-DIST01#
+===== 2026-12-15 22:39:20 100.119.42.5:5011 =====
+show standby brief | include Vl10
+Vl10        1010 110 P Active  local           FE80::3         FE80::1
+TVI-HQ-DIST01#
+===== 2026-12-15 22:39:21 100.119.42.5:5019 =====
+ping 2001:db8:10:20::11 -c 10
+
+2001:db8:10:20::11 icmp6_seq=1 ttl=62 time=27.081 ms
+2001:db8:10:20::11 icmp6_seq=2 ttl=62 time=8.522 ms
+2001:db8:10:20::11 icmp6_seq=3 ttl=62 time=8.188 ms
+2001:db8:10:20::11 icmp6_seq=4 ttl=62 time=7.002 ms
+2001:db8:10:20::11 icmp6_seq=5 ttl=62 time=11.735 ms
+2001:db8:10:20::11 icmp6_seq=6 ttl=62 time=8.749 ms
+2001:db8:10:20::11 icmp6_seq=7 ttl=62 time=14.456 ms
+2001:db8:10:20::11 icmp6_seq=8 ttl=62 time=7.466 ms
+2001:db8:10:20::11 icmp6_seq=9 ttl=62 time=9.175 ms
+2001:db8:10:20::11 icmp6_seq=10 timeout
+
+TVI-HQ-PC10> 
+===== 2026-12-15 22:39:32 100.119.42.5:5011 =====
+show ipv6 traffic | include forwarded
+	Sent:  13806 generated, 20 forwarded
+TVI-HQ-DIST01#
+===== 2026-12-15 22:39:34 100.119.42.5:5013 =====
+show ipv6 traffic | include forwarded
+	Sent:  2289 generated, 1822 forwarded
+TVI-HQ-DIST02#### Tra lai nhom 10
+
+===== 2026-12-15 22:39:35 100.119.42.5:5011 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST01(config)#interface Vlan10
+TVI-HQ-DIST01(config-if)#standby 10 ip 10.10.20.1
+TVI-HQ-DIST01(config-if)#end
+TVI-HQ-DIST01#
+===== 2026-12-15 22:39:43 100.119.42.5:5011 =====
+show standby brief | include Vl10
+Vl10        10   110 P Listen  10.10.20.3      unknown         10.10.20.1
+Vl10        1010 110 P Active  local           FE80::3         FE80::1
+TVI-HQ-DIST01#show run interface Vlan10
+Building configuration...
+
+Current configuration : 440 bytes
+!
+interface Vlan10
+ ip address 10.10.20.2 255.255.254.0
+ ip helper-address 10.10.2.11 
+ standby version 2
+ standby 10 ip 10.10.20.1
+ standby 10 priority 110
+ standby 10 preempt delay minimum 60
+ standby 1010 ipv6 FE80::1
+ standby 1010 ipv6 2001:DB8:10:10::1/64
+ standby 1010 priority 110
+ standby 1010 preempt delay minimum 60
+ ip ospf 10 area 0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:10:10::2/64
+ ipv6 ospf 10 area 0
+end
+
+TVI-HQ-DIST01#
