@@ -1,15 +1,45 @@
-# Automation from the VS Code terminal
+# Campus automation from the VS Code terminal
 
-Run commands at the repository root with the existing Python environment.
+Use the repository root on macOS. With a new environment, run `python3 -m venv .venv` and `.venv/bin/python -m pip install -r automation/requirements.txt`.
+
+## Offline checks
 
 ```sh
-.venv/bin/python automation/backup_device.py --device TVI-HQ-DIST01
-.venv/bin/python automation/auto_provision.py --device TVI-HQ-DIST01
+PYTHONPATH=automation .venv/bin/python -m unittest discover -s automation/tests -v
+.venv/bin/python automation/auto_provision.py --offline --all
+.venv/bin/python automation/acceptance.py
 ```
 
-The first command captures one device. The second reads the verified HQ IOS canary and prints a change plan. The SSH username/password are entered privately. Both use inventory.yaml and verified SSH host keys. The plan run creates private before snapshots, plan.txt and summary.log under automation/backups/<run-id>. Share the plan and final status only. Raw configurations can contain credentials.
+The offline audit reads the sanitized startup exports. It compares configured VLAN names and baseline lines. It cannot check operational VLAN state, connectivity, credentials or saved changes. An offline run cannot authorize an apply. See [offline evidence](../tests/evidence/automation/N5_offline_2026-12-18.md).
 
-Compare the plan with the HQ VLAN catalog and approved NTP/syslog/banner policy. Keep AAA disabled. For a one-switch review, use --apply --reviewed-run RUN_ID after inspecting that plan. A different nonempty live plan requires a new review. The same reviewed run can verify a no-change repeat. Global payload approval remains separate. Verify the console recovery path beforehand. The apply run captures before/after running configuration, interface state and VLAN state. It saves only after desired-state verification when changes were issued. Repeat with --apply to collect VERIFIED_NO_CHANGE. A failed run may have changed running configuration. Inspect the snapshots and reverse only the affected lines through the console before a retry. The M3 provisioning entry point accepts only TVI-HQ-DIST01. [DN intra-site SSH](../tests/evidence/lan/A13_ssh_DN_2026-12-12.md) passed for all four switches. [HN intra-site SSH](../tests/evidence/lan/A13_ssh_HN_2026-12-12.md) also passed for all four switches.
+The acceptance report separates T01–T16 from handoff rows. Exit 2 flags missing test IDs or missing/empty evidence for recorded PASS and FAIL rows. Exit 0 indicates structural completeness only. Add `--require-pass` to return 1 when any assignment row is still open or failed. Owners must review the evidence contents.
+
+## Live review
+
+Use the approved management network and keep GNS3 console access available. Use a privileged local account, with credentials entered once per run or supplied privately via NET_USERNAME and NET_PASSWORD. All targets in a run use that account. Never put credentials in YAML or command arguments.
+
+```sh
+.venv/bin/python automation/auto_provision.py --device TVI-HQ-DIST01
+.venv/bin/python automation/auto_provision.py --site HQ
+```
+
+Start with the first command. The second opens four sequential sessions. Use HN or DN only after verifying the respective WAN path. For a read-only preview of the full inventory use `--all`. The default show timeout is 240 seconds per command. The live switch checks require the expected privileged prompt, matching hostname, VLAN 99 up/up at its inventory IP and a readable VLAN table. IOS routers and Arista EOS devices in a custom inventory receive only `show running-config` and `show ip interface brief` before and after. EOS support is mock-tested only. Standalone backup_device.py remains IOS-only.
+
+All three sites use VLANs 10, 20, 30, 40, 50, 60, 99, 150 and 999. HQ also uses 70 and both branches add 151 and 152. Only campus IOS access and distribution switches are eligible for configuration. The planner adds missing NTP and logging destinations, updates MOTD and creates or renames listed VLANs. It does not delete additional entries or modify AAA, trunks, SSH or gateway roles. Check the draft payloads with the owners, especially the second service address 10.10.2.12.
+
+## Reviewed changes
+
+Inspect each plan, confirm no unrelated pending running changes and confirm the change window. Saving writes the entire running configuration. Replace RUN_ID with a successful live preview for the identical selection. Use a single device first.
+
+```sh
+.venv/bin/python automation/auto_provision.py --device TVI-HQ-DIST01 --apply --reviewed-run RUN_ID
+```
+
+For site rollout use `--site HQ` in both preview and apply, with the new site run ID. A failed preview requires a new plan. A changed inventory selection, payload or nonempty live command list requires review again. A repeat with no changes takes both snapshots and returns VERIFIED_NO_CHANGE without saving. A changed switch must pass the second comparison and acknowledge save before VERIFIED_SAVED. Old M3 IDs use a different format and require a fresh preview.
+
+Inspect `automation/backups/<run-id>/summary.json`, `summary.log` and each device directory. Live previews store before snapshots and plan.txt for switches. Apply stores before and after snapshots. Raw files can contain secrets. Share only sanitized evidence. A device failure returns exit 1 after trying the remaining targets. Ctrl+C interrupts the run and skips remaining devices. Invalid input returns 2.
+
+If a write or verification fails, check the device stage and inspect the running and startup state through the console. Compare with the before snapshot, undo only the affected commands, verify service and obtain a fresh preview. Never assume a failed save or a no-change repeat proves persistence. No automatic rollback is performed.
 
 [Netmiko backups from macOS](../tests/evidence/automation/Campus_backup_2026-12-12.md) passed for all 12 campus switches across HQ, HN and DN.
 
