@@ -1,0 +1,36 @@
+##### 2026-12-18 23:53:57 T14 reload, site HN
+
+=== TVI-HN-DIST01: running vs startup: 5 dong khac
+--- startup
++++ running
+@@ -218 +218 @@
+-  preempt delay minimum 60
++  preempt delay minimu
+=== TVI-HN-DIST01: startup vs repo configurations/hanoi: 4 dong khac
+--- repo
++++ startup
+@@ -8,0 +9 @@
++username duy privilege 15 secret <da che>
+
+=== TVI-HN-DIST02: running vs startup: TRUNG
+=== TVI-HN-DIST02: startup vs repo configurations/hanoi: 4 dong khac
+--- repo
++++ startup
+@@ -8,0 +9 @@
++username duy privilege 15 secret <da che>
+
+=== TVI-HN-ACC01: running vs startup: TRUNG
+=== TVI-HN-ACC01: startup vs repo configurations/hanoi: 4 dong khac
+--- repo
++++ startup
+@@ -8,0 +9 @@
++username duy privilege 15 secret <da che>
+
+=== TVI-HN-ACC02: running vs startup: TRUNG
+=== TVI-HN-ACC02: startup vs repo configurations/hanoi: 4 dong khac
+--- repo
++++ startup
+@@ -8,0 +9 @@
++username duy privilege 15 secret <da che>
+
+=== TVI-HN-DIST01 (doc lai): running vs startup: TRUNG
