@@ -1,0 +1,220 @@
+### A. Truoc khi bat RA guard
+
+===== 2026-12-18 22:25:30 100.119.42.5:5019 =====
+ip auto
+GLOBAL SCOPE      : 2001:db8:10:10:2050:79ff:fe66:6808/64
+ROUTER LINK-LAYER : 00:00:5e:00:02:0a
+
+TVI-HQ-PC10> show ipv6
+
+NAME              : TVI-HQ-PC10[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6808/64
+GLOBAL SCOPE      : 2001:db8:10:10:2050:79ff:fe66:6808/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:0a
+MAC               : 00:50:79:66:68:08
+LPORT             : 20190
+RHOST:PORT        : 127.0.0.1:20191
+MTU:              : 1500
+
+TVI-HQ-PC10> ping 2001:db8:10:10::1 -c 3
+
+2001:db8:10:10::1 icmp6_seq=1 timeout
+2001:db8:10:10::1 icmp6_seq=2 timeout
+2001:db8:10:10::1 icmp6_seq=3 timeout
+
+TVI-HQ-PC10> 
+===== 2026-12-18 22:25:37 100.119.42.5:5015 =====
+show run interface Gi1/0
+Building configuration...
+
+Current configuration : 266 bytes
+!
+interface GigabitEthernet1/0
+ description TVI-HQ-PC10
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security
+ negotiation auto
+ spanning-tree portfast edge
+end
+
+TVI-HQ-ACC01#show run interface Gi0/0
+Building configuration...
+
+Current configuration : 317 bytes
+!
+interface GigabitEthernet0/0
+ description TRUNK-TO-TVI-HQ-DIST01
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99,150
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ ip arp inspection trust
+ negotiation auto
+ ip dhcp snooping trust
+end
+
+TVI-HQ-ACC01#### B. Bat RA guard: Gi1/0 (PC10) host, Gi0/0-1 (uplink) router
+
+===== 2026-12-18 22:25:40 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#ipv6 nd raguard policy TVI-RA-HOST
+TVI-HQ-ACC01(config-nd-raguard)# device-role host
+TVI-HQ-ACC01(config-nd-raguard)# exit
+TVI-HQ-ACC01(config)#ipv6 nd raguard policy TVI-RA-ROUTER
+TVI-HQ-ACC01(config-nd-raguard)# device-role router
+TVI-HQ-ACC01(config-nd-raguard)# exit
+TVI-HQ-ACC01(config)#interface range Gi0/0 - 1
+TVI-HQ-ACC01(config-if-range)# ipv6 nd raguard attach-policy TVI-RA-ROUTER
+                                       ^
+% Invalid input detected at '^' marker.
+
+TVI-HQ-ACC01(config-if-range)# exit
+TVI-HQ-ACC01(config)#interface Gi1/0
+TVI-HQ-ACC01(config-if)# ipv6 nd raguard attach-policy TVI-RA-HOST
+                                 ^
+% Invalid input detected at '^' marker.
+
+TVI-HQ-ACC01(config-if)# exit
+TVI-HQ-ACC01(config)#end
+TVI-HQ-ACC01#
+===== 2026-12-18 22:25:47 100.119.42.5:5015 =====
+show ipv6 nd raguard policy
+Policy TVI-RA-HOST configuration: 
+  device-role host
+Policy TVI-RA-HOST is applied on the following targets: 
+Target               Type  Policy               Feature        Target range
+
+Policy TVI-RA-ROUTER configuration: 
+  device-role router
+Policy TVI-RA-ROUTER is applied on the following targets: 
+Target               Type  Policy               Feature        Target range
+
+TVI-HQ-ACC01#show ipv6 snooping features
+Feature name   priority state
+RA guard          192   READY
+
+TVI-HQ-ACC01#### C. Hop le: PC10 xin lai RA
+
+===== 2026-12-18 22:25:50 100.119.42.5:5019 =====
+ip auto
+GLOBAL SCOPE      : 2001:db8:10:10:2050:79ff:fe66:6808/64
+ROUTER LINK-LAYER : 00:00:5e:00:02:0a
+
+TVI-HQ-PC10> show ipv6
+
+NAME              : TVI-HQ-PC10[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6808/64
+GLOBAL SCOPE      : 2001:db8:10:10:2050:79ff:fe66:6808/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:0a
+MAC               : 00:50:79:66:68:08
+LPORT             : 20190
+RHOST:PORT        : 127.0.0.1:20191
+MTU:              : 1500
+
+TVI-HQ-PC10> ping 2001:db8:10:10::1 -c 5
+
+2001:db8:10:10::1 icmp6_seq=1 timeout
+2001:db8:10:10::1 icmp6_seq=2 timeout
+2001:db8:10:10::1 icmp6_seq=3 timeout
+2001:db8:10:10::1 icmp6_seq=4 timeout
+2001:db8:10:10::1 icmp6_seq=5 timeout
+
+TVI-HQ-PC10> ### B2. Go policy thu (chua gan), tao policy theo VLAN 10
+
+===== 2026-12-18 22:27:24 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#no ipv6 nd raguard policy TVI-RA-HOST
+TVI-HQ-ACC01(config)#no ipv6 nd raguard policy TVI-RA-ROUTER
+TVI-HQ-ACC01(config)#ipv6 access-list TVI-RA-SOURCES
+TVI-HQ-ACC01(config-ipv6-acl)# permit ipv6 host FE80::1 any
+TVI-HQ-ACC01(config-ipv6-acl)# permit ipv6 host FE80::2 any
+TVI-HQ-ACC01(config-ipv6-acl)# permit ipv6 host FE80::3 any
+TVI-HQ-ACC01(config-ipv6-acl)# exit
+TVI-HQ-ACC01(config)#ipv6 nd raguard policy TVI-RA-VLAN
+TVI-HQ-ACC01(config-nd-raguard)# device-role router
+TVI-HQ-ACC01(config-nd-raguard)# match ipv6 access-list TVI-RA-SOURCES
+TVI-HQ-ACC01(config-nd-raguard)# exit
+TVI-HQ-ACC01(config)#vlan configuration 10
+TVI-HQ-ACC01(config-vlan-config)# ipv6 nd raguard attach-policy TVI-RA-VLAN
+Hardware failure
+TVI-HQ-ACC01(config-vlan-config)# exit
+TVI-HQ-ACC01(config)#end
+TVI-HQ-ACC01#
+===== 2026-12-18 22:27:32 100.119.42.5:5015 =====
+show ipv6 nd raguard policy
+Policy TVI-RA-VLAN configuration: 
+  device-role router
+  match ipv6 access-list TVI-RA-SOURCES
+Policy TVI-RA-VLAN is applied on the following targets: 
+Target               Type  Policy               Feature        Target range
+
+TVI-HQ-ACC01#show ipv6 snooping counters vlan 10
+% no ipv6 snooping policy attached on vlan 10   
+TVI-HQ-ACC01#show ipv6 snooping features
+Feature name   priority state
+RA guard          192   READY
+
+TVI-HQ-ACC01#### B3. Thu bat ipv6 cef roi gan lai
+
+===== 2026-12-18 22:27:47 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#ipv6 cef
+%Must enable IPv6 routing first
+TVI-HQ-ACC01(config)#vlan configuration 10
+TVI-HQ-ACC01(config-vlan-config)#ipv6 nd raguard attach-policy TVI-RA-VLAN
+Hardware failure
+TVI-HQ-ACC01(config-vlan-config)#end
+TVI-HQ-ACC01#
+===== 2026-12-18 22:27:51 100.119.42.5:5015 =====
+
+TVI-HQ-ACC01#### B4. Thu DHCPv6 guard
+
+===== 2026-12-18 22:28:12 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#ipv6 dhcp guard policy TVI-DHCP6
+TVI-HQ-ACC01(config-dhcp-guard)#device-role client
+TVI-HQ-ACC01(config-dhcp-guard)#exit
+TVI-HQ-ACC01(config)#vlan configuration 10
+TVI-HQ-ACC01(config-vlan-config)#ipv6 dhcp guard attach-policy TVI-DHCP6
+TVI-HQ-ACC01(config-vlan-config)#end
+TVI-HQ-ACC01#
+===== 2026-12-18 22:28:16 100.119.42.5:5015 =====
+
+TVI-HQ-ACC01#show logging | include FAIL|SISF|failure|RAGUARD
+TVI-HQ-ACC01#### D. Go sach, tra ve cau hinh nhu startup
+
+===== 2026-12-18 22:28:38 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#vlan configuration 10
+TVI-HQ-ACC01(config-vlan-config)#no ipv6 nd raguard attach-policy TVI-RA-VLAN
+% Policy TVI-RA-VLAN not configured on vlan 
+
+TVI-HQ-ACC01(config-vlan-config)#no ipv6 dhcp guard attach-policy TVI-DHCP6
+TVI-HQ-ACC01(config-vlan-config)#exit
+TVI-HQ-ACC01(config)#no ipv6 dhcp guard policy TVI-DHCP6
+TVI-HQ-ACC01(config)#no ipv6 nd raguard policy TVI-RA-VLAN
+TVI-HQ-ACC01(config)#no ipv6 access-list TVI-RA-SOURCES
+TVI-HQ-ACC01(config)#no ipv6 cef
+TVI-HQ-ACC01(config)#end
+TVI-HQ-ACC01#
+===== 2026-12-18 22:28:43 100.119.42.5:5015 =====
+show archive config differences nvram:startup-config system:runn$e config differences nvram:startup-config system:runni         ng-config
+
+*Dec 18 15:28:33.245: %SYS-5-CONFIG_I: Configured from console by console!Contextual Config Diffs:
+!No changes were found
+
+TVI-HQ-ACC01#show ipv6 snooping features
+Feature name   priority state
+
+TVI-HQ-ACC01#

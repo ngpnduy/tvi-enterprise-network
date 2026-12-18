@@ -1,0 +1,36 @@
+### 2026-12-18 22:22:17 +0700 tu may Nguoi 2 (Windows, Tailscale)
+--- Khong dang nhap: GET http://100.119.42.5/v2/version
+HTTP 401
+--- Co dang nhap member4: GET /v2/version
+{"local":false,"version":"2.2.61"}
+--- POST /v2/projects/ec551951-118e-4078-8f7e-3f4314302073/open
+HTTP 201
+--- Project N2-dev
+N2-dev opened
+
+===== 2026-12-18 22:25:09 100.119.42.5:5015 =====
+show version | include IOS|uptime
+Cisco IOS Software, vios_l2 Software (vios_l2-ADVENTERPRISEK9-M), Experimental Version 15.2(20200924:215240) [sweickge-sep24-2020-l2iol-release 135]
+ROM: Bootstrap program is IOSv
+TVI-HQ-ACC01 uptime is 2 minutes
+Cisco IOSv () processor (revision 1.0) with 836853K/209920K bytes of memory.
+TVI-HQ-ACC01#show users
+    Line       User       Host(s)              Idle       Location
+*  0 con 0                idle                 00:00:00   
+
+  Interface    User               Mode         Idle     Peer Address
+
+TVI-HQ-ACC01#
+===== 2026-12-18 22:25:12 100.119.42.5:5019 =====
+show ip
+
+NAME        : TVI-HQ-PC10[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:08
+LPORT       : 20190
+RHOST:PORT  : 127.0.0.1:20191
+MTU         : 1500
+
+TVI-HQ-PC10> 
