@@ -1,10 +1,37 @@
-# Bàn giao Người 4 — 10/12/2026
+# Bàn giao Người 4 — 10/12/2026, bổ sung 19/12/2026
+
+## Bổ sung 19/12
+
+Đã có cấu hình cho ACL, NAT, QoS và cặp dịch vụ HA, sinh từ ip-plan và policy. **Chưa nạp lab, chưa test nào đổi sang PASS.**
+
+| Đầu ra | File |
+|---|---|
+| Cấu hình 6 DIST, 6 EDGE, SRV01, SRV02 và cách nạp | [configurations/n4](../configurations/n4/README.md) |
+| Quy trình T07 (NAT), T08, T10, T15, T14, T16 | [procedures](../tests/procedures/N4_services_security_qos_tests.md) |
+| Kết quả kiểm tra offline | [evidence/offline](../tests/evidence/offline/N4_2026-12-19.md) |
+| Thiết kế ZTNA/SASE/NGFW và wireless | [advanced-design](advanced-design.md) |
+| Phần báo cáo tiếng Anh | [N4 report](report/N4_services_security_qos_EN.md) |
+
+**Policy thêm 25 dòng (M4-057 đến M4-081), cần nhóm duyệt.** Bộ 56 dòng cũ chưa có Voice, chưa cho Corp liên VLAN và chưa cho HSRP/VRRP. Áp nguyên bộ cũ sẽ làm hỏng gateway dự phòng và các phép thử PC10–PC20.
+
+| Cần ai | Việc |
+|---|---|
+| Người 1 | Ghi quyết định nếu đồng ý: ACL inbound tại SVI của cả hai DIST; DNS IPv6 cấp bằng stateless DHCPv6 trên DIST (chốt D11); pool DHCP bắt đầu từ .21, chừa .11–.20 cho máy thử tĩnh; subnet ID Kea = `<octet><VLAN>` |
+| Người 2 | Duyệt cửa sổ nạp 6 DIST; xác nhận HSRP/VRRP sau khi gắn ACL. Cân nhắc `no ip http server` và `no ip http secure-server` trên DIST |
+| Người 3 | Duyệt ACL WAN trên Gi0/0. Cân nhắc `crypto ipsec security-association replay window-size 1024` khi bật LLQ. T07 đủ kịch bản cần EDGE02 và ISP-B, hiện chưa nối trong `N2-dev` |
+| Người 5 | Xác nhận IP nguồn SSH từ Mac thuộc VLAN 99 trước khi gắn VTY. EDGE chưa có trong inventory |
+
+**Giới hạn đã chấp nhận:** không gắn ACL ở SVI 99 và 70. Luật cho Management và Server được giữ ở VTY và nftables trên server, để một lỗi ACL không làm mất đường quản trị 12 switch.
+
+M4-B05: Người 2 đã ghi xác nhận ở nhánh `n2-ipv6-guard-m4b05`; cập nhật acceptance sau khi nhánh đó được merge.
+
+---
 
 Bốn tài liệu đã có để nhóm review. **Policy và baseline vẫn DRAFT; chưa phê duyệt triển khai.** Host đã boot được IOSvL2, IOSv và Linux. Dịch vụ HA, ACL/NAT/QoS và EVPN chưa nghiệm thu.
 
 | Hạng mục theo phân công | File | Trạng thái |
 |---|---|---|
-| Ma trận quyền truy cập v1 | [access-policy.csv](../design/access-policy.csv), [zone](../design/README.md) | 56 rule IPv4/IPv6, default deny và ngoại lệ DHCP/DNS; chờ review/enforcement |
+| Ma trận quyền truy cập v1 | [access-policy.csv](../design/access-policy.csv), [zone](../design/README.md) | 81 rule IPv4/IPv6 (25 dòng thêm 19/12), default deny và ngoại lệ DHCP/DNS; chờ review/enforcement |
 | Kế hoạch dịch vụ HQ | [services README](../configurations/services/README.md) | Hai server dự kiến: Kea HA, BIND9, chrony, rsyslog; có port, scope/relay ownership và test |
 | Địa chỉ server | [IP plan](../design/ip-plan.csv), D18 trong [decisions](../design/decisions.md) | SRV01 `.11`, SRV02 `.12` trong `10.10.2.0/25`, IPv6 `2001:db8:10:70::/64`; đã đối chiếu, generator vẫn ghi DRAFT |
 | Payload baseline | [baseline.yaml](../automation/payloads/baseline.yaml) | NTP/Syslog `.11` và `.12`; banner có sẵn; AAA false, commands rỗng |

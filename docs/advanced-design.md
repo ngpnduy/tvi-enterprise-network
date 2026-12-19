@@ -1,6 +1,6 @@
 # Thiết kế công nghệ nâng cao
 
-**Trạng thái:** phần SD-WAN/MPLS và EVPN (Người 3) đã có nội dung thiết kế, chờ review T16; phần ZTNA/SASE/NGFW và Wireless (Người 4) còn là khung. Phạm vi đã chốt ở phần 2 của kế hoạch; nội dung dưới đây là các đầu ra cần bổ sung, không phải mô tả triển khai đã hoàn tất.
+**Trạng thái:** phần SD-WAN/MPLS và EVPN (Người 3) đã có nội dung thiết kế, chờ review T16; phần ZTNA/SASE/NGFW và Wireless (Người 4) có nội dung từ 19/12, cũng chờ review T16. Phạm vi đã chốt ở phần 2 của kế hoạch; nội dung dưới đây là các đầu ra cần bổ sung, không phải mô tả triển khai đã hoàn tất.
 
 ## SD-WAN và MPLS — Người 3
 
@@ -26,11 +26,88 @@
 
 ## ZTNA/SASE/NGFW — Người 4
 
-Bổ sung luồng xác thực identity, quyền ứng dụng, enforcement point, đối chiếu với ACL/segmentation đang triển khai. Không tuyên bố có IPS/TLS inspection/identity-aware access từ ACL đơn thuần.
+**Phạm vi:** chỉ thiết kế. Lab có VLAN, ACL stateless tại SVI và ACL phản hồi tại EDGE. Lab **không** có kiểm tra danh tính, trạng thái thiết bị, IPS, giải mã TLS hay dịch vụ cloud. Không gọi ACL của lab là ZTNA hoặc NGFW.
+
+ACL của lab quyết định theo *máy nằm ở VLAN nào*. ZTNA quyết định theo *ai đang dùng, thiết bị có đạt không, và xin vào ứng dụng nào*, rồi chỉ mở đúng ứng dụng đó.
+
+```mermaid
+sequenceDiagram
+  participant U as Người dùng + agent
+  participant P as SASE PoP (policy + SWG + FWaaS)
+  participant I as IdP (SSO, MFA)
+  participant D as MDM/EDR
+  participant C as App connector (DC HQ)
+  participant A as Ứng dụng nội bộ
+  U->>P: Xin vào ứng dụng
+  P->>I: Xác thực, MFA
+  I-->>P: Danh tính, nhóm
+  P->>D: Trạng thái thiết bị
+  D-->>P: Đạt / không đạt
+  C-->>P: Kết nối đi ra, giữ sẵn
+  P->>C: Phiên cho riêng ứng dụng này
+  C->>A: Truy cập ứng dụng
+  Note over P: Đánh giá lại khi danh tính hoặc thiết bị đổi trạng thái
+```
+
+Connector chỉ mở kết nối đi ra, nên ứng dụng nội bộ không cần cổng nào mở từ Internet.
+
+| Nhóm | Ứng dụng | Điều kiện | Không được |
+|---|---|---|---|
+| Exec/Finance | ERP, tài chính | MFA, máy công ty đạt chuẩn | Quản trị hạ tầng |
+| R&D | Git, build, DC_APP | MFA, máy công ty đạt chuẩn | ERP, tài chính |
+| Logistics | WMS | MFA hoặc chứng chỉ thiết bị kho | Git, ERP |
+| Quản trị mạng | SSH qua bastion có ghi phiên | MFA mỗi phiên, quyền có thời hạn | SSH trực tiếp từ VLAN người dùng |
+| Nhà thầu | Một ứng dụng được chỉ định | MFA, qua trình duyệt, có ngày hết hạn | Mọi thứ khác |
+| IoT, Guest | Không dùng ZTNA | IoT không có người dùng để xác thực | Nội bộ; tiếp tục tách bằng VLAN/ACL |
+
+**Vị trí enforcement khi triển khai thật:**
+
+| Điểm | Vai trò | Trong lab hiện tại |
+|---|---|---|
+| SASE PoP | ZTNA, lọc web, kiểm soát SaaS cho Internet breakout | Không có; breakout đi thẳng qua NAT tại EDGE |
+| Cặp NGFW tại HQ, giữa DIST và DC | Nhận diện ứng dụng, IPS, kiểm soát vào DC | Không có; chỉ ACL |
+| NGFW hoặc SD-WAN edge có tường lửa tại chi nhánh | Lọc tại chỗ khi PoP không truy cập được | ACL phản hồi trên EDGE |
+| SVI tại DIST | Tách zone Corp/Guest/IoT/Voice | **Có**, theo `design/access-policy.csv` |
+| Cổng access | Danh tính thiết bị qua 802.1X | Không có; có port security, snooping, DAI trên VLAN 10 |
+
+Giải mã TLS bỏ qua ngân hàng, y tế và ứng dụng ghim chứng chỉ; cần chính sách nhân sự và pháp lý trước khi bật. Khi IdP hoặc PoP ngừng, phiên mới bị từ chối; giữ một tài khoản khẩn cấp và đường console cho quản trị mạng.
+
+**Lộ trình:** (1) SSO và MFA; (2) đưa ứng dụng web nội bộ sau connector; (3) bỏ quyền Corp → DC theo subnet trong ACL; (4) bật lọc web cho breakout tại chi nhánh.
 
 ## Wireless — Người 4, Người 2 đối chiếu VLAN
 
-Bổ sung vị trí WLC/AP, bảng SSID–VLAN, luồng 802.1X/RADIUS và CAPWAP, phân tách Guest/Corp/IoT. Không có test RF, roaming hoặc AP join thực tế trong phạm vi này.
+**Phạm vi:** chỉ thiết kế. Không có AP, WLC, RADIUS, phép thử CAPWAP join, roaming, RF hoặc dynamic VLAN.
+
+**Vị trí:** một cặp WLC active/standby tại HQ. AP tại HQ chuyển dữ liệu về WLC qua CAPWAP. AP tại Hanoi và Da Nang chạy FlexConnect: điều khiển về WLC ở HQ qua IPsec, dữ liệu ra VLAN tại chỗ. Mất WAN thì SSID chi nhánh vẫn phục vụ máy đang kết nối, và Guest không phải đi vòng qua HQ. Đăng nhập 802.1X mới cần thêm RADIUS dự phòng tại chi nhánh.
+
+| SSID | VLAN | Xác thực | Ghi chú |
+|---|---|---|---|
+| `TVI-Corp` | 10, 20 hoặc 30 do RADIUS gán | WPA3-Enterprise, EAP-TLS | Một SSID cho ba phòng ban |
+| `TVI-Voice` | 60 | WPA2/WPA3-Enterprise, 802.11r/k/v | Chỉ 5 GHz; WMM voice → EF |
+| `TVI-IoT` | 50, 150, 151, 152 theo khu vực | Khóa riêng từng thiết bị (iPSK) | 2,4 GHz cho cảm biến cũ; không cho client nói chuyện với nhau |
+| `TVI-Guest` | 40 | OWE và cổng chào | Chặn client-to-client, giới hạn băng thông |
+
+Các VLAN và subnet dùng đúng `design/ip-plan.csv`, nên ACL tại SVI áp dụng giống máy cắm dây. VLAN 151 và 152 chỉ có ở Hanoi và Da Nang.
+
+```mermaid
+sequenceDiagram
+  participant S as Laptop
+  participant AP
+  participant W as WLC
+  participant R as RADIUS
+  AP->>W: Tìm WLC (DHCP option 43 hoặc DNS)
+  AP->>W: CAPWAP join, DTLS, UDP 5246
+  S->>AP: Kết nối TVI-Corp
+  W->>R: 802.1X / EAP-TLS, UDP 1812
+  R-->>W: Accept + Tunnel-Type=VLAN, Medium=802, Group-ID=20
+  W-->>S: Vào VLAN 20
+  S->>AP: DHCP, dữ liệu
+  Note over AP,W: HQ: dữ liệu qua CAPWAP UDP 5247. Chi nhánh: AP đẩy thẳng ra VLAN
+```
+
+**Cần bổ sung nếu triển khai:** một VLAN riêng cho AP (không dùng VLAN 99, vì AP nằm ở nơi công cộng); DHCP option 43; cổng AP dạng trunk ở chi nhánh; luật AP → WLC UDP 5246/5247 và WLC → RADIUS UDP 1812/1813. Các mục này **chưa** có trong ip-plan và access-policy.
+
+**Wi-Fi 6/6E/7:** Wi-Fi 6 đủ cho mật độ văn phòng. Kho Da Nang ưu tiên phủ sóng và thiết bị 2,4/5 GHz, nên khảo sát RF quan trọng hơn chuẩn mới. Wi-Fi 6E/7 cần băng 6 GHz, phải kiểm tra quy định tần số tại Việt Nam khi mua, và uplink AP 2,5 Gbps trở lên.
 
 ## EVPN — Người 3, Người 1 hỗ trợ
 

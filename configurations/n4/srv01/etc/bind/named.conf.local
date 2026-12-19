@@ -1,0 +1,15 @@
+include "/etc/bind/tvi-xfer.key";
+zone "lab.tvi.test" {
+    type primary;
+    file "/etc/bind/db.lab.tvi.test";
+    allow-transfer { key "tvi-xfer"; };
+    also-notify { 10.10.2.12 key "tvi-xfer"; };
+    notify explicit;
+};
+zone "2.10.10.in-addr.arpa" {
+    type primary;
+    file "/etc/bind/db.10.10.2";
+    allow-transfer { key "tvi-xfer"; };
+    also-notify { 10.10.2.12 key "tvi-xfer"; };
+    notify explicit;
+};
