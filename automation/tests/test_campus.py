@@ -26,7 +26,8 @@ class PolicyTests(TestCase):
     def test_twelve_real_exports(self):
         devices = load_inventory(BASE / "inventory.yaml")
         self.assertEqual(len(devices), 12)
-        complete = {"TVI-HQ-DIST01", "TVI-HN-ACC01", "TVI-HN-ACC02"}
+        complete = {"TVI-HQ-DIST01", "TVI-HQ-ACC01", "TVI-HQ-ACC02",
+                    "TVI-HN-ACC01", "TVI-HN-ACC02", "TVI-DN-ACC01", "TVI-DN-ACC02"}
         self.assertTrue(complete <= {d["hostname"] for d in devices})
         expected = [
             "ntp server 10.10.2.11", "ntp server 10.10.2.12",
@@ -110,6 +111,9 @@ class WorkflowTests(TestCase):
         config = (BASE.parent / "configurations/hq" / (name + "_startup.cfg")).read_text()
         table = "1 default active\n" + "\n".join(
             f"{vid} {label} active" for vid, label in re.findall(r"^vlan (\d+)\n name (\S+)", config, re.M))
+        # Model drift explicitly even after the saved access exports catch up.
+        if not complete and "-ACC" in name:
+            config = config.replace("ntp server 10.10.2.11\n", "")
         if complete:
             config = config.replace("\nend\n", "\n" + "\n".join(plan(config, table, *policy())).replace(
                 "banner motd @Authorized TVI lab access only.@", "banner motd ^CAuthorized TVI lab access only.^C") + "\nend\n")

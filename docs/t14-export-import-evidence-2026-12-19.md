@@ -53,6 +53,8 @@ SHA-256 của **archive mới**:
 
 **Có sáu ACC thay đổi so với snapshot 16:27:** HQ-ACC01/02, HN-ACC01/02, DN-ACC01/02. Cả sáu khác về statement cấu hình thực, không chỉ comment/header. Các thay đổi thuộc snooping/port-security; ACC02 HQ/DN còn có ARP inspection. Sáu DIST không đổi sau khi bỏ comment/header. Nhóm cần đối chiếu và kiểm tra phần thay đổi trên cả sáu ACC, hoặc ghi rõ phạm vi chưa được nghiệm thu; không kế thừa PASS 12/12 cũ cho cấu hình mới.
 
+[Kết quả LAN HQ của N2](../tests/evidence/lan/T14_restore_HQ_LAN_2026-12-19.md) thuộc N2-T14-restore-20261219, chưa có T09 mở rộng. Cần kiểm tra riêng bản 20:02.
+
 ## 3. Truy cập backup và hoàn tất T14
 
 GNS3 **2.2.61**, remote **`100.119.42.5:80`**, qua Tailscale. Archive, startup-config, native NVRAM và disk overlays giữ riêng trong `lab/runtime/`; không đưa secret, image hoặc archive lên Git. Link tải archive/startup ZIP trong manifest dùng API có đăng nhập, đã xác minh payload khớp checksum từ host. Credential chia sẻ riêng.

@@ -79,8 +79,8 @@ Không có bằng chứng AP join, CAPWAP capture, dynamic VLAN, roaming, WPA3, 
 
 | Việc cần xác nhận | Owner | Trạng thái |
 |---|---|---|
-| VLAN/site/subnet và phạm vi IoT zone khớp canonical | Người 1 + Người 2 | PENDING_REVIEW |
-| Port/trunk/AP group, MAC limits và FHS phù hợp local switching | Người 2 | PENDING_REVIEW |
+| VLAN/site/subnet và phạm vi IoT zone khớp canonical | Người 1 + Người 2 | Người 2 REVIEWED 19/12: khớp ([review](wireless-review-member2-2026-12-19.md)); chờ Người 1 |
+| Port/trunk/AP group, MAC limits và FHS phù hợp local switching | Người 2 | REVIEWED 19/12 ([review](wireless-review-member2-2026-12-19.md)); còn chờ chốt VLAN quản trị AP |
 | SSID/role, Guest/IoT policy, PKI/RADIUS và CAPWAP flows | Người 4 + nhóm | DRAFT_READY_FOR_REVIEW |
 | Đối chiếu WAN/local breakout và failure modes | Người 3 + Người 4 | PENDING_REVIEW |
 

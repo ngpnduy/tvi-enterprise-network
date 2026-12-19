@@ -9,7 +9,7 @@
 
 | # | Mục | Kết quả | File |
 |---|-----|---------|------|
-| 1 | Po1 LACP, STP | Po1(SU) với Gi0/0(P), Gi0/1(P) trên cả DIST01 và DIST02. Root VLAN 10/20 là DIST01; DIST02 đi root qua Po1. ACC01/ACC02: Gi0/0 Root FWD, Gi0/1 Altn BLK, không loop. Trunk native 999, allowed 10–150. | `hq/t14_restore_state_before.txt` |
+| 1 | Po1 LACP, STP | Po1(SU) với Gi0/0(P), Gi0/1(P) trên cả DIST01 và DIST02. Root VLAN 10/20 là DIST01; DIST02 đi root qua Po1. ACC01/ACC02: Gi0/0 Root FWD, Gi0/1 Altn BLK, không loop. Trunk native 999, allowed 10,20,30,40,50,60,70,99,150. | `hq/t14_restore_state_before.txt` |
 | 2 | HSRP/VRRP + traffic | Trước test: DIST01 Active cả 9 nhóm HSRP, DIST02 Standby; VRRPv3 IPv6 DIST01 MASTER, DIST02 BACKUP. Thử chuyển: ACC01 ping liên tục VIP 10.10.1.1 (30000 gói), tắt `interface Vlan99` trên DIST01 lúc 21:51:58 → DIST02 lên Active; bật lại 21:52:16 → DIST01 giành lại Active sau preempt delay 60 s. Ping 29986/30000 (99%), 14 gói mất trong hai lần chuyển. Sau test cả 9 nhóm về như cũ, Vlan99 không còn `shutdown`, không lưu cấu hình. | `hq/t14_restore_hsrp_failover.txt`, `hq/t14_restore_hsrp_after.txt` |
 | 3 | PC10 DHCP + binding | Không làm được: SRV01 tắt, PC10 `ip dhcp` báo `Can't find dhcp server`, bảng binding trống. | `hq/t14_restore_pc10_tests.txt` |
 | 4 | Chặn spoof, MAC policy | PC10 tự đặt 10.10.20.50 → ping gateway không được, DAI VLAN 10 trên ACC01 đếm Dropped 6 / DHCP Drops 6 (không có binding nên ARP bị bỏ). Port security Gi1/0: Secure-up, 1 MAC, violation 0, nên gói bị chặn là do DAI chứ không phải port security. | `hq/t14_restore_pc10_tests.txt` |

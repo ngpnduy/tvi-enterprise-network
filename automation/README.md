@@ -61,6 +61,6 @@ For sequential backups, use `.venv/bin/python automation/backup_batch.py TVI-HN-
 
 ## Release review
 
-See the [12-switch rollout](../tests/evidence/automation/T12_2026-12-19.md), [N5 handoff](../docs/N5-handoff.md) and [restore checklist](../tests/procedures/N5_T14.md). The original December 16 exports produced 55 planned commands. After the two Hanoi access exports were refreshed, the offline preview proposes 45 commands on nine older exports. These are historical snapshots. The live post-T12 check returned zero changes on all 12 switches. Use a live preview on the restored copy before making changes.
+See the [12-switch rollout](../tests/evidence/automation/T12_2026-12-19.md), [N5 handoff](../docs/N5-handoff.md) and [restore checklist](../tests/procedures/N5_T14.md). The original December 16 exports produced 55 planned commands. After all six access exports were refreshed, the offline preview proposes 25 commands on five older distribution exports. These are historical snapshots. The live post-T12 check returned zero changes on all 12 switches. Use a live preview on the restored copy before making changes.
 
 For a connection timeout, check the management route and TCP port 22 from the Mac. A longer show timeout does not change SSH connection timeouts. For a failed apply, inspect every device stage before retrying. A connection failure on one switch does not establish the state of the other switches.

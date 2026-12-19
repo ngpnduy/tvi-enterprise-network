@@ -28,6 +28,6 @@ Port security trên Gi1/1 học 1 MAC, không có vi phạm. Sau thử, PC20 đ�
 ## Giới hạn
 
 - Đã quan sát MAC VPCS thay đổi giữa hai lần chạy: tối 18/12 PC20 là `...:04`, chiều 19/12 là `...:05`. Bước A chính là trường hợp này. Khi bật lại, kiểm tra `show ip` của PC20. Nếu MAC khác, xác minh đúng máy và cổng trước khi phê duyệt lại cặp IP–MAC và cập nhật CSV cùng ACL trên cả hai ACC.
-- Chưa thử DHCP ở HN trong lượt này. Các VLAN 30, 40, 50, 60, 150, 151 và 152 chỉ có snooping, chưa có DAI. Muốn bật thêm thì phải chạy WAN và SRV01, xin lease thật cho từng VLAN, kiểm tra binding rồi mới bật.
+- Chưa thử DHCP ở HN trong lượt này. Các VLAN 30, 40, 50, 60, 150, 151 và 152 chỉ có snooping, chưa có DAI. [Kiểm tra tại HQ/ĐN](T09_allvlans_HQ-DN_2026-12-19.md) ghi nhận thiếu relay ngoài VLAN 10. Muốn bật thêm cần xác nhận scope và relay, chạy WAN và SRV01, xin lease thật cho từng VLAN, kiểm tra binding rồi mới bật.
 - Chưa kiểm tra máy DHCP và máy tĩnh cùng lúc trên một VLAN có DAI.
 - HQ và ĐN chưa áp. PC20 HQ chỉ chuyển sang DHCP sau khi Người 4 xác nhận scope và relay của VLAN 20.

@@ -1,0 +1,72 @@
+===== 2026-12-19 17:06:38 100.119.42.5:5015 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#interface range GigabitEthernet0/0 - 1
+TVI-HQ-ACC01(config-if-range)# ip dhcp snooping trust
+TVI-HQ-ACC01(config-if-range)# ip arp inspection trust
+TVI-HQ-ACC01(config-if-range)#exit
+TVI-HQ-ACC01(config)#interface GigabitEthernet1/0
+TVI-HQ-ACC01(config-if)# switchport port-security maximum 2
+TVI-HQ-ACC01(config-if)# switchport port-security violation restrict
+TVI-HQ-ACC01(config-if)# switchport port-security
+TVI-HQ-ACC01(config-if)# ip dhcp snooping limit rate 15
+TVI-HQ-ACC01(config-if)#exit
+TVI-HQ-ACC01(config)#interface GigabitEthernet1/1
+TVI-HQ-ACC01(config-if)# switchport port-security maximum 2
+TVI-HQ-ACC01(config-if)# switchport port-security violation restrict
+TVI-HQ-ACC01(config-if)# switchport port-security
+TVI-HQ-ACC01(config-if)# ip dhcp snooping limit rate 15
+TVI-HQ-ACC01(config-if)#exit
+TVI-HQ-ACC01(config)#interface GigabitEthernet1/2
+TVI-HQ-ACC01(config-if)# switchport port-security maximum 2
+TVI-HQ-ACC01(config-if)# switchport port-security violation restrict
+TVI-HQ-ACC01(config-if)# switchport port-security
+TVI-HQ-ACC01(config-if)# ip dhcp snooping limit rate 15
+TVI-HQ-ACC01(config-if)#exit
+TVI-HQ-ACC01(config)#no ip dhcp snooping information option
+TVI-HQ-ACC01(config)#ip dhcp snooping vlan 10,20,30,40,50,60,150
+TVI-HQ-ACC01(config)#ip dhcp snooping
+TVI-HQ-ACC01(config)#ip arp inspection vlan 10
+TVI-HQ-ACC01(config)#end
+TVI-HQ-ACC01#
+===== 2026-12-19 17:06:50 100.119.42.5:5017 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC02(config)#interface range GigabitEthernet0/0 - 1
+TVI-HQ-ACC02(config-if-range)# ip dhcp snooping trust
+TVI-HQ-ACC02(config-if-range)# ip arp inspection trust
+TVI-HQ-ACC02(config-if-range)#exit
+TVI-HQ-ACC02(config)#interface GigabitEthernet1/0
+TVI-HQ-ACC02(config-if)# switchport port-security maximum 2
+TVI-HQ-ACC02(config-if)# switchport port-security violation restrict
+TVI-HQ-ACC02(config-if)# switchport port-security
+TVI-HQ-ACC02(config-if)# ip dhcp snooping limit rate 15
+TVI-HQ-ACC02(config-if)#exit
+TVI-HQ-ACC02(config)#interface GigabitEthernet1/1
+TVI-HQ-ACC02(config-if)# switchport port-security maximum 2
+TVI-HQ-ACC02(config-if)# switchport port-security violation restrict
+TVI-HQ-ACC02(config-if)# switchport port-security
+TVI-HQ-ACC02(config-if)# ip dhcp snooping limit rate 15
+TVI-HQ-ACC02(config-if)#exit
+TVI-HQ-ACC02(config)#interface GigabitEthernet1/2
+TVI-HQ-ACC02(config-if)# switchport port-security maximum 2
+TVI-HQ-ACC02(config-if)# switchport port-security violation restrict
+TVI-HQ-ACC02(config-if)# switchport port-security
+TVI-HQ-ACC02(config-if)# ip dhcp snooping limit rate 15
+TVI-HQ-ACC02(config-if)#exit
+TVI-HQ-ACC02(config)#no ip dhcp snooping information option
+TVI-HQ-ACC02(config)#ip dhcp snooping vlan 10,20,30,40,50,60,150
+TVI-HQ-ACC02(config)#ip dhcp snooping
+TVI-HQ-ACC02(config)#ip arp inspection vlan 10
+TVI-HQ-ACC02(config)#end
+TVI-HQ-ACC02#
+===== 2026-12-19 17:09:02 100.119.42.5:5015 =====
+write memory
+Building configuration...
+Compressed configuration from 6158 bytes to 3143 bytes[OK]
+TVI-HQ-ACC01#
+===== 2026-12-19 17:09:05 100.119.42.5:5017 =====
+write memory
+Building configuration...
+Compressed configuration from 6299 bytes to 3206 bytes[OK]
+TVI-HQ-ACC02#
