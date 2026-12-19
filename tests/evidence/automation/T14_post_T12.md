@@ -18,3 +18,13 @@ Run `20261219T110944_704448Z` qua utun6. Cả bốn cổng TCP/22 phản hồi t
 Console HN-DIST01 ghi nhận Po1(SU) với hai member (P), HSRP Active và VRRP MASTER trên VLAN 10 và 99. Hai đích NTP và Syslog khớp giữa running và startup. HN-ACC01 còn khóa TVI-HN-ACC01.tvi.lab, SSHv2 bật, VLAN 10 có Gi0/0 Root FWD và Gi0/1 Altn BLK. HQ-EDGE01 có IKEv2 READY tới 192.0.2.6 và học 10.20.0.0/16 qua 10.255.1.2.
 
 Lượt riêng `20261219T111554_725098Z` vẫn timeout ở bước connect. Khóa máy chủ RSA 2048 khớp khóa đã tin cậy (VERIFIED_EXISTING). Lượt `20261219T112052_262362Z` tăng tạm conn_timeout/auth_timeout/banner_timeout lên 60/60/120 giây, giữ kiểm tra khóa SSH và không chạy APPLY. HN-DIST01 trả PLAN_ONLY với 0 lệnh. Running-config sau chuẩn hóa và bảng VLAN trùng với bản after của T12 nêu trên, VLAN 99 tại 10.20.1.2 up/up. Chưa xác định nguyên nhân hai lần timeout.
+
+## Đà Nẵng · Đạt 4/4
+
+Run `20261219T113338_757331Z` trên bản nhập. DIST01, DIST02, ACC01 và ACC02 đều PLAN_ONLY với 0 lệnh, không lỗi hoặc bỏ qua. Cả bốn bản before khớp running-config sau chuẩn hóa và bảng VLAN nguyên văn của lượt T12 after `20261219T092039_392481Z`. VLAN 99 up/up trên cả bốn.
+
+Theo console của Người 5, HQ-EDGE01 có IKEv2 READY tới 192.0.2.10, BGP nhận 10.30.0.0/16 từ 10.255.1.10 và phân phối lại vào OSPF 10. DN-DIST01 có Po1(SU) với hai cổng (P), HSRP Active và VRRP MASTER trên VLAN 10 và 99. Hai đích NTP và Syslog trùng giữa running và startup. DN-ACC01 có SSHv2, khóa TVI-DN-ACC01.tvi.lab và STP VLAN 10 Gi0/0 Root FWD, Gi0/1 Altn BLK.
+
+## Kết luận của Người 5
+
+Đã xác thực SSH và kiểm tra chỉ đọc trên 12/12 switch. Cả 12 running-config khớp sau khi bỏ dòng trống, dòng bắt đầu bằng ! và tiêu đề CLI. Bảng VLAN khớp 12/12, VLAN 99 up/up 12/12. Các lần PLAN_ONLY không áp dụng cấu hình. Kết quả này không thay cho phép so sánh startup-config do Người 4 thực hiện. T14 chung chờ biên bản của bản nhập sau T12 và xác nhận phạm vi của các owner. Các vai trò VRRP quan sát được không chứng minh đã sửa lỗi chuyển tiếp IPv6 của T03.
