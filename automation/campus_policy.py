@@ -10,7 +10,7 @@ def validate(baseline, catalog):
     if set(baseline) != {"status", "ntp_servers", "syslog_servers", "banner", "aaa"}:
         raise ValueError("Invalid baseline schema")
     if baseline["aaa"] != {"approved": False, "commands": []} or baseline["aaa"]["approved"] is not False:
-        raise ValueError("AAA changes are unsupported")
+        raise ValueError("Shared baseline cannot contain AAA commands")
     for field in ("ntp_servers", "syslog_servers"):
         hosts = baseline[field]
         if not isinstance(hosts, list) or not hosts or len(set(hosts)) != len(hosts):
@@ -80,7 +80,9 @@ def plan(config, vlan_table, baseline, catalog, site="HQ"):
         if int(vid) in existing:
             raise ValueError("Duplicate VLAN in device output")
         existing[int(vid)] = (name, state)
-    if 1 not in existing:
+    # A malformed status must never turn a present VLAN into a create request.
+    rows = re.findall(r"^[ \t]*([0-9]+)(?=[ \t]|$)", vlan_table, re.M)
+    if len(rows) != len(existing) or 1 not in existing:
         raise ValueError("Unrecognized VLAN table")
     for vlan in catalog["vlans"]:
         if site not in vlan.get("sites", SITES):
@@ -96,7 +98,12 @@ def plan(config, vlan_table, baseline, catalog, site="HQ"):
 def offline_plan(device, root, baseline, catalog):
     """Read saved VLAN definitions. Operational state cannot be inferred offline."""
     site, name = device["site"], device["hostname"]
-    text = (root / "configurations" / SITES[site] / f"{name}_startup.cfg").read_text()
+    folder = root / "configurations" / SITES[site]
+    if not folder.is_dir():
+        # PDF p.24 uses a different hierarchy in the submission archive.
+        labels = {"HQ": "HQ", "HN": "Hanoi", "DN": "DaNang"}
+        folder = root / "Configurations" / f"{labels[site]}_Startup_Configs"
+    text = (folder / f"{name}_startup.cfg").read_text()
     if f"hostname {name}" not in text.splitlines() or not text.rstrip().endswith("\nend"):
         raise ValueError("Incomplete startup export")
     rows = re.findall(r"^vlan (\d+)\n name (\S+)", text, re.M)
@@ -104,3 +111,36 @@ def offline_plan(device, root, baseline, catalog):
         raise ValueError("No VLAN definitions found")
     table = "1 default active\n" + "\n".join(f"{vid} {label} active" for vid, label in rows)
     return plan(text, table, baseline, catalog, site)
+
+
+# Separate, explicit canary profile. The shared N4 baseline never supplies CLI text.
+LOCAL_AAA = ("aaa new-model", "aaa authentication login default local",
+             "aaa authorization exec default local")
+
+
+def local_aaa_plan(config, username):
+    """Accept only existing privileged local SSH users on an uncustomized IOS lab."""
+    if not re.fullmatch(r"[\w.-]+", username):
+        raise ValueError("Unexpected account")
+    # Ignore banner contents when inspecting global and line configuration.
+    config = re.sub(r"^banner \S+ (\^C|.)(.*?)\1[ \t]*$", "", config, flags=re.M | re.S)
+    if re.search(r"^banner ", config, re.M):
+        raise ValueError("Unparsed banner")
+    if not re.search(rf"^username {re.escape(username)} privilege 15 secret [589] \S+$", config, re.M):
+        raise ValueError("Missing privileged local secret")
+    # IOSv can append spaces to the EXEC authorization line. Keep policy
+    # tokens and indentation exact, ignoring only trailing horizontal padding.
+    current = {line.rstrip(" \t") for line in config.splitlines() if line.startswith("aaa ")}
+    current.discard("aaa session-id common")
+    if current and current != set(LOCAL_AAA):
+        raise ValueError("Existing or incomplete AAA policy")
+    vtys = re.findall(r"^line vty [^\n]+\n((?:[ \t]+[^\n]*\n)*)", config, re.M)
+    if not vtys or "ip ssh version 2" not in config.splitlines():
+        raise ValueError("Missing SSH policy")
+    for block in vtys:
+        lines = block.splitlines()
+        login = [line.strip() for line in lines if line.strip().startswith("login")]
+        if " transport input ssh" not in lines or (login != ["login local"] and
+                not (current and login in ([], ["login authentication default"]))):
+            raise ValueError("Unexpected VTY policy")
+    return [] if current else list(LOCAL_AAA)

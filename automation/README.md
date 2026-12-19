@@ -25,7 +25,16 @@ Use the approved management network and keep GNS3 console access available. Use 
 
 Start with the first command. The second opens four sequential sessions. Use HN or DN only after verifying the respective WAN path. For a read-only preview of the full inventory use `--all`. The default show timeout is 240 seconds per command. The live switch checks require the expected privileged prompt, matching hostname, VLAN 99 up/up at its inventory IP and a readable VLAN table. IOS routers and Arista EOS devices in a custom inventory receive only `show running-config` and `show ip interface brief` before and after. EOS support is mock-tested only. Standalone backup_device.py remains IOS-only.
 
-All three sites use VLANs 10, 20, 30, 40, 50, 60, 99, 150 and 999. HQ also uses 70 and both branches add 151 and 152. Only campus IOS access and distribution switches are eligible for configuration. The planner adds missing NTP and logging destinations, updates MOTD and creates or renames listed VLANs. It does not delete additional entries or modify AAA, trunks, SSH or gateway roles. Check the draft payloads with the owners, especially the second service address 10.10.2.12.
+All three sites use VLANs 10, 20, 30, 40, 50, 60, 99, 150 and 999. HQ also uses 70 and both branches add 151 and 152. Only campus IOS access and distribution switches are eligible for configuration. The planner adds missing NTP and logging destinations, updates MOTD and creates or renames listed VLANs. The default profile leaves AAA, trunks, SSH, gateway roles and additional entries unchanged. Check the draft payloads with the owners, especially the second service address 10.10.2.12.
+
+## Step 9 additions
+
+Read the [isolated lab procedure](../tests/procedures/N5_Step9.md) before testing changes. See [offline results](../tests/evidence/automation/Step9_offline_2026-12-19.md). Generate a fresh preview after upgrading. Earlier run IDs are deliberately incompatible.
+
+- `logs/automation.log` contains one JSON object per line, including UTC time, run ID, mode, device, stage, status, change count and exception class. Single-device and batch child backups share this log. Raw exception text and configuration output stay out of it. Private snapshots use `<hostname>_<run-id>_backup.cfg`, including new standalone IOS backups.
+- `build_inventory.py` prints design candidates offline. The checked-in inventory remains the 12 verified campus endpoints. Confirm any additional endpoint and use the same `--inventory FILE` with both verify_host_key.py and auto_provision.py.
+- `--fleet` captures running configuration and interface summaries across the entire selected inventory, including read-only routers and EOS. The preview captures fleet_before. A reviewed apply repeats fleet_before, then runs the device/site workflow, then captures fleet_after. A failed pre-capture blocks all writes. A failed post-capture returns exit 1 even if a switch already saved. Check the top-level result and both phase maps in summary.json. Counts cover the selected device/site only. The flag increases SSH sessions and assumes one account across the inventory.
+- `--vlan-demo` and `--aaa-local` are separate single-switch lab exercises. Each requires a matching live preview and a clean baseline. Local AAA is opt-in and supports local login and EXEC authorization only. No accounting collector is configured. The shared YAML remains disabled for arbitrary AAA commands.
 
 ## Reviewed changes
 
@@ -64,3 +73,16 @@ For sequential backups, use `.venv/bin/python automation/backup_batch.py TVI-HN-
 See the [12-switch rollout](../tests/evidence/automation/T12_2026-12-19.md), [N5 handoff](../docs/N5-handoff.md) and [restore checklist](../tests/procedures/N5_T14.md). The original December 16 exports produced 55 planned commands. After all six access exports were refreshed, the offline preview proposes 25 commands on five older distribution exports. These are historical snapshots. The live post-T12 check returned zero changes on all 12 switches. Use a live preview on the restored copy before making changes.
 
 For a connection timeout, check the management route and TCP port 22 from the Mac. A longer show timeout does not change SSH connection timeouts. For a failed apply, inspect every device stage before retrying. A connection failure on one switch does not establish the state of the other switches.
+
+## Check fleet evidence and assemble the Automation directory
+
+From the repository root, check a completed campus preview without SSH. Supply the inventory used at execution. Use --device for single-switch runs. Drop --unchanged for an expected nonempty plan. The checker verifies event order, target scope, command lists, and required captures. It does not establish reachability beyond that inventory or verify service behaviour.
+
+```sh
+.venv/bin/python automation/check_fleet.py 20261219T162751_717299Z --site DN --inventory automation/backups/dn-step9.yaml --unchanged
+.venv/bin/python automation/package_step9.py Automation-Step9.zip
+```
+
+On command rejection, inspect failure_capture in the device entry. A best-effort after capture runs only at the expected EXEC prompt. The original exception type and failed outcome remain recorded even if collection also fails.
+
+The packager creates a new ZIP and refuses overwrite. Extract its Automation directory alongside the reviewed Configurations and Report directories. The package omits raw logs, device backups and private host keys. See [submission instructions](SUBMISSION.md). Regenerate after final code or policy changes.

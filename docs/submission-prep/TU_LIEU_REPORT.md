@@ -16,6 +16,7 @@ Main ee4bea4 · 19/12/2026 · Ghi chú cho nhóm viết sau. Các tệp trong do
 | tests/evidence/offline/N4_2026-12-19.md | Linux 2 Mbps, FIFO mất 14–16% gói thoại và HTB 0%. Chỉ dùng để mô tả kiểm tra công cụ trước T10. |
 | tests/evidence/automation/T12_2026-12-19.md | 11 switch × 5 lệnh = 55. HQ-DIST01 đã đủ. Lần hai cả 12 VERIFIED_NO_CHANGE. Gồm NTP, Syslog và MOTD. Giữ thông tin lượt DN lỗi kết nối trước khi chạy lại. |
 | tests/evidence/automation/T13_batch_2026-12-12.md | HN-ACC01 tắt gây timeout, batch vẫn thu HQ-ACC02. Đây là kiểm tra tiếp tục sau lỗi kết nối. |
+| tests/evidence/automation/T14_DN_post_T09_2026-12-19.md | Bản 20:02, tổng hợp ba site và liên kết tới HQ/HN. 11 switch không cần can thiệp SSH, HN-ACC01 phải tạo lại khóa. T14 còn mở. |
 | tests/evidence/automation/T14_post_T12.md | Bản N2-T14-post-T12-20261219-1627. 12/12 PLAN_ONLY không đổi sau khi thử lại HN-DIST01. Đối chiếu running đã chuẩn hóa và VLAN. Bản này có trước T09 mở rộng HN. |
 | docs/advanced-design.md, docs/wireless-design.md, docs/wan-dc/N3_dc_evpn_design.md | T16 cần review luồng SD-WAN/MPLS, ZTNA/SASE/NGFW, WLC/CAPWAP và 802.1X. T11 cần bằng chứng EVPN riêng. Ghi nhãn rõ cho nội dung mới dừng ở thiết kế. |
 

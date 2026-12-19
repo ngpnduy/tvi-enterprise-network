@@ -8,7 +8,7 @@ import tempfile
 
 import paramiko
 
-from backup_device import BASE, load_device
+from backup_device import BASE, load_inventory
 
 
 def rotate(host, key, previous, path, original):
@@ -77,11 +77,15 @@ def record(host, key, expected, path, previous=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inventory", type=Path, default=BASE / "inventory.yaml")
     parser.add_argument("device")
     parser.add_argument("fingerprint", help="SHA256 fingerprint from the switch console")
     parser.add_argument("--rotate-from", help="Expected SHA256 fingerprint of the previously trusted RSA key")
     args = parser.parse_args()
-    device = load_device(BASE / "inventory.yaml", args.device)
+    matches = [d for d in load_inventory(args.inventory) if d["hostname"] == args.device]
+    if len(matches) != 1:
+        parser.error("Unknown device")
+    device = matches[0]
     host, port = device["host"], device["port"]
     with socket.create_connection((host, port), timeout=10) as sock:
         with paramiko.Transport(sock, disabled_algorithms={"kex": [
