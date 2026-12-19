@@ -1,5 +1,7 @@
 # Bảo mật L2 trên ACC (Người 2)
 
+**Cập nhật 19/12:** [canary riêng](../../tests/evidence/host/l2-acceptance-2026-12-19.json) đã kiểm chứng DHCPOFFER giả/hợp lệ, DAI với DHCP + static ARP ACL, port security và kiểm tra lại sau reimport. Đây không phải rollout vào VLAN khác/ACC02. Image IOSvL2 hiện tại tạo được RA Guard policy nhưng từ chối gắn lên cổng L2 (kể cả cổng đơn/legacy); IPv6 traffic-filter tại cổng cũng bị từ chối. Gate IPv6 vẫn BLOCKED, không coi global CLI là PASS. [Quy trình và rollout gates](../../tests/procedures/M4_l2_recovery.md), [bàn giao](../../docs/member2-followup-2026-12-19.md).
+
 Mỗi file là config cho các ACC của một site: `hq_l2_security.txt`, `hanoi_l2_security.txt`, `danang_l2_security.txt`. Không dán toàn bộ khi các VLAN còn dùng IP tĩnh. Dùng [quy trình VLAN 10](ACC01-VLAN10.md) để thử riêng PC10.
 
 | Tính năng | Áp dụng |

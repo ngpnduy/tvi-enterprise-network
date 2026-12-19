@@ -1,5 +1,7 @@
 # Bàn giao Người 4 — 10/12/2026
 
+**Bổ sung 19/12:** [bàn giao Người 2](member2-followup-2026-12-19.md) có Wireless để review, peer console lịch sử đã đối chiếu, T09 packet/restore canary đạt, backup/import topology N2-dev đủ 32 node/47 link và HQ IPv4 sau restore đã kiểm tra DHCP/DNS/SSH listener. RA Guard vẫn BLOCKED bởi port CLI của image; T14 còn Mac SSH và owners xác nhận phạm vi recovery. Các phê duyệt policy/baseline và dịch vụ HA không được suy thành PASS từ những kết quả này.
+
 Bốn tài liệu đã có để nhóm review. **Policy và baseline vẫn DRAFT; chưa phê duyệt triển khai.** Host đã boot được IOSvL2, IOSv và Linux. Dịch vụ HA, ACL/NAT/QoS và EVPN chưa nghiệm thu.
 
 | Hạng mục theo phân công | File | Trạng thái |
@@ -28,8 +30,8 @@ Người 2/3 nhận image/template/console để cấu hình. Người 5 review 
 |---|---|---|
 | M4-B01 | Duyệt IP/link map hiện có và resolve enforcement; không phải gửi lại địa chỉ D18 | Người 1 + Người 4, phối hợp Người 2/3 |
 | M4-B02 | Capacity full lab và ngân sách storage ban đầu 30 GiB chưa xác nhận đạt | Người 4 |
-| M4-B05 | Peer xác nhận authenticated project/console và review access/route policy | Người 2/5 + Người 4 |
-| M4-B07 | Recovery project/config rồi thử lại SSH từ Mac | Người 4 + Người 5 |
+| M4-B05 | Peer project/console đã có bằng chứng lịch sử; còn team/tailnet access/route policy review | Người 4 + team/tailnet admin |
+| M4-B07 | Canary restore, N2 topology và HQ IPv4 runtime đạt; còn authenticated Mac SSH và owners xác nhận phạm vi/module recovery | Người 4 + Người 5 + owners |
 | M4-B08 | Review policy/baseline/platform adapter; console/local fallback trước khi bật AAA | Người 1/2/3 và Người 5 theo phần phụ trách |
 | CAP-RAM | Boot hoàn chỉnh hai vEOS rồi mới thử EVPN | Người 4 cấp tài nguyên, Người 3 cấu hình/test |
 

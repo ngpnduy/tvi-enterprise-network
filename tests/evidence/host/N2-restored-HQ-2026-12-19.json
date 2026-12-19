@@ -1,0 +1,325 @@
+{
+  "started_at_utc": "2026-12-18T17:37:13.697632+00:00",
+  "source_project": "N2-dev",
+  "restored_project": "N2-T14-restore-20261219",
+  "project_id": "434a9b6f-fd10-49ec-8551-50186fb0b628",
+  "scope": "Restored HQ IPv4 baseline: DIST01 + DIST02, ACC01, SRV01, PC10 and management Cloud. No IPv6 failover, other-site recovery or authenticated Mac SSH/Netmiko claim.",
+  "status": "PASS_HOST_HQ_IPV4_ONLY",
+  "resources": [
+    {
+      "at_utc": "2026-12-18T17:37:16.703253+00:00",
+      "service_bytes": 598859776,
+      "limit_bytes": 6442450944,
+      "available_kib": 7155660,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:19.705103+00:00",
+      "service_bytes": 740626432,
+      "limit_bytes": 6442450944,
+      "available_kib": 6996992,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:22.707659+00:00",
+      "service_bytes": 964800512,
+      "limit_bytes": 6442450944,
+      "available_kib": 6781096,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:25.710852+00:00",
+      "service_bytes": 1099718656,
+      "limit_bytes": 6442450944,
+      "available_kib": 6659864,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:28.714519+00:00",
+      "service_bytes": 1172557824,
+      "limit_bytes": 6442450944,
+      "available_kib": 6599152,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:31.716714+00:00",
+      "service_bytes": 1206886400,
+      "limit_bytes": 6442450944,
+      "available_kib": 6559628,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:34.718881+00:00",
+      "service_bytes": 1244160000,
+      "limit_bytes": 6442450944,
+      "available_kib": 6529272,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:37.767165+00:00",
+      "service_bytes": 1290960896,
+      "limit_bytes": 6442450944,
+      "available_kib": 6488928,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:40.777044+00:00",
+      "service_bytes": 1567825920,
+      "limit_bytes": 6442450944,
+      "available_kib": 6204236,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:43.780513+00:00",
+      "service_bytes": 2205519872,
+      "limit_bytes": 6442450944,
+      "available_kib": 5586692,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:46.783741+00:00",
+      "service_bytes": 2545692672,
+      "limit_bytes": 6442450944,
+      "available_kib": 5257952,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:49.786222+00:00",
+      "service_bytes": 2550513664,
+      "limit_bytes": 6442450944,
+      "available_kib": 5256436,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:52.788506+00:00",
+      "service_bytes": 2557235200,
+      "limit_bytes": 6442450944,
+      "available_kib": 5254000,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:55.791291+00:00",
+      "service_bytes": 2560118784,
+      "limit_bytes": 6442450944,
+      "available_kib": 5253364,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:37:58.793487+00:00",
+      "service_bytes": 2560118784,
+      "limit_bytes": 6442450944,
+      "available_kib": 5257008,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:01.796076+00:00",
+      "service_bytes": 2560081920,
+      "limit_bytes": 6442450944,
+      "available_kib": 5252892,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:04.798147+00:00",
+      "service_bytes": 2560573440,
+      "limit_bytes": 6442450944,
+      "available_kib": 5249604,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:07.800722+00:00",
+      "service_bytes": 2560540672,
+      "limit_bytes": 6442450944,
+      "available_kib": 5253408,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:10.803294+00:00",
+      "service_bytes": 2560499712,
+      "limit_bytes": 6442450944,
+      "available_kib": 5256544,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:13.805427+00:00",
+      "service_bytes": 2560462848,
+      "limit_bytes": 6442450944,
+      "available_kib": 5258060,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:16.807760+00:00",
+      "service_bytes": 2560675840,
+      "limit_bytes": 6442450944,
+      "available_kib": 5259184,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:19.810188+00:00",
+      "service_bytes": 2560901120,
+      "limit_bytes": 6442450944,
+      "available_kib": 5260428,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:22.812891+00:00",
+      "service_bytes": 2560860160,
+      "limit_bytes": 6442450944,
+      "available_kib": 5260244,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:25.815931+00:00",
+      "service_bytes": 2561052672,
+      "limit_bytes": 6442450944,
+      "available_kib": 5260240,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:28.818951+00:00",
+      "service_bytes": 2561011712,
+      "limit_bytes": 6442450944,
+      "available_kib": 5260064,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:31.821199+00:00",
+      "service_bytes": 2560688128,
+      "limit_bytes": 6442450944,
+      "available_kib": 5260272,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:34.823941+00:00",
+      "service_bytes": 2560647168,
+      "limit_bytes": 6442450944,
+      "available_kib": 5253444,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:37.826687+00:00",
+      "service_bytes": 2561122304,
+      "limit_bytes": 6442450944,
+      "available_kib": 5250824,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:40.829125+00:00",
+      "service_bytes": 2560540672,
+      "limit_bytes": 6442450944,
+      "available_kib": 5255480,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:43.831558+00:00",
+      "service_bytes": 2560864256,
+      "limit_bytes": 6442450944,
+      "available_kib": 5258596,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:46.833575+00:00",
+      "service_bytes": 2560901120,
+      "limit_bytes": 6442450944,
+      "available_kib": 5260160,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:49.839644+00:00",
+      "service_bytes": 2561523712,
+      "limit_bytes": 6442450944,
+      "available_kib": 5260224,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    {
+      "at_utc": "2026-12-18T17:38:52.841717+00:00",
+      "service_bytes": 2561232896,
+      "limit_bytes": 6442450944,
+      "available_kib": 5260148,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    }
+  ],
+  "previous_attempt": {
+    "started_at_utc": "2026-12-18T17:33:36.379860+00:00",
+    "status": "FAIL",
+    "checks": {
+      "dist01_ssh_listener": true,
+      "pc10_dhcp_ack": true,
+      "dns_server_option": true,
+      "gateway_option": true,
+      "server_name_resolved": false,
+      "dns_ping_reply": false
+    },
+    "error": "Restored HQ verification failed: {'dist01_ssh_listener': True, 'pc10_dhcp_ack': True, 'dns_server_option': True, 'gateway_option': True, 'server_name_resolved': False, 'dns_ping_reply': False}",
+    "pc10_dns_ping": "ping tvi-hq-srv01.lab.tvi.test\nCannot resolve tvi-hq-srv01.lab.tvi.test\n\nTVI-HQ-PC10> "
+  },
+  "includes_dist02": true,
+  "selected_nodes": [
+    {
+      "name": "MGMT-CLOUD",
+      "console": null
+    },
+    {
+      "name": "TVI-HQ-DIST01",
+      "console": 5011
+    },
+    {
+      "name": "TVI-HQ-DIST02",
+      "console": 5013
+    },
+    {
+      "name": "TVI-HQ-ACC01",
+      "console": 5015
+    },
+    {
+      "name": "TVI-HQ-PC10",
+      "console": 5019
+    },
+    {
+      "name": "TVI-HQ-SRV01",
+      "console": 5059
+    }
+  ],
+  "dist01_ssh_banner": "SSH-2.0-Cisco-1.25",
+  "acc01_ssh_banner": null,
+  "pc10_dhcp": "ip dhcp\nDORA IP 10.10.20.23/23 GW 10.10.20.1\n\nTVI-HQ-PC10> ",
+  "pc10_ip": "show ip\n\nNAME        : TVI-HQ-PC10[1]\nIP/MASK     : 10.10.20.23/23\nGATEWAY     : 10.10.20.1\nDNS         : 10.10.2.11  \nDHCP SERVER : 10.10.2.11\nDHCP LEASE  : 3599, 3600/1800/3150\nDOMAIN NAME : lab.tvi.test\nMAC         : 00:50:79:66:68:06\nLPORT       : 20190\nRHOST:PORT  : 127.0.0.1:20191\nMTU         : 1500\n\nTVI-HQ-PC10> ",
+  "switch_diagnostics": {
+    "TVI-HQ-DIST01": {
+      "error": "Canary console boot deadline"
+    },
+    "TVI-HQ-ACC01": {
+      "show ip dhcp snooping binding": "show ip dhcp snooping binding\nMacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface\n------------------  ---------------  ----------  -------------  ----  --------------------\n00:50:79:66:68:06   10.10.20.23      3561        dhcp-snooping   10    GigabitEthernet1/0\nTotal number of bindings: 1\n\nTVI-HQ-ACC01>\n*Dec 18 17:",
+      "show ip arp inspection statistics vlan 10": " 'flash0:/vios_l2-adventerprisek9-m' passed code signing verificationshow ip arp inspection statistics vlan 10\nTranslating \"inspection\"\n                           ^\n% Invalid input detected at '^' marker.\n\nTVI-HQ-ACC01>",
+      "show port-security interface GigabitEthernet1/0": "show port-security interface GigabitEthernet1/0\n                    ^\n% Invalid input detected at '^' marker.\n\nTVI-HQ-ACC01>"
+    }
+  },
+  "pc10_ip_ping": "ping 10.10.2.11\n\n84 bytes from 10.10.2.11 icmp_seq=1 ttl=63 time=24.023 ms\n84 bytes from 10.10.2.11 icmp_seq=2 ttl=63 time=4.532 ms\n84 bytes from 10.10.2.11 icmp_seq=3 ttl=63 time=5.576 ms\n84 bytes from 10.10.2.11 icmp_seq=4 ttl=63 time=6.583 ms\n84 bytes from 10.10.2.11 icmp_seq=5 ttl=63 time=5.128 ms\n\nTVI-HQ-PC10> ",
+  "pc10_dns_attempts": [
+    "ping tvi-hq-srv01.lab.tvi.test\ntvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11\n\n84 bytes from 10.10.2.11 icmp_seq=1 ttl=63 time=6.099 ms\n84 bytes from 10.10.2.11 icmp_seq=2 ttl=63 time=4.809 ms\n84 bytes from 10.10.2.11 icmp_seq=3 ttl=63 time=5.981 ms\n84 bytes from 10.10.2.11 icmp_seq=4 ttl=63 time=6.076 ms\n84 bytes from 10.10.2.11 icmp_seq=5 ttl=63 time=6.273 ms\n\nTVI-HQ-PC10> "
+  ],
+  "pc10_dns_ping": "ping tvi-hq-srv01.lab.tvi.test\ntvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11\n\n84 bytes from 10.10.2.11 icmp_seq=1 ttl=63 time=6.099 ms\n84 bytes from 10.10.2.11 icmp_seq=2 ttl=63 time=4.809 ms\n84 bytes from 10.10.2.11 icmp_seq=3 ttl=63 time=5.981 ms\n84 bytes from 10.10.2.11 icmp_seq=4 ttl=63 time=6.076 ms\n84 bytes from 10.10.2.11 icmp_seq=5 ttl=63 time=6.273 ms\n\nTVI-HQ-PC10> ",
+  "checks": {
+    "dist01_ssh_listener": true,
+    "pc10_dhcp_ack": true,
+    "dns_server_option": true,
+    "gateway_option": true,
+    "server_name_resolved": true,
+    "dns_ping_reply": true
+  },
+  "left_closed": true,
+  "finished_at_utc": "2026-12-18T17:38:56.528250+00:00",
+  "guards": [],
+  "after": {
+    "at_utc": "2026-12-18T17:38:56.528566+00:00",
+    "service_bytes": 526426112,
+    "limit_bytes": 6442450944,
+    "available_kib": 7217304,
+    "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "temporary_service_profile": {
+    "before": "EffectiveMemoryMax=4294967296\nMemoryHigh=5368709120\nMemorySwapMax=1073741824",
+    "during_effective_max_bytes": 6442450944,
+    "after": "EffectiveMemoryMax=4294967296\nMemoryHigh=5368709120\nMemorySwapMax=1073741824",
+    "restored_to_original": true
+  }
+}

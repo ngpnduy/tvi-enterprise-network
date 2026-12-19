@@ -1,0 +1,569 @@
+{
+  "scope": "One isolated IOSvL2 switch, loopback UDP peers; not campus-wide rollout or peer/Mac acceptance",
+  "created_at_utc": "2026-12-18T17:02:45.165344+00:00",
+  "original": {
+    "project": "M4-L2-acceptance-20261219",
+    "project_id": "62af87a0-4147-4334-9ce1-bc88e432d5f1",
+    "console": 5063,
+    "started_at_utc": "2026-12-18T17:17:35.807437+00:00",
+    "checks": {
+      "ra_baseline_forwarded": true,
+      "rogue_offer_baseline_forwarded": true,
+      "rogue_offer_blocked": true,
+      "trusted_offer_forwarded": true,
+      "dhcp_binding_learned": true,
+      "spoof_arp_baseline_forwarded": true,
+      "valid_dhcp_arp_forwarded": true,
+      "spoof_arp_blocked": true,
+      "static_arp_exception_forwarded": true,
+      "dhcp_arp_still_forwarded": true,
+      "other_mac_baseline_forwarded": true,
+      "allowed_mac_forwarded": true,
+      "other_mac_blocked": true
+    },
+    "before": {
+      "at_utc": "2026-12-18T17:17:35.807110+00:00",
+      "service_bytes": 532729856,
+      "limit_bytes": 4294967296,
+      "available_kib": 7252248,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    "resource_samples": [
+      {
+        "at_utc": "2026-12-18T17:17:38.807734+00:00",
+        "service_bytes": 667795456,
+        "limit_bytes": 4294967296,
+        "available_kib": 7106808,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:17:41.808174+00:00",
+        "service_bytes": 823402496,
+        "limit_bytes": 4294967296,
+        "available_kib": 6960760,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:17:44.808556+00:00",
+        "service_bytes": 1016774656,
+        "limit_bytes": 4294967296,
+        "available_kib": 6775000,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:17:47.809056+00:00",
+        "service_bytes": 1018580992,
+        "limit_bytes": 4294967296,
+        "available_kib": 6773784,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:17:50.809405+00:00",
+        "service_bytes": 1018843136,
+        "limit_bytes": 4294967296,
+        "available_kib": 6774668,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:17:53.809831+00:00",
+        "service_bytes": 1018843136,
+        "limit_bytes": 4294967296,
+        "available_kib": 6776212,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:17:56.810215+00:00",
+        "service_bytes": 1019359232,
+        "limit_bytes": 4294967296,
+        "available_kib": 6777056,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:17:59.810611+00:00",
+        "service_bytes": 1019346944,
+        "limit_bytes": 4294967296,
+        "available_kib": 6777288,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:02.811037+00:00",
+        "service_bytes": 1019334656,
+        "limit_bytes": 4294967296,
+        "available_kib": 6778284,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:05.811402+00:00",
+        "service_bytes": 1019314176,
+        "limit_bytes": 4294967296,
+        "available_kib": 6778540,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:08.811761+00:00",
+        "service_bytes": 1019305984,
+        "limit_bytes": 4294967296,
+        "available_kib": 6778964,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:11.812157+00:00",
+        "service_bytes": 1019236352,
+        "limit_bytes": 4294967296,
+        "available_kib": 6778964,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:14.812516+00:00",
+        "service_bytes": 1019424768,
+        "limit_bytes": 4294967296,
+        "available_kib": 6778964,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:17.812974+00:00",
+        "service_bytes": 1019387904,
+        "limit_bytes": 4294967296,
+        "available_kib": 6778972,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:20.813361+00:00",
+        "service_bytes": 1019379712,
+        "limit_bytes": 4294967296,
+        "available_kib": 6778768,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:23.813784+00:00",
+        "service_bytes": 1019097088,
+        "limit_bytes": 4294967296,
+        "available_kib": 6778916,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:26.814217+00:00",
+        "service_bytes": 1019322368,
+        "limit_bytes": 4294967296,
+        "available_kib": 6778916,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:29.814696+00:00",
+        "service_bytes": 1018966016,
+        "limit_bytes": 4294967296,
+        "available_kib": 6778916,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:32.815285+00:00",
+        "service_bytes": 1019322368,
+        "limit_bytes": 4294967296,
+        "available_kib": 6778916,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:35.817195+00:00",
+        "service_bytes": 1019285504,
+        "limit_bytes": 4294967296,
+        "available_kib": 6778916,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:38.818926+00:00",
+        "service_bytes": 1019215872,
+        "limit_bytes": 4294967296,
+        "available_kib": 6778916,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:41.821335+00:00",
+        "service_bytes": 1018728448,
+        "limit_bytes": 4294967296,
+        "available_kib": 6773144,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:44.822531+00:00",
+        "service_bytes": 1018687488,
+        "limit_bytes": 4294967296,
+        "available_kib": 6747740,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:47.823082+00:00",
+        "service_bytes": 1018871808,
+        "limit_bytes": 4294967296,
+        "available_kib": 6760428,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:50.823611+00:00",
+        "service_bytes": 1018830848,
+        "limit_bytes": 4294967296,
+        "available_kib": 6763996,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:53.824235+00:00",
+        "service_bytes": 1018822656,
+        "limit_bytes": 4294967296,
+        "available_kib": 6767328,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:56.824892+00:00",
+        "service_bytes": 1018712064,
+        "limit_bytes": 4294967296,
+        "available_kib": 6770928,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:18:59.825667+00:00",
+        "service_bytes": 1018933248,
+        "limit_bytes": 4294967296,
+        "available_kib": 6772648,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:19:02.826282+00:00",
+        "service_bytes": 1018777600,
+        "limit_bytes": 4294967296,
+        "available_kib": 6757272,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:19:05.826981+00:00",
+        "service_bytes": 1018482688,
+        "limit_bytes": 4294967296,
+        "available_kib": 6756868,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:19:08.827393+00:00",
+        "service_bytes": 1018716160,
+        "limit_bytes": 4294967296,
+        "available_kib": 6766900,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:19:11.827840+00:00",
+        "service_bytes": 1018900480,
+        "limit_bytes": 4294967296,
+        "available_kib": 6770420,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:19:14.828433+00:00",
+        "service_bytes": 1019113472,
+        "limit_bytes": 4294967296,
+        "available_kib": 6771400,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:19:17.829037+00:00",
+        "service_bytes": 1018572800,
+        "limit_bytes": 4294967296,
+        "available_kib": 6774184,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:19:20.829622+00:00",
+        "service_bytes": 1018568704,
+        "limit_bytes": 4294967296,
+        "available_kib": 6775692,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:19:23.830013+00:00",
+        "service_bytes": 1019019264,
+        "limit_bytes": 4294967296,
+        "available_kib": 6775692,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:19:26.830493+00:00",
+        "service_bytes": 1018986496,
+        "limit_bytes": 4294967296,
+        "available_kib": 6775692,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:19:29.830873+00:00",
+        "service_bytes": 1018519552,
+        "limit_bytes": 4294967296,
+        "available_kib": 6775700,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    ],
+    "show_version": "show version\nCisco IOS Software, vios_l2 Software (vios_l2-ADVENTERPRISEK9-M), Experimental Version 15.2(20200924:215240) [sweickge-sep24-2020-l2iol-release 135]\nCopyright (c) 1986-2020 by Cisco Systems, Inc.\nCompiled Tue 29-Sep-20 11:53 by sweickge\n\n\nROM: Bootstrap program is IOSv\n\nM4-L2-CANARY01 uptime is 0 minutes\nSystem returned to ROM by reload\nSystem image file is \"flash0:/vios_l2-adventerprisek9-m\"\nLast reload reason: Unknown reason\n\n\n\nThis product contains cryptographic features and is subject to United\nStates and local country laws governing import, export, transfer and\nuse. Delivery of Cisco cryptographic products does not imply\nthird-party authority to import, export, distribute or use encryption.\nImporters, exporters, distributors and users are responsible for\ncompliance with U.S. and local country laws. By using this product you\nagree to comply with applicable laws and regulations. If you are unable\nto comply with U.S. and local laws, return this product immediately.\n\nA summary of U.S. laws governing Cisco cryptographic products may be found at:\nhttp://www.cisco.com/wwl/export/crypto/tool/stqrg.html\n\nIf you require further assistance please contact us by sending email to\nexport@cisco.com.\n\nCisco IOSv () processor (revision 1.0) with 836853K/209920K bytes of memory.\nProcessor board ID 9K4XZ094W73\n16 Gigabit Ethernet interfaces\nDRAM configuration is 72 bits wide with parity disabled.\n256K bytes of non-volatile configuration memory.\n0K bytes of ATA System CompactFlash 0 (Read/Write)\n0K bytes of ATA CompactFlash 1 (Read/Write)\n0K bytes of ATA CompactFlash 2 (Read/Write)\n0K bytes of ATA CompactFlash 3 (Read/Write)\n\nConfiguration register is 0x101\n\nM4-L2-CANARY01#",
+    "ra_guard_probes": {
+      "individual_port_attach": "ipv6 nd raguard attach-policy M4-HOST\n                                  ^\n% Invalid input detected at '^' marker.\n\nM4-L2-CANARY01(config-if)#",
+      "legacy_port_command": "ipv6 nd raguard\n                                  ^\n% Invalid input detected at '^' marker.\n\nM4-L2-CANARY01(config-if)#"
+    },
+    "ra_guard": {
+      "status": "UNSUPPORTED_PORT_CLI",
+      "global_policy_creation": true,
+      "individual_attach_rejected": true,
+      "legacy_port_command_rejected": true
+    },
+    "ipv6_ra_acl_fallback": {
+      "status": "UNSUPPORTED_PORT_CLI",
+      "probe": "ipv6 traffic-filter M4-RA-FILTER in\n                                ^\n% Invalid input detected at '^' marker.\n\nM4-L2-CANARY01(config-if)#"
+    },
+    "dhcpv6_probe": "configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nM4-L2-CANARY01(config)#ipv6 dhcp guard policy M4-PROBE\nM4-L2-CANARY01(config-dhcp-guard)#",
+    "binding": "show ip dhcp snooping binding\nMacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface\n------------------  ---------------  ----------  -------------  ----  --------------------\n02:00:00:00:00:10   192.0.2.10       598         dhcp-snooping   10    GigabitEthernet0/0\nTotal number of bindings: 1\n\nM4-L2-CANARY01#",
+    "dai_statistics": "show ip arp inspection statistics vlan 10\n\n Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops\n ----      ---------        -------     ----------      ---------\n   10              6              2              2              0\n\n Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures\n ----   ------------    -----------  -------------   -------------------\n   10              4              2              0                     0\n\n Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data\n ----   -----------------   ----------------------   ---------------------\n   10                   0                        0                       0\nM4-L2-CANARY01#",
+    "port_security": "show port-security interface GigabitEthernet0/0\nPort Security              : Enabled\nPort Status                : Secure-up\nViolation Mode             : Restrict\nAging Time                 : 0 mins\nAging Type                 : Absolute\nSecureStatic Address Aging : Disabled\nMaximum MAC Addresses      : 1\nTotal MAC Addresses        : 1\nConfigured MAC Addresses   : 1\nSticky MAC Addresses       : 0\nLast Source Address:Vlan   : 0200.0000.0066:10\nSecurity Violation Count   : 2\n\nM4-L2-CANARY01#",
+    "status": "PASS",
+    "finished_at_utc": "2026-12-18T17:19:32.783341+00:00",
+    "after": {
+      "at_utc": "2026-12-18T17:19:32.783459+00:00",
+      "service_bytes": 533618688,
+      "limit_bytes": 4294967296,
+      "available_kib": 7247764,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    }
+  },
+  "recovered": {
+    "archive": {
+      "bytes": 108698,
+      "sha256": "acf57c229e641a34d9cc893565c69932707083e97520508952b2a427eea2b1a6",
+      "images_included": false
+    },
+    "project": "M4-L2-acceptance-20261219-restored",
+    "project_id": "d5db41f0-24cc-4efe-a2c2-c6aa52b05f2c",
+    "console": 5063,
+    "started_at_utc": "2026-12-18T17:21:06.052929+00:00",
+    "checks": {
+      "rogue_offer_blocked": true,
+      "trusted_offer_forwarded": true,
+      "dhcp_binding_learned": true,
+      "valid_dhcp_arp_forwarded": true,
+      "spoof_arp_blocked": true,
+      "static_arp_exception_forwarded": true,
+      "dhcp_arp_still_forwarded": true,
+      "allowed_mac_forwarded": true,
+      "other_mac_blocked": true
+    },
+    "before": {
+      "at_utc": "2026-12-18T17:21:06.052581+00:00",
+      "service_bytes": 536125440,
+      "limit_bytes": 4294967296,
+      "available_kib": 7246320,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    },
+    "resource_samples": [
+      {
+        "at_utc": "2026-12-18T17:21:09.053254+00:00",
+        "service_bytes": 673431552,
+        "limit_bytes": 4294967296,
+        "available_kib": 7110128,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:12.053674+00:00",
+        "service_bytes": 826793984,
+        "limit_bytes": 4294967296,
+        "available_kib": 6958116,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:15.054140+00:00",
+        "service_bytes": 1019736064,
+        "limit_bytes": 4294967296,
+        "available_kib": 6770000,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:18.054549+00:00",
+        "service_bytes": 1021870080,
+        "limit_bytes": 4294967296,
+        "available_kib": 6770376,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:21.054908+00:00",
+        "service_bytes": 1022656512,
+        "limit_bytes": 4294967296,
+        "available_kib": 6770472,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:24.055401+00:00",
+        "service_bytes": 1022656512,
+        "limit_bytes": 4294967296,
+        "available_kib": 6770484,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:27.056129+00:00",
+        "service_bytes": 1022369792,
+        "limit_bytes": 4294967296,
+        "available_kib": 6772580,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:30.056486+00:00",
+        "service_bytes": 1022623744,
+        "limit_bytes": 4294967296,
+        "available_kib": 6774208,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:33.056852+00:00",
+        "service_bytes": 1022623744,
+        "limit_bytes": 4294967296,
+        "available_kib": 6774824,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:36.057246+00:00",
+        "service_bytes": 1022595072,
+        "limit_bytes": 4294967296,
+        "available_kib": 6774824,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:39.057588+00:00",
+        "service_bytes": 1022586880,
+        "limit_bytes": 4294967296,
+        "available_kib": 6774824,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:42.058044+00:00",
+        "service_bytes": 1022750720,
+        "limit_bytes": 4294967296,
+        "available_kib": 6777652,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:45.058383+00:00",
+        "service_bytes": 1022722048,
+        "limit_bytes": 4294967296,
+        "available_kib": 6777652,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:48.058714+00:00",
+        "service_bytes": 1022976000,
+        "limit_bytes": 4294967296,
+        "available_kib": 6777416,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:51.059131+00:00",
+        "service_bytes": 1022705664,
+        "limit_bytes": 4294967296,
+        "available_kib": 6777416,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:54.059493+00:00",
+        "service_bytes": 1022947328,
+        "limit_bytes": 4294967296,
+        "available_kib": 6777416,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:21:57.059855+00:00",
+        "service_bytes": 1022279680,
+        "limit_bytes": 4294967296,
+        "available_kib": 6777416,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:22:00.060469+00:00",
+        "service_bytes": 1037484032,
+        "limit_bytes": 4294967296,
+        "available_kib": 6739548,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:22:03.060888+00:00",
+        "service_bytes": 1120047104,
+        "limit_bytes": 4294967296,
+        "available_kib": 6712660,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:22:06.061252+00:00",
+        "service_bytes": 1148256256,
+        "limit_bytes": 4294967296,
+        "available_kib": 6706780,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:22:09.061909+00:00",
+        "service_bytes": 1148133376,
+        "limit_bytes": 4294967296,
+        "available_kib": 6719196,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:22:12.062726+00:00",
+        "service_bytes": 1148112896,
+        "limit_bytes": 4294967296,
+        "available_kib": 6737972,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:22:15.063337+00:00",
+        "service_bytes": 1147834368,
+        "limit_bytes": 4294967296,
+        "available_kib": 6746556,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:22:18.063998+00:00",
+        "service_bytes": 1147801600,
+        "limit_bytes": 4294967296,
+        "available_kib": 6752000,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:22:21.064560+00:00",
+        "service_bytes": 1147494400,
+        "limit_bytes": 4294967296,
+        "available_kib": 6760076,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:22:24.065021+00:00",
+        "service_bytes": 1147957248,
+        "limit_bytes": 4294967296,
+        "available_kib": 6761976,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      },
+      {
+        "at_utc": "2026-12-18T17:22:27.065442+00:00",
+        "service_bytes": 1148121088,
+        "limit_bytes": 4294967296,
+        "available_kib": 6764328,
+        "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    ],
+    "show_version": "show version\nCisco IOS Software, vios_l2 Software (vios_l2-ADVENTERPRISEK9-M), Experimental Version 15.2(20200924:215240) [sweickge-sep24-2020-l2iol-release 135]\nCopyright (c) 1986-2020 by Cisco Systems, Inc.\nCompiled Tue 29-Sep-20 11:53 by sweickge\n\n\nROM: Bootstrap program is IOSv\n\nM4-L2-CANARY01 uptime is 0 minutes\nSystem returned to ROM by reload\nSystem image file is \"flash0:/vios_l2-adventerprisek9-m\"\nLast reload reason: Unknown reason\n\n\n\nThis product contains cryptographic features and is subject to United\nStates and local country laws governing import, export, transfer and\nuse. Delivery of Cisco cryptographic products does not imply\nthird-party authority to import, export, distribute or use encryption.\nImporters, exporters, distributors and users are responsible for\ncompliance with U.S. and local country laws. By using this product you\nagree to comply with applicable laws and regulations. If you are unable\nto comply with U.S. and local laws, return this product immediately.\n\nA summary of U.S. laws governing Cisco cryptographic products may be found at:\nhttp://www.cisco.com/wwl/export/crypto/tool/stqrg.html\n\nIf you require further assistance please contact us by sending email to\nexport@cisco.com.\n\nCisco IOSv () processor (revision 1.0) with 836853K/209920K bytes of memory.\nProcessor board ID 9K4XZ094W73\n16 Gigabit Ethernet interfaces\nDRAM configuration is 72 bits wide with parity disabled.\n256K bytes of non-volatile configuration memory.\n0K bytes of ATA System CompactFlash 0 (Read/Write)\n0K bytes of ATA CompactFlash 1 (Read/Write)\n0K bytes of ATA CompactFlash 2 (Read/Write)\n0K bytes of ATA CompactFlash 3 (Read/Write)\n\nConfiguration register is 0x101\n\nM4-L2-CANARY01#",
+    "restored_config_checks": {
+      "hostname M4-L2-CANARY01": true,
+      "ip dhcp snooping vlan 10": true,
+      "ip arp inspection vlan 10": true,
+      "arp access-list M4-STATIC": true,
+      "switchport port-security": true
+    },
+    "binding": "show ip dhcp snooping binding\nMacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface\n------------------  ---------------  ----------  -------------  ----  --------------------\n02:00:00:00:00:10   192.0.2.10       598         dhcp-snooping   10    GigabitEthernet0/0\nTotal number of bindings: 1\n\nM4-L2-CANARY01#",
+    "dai_statistics": "show ip arp inspection statistics vlan 10\n\n Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops\n ----      ---------        -------     ----------      ---------\n   10              6              2              2              0\n\n Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures\n ----   ------------    -----------  -------------   -------------------\n   10              4              2              0                     0\n\n Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data\n ----   -----------------   ----------------------   ---------------------\n   10                   0                        0                       0\nM4-L2-CANARY01#",
+    "port_security": "show port-security interface GigabitEthernet0/0\nPort Security              : Enabled\nPort Status                : Secure-up\nViolation Mode             : Restrict\nAging Time                 : 0 mins\nAging Type                 : Absolute\nSecureStatic Address Aging : Disabled\nMaximum MAC Addresses      : 1\nTotal MAC Addresses        : 1\nConfigured MAC Addresses   : 1\nSticky MAC Addresses       : 0\nLast Source Address:Vlan   : 0200.0000.0066:10\nSecurity Violation Count   : 2\n\nM4-L2-CANARY01#",
+    "restored_ra_policy_present": false,
+    "status": "PASS",
+    "finished_at_utc": "2026-12-18T17:22:28.931304+00:00",
+    "after": {
+      "at_utc": "2026-12-18T17:22:28.931411+00:00",
+      "service_bytes": 662401024,
+      "limit_bytes": 4294967296,
+      "available_kib": 7241444,
+      "memory_events": "low 0\nhigh 0\nmax 1405\noom 0\noom_kill 0\noom_group_kill 0"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Thiết kế công nghệ nâng cao
 
-**Trạng thái:** phần SD-WAN/MPLS và EVPN (Người 3) đã có nội dung thiết kế, chờ review T16; phần ZTNA/SASE/NGFW và Wireless (Người 4) còn là khung. Phạm vi đã chốt ở phần 2 của kế hoạch; nội dung dưới đây là các đầu ra cần bổ sung, không phải mô tả triển khai đã hoàn tất.
+**Trạng thái 19/12:** phần SD-WAN/MPLS và EVPN (Người 3) đã có nội dung thiết kế, chờ review T16; Wireless (Người 4) đã có bản thiết kế để Người 2 đối chiếu VLAN/trunk; ZTNA/SASE/NGFW còn là khung. Phạm vi đã chốt ở phần 2 của kế hoạch; thiết kế không phải bằng chứng triển khai đã hoàn tất.
 
 ## SD-WAN và MPLS — Người 3
 
@@ -30,7 +30,7 @@ Bổ sung luồng xác thực identity, quyền ứng dụng, enforcement point,
 
 ## Wireless — Người 4, Người 2 đối chiếu VLAN
 
-Bổ sung vị trí WLC/AP, bảng SSID–VLAN, luồng 802.1X/RADIUS và CAPWAP, phân tách Guest/Corp/IoT. Không có test RF, roaming hoặc AP join thực tế trong phạm vi này.
+[Thiết kế wireless](wireless-design.md) có vị trí WLC/AP, SSID–role–VLAN, subnet từng site, local switching, 802.1X/RADIUS/CAPWAP và checklist trunk/FHS cho Người 2. Trạng thái DRAFT_READY_FOR_REVIEW; chưa có test RF, roaming, dynamic VLAN hoặc AP join thực tế.
 
 ## EVPN — Người 3, Người 1 hỗ trợ
 
