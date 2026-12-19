@@ -1,5 +1,7 @@
 # Người 5 · Bàn giao ngày 19/12/2026
 
+**T14 bổ sung từ N4:** [biên bản và checksum](t14-export-import-evidence-2026-12-19.md) đã có 12 cặp startup hash cho bản post-T12 được Mac kiểm tra 12/12. Bản mới chứa T09 là `N2-T14-post-T12-T09-20261219-2002`, đang đóng; còn recheck ACC thay đổi và owner sign-off. Manifest chỉ ra bốn ACC HQ/DN cũng đổi cấu hình ngoài hai ACC HN, nên không chỉ xét hai switch HN khi chốt phạm vi cuối.
+
 Đối chiếu [phân công, mục 4 và 7](../task_assignment.md) với [hướng dẫn chạy](../automation/README.md) và [báo cáo tiếng Anh](report-info/N5_automation_EN.md).
 
 | Mục | Đã kiểm chứng | Phần còn thiếu |
@@ -8,7 +10,7 @@
 | N5.2 | [Canary HQ-DIST01](../tests/evidence/automation/M3_HQ_canary.md), đọc trước/sau, kiểm tra và lưu | N4 review payload cuối, AAA giữ tắt |
 | N5.3 | [T12](../tests/evidence/automation/T12_2026-12-19.md) đạt 12/12, chạy lại 0 lệnh | Tạo/đổi tên VLAN và đọc EOS mới kiểm thử mô phỏng. N2 đối chiếu tác động VLAN |
 | N5.4 | [T13](../tests/evidence/automation/T13_batch_2026-12-12.md) tiếp tục sau timeout. Log công khai đã lọc | Lỗi xác thực được mô phỏng. Không có bằng chứng thử sai mật khẩu trực tiếp. N2 xác nhận lượt chạy độc lập. Trước VTY ACL, N5 và N4 đối chiếu IP nguồn thực tế bằng show users trong phiên SSH |
-| N5.5 | [Ma trận](../tests/test-matrix.csv) đủ 16 mã. Có bằng chứng reload và nhập bản cũ | [T14](../tests/procedures/N5_T14.md) đã [xác thực Mac trên 12/12 switch](../tests/evidence/automation/T14_post_T12.md) sau T12, còn biên bản export, xác nhận owner và đóng gói |
+| N5.5 | [Ma trận](../tests/test-matrix.csv) đủ 16 mã. Có bằng chứng reload và nhập bản cũ | [T14](../tests/procedures/N5_T14.md) đã [xác thực Mac trên 12/12 switch](../tests/evidence/automation/T14_post_T12.md) sau T12, biên bản export/startup đã bổ sung; còn recheck snapshot T09 mới, xác nhận owner và đóng gói |
 
 ## Điều phối nghiệm thu
 
@@ -19,7 +21,7 @@ Ngày 19/12 có 6 PASS, 1 FAIL, 1 BLOCKED và 8 NOT_RUN. Các hàng M4-H đượ
 | N1 | T01 địa chỉ và dung lượng. Cùng N3 xác nhận phạm vi T11 |
 | N2 | Giữ T03 FAIL theo D11, ghi giới hạn chuyển tiếp IPv6. T09 chỉ trong phạm vi có evidence. Kiểm tra lại switch sau restore |
 | N3 | T06 BGP/IPsec, T07 failover với N4, T11 EVPN theo tài nguyên thực tế, phần WAN của T16 |
-| N4 | T08 ACL, T10 QoS, T15 dịch vụ dự phòng. Cùng N3 và reviewer hoàn tất T16. Xuất lại sau T09 Hà Nội, đính kèm biên bản import và đối chiếu startup-config. N2 và N5 kiểm tra lại hai ACC Hà Nội |
+| N4 | T08 ACL, T10 QoS, T15 dịch vụ dự phòng. Cùng N3 và reviewer hoàn tất T16. Đã xuất lại sau T09 Hà Nội và bổ sung biên bản import/startup. N2 và N5 kiểm tra các ACC thay đổi trên snapshot mới theo manifest |
 | N5 | Gắn run ID và xác nhận từng owner vào biên bản T14. Cập nhật trạng thái, tổng hợp báo cáo, rà soát gói nộp |
 
 ## Trước khi đóng gói

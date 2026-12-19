@@ -1,6 +1,8 @@
 # T14 · Khôi phục sau T12 ngày 19/12/2026
 
-Người 4 báo đã nhập bản sao sau T12 thành `N2-T14-post-T12-20261219-1627` và đối chiếu startup-config của 12 switch. Người 5 kiểm tra từng site trên bản nhập. Cần đối chiếu biên bản export và xác nhận của các owner trước khi chốt toàn bộ T14. [Bản nhập trước T12](../host/N2-backup-2026-12-19.json) và [lượt reload gốc](../lan/T14_reload_campus_2026-12-19.md) là các lần thử riêng.
+**Host evidence đã bổ sung:** [biên bản N4](../../../docs/t14-export-import-evidence-2026-12-19.md) và [manifest bản 16:27](../host/T14-t14-post-t12-20261219T092731Z.json) ghi SHA-256 archive và 12 cặp startup hash nguồn/restore khớp. [Manifest bản mới chứa T09](../host/T14-t14-post-t09-20261219T130234Z.json) là snapshot khác, chưa được tính vào các lượt Mac bên dưới. Ngoài hai ACC HN, bốn ACC HQ/DN cũng có statement security khác so với 16:27; owners cần kiểm tra phần thay đổi trước khi chốt bản mới.
+
+Người 4 báo đã nhập bản sao sau T12 thành `N2-T14-post-T12-20261219-1627` và đối chiếu startup-config của 12 switch. Người 5 kiểm tra từng site trên bản nhập. Biên bản export và 12 cặp startup hash đã được N4 bổ sung ở liên kết phía trên; bản lab mới vẫn cần recheck phần thay đổi và xác nhận owner. [Bản nhập trước T12](../host/N2-backup-2026-12-19.json) và [lượt reload gốc](../lan/T14_reload_campus_2026-12-19.md) là các lần thử riêng.
 
 ## HQ · Đạt trong phạm vi đã đo
 
@@ -27,8 +29,8 @@ Theo console của Người 5, HQ-EDGE01 có IKEv2 READY tới 192.0.2.10, BGP n
 
 ## Kết luận của Người 5
 
-Đã xác thực SSH và kiểm tra chỉ đọc trên 12/12 switch. Cả 12 running-config khớp sau khi bỏ dòng trống, dòng bắt đầu bằng ! và tiêu đề CLI. Bảng VLAN khớp 12/12, VLAN 99 up/up 12/12. Các lần PLAN_ONLY không áp dụng cấu hình. Kết quả này không thay cho phép so sánh startup-config do Người 4 thực hiện. T14 chung chờ biên bản của bản nhập sau T12 và xác nhận phạm vi của các owner. Các vai trò VRRP quan sát được không chứng minh đã sửa lỗi chuyển tiếp IPv6 của T03.
+Đã xác thực SSH và kiểm tra chỉ đọc trên 12/12 switch. Cả 12 running-config khớp sau khi bỏ dòng trống, dòng bắt đầu bằng ! và tiêu đề CLI. Bảng VLAN khớp 12/12, VLAN 99 up/up 12/12. Các lần PLAN_ONLY không áp dụng cấu hình. Kết quả này không thay cho phép so sánh startup-config do Người 4 thực hiện. Biên bản host cho bản nhập sau T12 đã bổ sung. T14 bản mới chờ kiểm tra các ACC thay đổi và xác nhận phạm vi của owners. Các vai trò VRRP quan sát được không chứng minh đã sửa lỗi chuyển tiếp IPv6 của T03.
 
 ## Phạm vi sau khi tích hợp T09 Hà Nội
 
-Bản chụp HN `20261219T110944_704448Z` có DAI và snooping VLAN 10 trên ACC01. ACC02 chưa có các dòng bật hai tính năng này. Hai startup-config do Người 2 cập nhật ở `6487d58` đã [mở rộng T09](../lan/T09_allvlans_HN_2026-12-19.md). Kết quả 12/12 ở trên áp dụng cho bản sau T12. N4 cần xuất lại bản chứa T09, ghi SHA-256 và nhập riêng. N2 kiểm tra snooping 9 VLAN, DAI 10/20, port security và PC20. N5 kiểm tra SSH và so cấu hình hai ACC với bản mới. PLAN_ONLY chỉ kiểm tra baseline và VLAN, không xác nhận DAI.
+Bản chụp HN `20261219T110944_704448Z` có DAI và snooping VLAN 10 trên ACC01. ACC02 chưa có các dòng bật hai tính năng này. Hai startup-config do Người 2 cập nhật ở `6487d58` đã [mở rộng T09](../lan/T09_allvlans_HN_2026-12-19.md). Kết quả 12/12 ở trên áp dụng cho bản sau T12. N4 đã xuất và nhập riêng thành N2-T14-post-T12-T09-20261219-2002, ghi SHA-256 trong manifest mới. N2 kiểm tra snooping 9 VLAN, DAI 10/20, port security và PC20; N5 kiểm tra SSH và so cấu hình mới. Ngoài hai ACC HN, bốn ACC HQ/DN cũng có thay đổi security so với 16:27 nên cần đối chiếu phần thay đổi trước sign-off. PLAN_ONLY chỉ kiểm tra baseline và VLAN, không xác nhận DAI.

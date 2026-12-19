@@ -1,0 +1,692 @@
+{
+  "started_at_utc": "2026-12-19T13:02:34.827287+00:00",
+  "source_project": "N2-dev",
+  "source_project_id": "ec551951-118e-4078-8f7e-3f4314302073",
+  "operator_report": "User relayed teammate report: T12 completed on all 12 campus switches and configurations saved. This manifest does not independently mark T12 PASS.",
+  "source_kept_closed": true,
+  "startup_backups": [
+    {
+      "name": "LAB-DIST01",
+      "saved_hostname": "LAB-DIST01",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 5258,
+      "sha256": "80941f97c31774f2449a40147f51720b69035d824777e88f3ebb51145e1b9ae2",
+      "nvram_sha256": "35b206da60a8ae935f316a3b01bb785c535459f6d11604302a69c9b55c781bfe",
+      "node_id": "7ea12310-3d7e-425e-9063-e488f5dcb0dc",
+      "overlay_sha256": "ee43a4e1430ae2bace304ab35c5d015605a01047d98bcfba190a19aca3470c96"
+    },
+    {
+      "name": "LAB-DIST02",
+      "saved_hostname": "LAB-DIST02",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 5153,
+      "sha256": "90bb8ec820f908a9ab81aacea4d22fb671be384fbb8c637c54e90461f58d7d16",
+      "nvram_sha256": "54c81295f6a05ab99be602b3a207dc65cb6036f6c86ad812bca9b2e3fc5c4d8e",
+      "node_id": "513fac91-676c-446f-8c4a-74ed71f45431",
+      "overlay_sha256": "22e0989684f27177fbf987d626cecbaee3de2efbde756c64016362acf304941d"
+    },
+    {
+      "name": "LAB-ACC01",
+      "saved_hostname": "LAB-ACC01",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 4292,
+      "sha256": "dcd9bf845d7d0dec5679d0f454a89a40f07c878c544ee6d6e72f1734fe7c5195",
+      "nvram_sha256": "d6f3206f73f5d04dc097d8aebf7ea46b45c95076356f588a2468957379c163ca",
+      "node_id": "f6439f0f-a08d-4d4d-9358-8b0c7d6ca732",
+      "overlay_sha256": "716761b6a5f258063a3ecc73656782fe862220a3532e687a9366a69b8aee1d2c"
+    },
+    {
+      "name": "TVI-HQ-DIST01",
+      "saved_hostname": "TVI-HQ-DIST01",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 10360,
+      "sha256": "aa8bdd83f746979e86b2a47ff4502cf4ae5d104ffe3fe5647a671430abdbd9b8",
+      "nvram_sha256": "f821165e1338f298c07d788c601c58436280012feb9df50acc75a997a85a5e7e",
+      "node_id": "088da768-51c3-4b1b-8a4a-49934be149ae",
+      "overlay_sha256": "4960be6691c9b41da46fc1ea90f7a8f5074f5ba61ce782f0fe6bddb57d1beb26",
+      "baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      }
+    },
+    {
+      "name": "TVI-HQ-DIST02",
+      "saved_hostname": "TVI-HQ-DIST02",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 9956,
+      "sha256": "6842fd5652752aabd91707c896005742c037c92335678f0e41f26ce758bd72bd",
+      "nvram_sha256": "deeeac1721e38bbbc5b9fa506fadd6ad80d05db4473cb3c2e3c85cd828931ae8",
+      "node_id": "e7417c1a-6ed5-47aa-9de7-1ab6ea749a0f",
+      "overlay_sha256": "fac7c0f55986196b162658aed5c6a7bc5640c8473944219f013a8c59865496a7",
+      "baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      }
+    },
+    {
+      "name": "TVI-HQ-ACC01",
+      "saved_hostname": "TVI-HQ-ACC01",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 6158,
+      "sha256": "f52fb5026f482bbcc879c827e81cee0e2ba41784e6b4e3e862fd45a323b77b9f",
+      "nvram_sha256": "9f1e21ae99cf4cc4806f60a9f5bcc2b1547269bf666a16e7881710be7fdc195e",
+      "node_id": "b22fbed5-1b7b-4d2a-b168-cd70f92c2404",
+      "overlay_sha256": "33ae55b95760c51a233ec910aa3d1c34452568b3d138b485fcf2254ea120922a",
+      "baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      }
+    },
+    {
+      "name": "TVI-HQ-ACC02",
+      "saved_hostname": "TVI-HQ-ACC02",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 6299,
+      "sha256": "1fb38591bdd4c58b4d7a701beaa524173fe0231cfdb82d77ff1c13068e97044e",
+      "nvram_sha256": "a7a81319c9739bd002d47d847b11e8795e384634a258216941c16c258bc1149e",
+      "node_id": "afd33ad4-64bb-4d82-aee4-16c1d4ab80c8",
+      "overlay_sha256": "77d4a3202d7e39404d87035d88bed00c41b1b5b027c417c3f8dd560af6c6406c",
+      "baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      }
+    },
+    {
+      "name": "TVI-HN-DIST01",
+      "saved_hostname": "TVI-HN-DIST01",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 10787,
+      "sha256": "b1c060cb64dce7a00f1c0bec97456175853e90f80a0c1a1483631968be58451d",
+      "nvram_sha256": "402e15526a251d89102512940d83a042d9d867cf345f54bde58fcb870c272db3",
+      "node_id": "fb35c7cc-c93e-423e-96d7-10e62562c571",
+      "overlay_sha256": "7b9bcbb82c1ec8aae6950396199878f22dba3539512232d982f1dbfd5757eea4",
+      "baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      }
+    },
+    {
+      "name": "TVI-HN-DIST02",
+      "saved_hostname": "TVI-HN-DIST02",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 10353,
+      "sha256": "6ce243b3db40ae4b039f3ae837956da928a5223af742406f4f08c5dfb32ee8bb",
+      "nvram_sha256": "28417955c9e04668ba81bc20849ffbc61746c0215a6da5561f7cea82e19c3b1c",
+      "node_id": "7e1cdae0-fb10-4e63-b0f9-a73a71d757fb",
+      "overlay_sha256": "fde028d74d0ed58bf0f013d6642b781a67a88e671a9a985955087c72d54dddea",
+      "baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      }
+    },
+    {
+      "name": "TVI-HN-ACC01",
+      "saved_hostname": "TVI-HN-ACC01",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 6170,
+      "sha256": "5d3817f1a12c10a9da06a4a75fdf2e01cd679f4ddfcfbdd4b5cafb8ce5626faf",
+      "nvram_sha256": "1ef3a2323a1709b02e3ea9fa4cc1727e3a7ec434e8a2328256991994a9caaa0b",
+      "node_id": "79677eff-ed39-4897-99d0-eeaf9d2c3300",
+      "overlay_sha256": "80b801f019a6605e0ed57b1d38af841e23dc41b44bb54c0cbb1c14b4918557c9",
+      "baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      },
+      "hn_t09": {
+        "matches_repository": true,
+        "expected_file": "configurations/hanoi/TVI-HN-ACC01_startup.cfg",
+        "expected_file_sha256": "cfd6afab9470557e16d589508cfaddc4a155d3cda553d538c6eef8c80d896c47",
+        "projection_sha256": "e0bdb14eaf2922fcb3fcc9ee42df3bbfb62ed62cc1a69b0cdefb7af26add44f3",
+        "statements": 22
+      }
+    },
+    {
+      "name": "TVI-HN-ACC02",
+      "saved_hostname": "TVI-HN-ACC02",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 6174,
+      "sha256": "c748c2998fa2839721d2ad6f25a6352107704c577084b2f3734e7288498d7df7",
+      "nvram_sha256": "f8b44389a4c336bec2f7a0c23fbcbe7ff2ea56b7e6e3f80e9d3c642f4f24d0b9",
+      "node_id": "5197e9ef-dc88-41c4-a3e6-45c59d7bfd7e",
+      "overlay_sha256": "b8dc0b7f02d5eb665aa247d14f342fbe43ae845037c537de8106d93fd31ab0b3",
+      "baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      },
+      "hn_t09": {
+        "matches_repository": true,
+        "expected_file": "configurations/hanoi/TVI-HN-ACC02_startup.cfg",
+        "expected_file_sha256": "0a58b0d86650629748186a2c5a314f3b16eecf6d7f71f35293e7c3fc6f83ae52",
+        "projection_sha256": "e0bdb14eaf2922fcb3fcc9ee42df3bbfb62ed62cc1a69b0cdefb7af26add44f3",
+        "statements": 22
+      }
+    },
+    {
+      "name": "TVI-DN-DIST01",
+      "saved_hostname": "TVI-DN-DIST01",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 10787,
+      "sha256": "a846c6582833215435cf1ce8049b47ac1b4d10ebcbcd9aa905f2ffabe3badd29",
+      "nvram_sha256": "805874ed8bf5d4503d5bfc6addc4ab7a11a19040d9989d038452950d3e4d5e75",
+      "node_id": "2ef8a47e-e14d-455a-ad11-c7c485de98bc",
+      "overlay_sha256": "685ba204c46ea634531cfbbe4b4e44c588da0ec379299c29c6bd5ae9ef6ac845",
+      "baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      }
+    },
+    {
+      "name": "TVI-DN-DIST02",
+      "saved_hostname": "TVI-DN-DIST02",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 10353,
+      "sha256": "e711ca469461b1de283029591be9dd63feb0c1663d1cf2d6725c096e5008bb13",
+      "nvram_sha256": "5c0103afce0bf7ab90faafa9f37a6f5132dc525ae5792096f2423cbcb0c67d22",
+      "node_id": "f8ec556c-736b-44cd-84b3-a6465e24c1d2",
+      "overlay_sha256": "47f34d6de8126cd16688c1066981fc5b6d25e2b16f419865a5ac2da0a8a0f8f0",
+      "baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      }
+    },
+    {
+      "name": "TVI-DN-ACC01",
+      "saved_hostname": "TVI-DN-ACC01",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 6039,
+      "sha256": "6da087a8cd47e506d5c0099c226c2d4360a154db935b9705a07df267a9e3d43b",
+      "nvram_sha256": "133f874f51404b8f65ee8f58d4e82eff65e5d1f7ddc89c67828ed5a6e3e696c8",
+      "node_id": "71ea3e0d-6bee-4f4c-974a-af92c13d4dd7",
+      "overlay_sha256": "7f4d56a77a79e389fd66299b080981c3ec2371d377f779386d8ce9f342095188",
+      "baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      }
+    },
+    {
+      "name": "TVI-DN-ACC02",
+      "saved_hostname": "TVI-DN-ACC02",
+      "encoding": "IOS LZW-compressed saved NVRAM",
+      "bytes": 6043,
+      "sha256": "18fe93bba385ec9ef506af022b58a9cf8c7eec822aaf4dd4de040d9096ed47d2",
+      "nvram_sha256": "125d99e85742848375e43bc24c0a924ba41fd5c77f2dc361fd6a1e8f905390a0",
+      "node_id": "9ccec6bc-a967-47e3-94b8-b1c4ecb49d34",
+      "overlay_sha256": "c57c9f9fb5f6133381c8e968b13ae94f8869e46fc3257c595cb0446463022513",
+      "baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      }
+    },
+    {
+      "name": "TVI-HQ-EDGE01",
+      "saved_hostname": "TVI-HQ-EDGE01",
+      "encoding": "IOS plain saved NVRAM",
+      "bytes": 10230,
+      "sha256": "fe5dfd2a3c66eb2db18e0ff9b41fcb76ac0d53ae9615503695fa90d543082d91",
+      "nvram_sha256": "b7b3e5853be4310973c723945efd89b19610056784bd26ce12e1090c49b5f479",
+      "node_id": "f2111b70-8d33-4cb3-a2ce-8ecef51ac34a",
+      "overlay_sha256": "38a20b9f64845664bc0fa304b8faeadd9c8ad5f8d5e4f515cb9b7a71713b9e4f"
+    },
+    {
+      "name": "TVI-HN-EDGE01",
+      "saved_hostname": "TVI-HN-EDGE01",
+      "encoding": "IOS plain saved NVRAM",
+      "bytes": 7916,
+      "sha256": "cf159aceaf2b04ee20f2301838d97df307ea9b2b50241b158820c9bd99796a04",
+      "nvram_sha256": "4810dfda6c95497bed244ba937ad3ff246c65f20f71e7edf6431c903575ed325",
+      "node_id": "9a5e73b0-4467-43df-97fa-e15f289b0e4c",
+      "overlay_sha256": "2b5e8878251e710ab8659705d40a00ceb6f0604756f463f69e36b4d7b0c2e13a"
+    },
+    {
+      "name": "TVI-DN-EDGE01",
+      "saved_hostname": "TVI-DN-EDGE01",
+      "encoding": "IOS plain saved NVRAM",
+      "bytes": 7919,
+      "sha256": "a5567712b9d79eeb611005660f03525f77194df918897dc0986eacc38cce50c0",
+      "nvram_sha256": "31548cee06d97b62f4ed399ef0c28246d7b3ea2fe1a5703ebad8bcbe668764a2",
+      "node_id": "512fabc3-15fa-4b95-ae35-85a7f4e06db8",
+      "overlay_sha256": "bbb4b4ec8b077a88c41cf9b2684773be7a1345e6b9a244bc04aeb5d0d232175a"
+    },
+    {
+      "name": "TVI-ISPA-R01",
+      "saved_hostname": "TVI-ISPA-R01",
+      "encoding": "IOS plain saved NVRAM",
+      "bytes": 3407,
+      "sha256": "ae6fb5dd2092a802975b65a1f9dea0a24ba588d284f1038ba2cdda95e15e72eb",
+      "nvram_sha256": "27a625a167a5c8a275d0656e1020d91641045a1ddd396f9c8f0a5aed81aee3df",
+      "node_id": "9a603289-0747-4bf8-a1d5-f45ed3c391ce",
+      "overlay_sha256": "b6766a1e91df5dbabd2f2c589bd5202dd20f6afac1eb418ac45691e0256f6497"
+    }
+  ],
+  "status": "PASS_SAVED_STARTUP_AND_OFFLINE_RESTORE",
+  "require_saved_baseline": true,
+  "require_hn_t09": true,
+  "source_checkout_revision": "adf202f476d02c7e7dbd7459308968cc37c11f05",
+  "baseline_input_sha256": "7eecbe79158680bd72a1d0efbe679f3833cb1a3bfa4ac38cdbc4f23c1bfda9b2",
+  "archive": {
+    "private_path": "lab/runtime/t14-post-t09-20261219T130234Z/N2-dev-post-T12-private.gns3project",
+    "bytes": 36891521,
+    "sha256": "675d991baab6ddb42f9e535955097f41c136d188b1800ca906a89d491578c4df",
+    "crc_verified": true,
+    "base_images_included": false,
+    "authenticated_download_url": "http://100.119.42.5:80/v2/projects/f6f3a0ac-9ec1-4555-8372-2c86280f5703/files/t14-artifacts/N2-dev-post-T12-private.gns3project",
+    "authenticated_download_verified": true
+  },
+  "restore": {
+    "name": "N2-T14-post-T12-T09-20261219-2002",
+    "project_id": "f6f3a0ac-9ec1-4555-8372-2c86280f5703",
+    "nodes": 32,
+    "links": 47,
+    "left_closed": true,
+    "startup_text_matches": [
+      "LAB-DIST01",
+      "LAB-DIST02",
+      "LAB-ACC01",
+      "TVI-HQ-DIST01",
+      "TVI-HQ-DIST02",
+      "TVI-HQ-ACC01",
+      "TVI-HQ-ACC02",
+      "TVI-HN-DIST01",
+      "TVI-HN-DIST02",
+      "TVI-HN-ACC01",
+      "TVI-HN-ACC02",
+      "TVI-DN-DIST01",
+      "TVI-DN-DIST02",
+      "TVI-DN-ACC01",
+      "TVI-DN-ACC02",
+      "TVI-HQ-EDGE01",
+      "TVI-HN-EDGE01",
+      "TVI-DN-EDGE01",
+      "TVI-ISPA-R01"
+    ],
+    "runtime_and_peer_ssh": "NOT_RUN",
+    "campus_startup_comparison": [
+      {
+        "name": "TVI-HQ-DIST01",
+        "source_startup_sha256": "aa8bdd83f746979e86b2a47ff4502cf4ae5d104ffe3fe5647a671430abdbd9b8",
+        "restored_startup_sha256": "aa8bdd83f746979e86b2a47ff4502cf4ae5d104ffe3fe5647a671430abdbd9b8",
+        "exact_match": true
+      },
+      {
+        "name": "TVI-HQ-DIST02",
+        "source_startup_sha256": "6842fd5652752aabd91707c896005742c037c92335678f0e41f26ce758bd72bd",
+        "restored_startup_sha256": "6842fd5652752aabd91707c896005742c037c92335678f0e41f26ce758bd72bd",
+        "exact_match": true
+      },
+      {
+        "name": "TVI-HQ-ACC01",
+        "source_startup_sha256": "f52fb5026f482bbcc879c827e81cee0e2ba41784e6b4e3e862fd45a323b77b9f",
+        "restored_startup_sha256": "f52fb5026f482bbcc879c827e81cee0e2ba41784e6b4e3e862fd45a323b77b9f",
+        "exact_match": true
+      },
+      {
+        "name": "TVI-HQ-ACC02",
+        "source_startup_sha256": "1fb38591bdd4c58b4d7a701beaa524173fe0231cfdb82d77ff1c13068e97044e",
+        "restored_startup_sha256": "1fb38591bdd4c58b4d7a701beaa524173fe0231cfdb82d77ff1c13068e97044e",
+        "exact_match": true
+      },
+      {
+        "name": "TVI-HN-DIST01",
+        "source_startup_sha256": "b1c060cb64dce7a00f1c0bec97456175853e90f80a0c1a1483631968be58451d",
+        "restored_startup_sha256": "b1c060cb64dce7a00f1c0bec97456175853e90f80a0c1a1483631968be58451d",
+        "exact_match": true
+      },
+      {
+        "name": "TVI-HN-DIST02",
+        "source_startup_sha256": "6ce243b3db40ae4b039f3ae837956da928a5223af742406f4f08c5dfb32ee8bb",
+        "restored_startup_sha256": "6ce243b3db40ae4b039f3ae837956da928a5223af742406f4f08c5dfb32ee8bb",
+        "exact_match": true
+      },
+      {
+        "name": "TVI-HN-ACC01",
+        "source_startup_sha256": "5d3817f1a12c10a9da06a4a75fdf2e01cd679f4ddfcfbdd4b5cafb8ce5626faf",
+        "restored_startup_sha256": "5d3817f1a12c10a9da06a4a75fdf2e01cd679f4ddfcfbdd4b5cafb8ce5626faf",
+        "exact_match": true
+      },
+      {
+        "name": "TVI-HN-ACC02",
+        "source_startup_sha256": "c748c2998fa2839721d2ad6f25a6352107704c577084b2f3734e7288498d7df7",
+        "restored_startup_sha256": "c748c2998fa2839721d2ad6f25a6352107704c577084b2f3734e7288498d7df7",
+        "exact_match": true
+      },
+      {
+        "name": "TVI-DN-DIST01",
+        "source_startup_sha256": "a846c6582833215435cf1ce8049b47ac1b4d10ebcbcd9aa905f2ffabe3badd29",
+        "restored_startup_sha256": "a846c6582833215435cf1ce8049b47ac1b4d10ebcbcd9aa905f2ffabe3badd29",
+        "exact_match": true
+      },
+      {
+        "name": "TVI-DN-DIST02",
+        "source_startup_sha256": "e711ca469461b1de283029591be9dd63feb0c1663d1cf2d6725c096e5008bb13",
+        "restored_startup_sha256": "e711ca469461b1de283029591be9dd63feb0c1663d1cf2d6725c096e5008bb13",
+        "exact_match": true
+      },
+      {
+        "name": "TVI-DN-ACC01",
+        "source_startup_sha256": "6da087a8cd47e506d5c0099c226c2d4360a154db935b9705a07df267a9e3d43b",
+        "restored_startup_sha256": "6da087a8cd47e506d5c0099c226c2d4360a154db935b9705a07df267a9e3d43b",
+        "exact_match": true
+      },
+      {
+        "name": "TVI-DN-ACC02",
+        "source_startup_sha256": "18fe93bba385ec9ef506af022b58a9cf8c7eec822aaf4dd4de040d9096ed47d2",
+        "restored_startup_sha256": "18fe93bba385ec9ef506af022b58a9cf8c7eec822aaf4dd4de040d9096ed47d2",
+        "exact_match": true
+      }
+    ]
+  },
+  "original_disk_hashes_unchanged": true,
+  "original_topology_unchanged": true,
+  "campus_startup_count": 12,
+  "cisco_startup_count": 19,
+  "private_backup_directory": "lab/runtime/t14-post-t09-20261219T130234Z",
+  "finished_at_utc": "2026-12-19T13:02:58.512814+00:00",
+  "hn_pc20_saved_metadata": [
+    {
+      "role": "source",
+      "properties_mac_fields": {},
+      "saved_vpcs_scripts": [
+        {
+          "name": "startup.vpc",
+          "sha256": "7f46be0ddd8e9e50f3957463b571f182c5e11cf2b14fd09abccba5a444be8613",
+          "ip_lines": [
+            "set pcname TVI-HN-PC20",
+            "ip 10.20.8.4 10.20.8.1 23",
+            "ip 2001:db8:20:20::11/64"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "restored",
+      "properties_mac_fields": {},
+      "saved_vpcs_scripts": [
+        {
+          "name": "startup.vpc",
+          "sha256": "7f46be0ddd8e9e50f3957463b571f182c5e11cf2b14fd09abccba5a444be8613",
+          "ip_lines": [
+            "set pcname TVI-HN-PC20",
+            "ip 10.20.8.4 10.20.8.1 23",
+            "ip 2001:db8:20:20::11/64"
+          ]
+        }
+      ]
+    }
+  ],
+  "changes_since_1627": [
+    {
+      "name": "TVI-HQ-ACC01",
+      "old_startup_sha256": "cc8ae3403bbc207f61e934800b12f608ff8fb7506bd8eb49586cb1406c8bf0b7",
+      "new_startup_sha256": "f52fb5026f482bbcc879c827e81cee0e2ba41784e6b4e3e862fd45a323b77b9f"
+    },
+    {
+      "name": "TVI-HQ-ACC02",
+      "old_startup_sha256": "d3f53a3082b7fa76a92b0528bf935c045b01aab2946bd069f94014d29c0845ba",
+      "new_startup_sha256": "1fb38591bdd4c58b4d7a701beaa524173fe0231cfdb82d77ff1c13068e97044e"
+    },
+    {
+      "name": "TVI-HN-ACC01",
+      "old_startup_sha256": "a64984357971103bc83eac2264a021f2a254e60b3dc05d1cc947f7938d98ecf4",
+      "new_startup_sha256": "5d3817f1a12c10a9da06a4a75fdf2e01cd679f4ddfcfbdd4b5cafb8ce5626faf"
+    },
+    {
+      "name": "TVI-HN-ACC02",
+      "old_startup_sha256": "5f324560ec43f26ea874b784f626145a1989441cba63a9faee421d4ea5044989",
+      "new_startup_sha256": "c748c2998fa2839721d2ad6f25a6352107704c577084b2f3734e7288498d7df7"
+    },
+    {
+      "name": "TVI-DN-ACC01",
+      "old_startup_sha256": "238f4d291c9a17948cbd76a59f24d1dc088123441b6b784b65d02363683ef8e6",
+      "new_startup_sha256": "6da087a8cd47e506d5c0099c226c2d4360a154db935b9705a07df267a9e3d43b"
+    },
+    {
+      "name": "TVI-DN-ACC02",
+      "old_startup_sha256": "666e1f6c867919da6f13f7a1c2cd81b8205b225ecbaa663763ecf2682cd537a6",
+      "new_startup_sha256": "18fe93bba385ec9ef506af022b58a9cf8c7eec822aaf4dd4de040d9096ed47d2"
+    }
+  ],
+  "required_base_images": [
+    {
+      "filename": "vios_l2-adventerprisek9-m.ssa.high_iron_20200929.qcow2",
+      "bytes": 90409984,
+      "sha256": "24c79d9cc59a40d44bca3bb47f9ecc3020429fc20f6950011d9cf045882c5deb",
+      "nodes": [
+        "LAB-ACC01",
+        "LAB-DIST01",
+        "LAB-DIST02",
+        "TVI-DN-ACC01",
+        "TVI-DN-ACC02",
+        "TVI-DN-DIST01",
+        "TVI-DN-DIST02",
+        "TVI-HN-ACC01",
+        "TVI-HN-ACC02",
+        "TVI-HN-DIST01",
+        "TVI-HN-DIST02",
+        "TVI-HQ-ACC01",
+        "TVI-HQ-ACC02",
+        "TVI-HQ-DIST01",
+        "TVI-HQ-DIST02"
+      ],
+      "must_provide_separately": true
+    },
+    {
+      "filename": "vios-adventerprisek9-m.spa.159-3.m6.qcow2",
+      "bytes": 57309696,
+      "sha256": "3a1aac6ea18d641206a8ccb511122b3ae25b71f139c90b2a9a3d02350ff8d857",
+      "nodes": [
+        "TVI-DN-EDGE01",
+        "TVI-HN-EDGE01",
+        "TVI-HQ-EDGE01",
+        "TVI-ISPA-R01"
+      ],
+      "must_provide_separately": true
+    },
+    {
+      "filename": "ubuntu-noble-20261017.qcow2",
+      "bytes": 621284352,
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "nodes": [
+        "TVI-HQ-SRV01"
+      ],
+      "must_provide_separately": true
+    },
+    {
+      "filename": "TVI-HQ-SRV01-offline-seed.iso",
+      "bytes": 51134464,
+      "sha256": "0d483169c59c66beec2deeafb6375da26363371662287d50800cf96bb471fb26",
+      "nodes": [
+        "TVI-HQ-SRV01"
+      ],
+      "must_provide_separately": true
+    }
+  ],
+  "startup_bundle": {
+    "private_path": "lab/runtime/t14-post-t09-20261219T130234Z/startup-configs-private.zip",
+    "bytes": 180307,
+    "sha256": "be69972882d3d8985ce6a65b78abbfd22cf82a8b507b0932ee6485e4214d67e7",
+    "cfg_count": 19,
+    "native_nvram_count": 19,
+    "warning": "Private configuration/secret material: do not commit.",
+    "authenticated_download_url": "http://100.119.42.5:80/v2/projects/f6f3a0ac-9ec1-4555-8372-2c86280f5703/files/t14-artifacts/startup-configs-private.zip",
+    "authenticated_download_verified": true
+  },
+  "original_disk_hash_scope": "19 Cisco source overlays; topology comparison covers device names and link endpoints. No guest boot or source configuration changes during backup.",
+  "gns3_version": "2.2.61",
+  "post_t09_peer_acceptance": {
+    "status": "PENDING",
+    "owners": [
+      "Member 2",
+      "Member 5"
+    ],
+    "devices": [
+      "TVI-DN-ACC01",
+      "TVI-DN-ACC02",
+      "TVI-HN-ACC01",
+      "TVI-HN-ACC02",
+      "TVI-HQ-ACC01",
+      "TVI-HQ-ACC02"
+    ],
+    "required": [
+      "T09 snooping/DAI/port-security and PC20 IP-MAC positive/negative checks",
+      "Mac authenticated SSH/Netmiko and saved/current config comparison to the new T09 revision"
+    ],
+    "prior_12_switch_pass_applies_only_to": "N2-T14-post-T12-20261219-1627",
+    "hn_t09_focus_devices": [
+      "TVI-HN-ACC01",
+      "TVI-HN-ACC02"
+    ],
+    "reason_for_expanded_recheck": "Four HQ/DN ACCs also contain changed snooping/port-security/ARP-inspection statements compared with the 16:27 snapshot; prior runtime PASS is not inherited."
+  },
+  "packaged_at_utc": "2026-12-19T13:04:38.105717+00:00",
+  "normalized_startup_comparison_to_1627": [
+    {
+      "name": "TVI-DN-ACC01",
+      "same_startup_text_ignoring_comments_headers": false,
+      "added_line_count": 10,
+      "removed_line_count": 1,
+      "changed_command_prefixes": [
+        "ip dhcp",
+        "switchport port-security"
+      ]
+    },
+    {
+      "name": "TVI-DN-ACC02",
+      "same_startup_text_ignoring_comments_headers": false,
+      "added_line_count": 20,
+      "removed_line_count": 0,
+      "changed_command_prefixes": [
+        "ip arp",
+        "ip dhcp",
+        "no ip",
+        "switchport port-security"
+      ]
+    },
+    {
+      "name": "TVI-DN-DIST01",
+      "same_startup_text_ignoring_comments_headers": true,
+      "added_line_count": 0,
+      "removed_line_count": 0,
+      "changed_command_prefixes": []
+    },
+    {
+      "name": "TVI-DN-DIST02",
+      "same_startup_text_ignoring_comments_headers": true,
+      "added_line_count": 0,
+      "removed_line_count": 0,
+      "changed_command_prefixes": []
+    },
+    {
+      "name": "TVI-HN-ACC01",
+      "same_startup_text_ignoring_comments_headers": false,
+      "added_line_count": 14,
+      "removed_line_count": 2,
+      "changed_command_prefixes": [
+        "arp access-list",
+        "ip arp",
+        "ip dhcp",
+        "permit ip",
+        "switchport port-security"
+      ]
+    },
+    {
+      "name": "TVI-HN-ACC02",
+      "same_startup_text_ignoring_comments_headers": false,
+      "added_line_count": 23,
+      "removed_line_count": 0,
+      "changed_command_prefixes": [
+        "arp access-list",
+        "ip arp",
+        "ip dhcp",
+        "no ip",
+        "permit ip",
+        "switchport port-security"
+      ]
+    },
+    {
+      "name": "TVI-HN-DIST01",
+      "same_startup_text_ignoring_comments_headers": true,
+      "added_line_count": 0,
+      "removed_line_count": 0,
+      "changed_command_prefixes": []
+    },
+    {
+      "name": "TVI-HN-DIST02",
+      "same_startup_text_ignoring_comments_headers": true,
+      "added_line_count": 0,
+      "removed_line_count": 0,
+      "changed_command_prefixes": []
+    },
+    {
+      "name": "TVI-HQ-ACC01",
+      "same_startup_text_ignoring_comments_headers": false,
+      "added_line_count": 10,
+      "removed_line_count": 1,
+      "changed_command_prefixes": [
+        "ip dhcp",
+        "switchport port-security"
+      ]
+    },
+    {
+      "name": "TVI-HQ-ACC02",
+      "same_startup_text_ignoring_comments_headers": false,
+      "added_line_count": 20,
+      "removed_line_count": 0,
+      "changed_command_prefixes": [
+        "ip arp",
+        "ip dhcp",
+        "no ip",
+        "switchport port-security"
+      ]
+    },
+    {
+      "name": "TVI-HQ-DIST01",
+      "same_startup_text_ignoring_comments_headers": true,
+      "added_line_count": 0,
+      "removed_line_count": 0,
+      "changed_command_prefixes": []
+    },
+    {
+      "name": "TVI-HQ-DIST02",
+      "same_startup_text_ignoring_comments_headers": true,
+      "added_line_count": 0,
+      "removed_line_count": 0,
+      "changed_command_prefixes": []
+    }
+  ]
+}

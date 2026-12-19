@@ -1,5 +1,7 @@
 # Phiên restore HQ cho Người 2 — 19/12/2026
 
+**Lịch sử phiên:** bản post-T12 lúc 16:27 đã được Mac xác thực 12/12. Project mới chứa T09 là **`N2-T14-post-T12-T09-20261219-2002`**, theo [biên bản mới](t14-export-import-evidence-2026-12-19.md). Nội dung và wrapper bên dưới mô tả snapshot/phiên trước T12, không dùng để bật bản mới. Chưa mở phiên runtime post-T09.
+
 ## Project, thời gian và trạng thái chuẩn bị
 
 - Project đúng: **N2-T14-restore-20261219**, UUID `434a9b6f-fd10-49ec-8551-50186fb0b628`.

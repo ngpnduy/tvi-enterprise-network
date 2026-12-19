@@ -4,7 +4,9 @@
 
 Assignment 2: thiết kế và mô phỏng mạng doanh nghiệp TechViet Innovations tại HQ, Hanoi và Da Nang.
 
-**Bổ sung 19/12:** [bàn giao Người 2](docs/member2-followup-2026-12-19.md): Wireless DRAFT để review, T09 packet/restore canary đạt, N2 backup/reimport và HQ IPv4 sau restore đã kiểm tra; RA Guard còn blocker image, full T14 còn Mac SSH/owner acceptance.
+**T14 cập nhật 19/12:** [biên bản export/import, SHA-256 và startup-config](docs/t14-export-import-evidence-2026-12-19.md) đã bổ sung cho bản post-T12 được Mac kiểm tra 12/12. Đã tạo bản mới **N2-T14-post-T12-T09-20261219-2002** chứa T09; chờ kiểm tra phần thay đổi trên các ACC và owner sign-off.
+
+**Bổ sung 19/12:** [bàn giao Người 2](docs/member2-followup-2026-12-19.md): Wireless DRAFT để review, T09 packet/restore canary đạt; RA Guard còn blocker image. Kết quả T14 mới nhất theo biên bản ở trên.
 
 **Cập nhật 10/12:** host GNS3 2.2.61 trên WSL2 KVM, Tailscale `100.119.42.5:80`. IOSv router 15.9(3)M6 và IOSvL2 2020 đã có image/template, Linux server/client đã boot và cài gói offline. vEOS/Aboot có file nhưng cặp leaf còn BLOCKED bởi RAM. [Template và môi trường](lab/environment.md), [project/node/console](docs/host-modules-handoff-2026-12-10.md).
 

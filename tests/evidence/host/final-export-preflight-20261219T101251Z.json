@@ -1,0 +1,250 @@
+{
+  "timestamp_utc": "2026-12-19T10:12:58.878433+00:00",
+  "main_commit": "6e8a953",
+  "source_project": "N2-dev",
+  "source_status": "opened",
+  "status": "BLOCKED_FINAL_CONFIG_HANDOFF",
+  "checks": [
+    {
+      "name": "TVI-HQ-DIST01",
+      "status": "stopped",
+      "saved_baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      },
+      "old_backup_baseline_count": 5,
+      "current_saved_baseline_count": 5,
+      "n4_named_acl_definition_present": false,
+      "n4_svi_acl_attachment_present": false,
+      "startup_sha256": "826c239cb7c933081722997465b2a66d4fb9afda6e776f3b47640581652cc7ef"
+    },
+    {
+      "name": "TVI-HQ-DIST02",
+      "status": "stopped",
+      "saved_baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      },
+      "old_backup_baseline_count": 5,
+      "current_saved_baseline_count": 5,
+      "n4_named_acl_definition_present": false,
+      "n4_svi_acl_attachment_present": false,
+      "startup_sha256": "0d7e844ce10c4555816a991e437ea8d7548186ad3dd4425f2f52e0f32080894c"
+    },
+    {
+      "name": "TVI-HQ-ACC01",
+      "status": "stopped",
+      "saved_baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      },
+      "old_backup_baseline_count": 5,
+      "current_saved_baseline_count": 5,
+      "n4_named_acl_definition_present": false,
+      "n4_svi_acl_attachment_present": false,
+      "startup_sha256": "864922dd7741bb2560ecf66ad2fa1ed99c4262251d6c42e46d1cdf8c9c31f42d"
+    },
+    {
+      "name": "TVI-HQ-ACC02",
+      "status": "stopped",
+      "saved_baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      },
+      "old_backup_baseline_count": 5,
+      "current_saved_baseline_count": 5,
+      "n4_named_acl_definition_present": false,
+      "n4_svi_acl_attachment_present": false,
+      "startup_sha256": "023918f9ce4bda3b1e4990defa4264d46b728305a336570e6e7da03709379da5"
+    },
+    {
+      "name": "TVI-HN-DIST01",
+      "status": "stopped",
+      "saved_baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      },
+      "old_backup_baseline_count": 5,
+      "current_saved_baseline_count": 5,
+      "n4_named_acl_definition_present": false,
+      "n4_svi_acl_attachment_present": false,
+      "startup_sha256": "237595df2d5981532a994fe9dc639a10357c09bdfacda0d53bcc073ca7d094de"
+    },
+    {
+      "name": "TVI-HN-DIST02",
+      "status": "stopped",
+      "saved_baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      },
+      "old_backup_baseline_count": 5,
+      "current_saved_baseline_count": 5,
+      "n4_named_acl_definition_present": false,
+      "n4_svi_acl_attachment_present": false,
+      "startup_sha256": "1c7f170bfa8bfa3fa2f7ef501c3c0cb67ef4aa40d7986440e4288bb44d45ebc3"
+    },
+    {
+      "name": "TVI-HN-ACC01",
+      "status": "stopped",
+      "saved_baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      },
+      "old_backup_baseline_count": 5,
+      "current_saved_baseline_count": 5,
+      "n4_named_acl_definition_present": false,
+      "n4_svi_acl_attachment_present": false,
+      "startup_sha256": "39d042ef604b66be42080bba6fd5b59fdf4bccc999a9cf821b0e78760023f39f"
+    },
+    {
+      "name": "TVI-HN-ACC02",
+      "status": "stopped",
+      "saved_baseline_checks": {
+        "ntp server 10.10.2.11": true,
+        "ntp server 10.10.2.12": true,
+        "logging host 10.10.2.11": true,
+        "logging host 10.10.2.12": true,
+        "motd_banner": true
+      },
+      "old_backup_baseline_count": 5,
+      "current_saved_baseline_count": 5,
+      "n4_named_acl_definition_present": false,
+      "n4_svi_acl_attachment_present": false,
+      "startup_sha256": "980542c9a14c00c078c53e188fd2fd2fe3d0167435f609e43ec7b39e118fd51f"
+    },
+    {
+      "name": "TVI-DN-DIST01",
+      "status": "started",
+      "saved_config_check": "NOT_READ_ACTIVE_DISK"
+    },
+    {
+      "name": "TVI-DN-DIST02",
+      "status": "started",
+      "saved_config_check": "NOT_READ_ACTIVE_DISK"
+    },
+    {
+      "name": "TVI-DN-ACC01",
+      "status": "started",
+      "saved_config_check": "NOT_READ_ACTIVE_DISK"
+    },
+    {
+      "name": "TVI-DN-ACC02",
+      "status": "started",
+      "saved_config_check": "NOT_READ_ACTIVE_DISK"
+    }
+  ],
+  "active_console_peer": {
+    "tailscale_ip": "100.104.198.4",
+    "hostname": "LAPTOP-Q1TDAUCG",
+    "online": true
+  },
+  "srv02_exists": false,
+  "blockers": [
+    "Final configuration loaded/saved completion is unconfirmed by operator.",
+    "N2-dev is in use with an external console session.",
+    "Merged N4 files remain DRAFT in repository; SRV02 is absent."
+  ],
+  "performed": "Read-only extraction of stopped-node disk copies only. No source node stopped, no device configuration changed, no new export/import/session started.",
+  "next_gate": "Owner/operator confirms final configurations are loaded and saved and releases the source project; then export with baseline verification, import a distinct project, and open one guarded site for the real Mac SSH/Netmiko test.",
+  "earlier_1627_snapshot_baseline_audit": [
+    {
+      "name": "TVI-DN-ACC01",
+      "baseline_items_in_1627_backup": 5
+    },
+    {
+      "name": "TVI-DN-ACC02",
+      "baseline_items_in_1627_backup": 5
+    },
+    {
+      "name": "TVI-DN-DIST01",
+      "baseline_items_in_1627_backup": 5
+    },
+    {
+      "name": "TVI-DN-DIST02",
+      "baseline_items_in_1627_backup": 5
+    },
+    {
+      "name": "TVI-HN-ACC01",
+      "baseline_items_in_1627_backup": 5,
+      "same_config_text_as_current_saved": false
+    },
+    {
+      "name": "TVI-HN-ACC02",
+      "baseline_items_in_1627_backup": 5,
+      "same_config_text_as_current_saved": false
+    },
+    {
+      "name": "TVI-HN-DIST01",
+      "baseline_items_in_1627_backup": 5,
+      "same_config_text_as_current_saved": true
+    },
+    {
+      "name": "TVI-HN-DIST02",
+      "baseline_items_in_1627_backup": 5,
+      "same_config_text_as_current_saved": true
+    },
+    {
+      "name": "TVI-HQ-ACC01",
+      "baseline_items_in_1627_backup": 5,
+      "same_config_text_as_current_saved": false
+    },
+    {
+      "name": "TVI-HQ-ACC02",
+      "baseline_items_in_1627_backup": 5,
+      "same_config_text_as_current_saved": false
+    },
+    {
+      "name": "TVI-HQ-DIST01",
+      "baseline_items_in_1627_backup": 5,
+      "same_config_text_as_current_saved": true
+    },
+    {
+      "name": "TVI-HQ-DIST02",
+      "baseline_items_in_1627_backup": 5,
+      "same_config_text_as_current_saved": true
+    }
+  ],
+  "earlier_snapshot_note": "The 16:27 post-T12 backup already contains both NTP endpoints, both syslog endpoints and the expected MOTD on all 12 campus switches. The teammate may refer to an earlier export; this does not prove final N4 services/security/QoS deployment.",
+  "preparation_validation": {
+    "n4_offline_tests": "9 passed with Python UTF-8 mode",
+    "n4_generator_content": "56 files match after CRLF normalization; strict byte check reports CRLF-only differences",
+    "saved_baseline_guard": "12 real backup configs accepted; missing NTP and wrong MOTD rejected",
+    "new_export_or_restore_session_started": false,
+    "source_status_at_finish": "opened",
+    "restore_projects_at_finish": [
+      {
+        "name": "N2-T14-restore-20261219",
+        "status": "closed"
+      },
+      {
+        "name": "N2-restore-check",
+        "status": "closed"
+      },
+      {
+        "name": "N2-T14-post-T12-20261219-1627",
+        "status": "closed"
+      }
+    ]
+  }
+}

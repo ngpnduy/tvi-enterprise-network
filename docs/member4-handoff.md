@@ -1,5 +1,7 @@
 # Bàn giao Người 4 — 10/12/2026, bổ sung 19/12/2026
 
+**T14 hiện hành:** [host evidence export/import, archive SHA-256 và startup 12 switch](t14-export-import-evidence-2026-12-19.md) đã bổ sung cho bản post-T12 được Người 5 xác thực 12/12. Đã tạo bản mới chứa T09; chờ recheck phần ACC thay đổi/owner sign-off. Các blocker Mac SSH của snapshot cũ bên dưới là trạng thái lịch sử; các test N4 chưa triển khai/nghiệm thu vẫn giữ nguyên.
+
 ## Bổ sung 19/12
 
 Đã có cấu hình cho ACL, NAT, QoS và cặp dịch vụ HA, sinh từ ip-plan và policy. **Chưa nạp lab, chưa test nào đổi sang PASS.**

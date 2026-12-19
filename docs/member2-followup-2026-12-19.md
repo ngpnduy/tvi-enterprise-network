@@ -1,5 +1,7 @@
 # Bàn giao bổ sung Người 2 — 19/12/2026
 
+**T14 mới nhất:** [biên bản export/import và startup-config](t14-export-import-evidence-2026-12-19.md). Bản post-T12 lúc 16:27 đã được Mac xác thực 12/12. Bản chứa T09 mới là **`N2-T14-post-T12-T09-20261219-2002`**, đang đóng và chờ recheck. Ngoài hai ACC HN, bốn ACC HQ/DN cũng đổi statement security so với 16:27; cần owner kiểm tra phần thay đổi.
+
 Base repo đã fast-forward tới `b42442b` trước khi thực hiện. Không sửa config hoặc dừng các node N2-dev khi Người 2 đang dùng; lab kiểm thử mới là project riêng. N2-dev được backup đầy đủ sau khi phiên đó đã đóng.
 
 **Yêu cầu phiên mới 19/12:** owner yêu cầu giữ restore HQ tới 23:00 giờ Việt Nam. [Phiếu phiên và phản hồi T09](member2-session-2026-12-19.md) tách điều kiện chuyển khỏi bản gốc đang chạy, cách mở đủ HQ và các gate DHCP/static; không hiểu dòng này là đã bật một phiên mới.
