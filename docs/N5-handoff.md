@@ -1,6 +1,6 @@
 # Người 5 · Bàn giao ngày 19/12/2026
 
-Đối chiếu [phân công, mục 4 và 7](../task_assignment.md) với [hướng dẫn chạy](../automation/README.md) và [báo cáo tiếng Anh](report/N5_automation_EN.md).
+Đối chiếu [phân công, mục 4 và 7](../task_assignment.md) với [hướng dẫn chạy](../automation/README.md) và [báo cáo tiếng Anh](report-info/N5_automation_EN.md).
 
 | Mục | Đã kiểm chứng | Phần còn thiếu |
 |---|---|---|

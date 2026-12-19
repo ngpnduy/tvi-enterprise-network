@@ -10,7 +10,7 @@
 | Quy trình T07 (NAT), T08, T10, T15, T14, T16 | [procedures](../tests/procedures/N4_services_security_qos_tests.md) |
 | Kết quả kiểm tra offline | [evidence/offline](../tests/evidence/offline/N4_2026-12-19.md) |
 | Thiết kế ZTNA/SASE/NGFW và wireless | [advanced-design](advanced-design.md) |
-| Phần báo cáo tiếng Anh | [N4 report](report/N4_services_security_qos_EN.md) |
+| Phần báo cáo tiếng Anh | [N4 report](report-info/N4_services_security_qos_EN.md) |
 
 **Policy thêm 25 dòng (M4-057 đến M4-081), cần nhóm duyệt.** Bộ 56 dòng cũ chưa có Voice, chưa cho Corp liên VLAN và chưa cho HSRP/VRRP. Áp nguyên bộ cũ sẽ làm hỏng gateway dự phòng và các phép thử PC10–PC20.
 
