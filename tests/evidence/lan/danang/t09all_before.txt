@@ -1,0 +1,51 @@
+===== 2026-12-19 17:13:48 100.119.42.5:5043 =====
+show running-config | include ^ip (arp|dhcp)|^no ip dhcp
+ip arp inspection vlan 10
+ip dhcp snooping vlan 10
+no ip dhcp snooping information option
+ip dhcp snooping
+TVI-DN-ACC01#show port-security
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                (Count)       (Count)          (Count)
+---------------------------------------------------------------------------
+      Gi1/0              2            1                  0         Restrict
+---------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 4096
+TVI-DN-ACC01#
+===== 2026-12-19 17:13:51 100.119.42.5:5045 =====
+show running-config | include ^ip (arp|dhcp)|^no ip dhcp
+TVI-DN-ACC02#show port-security
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                (Count)       (Count)          (Count)
+---------------------------------------------------------------------------
+---------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 4096
+TVI-DN-ACC02#
+===== 2026-12-19 17:13:55 100.119.42.5:5047 =====
+show ip
+
+NAME        : TVI-DN-PC10[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         :
+MAC         : 00:50:79:66:68:07
+LPORT       : 20358
+RHOST:PORT  : 127.0.0.1:20359
+MTU         : 1500
+
+TVI-DN-PC10>
+===== 2026-12-19 17:13:56 100.119.42.5:5049 =====
+show ip
+
+NAME        : TVI-DN-PC20[1]
+IP/MASK     : 10.30.14.11/24
+GATEWAY     : 10.30.14.1
+DNS         :
+MAC         : 00:50:79:66:68:04
+LPORT       : 20360
+RHOST:PORT  : 127.0.0.1:20361
+MTU         : 1500
+
+TVI-DN-PC20>

@@ -1,0 +1,64 @@
+===== 2026-12-19 17:06:18 100.119.42.5:5015 =====
+show running-config | include ^ip (arp|dhcp)|^no ip dhcp
+ip arp inspection vlan 10
+ip dhcp snooping vlan 10
+no ip dhcp snooping information option
+ip dhcp snooping
+TVI-HQ-ACC01#show port-security
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                (Count)       (Count)          (Count)
+---------------------------------------------------------------------------
+      Gi1/0              2            1                  0         Restrict
+---------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 4096
+TVI-HQ-ACC01#
+===== 2026-12-19 17:06:21 100.119.42.5:5017 =====
+show running-config | include ^ip (arp|dhcp)|^no ip dhcp
+TVI-HQ-ACC02#show port-security
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                (Count)       (Count)          (Count)
+---------------------------------------------------------------------------
+---------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 4096
+TVI-HQ-ACC02#
+===== 2026-12-19 17:06:24 100.119.42.5:5019 =====
+show ip
+
+NAME        : TVI-HQ-PC10[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         :
+MAC         : 00:50:79:66:68:0a
+LPORT       : 20224
+RHOST:PORT  : 127.0.0.1:20225
+MTU         : 1500
+
+TVI-HQ-PC10>
+===== 2026-12-19 17:06:26 100.119.42.5:5021 =====
+show ip
+
+NAME        : TVI-HQ-PC20[1]
+IP/MASK     : 10.10.4.11/22
+GATEWAY     : 10.10.4.1
+DNS         :
+MAC         : 00:50:79:66:68:02
+LPORT       : 20226
+RHOST:PORT  : 127.0.0.1:20227
+MTU         : 1500
+
+TVI-HQ-PC20>
+===== 2026-12-19 17:06:27 100.119.42.5:5023 =====
+show ip
+
+NAME        : TVI-HQ-PC30[1]
+IP/MASK     : 10.10.22.11/24
+GATEWAY     : 10.10.22.1
+DNS         :
+MAC         : 00:50:79:66:68:05
+LPORT       : 20228
+RHOST:PORT  : 127.0.0.1:20229
+MTU         : 1500
+
+TVI-HQ-PC30>

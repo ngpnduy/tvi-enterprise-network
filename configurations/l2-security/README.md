@@ -22,5 +22,6 @@ Mỗi file là config cho các ACC của một site: `hq_l2_security.txt`, `hano
 
 - VLAN 10 đã bật trên ACC01 ở cả ba site ([kết quả 14/12](../../tests/evidence/lan/T09_ACC01_2026-12-14.md)).
 - Hà Nội (19/12): ACC01 và ACC02 bật snooping cho 9 VLAN user, port security cho mọi cổng access user, DAI chỉ trên VLAN 10 và 20 ([kết quả](../../tests/evidence/lan/T09_allvlans_HN_2026-12-19.md)). Các VLAN khác chờ có lease DHCP thật qua WAN.
-- HQ và ĐN: các VLAN khác và ACC02 chưa bật.
+- HQ và ĐN (19/12): ACC01 và ACC02 bật snooping cho mọi VLAN user và port security; DAI chỉ VLAN 10 ([kết quả](../../tests/evidence/lan/T09_allvlans_HQ-DN_2026-12-19.md)).
+- Cả ba site: chỉ `Vlan10` trên DIST có `ip helper-address`. Các VLAN user khác chưa xin được DHCP nên chưa bật DAI. Cần Người 4 tạo scope trước, rồi Người 2 thêm relay.
 - RA guard không gắn được trên IOSvL2 của lab (`Hardware failure`), xem [kết quả 18/12](../../tests/evidence/lan/RA_guard_2026-12-18.md). DHCPv6 guard chưa thử tác dụng.
