@@ -28,6 +28,6 @@ Port security trên Gi1/1 học 1 MAC, không có vi phạm. Sau thử, PC20 đ�
 ## Giới hạn
 
 - VPCS đổi MAC sau mỗi lần khởi động: tối 18/12 PC20 là `...:04`, chiều 19/12 là `...:05`. Bước A chính là trường hợp này. Mỗi lần bật lại lab phải đọc `show ip` của PC20 rồi sửa dòng trong `static-hosts.csv` và ARP ACL. Máy thật có MAC cố định nên không gặp vấn đề này.
-- Chưa thử DHCP ở HN. Các VLAN 30–152 chỉ có snooping, chưa có DAI. Muốn bật thêm thì phải chạy WAN và SRV01, xin lease thật cho từng VLAN, kiểm tra binding rồi mới bật.
+- Chưa thử DHCP ở HN. Các VLAN 30–152 chỉ có snooping, chưa có DAI. Kiểm tra ở HQ sau đó cho thấy chỉ `Vlan10` trên DIST có relay DHCP ([HQ/ĐN](T09_allvlans_HQ-DN_2026-12-19.md)), nên các VLAN này cần scope và relay trước, rồi mới xin lease thật qua WAN và bật DAI.
 - Chưa kiểm tra máy DHCP và máy tĩnh cùng lúc trên một VLAN có DAI.
-- HQ và ĐN chưa áp. PC20 HQ chỉ chuyển sang DHCP sau khi Người 4 xác nhận scope và relay của VLAN 20.
+- PC20 HQ chỉ chuyển sang DHCP sau khi Người 4 có scope và DIST có relay cho VLAN 20.
