@@ -8,7 +8,7 @@
 | N5.2 | [Canary HQ-DIST01](../tests/evidence/automation/M3_HQ_canary.md), đọc trước/sau, kiểm tra và lưu | N4 review payload cuối, AAA giữ tắt |
 | N5.3 | [T12](../tests/evidence/automation/T12_2026-12-19.md) đạt 12/12, chạy lại 0 lệnh | Tạo/đổi tên VLAN và đọc EOS mới kiểm thử mô phỏng. N2 đối chiếu tác động VLAN |
 | N5.4 | [T13](../tests/evidence/automation/T13_batch_2026-12-12.md) tiếp tục sau timeout. Log công khai đã lọc | Lỗi xác thực được mô phỏng. Không có bằng chứng thử sai mật khẩu trực tiếp. N2 xác nhận lượt chạy độc lập. Trước VTY ACL, N5 và N4 đối chiếu IP nguồn thực tế bằng show users trong phiên SSH |
-| N5.5 | [Ma trận](../tests/test-matrix.csv) đủ 16 mã. Có bằng chứng reload và nhập bản cũ | [T14](../tests/procedures/N5_T14.md) cần export sau thay đổi, xác thực Mac, owner xác nhận và đóng gói cùng phiên bản |
+| N5.5 | [Ma trận](../tests/test-matrix.csv) đủ 16 mã. Có bằng chứng reload và nhập bản cũ | [T14](../tests/procedures/N5_T14.md) đã [xác thực Mac tại HQ](../tests/evidence/automation/T14_post_T12.md) sau T12, còn HN, DN, xác nhận owner và đóng gói |
 
 ## Điều phối nghiệm thu
 
