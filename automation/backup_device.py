@@ -25,27 +25,36 @@ CLI_ERRORS = re.compile(
 )
 
 
-def load_device(path, hostname=None):
-    """Validate inventory and select exactly one Cisco IOS device."""
+def load_inventory(path):
+    """Validate all entries before opening any SSH sessions."""
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict) or not isinstance(data.get("devices"), list):
         raise ValueError("Inventory must contain a devices list.")
-    names = set()
+    if not data["devices"]:
+        raise ValueError("Empty inventory")
+    names, endpoints = set(), set()
     required = {"hostname", "host", "port", "device_type", "site", "role"}
     for device in data["devices"]:
-        if not isinstance(device, dict) or required - device.keys():
-            raise ValueError("A device is missing required fields.")
+        if not isinstance(device, dict) or required != device.keys():
+            raise ValueError("Unexpected or missing inventory fields.")
         for field in required - {"port"}:
             if not isinstance(device[field], str) or not device[field].strip():
                 raise ValueError("Device text fields must be non-empty strings.")
         name = device["hostname"]
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", name) or name in names:
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", name) or name.casefold() in names:
             raise ValueError("Hostnames must be unique and safe for filenames.")
-        names.add(name)
-        ipaddress.ip_address(device["host"])
+        names.add(name.casefold())
         if type(device["port"]) is not int or not 1 <= device["port"] <= 65535:
             raise ValueError("SSH port must be an integer from 1 to 65535.")
-    selected = [d for d in data["devices"] if hostname is None or d["hostname"] == hostname]
+        endpoint = (ipaddress.ip_address(device["host"]), device["port"])
+        if endpoint in endpoints or device["device_type"] not in {"cisco_ios", "arista_eos"}:
+            raise ValueError("Duplicate endpoint or unsupported platform")
+        endpoints.add(endpoint)
+    return data["devices"]
+
+
+def load_device(path, hostname=None):
+    selected = [d for d in load_inventory(path) if hostname is None or d["hostname"] == hostname]
     if len(selected) != 1:
         raise ValueError("Select one device with --device when inventory has multiple devices.")
     if selected[0]["device_type"] != "cisco_ios":

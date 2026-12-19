@@ -16,7 +16,16 @@ vlans:
     name: VOICE
   - id: 70
     name: SERVERS
+    sites: [HQ]
   - id: 99
     name: MANAGEMENT
+  - id: 150
+    name: IOT_Z2
+  - id: 151
+    name: IOT_Z3
+    sites: [HN, DN]
+  - id: 152
+    name: IOT_Z4
+    sites: [HN, DN]
   - id: 999
     name: BLACKHOLE
