@@ -1,5 +1,7 @@
 # Phiên restore HQ cho Người 2 — 19/12/2026
 
+**Phiên console cũ đã kết thúc:** Người 2 báo test lúc 21:49–21:54: Po1/STP, HSRP (mất 14/30000 gói) và DAI chặn IP giả đạt; DHCP binding PC10 chưa chạy vì SRV01 tắt. [Biên bản có attribution](../tests/evidence/lan/T14_HQ_old_restore_peer_2026-12-19.md). Project cũ đã đóng, RAM cap về 4 GiB. **Phiên DHCP sau phải bật thêm SRV01**, kiểm tra dịch vụ và binding thật trước khi chốt mục này.
+
 **Lịch sử phiên:** bản post-T12 lúc 16:27 đã được Mac xác thực 12/12. Project mới chứa T09 là **`N2-T14-post-T12-T09-20261219-2002`**, theo [biên bản mới](t14-export-import-evidence-2026-12-19.md). Nội dung và wrapper bên dưới mô tả snapshot/phiên trước T12, không dùng để bật bản mới. Chưa mở phiên runtime post-T09.
 
 ## Project, thời gian và trạng thái chuẩn bị
