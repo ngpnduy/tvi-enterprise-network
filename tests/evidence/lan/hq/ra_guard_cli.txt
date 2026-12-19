@@ -1,0 +1,55 @@
+
+===== 2026-12-18 22:25:13 100.119.42.5:5015 =====
+ipv6 nd raguard ?
+
+% Unrecognized command
+
+TVI-HQ-ACC01#ipv6 nd raguard
+
+               ^
+
+% Invalid input detected at '^' marker.
+
+
+
+TVI-HQ-ACC01#show ipv6 nd raguard policy
+
+RA guard feature not active
+
+
+
+TVI-HQ-ACC01#show run | include raguard|snooping|ipv6
+
+ip dhcp snooping vlan 10
+
+no ip dhcp snooping information option
+
+ip dhcp snooping
+
+no ipv6 cef
+
+ ip dhcp snooping trust
+
+ ip dhcp snooping trust
+
+TVI-HQ-ACC01#
+===== 2026-12-18 22:25:16 100.119.42.5:5015 =====
+configure terminal
+
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+TVI-HQ-ACC01(config)#ipv6 nd raguard policy ?
+
+  WORD  Name of the raguard policy
+
+
+
+TVI-HQ-ACC01(config)#ipv6 nd raguard policy
+
+% Incomplete command.
+
+
+
+TVI-HQ-ACC01(config)#end
+
+TVI-HQ-ACC01#

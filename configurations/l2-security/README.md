@@ -20,4 +20,4 @@ Mỗi file là config cho các ACC của một site: `hq_l2_security.txt`, `hano
 ## Chưa làm
 
 - VLAN 10 đã bật trên ACC01 ở cả ba site ([kết quả 14/12](../../tests/evidence/lan/T09_ACC01_2026-12-14.md)). Các VLAN khác và ACC02 chưa bật.
-- Chưa có bảo vệ phía IPv6 (RA guard, DHCPv6 guard).
+- RA guard không gắn được trên IOSvL2 của lab (`Hardware failure`), xem [kết quả 18/12](../../tests/evidence/lan/RA_guard_2026-12-18.md). DHCPv6 guard chưa thử tác dụng.
