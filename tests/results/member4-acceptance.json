@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Member 4 documents and shared host; updated 2026-12-10; no full service/protocol approval",
+  "scope": "Member 4 documents/shared host; updated 2026-12-19; limited canary/backup evidence, no full service/protocol approval",
   "checks": {
     "policy_review": {
       "status": "BLOCKED",
@@ -34,24 +34,23 @@
     "tailnet_route_review": {
       "status": "BLOCKED",
       "owner": "Member 4 and tailnet administrator",
-      "checked_at": "2026-12-10T06:01:06.691402+00:00",
+      "checked_at": "2026-12-18T17:27:36.288328+00:00",
       "evidence": [
-        "tests/evidence/host/host-restored-2026-12-10.json",
-        "tests/evidence/host/host-modules-final-2026-12-10.json"
+        "tests/evidence/host/host-access-review-2026-12-19.json"
       ],
       "blocker": "M4-B01/M4-B05",
-      "notes": "Management route 10.10.1.0/25 advertised and bridge source recorded. Functional Mac SSH has separate PASS; formal team route/access-policy review remains pending."
+      "notes": "Host API authenticated, input filter present; advertised routes only HQ/HN/DN management /25 from D18. Peer console history reconciled separately. Team identity/access and route approval still require review; B05 not fully closed."
     },
     "remote_console": {
-      "status": "BLOCKED",
+      "status": "PASS",
       "owner": "Member 4 and a remote teammate",
-      "checked_at": "2026-12-03T17:26:55.626919+00:00",
+      "checked_at": "2026-12-18T17:27:36.288328+00:00",
       "evidence": [
-        "tests/evidence/host/member2-handoff-2026-12-03.json",
-        "tests/evidence/host/wsl-gns3-host-2026-12-04.json"
+        "tests/evidence/host/peer-console-confirmation-2026-12-19.md",
+        "tests/evidence/lan/T09_ACC01_2026-12-14.md"
       ],
-      "blocker": "M4-B05",
-      "notes": "Host self-test reached actual IOSvL2 at tailnet consoles 5005/5007/5009 and VPCS5000/5002. Member2 peer authenticated project/console still needs a real check."
+      "blocker": null,
+      "notes": "Historical Member2 statement supplied by user confirms project/console use; 14 Dec transcripts corroborate switch access. Reconciled 19 Dec, not a new remote run. Team route/access review remains separate."
     },
     "mac_ssh": {
       "status": "PASS",
@@ -66,16 +65,14 @@
     "restore": {
       "status": "BLOCKED",
       "owner": "Member 4 with Member 2/5",
-      "checked_at": "2026-12-03T19:55:02.392338+00:00",
+      "checked_at": "2026-12-18T17:27:36.288328+00:00",
       "evidence": [
-        "tests/evidence/host/gns3-canary-2026-12-03.json",
-        "tests/evidence/host/wsl-gns3-host-2026-12-04.json",
-        "tests/evidence/host/wsl-recovery-2026-12-04.json",
-        "tests/evidence/host/wsl-service-restart-2026-12-04.json",
-        "tests/evidence/host/iosvl2-recovery-2026-12-04.json"
+        "tests/evidence/host/l2-acceptance-2026-12-19.json",
+        "tests/evidence/host/N2-backup-2026-12-19.json",
+        "tests/evidence/host/N2-restored-HQ-2026-12-19.json"
       ],
       "blocker": "M4-B07",
-      "notes": "Saved IOSvL2 config/export/reimport boot and template persistence passed on host. Recovery followed by Mac device SSH remains pending."
+      "notes": "L2 canary startup and 9 packet checks passed after import. Full N2 CRC/topology 32 nodes/47 links verified; restored HQ IPv4 with both DIST passed DHCP/DNS/ping and host SSH listener. Authenticated Mac SSH/Netmiko and owner recovery-scope acceptance pending M4-B07. Copies left closed."
     },
     "host_schedule": {
       "status": "PASS",

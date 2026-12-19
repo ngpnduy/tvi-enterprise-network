@@ -1,0 +1,9 @@
+options {
+    directory "/var/cache/bind";
+    listen-on { 127.0.0.1; 10.10.2.11; };
+    listen-on-v6 { ::1; 2001:db8:10:70::11; };
+    allow-query { localhost; 10.10.0.0/16; 10.20.0.0/16; 10.30.0.0/16; 2001:db8:10::/48; 2001:db8:20::/48; 2001:db8:30::/48; };
+    allow-transfer { none; };
+    recursion no;
+    dnssec-validation no;
+};

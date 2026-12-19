@@ -1,57 +1,82 @@
 policy_id,source_zone,destination_zone,ip_family,protocol,destination_port,action,reason,device_interface,owner,status
-M4-001,DHCP_CLIENTS,LOCAL_DHCP_RELAY,4,udp,67,ALLOW,Initial DHCP discovery/request including local broadcast,CLIENT_SVI_IN_PENDING_LINK_MAP,Người 4,DRAFT
-M4-002,LOCAL_DHCP_RELAY,DHCP_CLIENTS,4,udp,68,ALLOW,Local relay offer/ack to client,CLIENT_SVI_OUT_PENDING_LINK_MAP,Người 4,DRAFT
-M4-003,SITE_DHCP_RELAYS,HQ_DHCP_SERVERS,4,udp,67,ALLOW,Relay requests to both approved HQ DHCP servers,RELAY_EGRESS_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-004,HQ_DHCP_SERVERS,SITE_DHCP_RELAYS,4,udp,67,ALLOW,Server replies to relay UDP 67,SERVER_EGRESS_AND_RELAY_INGRESS_PENDING,Người 4,DRAFT
-M4-005,DHCP_CLIENTS,HQ_DHCP_SERVERS,4,udp,67,ALLOW,Unicast DHCP renewal including Guest exception,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-006,HQ_DHCP_SERVERS,DHCP_CLIENTS,4,udp,68,ALLOW,Unicast DHCP renewal reply to client UDP 68,RETURN_PATH_PENDING_LINK_MAP,Người 4,DRAFT
-M4-007,LOCAL_IPV6_GATEWAYS,SAME_LINK_CLIENTS,6,icmpv6,type:134,ALLOW,Router advertisement only from legitimate same-link gateways,LOCAL_LINK_AND_CLIENT_SVI_PENDING,Người 4,DRAFT
-M4-008,SAME_LINK_CLIENTS,LOCAL_IPV6_GATEWAYS,6,icmpv6,type:133,ALLOW,Router solicitation on the local link,LOCAL_LINK_AND_CLIENT_SVI_PENDING,Người 4,DRAFT
-M4-009,SAME_LINK_ENDPOINTS,SAME_LINK_ENDPOINTS,6,icmpv6,type:135;136,ALLOW,Neighbour discovery with required link-local and solicited-node multicast handling,LOCAL_LINK_PENDING_LINK_MAP,Người 4,DRAFT
-M4-010,LAB_TRAFFIC_PATH,LAB_ENDPOINTS,6,icmpv6,type:1;2;3;4,ALLOW,IPv6 errors and PMTU for otherwise permitted traffic,RELEVANT_L3_BOUNDARIES_PENDING_LINK_MAP,Người 4,DRAFT
-M4-011,LAB_TRAFFIC_PATH,LAB_ENDPOINTS,4,icmp,type:3;11;12,ALLOW,IPv4 errors and PMTU for otherwise permitted traffic,RELEVANT_L3_BOUNDARIES_PENDING_LINK_MAP,Người 4,DRAFT
-M4-012,CORP,HQ_DNS_SERVERS,4,udp,53,ALLOW,Corporate DNS queries to approved resolvers,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-013,CORP,HQ_DNS_SERVERS,4,tcp,53,ALLOW,Corporate DNS TCP fallback,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-014,CORP,HQ_DNS_SERVERS,6,udp,53,ALLOW,Corporate DNS queries to approved resolvers,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-015,CORP,HQ_DNS_SERVERS,6,tcp,53,ALLOW,Corporate DNS TCP fallback,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-016,GUEST,HQ_DNS_SERVERS,4,udp,53,ALLOW,Guest DNS exception before internal destination deny,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-017,GUEST,HQ_DNS_SERVERS,4,tcp,53,ALLOW,Guest DNS TCP fallback exception,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-018,GUEST,HQ_DNS_SERVERS,6,udp,53,ALLOW,Guest DNS exception before internal destination deny,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-019,GUEST,HQ_DNS_SERVERS,6,tcp,53,ALLOW,Guest DNS TCP fallback exception,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-020,IOT,HQ_DNS_SERVERS,4,udp,53,ALLOW,IoT DNS to approved infrastructure only,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-021,IOT,HQ_DNS_SERVERS,4,tcp,53,ALLOW,IoT DNS TCP fallback,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-022,IOT,HQ_DNS_SERVERS,6,udp,53,ALLOW,IoT DNS to approved infrastructure only,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-023,IOT,HQ_DNS_SERVERS,6,tcp,53,ALLOW,IoT DNS TCP fallback,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-024,MANAGEMENT,HQ_DNS_SERVERS,4,udp,53,ALLOW,Management DNS,MGMT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-025,MANAGEMENT,HQ_DNS_SERVERS,4,tcp,53,ALLOW,Management DNS TCP fallback,MGMT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-026,MANAGEMENT,HQ_DNS_SERVERS,6,udp,53,ALLOW,Management DNS,MGMT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-027,MANAGEMENT,HQ_DNS_SERVERS,6,tcp,53,ALLOW,Management DNS TCP fallback,MGMT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-028,NTP_CLIENTS,HQ_NTP_SERVERS,4,udp,123,ALLOW,Time service for approved Corp IoT and infrastructure clients,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-029,NTP_CLIENTS,HQ_NTP_SERVERS,6,udp,123,ALLOW,Time service for approved Corp IoT and infrastructure clients,CLIENT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-030,MANAGED_NETWORK_DEVICES,HQ_SYSLOG_SERVERS,4,udp,514,ALLOW,Device logs to both HQ collectors,MGMT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-031,MANAGED_NETWORK_DEVICES,HQ_SYSLOG_SERVERS,6,udp,514,ALLOW,Device logs to both HQ collectors,MGMT_SVI_IN_AND_SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-032,MANAGEMENT,MANAGED_NETWORK_DEVICES,4,tcp,22,ALLOW,Approved administrator and automation SSH,DEVICE_VTY_FILTER_PENDING_LINK_MAP,Người 4,DRAFT
-M4-033,MANAGEMENT,MANAGED_NETWORK_DEVICES,6,tcp,22,ALLOW,Approved administrator and automation SSH,DEVICE_VTY_FILTER_PENDING_LINK_MAP,Người 4,DRAFT
-M4-034,MANAGEMENT,HQ_SERVICE_NODES,4,tcp,22,ALLOW,Service node administration,SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-035,MANAGEMENT,HQ_SERVICE_NODES,6,tcp,22,ALLOW,Service node administration,SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-036,MANAGEMENT,LAB_ENDPOINTS,4,icmp,type:8;0,ALLOW,Controlled management diagnostics,RELEVANT_L3_BOUNDARIES_PENDING_LINK_MAP,Người 4,DRAFT
-M4-037,MANAGEMENT,LAB_ENDPOINTS,6,icmpv6,type:128;129,ALLOW,Controlled management diagnostics,RELEVANT_L3_BOUNDARIES_PENDING_LINK_MAP,Người 4,DRAFT
-M4-038,HQ_SERVICE_NODES,HQ_SERVICE_NODES,4,tcp,53,ALLOW,DNS zone transfer limited to the two exact service peers,SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-039,HQ_SERVICE_NODES,HQ_SERVICE_NODES,6,tcp,53,ALLOW,DNS zone transfer limited to the two exact service peers,SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-040,HQ_SERVICE_NODES,HQ_SERVICE_NODES,4,udp,53,ALLOW,DNS notify and peer DNS lookups limited to service peers,SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-041,HQ_SERVICE_NODES,HQ_SERVICE_NODES,6,udp,53,ALLOW,DNS notify and peer DNS lookups limited to service peers,SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-042,HQ_SERVICE_NODES,HQ_SERVICE_NODES,4,tcp,8000,ALLOW,Planned Kea HA control endpoint restricted to exact IPv4 peers,SERVER_FIREWALL_PENDING,Người 4,DRAFT
-M4-043,GUEST,ENTERPRISE_INTERNAL,4,ip,any,DENY,Guest cannot reach internal destinations after DHCP DNS exceptions,CLIENT_SVI_IN_PENDING_LINK_MAP,Người 4,DRAFT
-M4-044,GUEST,ENTERPRISE_INTERNAL,6,ip,any,DENY,IPv6 must not bypass Guest isolation,CLIENT_SVI_IN_PENDING_LINK_MAP,Người 4,DRAFT
-M4-045,GUEST,INTERNET_SIMULATION,4,tcp,80;443,ALLOW,Initial Guest web access to approved simulated Internet endpoints,CLIENT_SVI_IN_AND_LOCAL_EDGE_PENDING,Người 4,DRAFT
-M4-046,GUEST,INTERNET_SIMULATION,6,tcp,80;443,ALLOW,Initial Guest web access using routed IPv6 when available,CLIENT_SVI_IN_AND_LOCAL_EDGE_PENDING,Người 4,DRAFT
-M4-047,GUEST,INTERNET_SIMULATION,4,udp,443,ALLOW,Guest QUIC to approved simulated Internet endpoints,CLIENT_SVI_IN_AND_LOCAL_EDGE_PENDING,Người 4,DRAFT
-M4-048,GUEST,INTERNET_SIMULATION,6,udp,443,ALLOW,Guest QUIC to approved simulated Internet endpoints,CLIENT_SVI_IN_AND_LOCAL_EDGE_PENDING,Người 4,DRAFT
-M4-049,CORP,INTERNET_SIMULATION,4,tcp,80;443,ALLOW,Initial corporate web access pending review,CLIENT_SVI_IN_AND_LOCAL_EDGE_PENDING,Người 4,DRAFT
-M4-050,CORP,INTERNET_SIMULATION,6,tcp,80;443,ALLOW,Initial corporate web access pending review,CLIENT_SVI_IN_AND_LOCAL_EDGE_PENDING,Người 4,DRAFT
-M4-051,CORP,MANAGEMENT,4,ip,any,DENY,Corporate clients cannot administer infrastructure,CLIENT_SVI_IN_PENDING_LINK_MAP,Người 4,DRAFT
-M4-052,CORP,MANAGEMENT,6,ip,any,DENY,IPv6 corporate clients cannot administer infrastructure,CLIENT_SVI_IN_PENDING_LINK_MAP,Người 4,DRAFT
-M4-053,IOT,ALL_DESTINATIONS,4,ip,any,DENY,IoT has only the explicit DHCP DNS NTP exceptions above,CLIENT_SVI_IN_PENDING_LINK_MAP,Người 4,DRAFT
-M4-054,IOT,ALL_DESTINATIONS,6,ip,any,DENY,No unrestricted IPv6 or Internet access for IoT,CLIENT_SVI_IN_PENDING_LINK_MAP,Người 4,DRAFT
-M4-055,ALL_LAB_ZONES,ALL_DESTINATIONS,4,ip,any,DENY,Default deny for other inter-zone initiated flows,RELEVANT_L3_BOUNDARIES_PENDING_LINK_MAP,Người 4,DRAFT
-M4-056,ALL_LAB_ZONES,ALL_DESTINATIONS,6,ip,any,DENY,Default deny for other IPv6 inter-zone initiated flows,RELEVANT_L3_BOUNDARIES_PENDING_LINK_MAP,Người 4,DRAFT
+M4-001,DHCP_CLIENTS,LOCAL_DHCP_RELAY,4,udp,67,ALLOW,Initial DHCP discovery/request including local broadcast,DIST01/02 client SVI in,Người 4,DRAFT
+M4-002,LOCAL_DHCP_RELAY,DHCP_CLIENTS,4,udp,68,ALLOW,Local relay offer/ack to client,DIST relay (router-originated; not filtered),Người 4,DRAFT
+M4-003,SITE_DHCP_RELAYS,HQ_DHCP_SERVERS,4,udp,67,ALLOW,Relay requests to both approved HQ DHCP servers,SRV01/02 nftables,Người 4,DRAFT
+M4-004,HQ_DHCP_SERVERS,SITE_DHCP_RELAYS,4,udp,67,ALLOW,Server replies to relay UDP 67,SRV01/02 to DIST relay (not filtered),Người 4,DRAFT
+M4-005,DHCP_CLIENTS,HQ_DHCP_SERVERS,4,udp,67,ALLOW,Unicast DHCP renewal including Guest exception,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-006,HQ_DHCP_SERVERS,DHCP_CLIENTS,4,udp,68,ALLOW,Unicast DHCP renewal reply to client UDP 68,Routed return path (not filtered),Người 4,DRAFT
+M4-007,LOCAL_IPV6_GATEWAYS,SAME_LINK_CLIENTS,6,icmpv6,type:134,ALLOW,Router advertisement only from legitimate same-link gateways,Link-local only; RA guard unsupported on IOSvL2,Người 4,DRAFT
+M4-008,SAME_LINK_CLIENTS,LOCAL_IPV6_GATEWAYS,6,icmpv6,type:133,ALLOW,Router solicitation on the local link,DIST01/02 client SVI in,Người 4,DRAFT
+M4-009,SAME_LINK_ENDPOINTS,SAME_LINK_ENDPOINTS,6,icmpv6,type:135;136,ALLOW,Neighbour discovery with required link-local and solicited-node multicast handling,DIST01/02 client SVI in,Người 4,DRAFT
+M4-010,LAB_TRAFFIC_PATH,LAB_ENDPOINTS,6,icmpv6,type:1;2;3;4,ALLOW,IPv6 errors and PMTU for otherwise permitted traffic,DIST01/02 client SVI in,Người 4,DRAFT
+M4-011,LAB_TRAFFIC_PATH,LAB_ENDPOINTS,4,icmp,type:3;11;12,ALLOW,IPv4 errors and PMTU for otherwise permitted traffic,DIST01/02 client SVI in,Người 4,DRAFT
+M4-012,CORP,HQ_DNS_SERVERS,4,udp,53,ALLOW,Corporate DNS queries to approved resolvers,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-013,CORP,HQ_DNS_SERVERS,4,tcp,53,ALLOW,Corporate DNS TCP fallback,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-014,CORP,HQ_DNS_SERVERS,6,udp,53,ALLOW,Corporate DNS queries to approved resolvers,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-015,CORP,HQ_DNS_SERVERS,6,tcp,53,ALLOW,Corporate DNS TCP fallback,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-016,GUEST,HQ_DNS_SERVERS,4,udp,53,ALLOW,Guest DNS exception before internal destination deny,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-017,GUEST,HQ_DNS_SERVERS,4,tcp,53,ALLOW,Guest DNS TCP fallback exception,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-018,GUEST,HQ_DNS_SERVERS,6,udp,53,ALLOW,Guest DNS exception before internal destination deny,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-019,GUEST,HQ_DNS_SERVERS,6,tcp,53,ALLOW,Guest DNS TCP fallback exception,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-020,IOT,HQ_DNS_SERVERS,4,udp,53,ALLOW,IoT DNS to approved infrastructure only,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-021,IOT,HQ_DNS_SERVERS,4,tcp,53,ALLOW,IoT DNS TCP fallback,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-022,IOT,HQ_DNS_SERVERS,6,udp,53,ALLOW,IoT DNS to approved infrastructure only,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-023,IOT,HQ_DNS_SERVERS,6,tcp,53,ALLOW,IoT DNS TCP fallback,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-024,MANAGEMENT,HQ_DNS_SERVERS,4,udp,53,ALLOW,Management DNS,SRV01/02 nftables,Người 4,DRAFT
+M4-025,MANAGEMENT,HQ_DNS_SERVERS,4,tcp,53,ALLOW,Management DNS TCP fallback,SRV01/02 nftables,Người 4,DRAFT
+M4-026,MANAGEMENT,HQ_DNS_SERVERS,6,udp,53,ALLOW,Management DNS,SRV01/02 nftables,Người 4,DRAFT
+M4-027,MANAGEMENT,HQ_DNS_SERVERS,6,tcp,53,ALLOW,Management DNS TCP fallback,SRV01/02 nftables,Người 4,DRAFT
+M4-028,NTP_CLIENTS,HQ_NTP_SERVERS,4,udp,123,ALLOW,Time service for approved Corp IoT and infrastructure clients,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-029,NTP_CLIENTS,HQ_NTP_SERVERS,6,udp,123,ALLOW,Time service for approved Corp IoT and infrastructure clients,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-030,MANAGED_NETWORK_DEVICES,HQ_SYSLOG_SERVERS,4,udp,514,ALLOW,Device logs to both HQ collectors,SRV01/02 nftables,Người 4,DRAFT
+M4-031,MANAGED_NETWORK_DEVICES,HQ_SYSLOG_SERVERS,6,udp,514,ALLOW,Device logs to both HQ collectors,SRV01/02 nftables,Người 4,DRAFT
+M4-032,MANAGEMENT,MANAGED_NETWORK_DEVICES,4,tcp,22,ALLOW,Approved administrator and automation SSH,VTY access-class,Người 4,DRAFT
+M4-033,MANAGEMENT,MANAGED_NETWORK_DEVICES,6,tcp,22,ALLOW,Approved administrator and automation SSH,VTY ipv6 access-class,Người 4,DRAFT
+M4-034,MANAGEMENT,HQ_SERVICE_NODES,4,tcp,22,ALLOW,Service node administration,SRV01/02 nftables,Người 4,DRAFT
+M4-035,MANAGEMENT,HQ_SERVICE_NODES,6,tcp,22,ALLOW,Service node administration,SRV01/02 nftables,Người 4,DRAFT
+M4-036,MANAGEMENT,LAB_ENDPOINTS,4,icmp,type:8;0,ALLOW,Controlled management diagnostics,Not filtered at VLAN 99 (see N4 design),Người 4,DRAFT
+M4-037,MANAGEMENT,LAB_ENDPOINTS,6,icmpv6,type:128;129,ALLOW,Controlled management diagnostics,Not filtered at VLAN 99 (see N4 design),Người 4,DRAFT
+M4-038,HQ_SERVICE_NODES,HQ_SERVICE_NODES,4,tcp,53,ALLOW,DNS zone transfer limited to the two exact service peers,SRV01/02 nftables,Người 4,DRAFT
+M4-039,HQ_SERVICE_NODES,HQ_SERVICE_NODES,6,tcp,53,ALLOW,DNS zone transfer limited to the two exact service peers,SRV01/02 nftables,Người 4,DRAFT
+M4-040,HQ_SERVICE_NODES,HQ_SERVICE_NODES,4,udp,53,ALLOW,DNS notify and peer DNS lookups limited to service peers,SRV01/02 nftables,Người 4,DRAFT
+M4-041,HQ_SERVICE_NODES,HQ_SERVICE_NODES,6,udp,53,ALLOW,DNS notify and peer DNS lookups limited to service peers,SRV01/02 nftables,Người 4,DRAFT
+M4-042,HQ_SERVICE_NODES,HQ_SERVICE_NODES,4,tcp,8000,ALLOW,Planned Kea HA control endpoint restricted to exact IPv4 peers,SRV01/02 nftables,Người 4,DRAFT
+M4-057,LOCAL_FHRP_PEERS,LOCAL_FHRP_GROUP,4,udp,1985,ALLOW,HSRPv2 hellos between DIST01 and DIST02 arrive on the filtered SVI,DIST01/02 client SVI in,Người 4,DRAFT
+M4-058,LOCAL_FHRP_PEERS,LOCAL_FHRP_GROUP,6,ip,any,ALLOW,VRRPv3 advertisements (IP protocol 112) to FF02::12 only,DIST01/02 client SVI in,Người 4,DRAFT
+M4-059,DHCP_CLIENTS,LOCAL_DHCPV6_SERVER,6,udp,547,ALLOW,Stateless DHCPv6 on DIST supplies DNS addresses,DIST01/02 client SVI in,Người 4,DRAFT
+M4-060,VOICE,HQ_DNS_SERVERS,4,udp,53,ALLOW,Voice endpoint DNS,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-061,VOICE,HQ_DNS_SERVERS,4,tcp,53,ALLOW,Voice endpoint DNS,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-062,VOICE,HQ_DNS_SERVERS,6,udp,53,ALLOW,Voice endpoint DNS,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-063,VOICE,HQ_DNS_SERVERS,6,tcp,53,ALLOW,Voice endpoint DNS,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
+M4-064,DHCP_CLIENTS,MANAGEMENT,4,icmp,type:0,ALLOW,Return path for management ping (M4-036),DIST01/02 client SVI in,Người 4,DRAFT
+M4-065,DHCP_CLIENTS,MANAGEMENT,6,icmpv6,type:129,ALLOW,Return path for management ping (M4-037),DIST01/02 client SVI in,Người 4,DRAFT
+M4-066,CORP,HQ_SERVICE_NODES,4,icmp,type:8,ALLOW,Corporate reachability check to service nodes,DIST01/02 client SVI in,Người 4,DRAFT
+M4-067,CORP,HQ_SERVICE_NODES,6,icmpv6,type:128,ALLOW,Corporate reachability check to service nodes,DIST01/02 client SVI in,Người 4,DRAFT
+M4-068,CORP,NETWORK_LOOPBACKS,4,icmp,type:8,ALLOW,Routing test T05 from a workstation,DIST01/02 client SVI in,Người 4,DRAFT
+M4-069,CORP,NETWORK_LOOPBACKS,6,icmpv6,type:128,ALLOW,Routing test T05 from a workstation,DIST01/02 client SVI in,Người 4,DRAFT
+M4-043,GUEST,ENTERPRISE_INTERNAL,4,ip,any,DENY,Guest cannot reach internal destinations after DHCP DNS exceptions,DIST01/02 client SVI in,Người 4,DRAFT
+M4-044,GUEST,ENTERPRISE_INTERNAL,6,ip,any,DENY,IPv6 must not bypass Guest isolation,DIST01/02 client SVI in,Người 4,DRAFT
+M4-045,GUEST,INTERNET_SIMULATION,4,tcp,80;443,ALLOW,Initial Guest web access to approved simulated Internet endpoints,DIST01/02 client SVI in + EDGE Gi0/0,Người 4,DRAFT
+M4-046,GUEST,INTERNET_SIMULATION,6,tcp,80;443,ALLOW,Initial Guest web access using routed IPv6 when available,DIST01/02 client SVI in + EDGE Gi0/0,Người 4,DRAFT
+M4-047,GUEST,INTERNET_SIMULATION,4,udp,443,ALLOW,Guest QUIC to approved simulated Internet endpoints,DIST01/02 client SVI in + EDGE Gi0/0,Người 4,DRAFT
+M4-048,GUEST,INTERNET_SIMULATION,6,udp,443,ALLOW,Guest QUIC to approved simulated Internet endpoints,DIST01/02 client SVI in + EDGE Gi0/0,Người 4,DRAFT
+M4-049,CORP,INTERNET_SIMULATION,4,tcp,80;443,ALLOW,Initial corporate web access pending review,DIST01/02 client SVI in + EDGE Gi0/0,Người 4,DRAFT
+M4-050,CORP,INTERNET_SIMULATION,6,tcp,80;443,ALLOW,Initial corporate web access pending review,DIST01/02 client SVI in + EDGE Gi0/0,Người 4,DRAFT
+M4-051,CORP,MANAGEMENT,4,ip,any,DENY,Corporate clients cannot administer infrastructure,DIST01/02 client SVI in,Người 4,DRAFT
+M4-052,CORP,MANAGEMENT,6,ip,any,DENY,IPv6 corporate clients cannot administer infrastructure,DIST01/02 client SVI in,Người 4,DRAFT
+M4-053,IOT,ALL_DESTINATIONS,4,ip,any,DENY,IoT has only the explicit DHCP DNS NTP exceptions above,DIST01/02 client SVI in,Người 4,DRAFT
+M4-054,IOT,ALL_DESTINATIONS,6,ip,any,DENY,No unrestricted IPv6 or Internet access for IoT,DIST01/02 client SVI in,Người 4,DRAFT
+M4-070,CORP,CORP,4,ip,any,ALLOW,Corporate VLANs 10/20/30 across the three sites,DIST01/02 client SVI in,Người 4,DRAFT
+M4-071,CORP,CORP,6,ip,any,ALLOW,Corporate VLANs 10/20/30 across the three sites,DIST01/02 client SVI in,Người 4,DRAFT
+M4-072,VOICE,VOICE,4,ip,any,ALLOW,Voice and video calls inside the voice zone,DIST01/02 client SVI in,Người 4,DRAFT
+M4-073,VOICE,VOICE,6,ip,any,ALLOW,Voice and video calls inside the voice zone,DIST01/02 client SVI in,Người 4,DRAFT
+M4-074,CORP,INTERNET_SIMULATION,4,icmp,type:8,ALLOW,Local breakout ping and ICMP traceroute,DIST01/02 client SVI in + EDGE Gi0/0,Người 4,DRAFT
+M4-075,GUEST,INTERNET_SIMULATION,4,icmp,type:8,ALLOW,Local breakout ping and ICMP traceroute,DIST01/02 client SVI in + EDGE Gi0/0,Người 4,DRAFT
+M4-076,CORP,DC_TENANT,4,icmp,type:8,ALLOW,Reachability check to DC tenant (T11),DIST01/02 client SVI in,Người 4,DRAFT
+M4-077,CORP,DC_TENANT,4,tcp,443,ALLOW,DC application over HTTPS,DIST01/02 client SVI in,Người 4,DRAFT
+M4-078,CORP,INTERNET_SIMULATION,6,icmpv6,type:128,ALLOW,Local breakout ping and ICMP traceroute,DIST01/02 client SVI in + EDGE Gi0/0,Người 4,DRAFT
+M4-079,GUEST,INTERNET_SIMULATION,6,icmpv6,type:128,ALLOW,Local breakout ping and ICMP traceroute,DIST01/02 client SVI in + EDGE Gi0/0,Người 4,DRAFT
+M4-080,CORP,DC_TENANT,6,icmpv6,type:128,ALLOW,Reachability check to DC tenant (T11),DIST01/02 client SVI in,Người 4,DRAFT
+M4-081,CORP,DC_TENANT,6,tcp,443,ALLOW,DC application over HTTPS,DIST01/02 client SVI in,Người 4,DRAFT
+M4-055,ALL_LAB_ZONES,ALL_DESTINATIONS,4,ip,any,DENY,Default deny for other inter-zone initiated flows,DIST01/02 client SVI in + SRV01/02 nftables + EDGE Gi0/0,Người 4,DRAFT
+M4-056,ALL_LAB_ZONES,ALL_DESTINATIONS,6,ip,any,DENY,Default deny for other IPv6 inter-zone initiated flows,DIST01/02 client SVI in + SRV01/02 nftables + EDGE Gi0/0,Người 4,DRAFT

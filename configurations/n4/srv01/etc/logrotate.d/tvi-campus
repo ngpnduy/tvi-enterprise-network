@@ -1,0 +1,10 @@
+/var/log/tvi-campus.log {
+    daily
+    rotate 7
+    missingok
+    notifempty
+    compress
+    postrotate
+        /usr/lib/rsyslog/rsyslog-rotate
+    endscript
+}

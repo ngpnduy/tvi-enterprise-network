@@ -1,5 +1,7 @@
 # Bàn giao host cho Người 2 — 04/12/2026
 
+**Xem [bổ sung 19/12](member2-followup-2026-12-19.md):** peer console lịch sử đã đối chiếu; có Wireless, T09/restore canary và N2 backup/reimport; RA Guard còn giới hạn image. Các ghi chú 04/12 bên dưới là lịch sử, không dùng thay trạng thái mới.
+
 **Cập nhật 10/12/2026:** xem [bàn giao module mới](host-modules-handoff-2026-12-10.md): đã có IOSv router, Linux/client, bộ image vEOS/Aboot và console riêng. API vẫn `100.119.42.5:80`, GNS3 2.2.61; password API đã đổi, nhận riêng. Lịch host 24/7 khi cắm điện. Phần 04/12 bên dưới là lịch sử. Không Start All `N2-dev` cùng các module khác trên laptop 16 GiB.
 
 **Đã có IOSvL2 và cả ba switch đã boot bằng KVM. Người 2 có thể vào cấu hình/test LAN.** GNS3 2.2.61 chạy WSL2; endpoint và API credentials giữ nguyên. Các phép thử dưới đây là trên host, chưa phải xác nhận đăng nhập/console từ máy Người 2.

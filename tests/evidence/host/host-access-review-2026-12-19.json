@@ -1,0 +1,130 @@
+{
+  "checked_at_utc": "2026-12-18T17:16:27.326313+00:00",
+  "scope": "Host-side verification only; peer-console and tailnet identity-policy review remain separate",
+  "services": {
+    "tvi-gns3": "active",
+    "tailscaled": "active",
+    "tvi-gns3-access": "active",
+    "tvi-gns3-management": "active"
+  },
+  "tailscale": {
+    "backend": "Running",
+    "online": true,
+    "ips": [
+      "100.119.42.5",
+      "fd7a:115c:a1e0::6936:2a06"
+    ],
+    "health": []
+  },
+  "advertised_routes": [
+    "10.10.1.0/25",
+    "10.20.1.0/25",
+    "10.30.1.0/25"
+  ],
+  "input_filter": "table inet tvi_gns3_wsl {\n\tchain input {\n\t\ttype filter hook input priority filter - 10; policy accept;\n\t\tct state established,related accept\n\t\tiifname \"lo\" accept\n\t\tiifname \"tailscale0\" meta l4proto { icmp, ipv6-icmp } accept\n\t\tiifname \"tailscale0\" tcp dport { 80, 5000-5099 } accept\n\t\tiifname \"tailscale0\" drop\n\t\ttcp dport { 80, 5000-5099 } drop\n\t}\n}",
+  "management": [
+    {
+      "ifname": "tvi-mgmt0",
+      "operstate": "DOWN",
+      "addresses": [
+        {
+          "local": "10.10.1.20",
+          "prefixlen": 25
+        },
+        {
+          "local": "2001:db8:10:99:c56f:c885:bfee:d579",
+          "prefixlen": 64
+        },
+        {
+          "local": "2001:db8:10:99:f985:c36c:ea13:7e8f",
+          "prefixlen": 64
+        },
+        {
+          "local": "2001:db8:10:99:72be:19ad:5494:be01",
+          "prefixlen": 64
+        },
+        {
+          "local": "2001:db8:10:99:1b3c:a030:15bf:e777",
+          "prefixlen": 64
+        },
+        {
+          "local": "2001:db8:10:99:25ca:36b8:346c:35ef",
+          "prefixlen": 64
+        },
+        {
+          "local": "2001:db8:10:99:761d:761c:504f:d3b5",
+          "prefixlen": 64
+        },
+        {
+          "local": "2001:db8:10:99:ccf5:3a3d:ea4e:a0e4",
+          "prefixlen": 64
+        },
+        {
+          "local": "2001:db8:10:99:98af:96ff:fea1:31ed",
+          "prefixlen": 64
+        },
+        {
+          "local": "fe80::98af:96ff:fea1:31ed",
+          "prefixlen": 64
+        }
+      ]
+    }
+  ],
+  "api_version": "2.2.61",
+  "projects": [
+    {
+      "name": "M4-WSL-reimport-check",
+      "status": "closed"
+    },
+    {
+      "name": "M4-OSPF-ready",
+      "status": "closed"
+    },
+    {
+      "name": "N2-dev",
+      "status": "closed"
+    },
+    {
+      "name": "M4-services-ready",
+      "status": "closed"
+    },
+    {
+      "name": "M4-WAN-ready",
+      "status": "closed"
+    },
+    {
+      "name": "M4-DC-2leaf-ready",
+      "status": "closed"
+    },
+    {
+      "name": "M4-WSL-VPCS-recovery",
+      "status": "closed"
+    },
+    {
+      "name": "M4-WSL-KVM-canary",
+      "status": "closed"
+    },
+    {
+      "name": "N2-restore-check",
+      "status": "closed"
+    },
+    {
+      "name": "M4-L2-acceptance-20261219",
+      "status": "opened"
+    }
+  ],
+  "host_checks": {
+    "management_routes_only": true,
+    "gns3_api_authenticated": true,
+    "host_filter_present": true
+  },
+  "peer_console_status": "HISTORICAL_PEER_CONFIRMATION_RECONCILED",
+  "team_identity_route_approval": "PENDING_TEAM_TAILNET_ADMIN_REVIEW",
+  "approved_management_prefixes_compared_to_D18": [
+    "10.10.1.0/25",
+    "10.20.1.0/25",
+    "10.30.1.0/25"
+  ],
+  "fresh_peer_console_run": "NOT_RUN",
+  "peer_console_evidence": "tests/evidence/host/peer-console-confirmation-2026-12-19.md"
+}

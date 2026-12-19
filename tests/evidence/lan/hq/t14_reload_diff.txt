@@ -1,0 +1,33 @@
+##### 2026-12-18 23:45:12 T14 reload, site HQ
+
+=== TVI-HQ-DIST01: running vs startup: 4 dong khac
+--- startup
++++ running
+@@ -0,0 +1 @@
++*Dec 18 16:47:31.005: %PLATFORM-5-SIGNATURE_VERIFIED: Image 'flash0:/vios_l2-adventerprisek9-m' passed code signing verification
+=== TVI-HQ-DIST01: startup vs repo configurations/hq: 4 dong khac
+--- repo
++++ startup
+@@ -8,0 +9 @@
++username duy privilege 15 secret <da che>
+
+=== TVI-HQ-DIST02: running vs startup: TRUNG
+=== TVI-HQ-DIST02: startup vs repo configurations/hq: 4 dong khac
+--- repo
++++ startup
+@@ -8,0 +9 @@
++username duy privilege 15 secret <da che>
+
+=== TVI-HQ-ACC01: running vs startup: TRUNG
+=== TVI-HQ-ACC01: startup vs repo configurations/hq: 4 dong khac
+--- repo
++++ startup
+@@ -8,0 +9 @@
++username duy privilege 15 secret <da che>
+
+=== TVI-HQ-ACC02: running vs startup: TRUNG
+=== TVI-HQ-ACC02: startup vs repo configurations/hq: 4 dong khac
+--- repo
++++ startup
+@@ -8,0 +9 @@
++username duy privilege 15 secret <da che>

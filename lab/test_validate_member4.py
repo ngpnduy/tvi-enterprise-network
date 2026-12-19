@@ -121,7 +121,7 @@ class HandoffValidationTests(unittest.TestCase):
         with path.open(encoding="utf-8", newline="") as stream:
             reader = csv.DictReader(stream)
             fields, rows = reader.fieldnames, list(reader)
-        rows[0]["status"] = "APPROVED"
+        rows[0].update(status="APPROVED", device_interface="SVI_PENDING_LINK_MAP")
         with path.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=fields)
             writer.writeheader()
