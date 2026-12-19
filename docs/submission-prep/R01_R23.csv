@@ -14,7 +14,7 @@ R12,"DHCP/DNS tập trung, có dự phòng; NTP, Syslog","3, 9, 23",N4,"T04, T15
 R13,Chính sách truy cập Corp/Guest/IoT/Management,"2, 4, 23","N4, N2",T08,Đo cả luồng cho phép và từ chối
 R14,"Bảo mật L2: DHCP Snooping, DAI, Port Security, SSH","2, 4, 23",N2,T09,Nêu phạm vi T09 và kiểm tra HTTP
 R15,"QoS voice EF / video AF31, LLQ trên WAN","1, 3–4, 23",N4,T10,Chạy WAN có tải thật
-R16,"Automation Python (Netmiko): provision, backup, log, xử lý lỗi","4, 9, 23–24",N5,"T12, T13","Bổ sung AAA, log chung, phạm vi node và thử VLAN"
+R16,"Automation Python (Netmiko): provision, backup, log, xử lý lỗi","4, 9, 15, 18, 23–24",N5,"T12, T13","Log chung đã kiểm tra. Cần thử AAA và tạo VLAN trên bản sao, chốt phạm vi backup với N3/N4"
 R17,Sao lưu/khôi phục cấu hình,"5, 24–25",N5 + owners,T14,"Xuất lại sau T09, đối chiếu bản nhập"
 R18,"SD-WAN, MPLS","2, 7",N3,T16,"Review T16, chưa chứng minh vận hành"
 R19,ZTNA/SASE/NGFW,"1–2, 7",N4,T16,"Review T16, sơ đồ luồng danh tính"

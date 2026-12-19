@@ -11,6 +11,7 @@ import re
 import sys
 
 import yaml
+from run_events import event
 from netmiko import ConnectHandler
 
 BASE = Path(__file__).resolve().parent
@@ -85,13 +86,15 @@ def capture(device, username, password, output_dir, logger, read_timeout=90):
         for label, command in COMMANDS.items():
             logger.info("READING command=%s timeout_seconds=%d", command, read_timeout)
             output = connection.send_command(command, read_timeout=read_timeout)
-            if not output.strip() or CLI_ERRORS.search(output):
+            if not output.strip() or "--More--" in output or CLI_ERRORS.search(output):
                 raise RuntimeError("Empty output or a device command error.")
             if label == "running-config":
                 expected = r"^hostname\s+" + re.escape(device["hostname"]) + r"\s*$"
                 if not re.search(expected, output, re.MULTILINE) or not re.search(r"^end\s*$", output, re.MULTILINE):
                     raise RuntimeError("Configuration is incomplete or identifies another device.")
             path = output_dir / f"{device['hostname']}_{label}.txt"
+            if label == "running-config":
+                path = output_dir / f"{device['hostname']}_{output_dir.name}_backup.cfg"
             with path.open("x", encoding="utf-8") as handle:
                 handle.write(output + "\n")
             path.chmod(0o600)
@@ -127,17 +130,20 @@ def main():
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
     logger.addHandler(handler)
     logger.info("START device=%s run_id=%s", device["hostname"], run_id)
+    event(BASE, run_id, "BACKUP", device["hostname"], "START", "connect")
     try:
         username = os.environ.get("NET_USERNAME") or input("SSH username [duy]: ").strip() or "duy"
         password = os.environ.get("NET_PASSWORD") or getpass("SSH password: ")
         capture(device, username, password, output_dir, logger, read_timeout=args.read_timeout)
     except (Exception, KeyboardInterrupt) as exc:
         # Raw exceptions and CLI output may contain sensitive data; never log them.
+        event(BASE, run_id, "BACKUP", device["hostname"], "FAILED", "capture", type(exc).__name__)
         logger.error("FAILED error_type=%s; output files may be partial", type(exc).__name__)
         print(f"Backup failed ({type(exc).__name__}). Do not mark this run as PASS.", file=sys.stderr)
         print("Check reachability, credentials, known_hosts, SSH compatibility and the device prompt.", file=sys.stderr)
         result = 1
     else:
+        event(BASE, run_id, "BACKUP", device["hostname"], "CAPTURE_COMPLETE", "capture")
         logger.info("CAPTURE_COMPLETE device=%s", device["hostname"])
         print("Capture complete. Review saved outputs before marking the test as PASS.")
         result = 0

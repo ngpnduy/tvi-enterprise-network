@@ -2,6 +2,8 @@
 
 Đối chiếu ngày 19/12/2026, main và origin/main tại ee4bea44e3dda546d06c463268e51477c134b916. Trang tính từ trang đầu của Assignment 2 - Large Enterprise Network Design and Implementation.pdf. Đây là ghi chú nội bộ. Chưa có kết luận về điểm hoặc bản nộp cuối.
 
+Bổ sung Step 9 trên nhánh N5 ngày 19/12. Các số liệu ngoài Step 9 vẫn thuộc lần rà soát gốc. Xem [bảng đối chiếu mới](../N5-Step9-review.md).
+
 ## Đọc nhanh
 
 - [R01_R23.csv](R01_R23.csv) nối 23 yêu cầu nội bộ với trang đề liên quan, người phụ trách và việc cần làm. Các trang này là đối chiếu bổ sung cho cột TBD của nhóm.
@@ -22,7 +24,7 @@ Theo tests/test-matrix.csv, riêng T01–T16 có 6 PASS (02, 04, 05, 09, 12, 13)
 | 6. BGP và WAN | Có tunnel chính HQ–HN và HQ–DN, route gộp, bộ đếm IPsec | T06 thiếu kiểm chứng đầy đủ eBGP biên ISP, đường B và hai chiều. T07 cần thử sự cố và local breakout. IPsec đáp ứng một lựa chọn overlay ở bước 6. T11 EVPN của DC vẫn cần chốt riêng theo tr. 2. |
 | 7. ACL, PAT, bảo mật L2 | T09 PASS có giới hạn. Có mẫu cấu hình N4 | T08 kiểm tra Guest, Corp, IoT, quản trị cả hai họ IP. T07 chứng minh PAT bằng translation và lưu lượng thực. HTTP đang bật trong 12 bản startup. |
 | 8. QoS | Có chính sách và thử riêng trên Linux | T10 chưa chứng minh ưu tiên VoIP trên WAN. Đo trước và sau khi bật chính sách dưới cùng mức tải, lưu đánh dấu và bộ đếm hàng đợi. |
-| 9. Automation | T12, T13 PASS. Inventory, getpass, Netmiko, bản chụp có thời gian và xử lý lỗi | Đọc thêm tr. 9 và 23–24. AAA nằm ngoài planner, thiếu log chung, VLAN đã tồn tại sẵn, chưa chứng minh chụp mọi node ngoài 12 switch. |
+| 9. Automation | T12, T13 PASS. Inventory, getpass, Netmiko, bản chụp có thời gian và xử lý lỗi | Tr. 9, 15, 18, 23–24. Đã có log chung và chế độ AAA riêng. Cần thử ghi trên bản sao, xác nhận host điều khiển trong lab và chụp hai đầu trên toàn bộ thiết bị triển khai. |
 | 10. Xác minh và tài liệu | Có đoạn nội dung tiếng Anh, bằng chứng CLI và kiểm tra restore | Cần ảnh có ngữ cảnh, trace liên site, sơ đồ vật lý, hồ sơ cấu hình thực và demo đo giờ. Chốt T14 sau thay đổi HN. |
 
 ## Quy mô cần giải trình · trang 1, 3 và 6
@@ -57,7 +59,7 @@ Dư tại Đà Nẵng không bù cho HQ và Hà Nội. Ngay cả khi tổng đ�
 
 ## Thứ tự xử lý đề xuất
 
-1. **Làm ngay, không cần bật lab.** N1 chốt T01 và sơ đồ. N1/N3 thống nhất cổng ISPA-R01 nối INET-SRV01 (link-map Gi1/0, mẫu IOSv Gi0/4), sửa nguồn sinh rồi kiểm lại. N3/N4 trình thiết kế T16 để N1/N2 nhận xét. N5 bổ sung logs/automation.log tổng hợp sự kiện thành công và ngoại lệ, giữ log từng lượt. Chốt phạm vi AAA, chụp tất cả node và thử tạo/đổi tên VLAN trên bản sao có console dự phòng.
+1. **Làm ngay, không cần bật lab.** N1 chốt T01 và sơ đồ. N1/N3 thống nhất cổng ISPA-R01 nối INET-SRV01 (link-map Gi1/0, mẫu IOSv Gi0/4), sửa nguồn sinh rồi kiểm lại. N3/N4 trình thiết kế T16 để N1/N2 nhận xét. N5 đã kiểm tra log chung trên ba lượt preview. Chốt phạm vi AAA, chụp tất cả node và thử tạo/đổi tên VLAN trên bản sao có console dự phòng.
 2. **Ưu tiên thời gian GNS3 cho phần chấm trực tiếp.** N3 chạy T06 trước T07 cùng N4. N4 thu PAT và T08, sau đó T10 khi đường WAN ổn định. N2/N4 xác minh tắt HTTP/Telnet và SNMPv1/v2c, chứng minh SSHv2, HTTPS và SNMPv3 theo tr. 23. N4 kiểm tra relay trước T15. N3/N1 ghi quyết định T11 và mọi giới hạn nếu không chạy được.
 3. **Chốt sau thay đổi cuối.** Mỗi người xuất startup thật. N4 xuất dự án, N5 kiểm tra T14 trên bản nhập tách biệt, N2 rà lại HN. N1 kiểm tra hình và nguồn. Nhóm diễn tập demo trước khi xác nhận trạng thái. Không sửa kết quả FAIL thành PASS chỉ vì đã giải thích nguyên nhân.
 

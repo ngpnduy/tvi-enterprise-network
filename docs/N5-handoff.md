@@ -22,6 +22,10 @@ Ngày 19/12 có 6 PASS, 1 FAIL, 1 BLOCKED và 8 NOT_RUN. Các hàng M4-H đượ
 | N4 | T08 ACL, T10 QoS, T15 dịch vụ dự phòng. Cùng N3 và reviewer hoàn tất T16. Xuất lại sau T09 Hà Nội, đính kèm biên bản import và đối chiếu startup-config. N2 và N5 kiểm tra lại hai ACC Hà Nội |
 | N5 | Gắn run ID và xác nhận từng owner vào biên bản T14. Cập nhật trạng thái, tổng hợp báo cáo, rà soát gói nộp |
 
+## Cập nhật Step 9 sau bản 20:02
+
+[Bảng đối chiếu mới nhất](N5-Step9-review.md) thay thế các việc chờ kiểm tra ACC nêu ở phần trên. Đã đối chiếu 6 ACC qua ba site. Xem [kết quả và ngoại lệ](../tests/evidence/automation/T14_DN_post_T09_2026-12-19.md). N2 và N4 còn cần chốt PC20, trạng thái khóa và nghiệm thu.
+
 ## Trước khi đóng gói
 
 - Ghi commit cuối và SHA-256 bản export tương ứng. Gắn bằng chứng thực tế theo từng test, giữ cả kết quả lỗi và giới hạn. Thu phần báo cáo từ từng owner.
