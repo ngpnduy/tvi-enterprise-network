@@ -39,3 +39,7 @@ python3 configurations/generator/render_secrets.py   # ghi vào configurations/r
 ```
 
 Dán bản rendered xong thì xóa thư mục `configurations/rendered/`. Không gửi khóa qua repo/issue.
+
+## Người 4: `gen_n4.py`
+
+Sinh `configurations/n4/` từ `design/ip-plan.csv` và `design/access-policy.csv`: ACL, relay, NAT, QoS, cấu hình SRV01/SRV02. Chạy `--check` để xem file trong repo có khớp nguồn không. Cách nạp: [configurations/n4/README.md](../n4/README.md).

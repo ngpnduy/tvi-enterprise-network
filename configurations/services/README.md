@@ -1,6 +1,6 @@
 # HQ services — Member 4 handoff v1
 
-**State: DESIGN DRAFT, updated 10 December 2026. No service deployment or failover test has passed.** The server allocation and management IPv4 prefixes supplied by the host owner are now recorded in the canonical `design/ip-plan.csv`, owned by Member 1. Policy/platform review and runtime acceptance remain open.
+**State: DESIGN DRAFT, updated 10 December 2026. T04 has since passed on SRV01 for VLAN 10. The HA pair is ready in [`../n4`](../n4/README.md) and has not been deployed in the lab. That configuration replaces two choices below: Kea peers talk directly on TCP 8000 without a Control Agent, and IPv6 DNS uses stateless DHCPv6 instead of RDNSS.** The server allocation and management IPv4 prefixes supplied by the host owner are now recorded in the canonical `design/ip-plan.csv`, owned by Member 1. Policy/platform review and runtime acceptance remain open.
 
 ## Nodes and addressing contract
 

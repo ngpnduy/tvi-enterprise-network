@@ -1,0 +1,13 @@
+include "/etc/bind/tvi-xfer.key";
+zone "lab.tvi.test" {
+    type secondary;
+    file "/var/cache/bind/db.lab.tvi.test";
+    masterfile-format text;
+    primaries { 10.10.2.11 key "tvi-xfer"; };
+};
+zone "2.10.10.in-addr.arpa" {
+    type secondary;
+    file "/var/cache/bind/db.10.10.2";
+    masterfile-format text;
+    primaries { 10.10.2.11 key "tvi-xfer"; };
+};

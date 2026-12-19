@@ -23,7 +23,7 @@ Gateway management, VLAN client và link/interface đối chiếu design-v1 hi�
 
 ## Access policy v1 — Người 4
 
-Đọc [bàn giao Người 4](../docs/member4-handoff.md) và [kế hoạch dịch vụ HQ](../configurations/services/README.md). `access-policy.csv` là ý định chính sách theo thứ tự, **không phải cấu hình CLI có thể apply**. Mỗi dòng hiện là DRAFT; `device_interface` mang nhãn PENDING đến khi Người 1/2/3 khóa link map.
+Đọc [bàn giao Người 4](../docs/member4-handoff.md) và [kế hoạch dịch vụ HQ](../configurations/services/README.md). `access-policy.csv` là ý định chính sách theo thứ tự, **không phải cấu hình CLI có thể apply**. Mỗi dòng hiện là DRAFT; `device_interface` ghi nơi thực thi. ACL tại SVI do `configurations/generator/gen_n4.py` sinh theo đúng thứ tự dòng của file này.
 
 | Zone/object | Định nghĩa cần resolve theo design-v1 |
 |---|---|
@@ -35,7 +35,11 @@ Gateway management, VLAN client và link/interface đối chiếu design-v1 hi�
 | DHCP_CLIENTS | Các VLAN có scope DHCPv4 được duyệt; bao gồm Guest; loại VLAN 999 |
 | LOCAL_DHCP_RELAY / SITE_DHCP_RELAYS | Gateway relay tại VLAN tương ứng / tập địa chỉ relay của ba site |
 | LOCAL_IPV6_GATEWAYS / SAME_LINK_CLIENTS / SAME_LINK_ENDPOINTS | Phạm vi từng link; cho phép multicast cần thiết cho RA/ND; không mở RA xuyên site |
-| NTP_CLIENTS | CORP + IOT + MANAGEMENT + thiết bị hạ tầng; không gồm Guest |
+| NTP_CLIENTS | CORP + IOT + VOICE + MANAGEMENT + thiết bị hạ tầng; không gồm Guest |
+| VOICE | VLAN 60 tại ba site |
+| LOCAL_FHRP_PEERS / LOCAL_FHRP_GROUP | DIST01 và DIST02 trên cùng SVI / 224.0.0.102 (HSRPv2) và FF02::12 (VRRPv3, protocol 112) |
+| LOCAL_DHCPV6_SERVER | DIST trên cùng link, FF02::1:2; chỉ cấp DNS |
+| NETWORK_LOOPBACKS / DC_TENANT | `10.S.0.0/27` và /64 tương ứng / `10.10.204.0/22` và VLAN 110, 120 IPv6 |
 | MANAGED_NETWORK_DEVICES | IP thiết bị thật từ inventory do Người 5 quản lý; không dùng VIP FHRP |
 | LAB_TRAFFIC_PATH / LAB_ENDPOINTS | Router trung gian hợp lệ / endpoint tham gia flow đã được cho phép; chỉ ICMP lỗi cần thiết |
 | ENTERPRISE_INTERNAL | Tất cả prefix campus/DC/transit/management của doanh nghiệp ở cả ba site |
