@@ -14,10 +14,13 @@ Mỗi file là config cho các ACC của một site: `hq_l2_security.txt`, `hano
 ## Điều kiện trước khi bật
 
 1. Người 4 xác nhận DHCP từ server HQ cấp được IP cho VLAN user của site đó (qua relay trên DIST).
-2. PC test phải lấy IP bằng DHCP. PC đặt IP tĩnh như lúc test LAN sẽ bị DAI chặn ARP vì không có trong bảng binding.
-3. Bật xong kiểm tra `show ip dhcp snooping binding`, `show ip arp inspection statistics`, `show port-security`.
+2. PC test phải lấy IP bằng DHCP. Máy IP tĩnh (dải `.4–.10` theo D10) chỉ qua DAI khi có đúng cặp IP–MAC trong [static-hosts.csv](static-hosts.csv) và ARP ACL `TVI-STATIC`. Không mở cả dải với MAC bất kỳ, không dùng tùy chọn `static` khi VLAN còn máy DHCP.
+3. Chỉ bật DAI cho VLAN đã có lease DHCP thật hoặc máy tĩnh đã duyệt. Snooping và port security bật được trước.
+4. Bật xong kiểm tra `show ip dhcp snooping binding`, `show ip arp inspection statistics`, `show port-security`.
 
 ## Chưa làm
 
-- VLAN 10 đã bật trên ACC01 ở cả ba site ([kết quả 14/12](../../tests/evidence/lan/T09_ACC01_2026-12-14.md)). Các VLAN khác và ACC02 chưa bật.
+- VLAN 10 đã bật trên ACC01 ở cả ba site ([kết quả 14/12](../../tests/evidence/lan/T09_ACC01_2026-12-14.md)).
+- Hà Nội (19/12): ACC01 và ACC02 bật snooping cho 9 VLAN user, port security cho mọi cổng access user, DAI chỉ trên VLAN 10 và 20 ([kết quả](../../tests/evidence/lan/T09_allvlans_HN_2026-12-19.md)). Các VLAN khác chờ có lease DHCP thật qua WAN.
+- HQ và ĐN: các VLAN khác và ACC02 chưa bật.
 - RA guard không gắn được trên IOSvL2 của lab (`Hardware failure`), xem [kết quả 18/12](../../tests/evidence/lan/RA_guard_2026-12-18.md). DHCPv6 guard chưa thử tác dụng.

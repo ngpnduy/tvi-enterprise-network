@@ -1,0 +1,121 @@
+===== 2026-12-19 16:51:50 100.119.42.5:5029 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HN-ACC01(config)#arp access-list TVI-STATIC
+TVI-HN-ACC01(config-arp-nacl)# permit ip host 10.20.8.4 mac host 0050.7966.68$host 10.20.8.4 mac host 0050.7966.680         4
+TVI-HN-ACC01(config-arp-nacl)#exit
+TVI-HN-ACC01(config)#interface range GigabitEthernet0/0 - 1
+TVI-HN-ACC01(config-if-range)# ip dhcp snooping trust
+TVI-HN-ACC01(config-if-range)# ip arp inspection trust
+TVI-HN-ACC01(config-if-range)#exit
+TVI-HN-ACC01(config)#interface GigabitEthernet1/0
+TVI-HN-ACC01(config-if)# switchport port-security maximum 2
+TVI-HN-ACC01(config-if)# switchport port-security violation restrict
+TVI-HN-ACC01(config-if)# switchport port-security
+TVI-HN-ACC01(config-if)# ip dhcp snooping limit rate 15
+TVI-HN-ACC01(config-if)#exit
+TVI-HN-ACC01(config)#interface GigabitEthernet1/1
+TVI-HN-ACC01(config-if)# switchport port-security maximum 2
+TVI-HN-ACC01(config-if)# switchport port-security violation restrict
+TVI-HN-ACC01(config-if)# switchport port-security
+TVI-HN-ACC01(config-if)# ip dhcp snooping limit rate 15
+TVI-HN-ACC01(config-if)#exit
+TVI-HN-ACC01(config)#interface GigabitEthernet1/2
+TVI-HN-ACC01(config-if)# switchport port-security maximum 2
+TVI-HN-ACC01(config-if)# switchport port-security violation restrict
+TVI-HN-ACC01(config-if)# switchport port-security
+TVI-HN-ACC01(config-if)# ip dhcp snooping limit rate 15
+TVI-HN-ACC01(config-if)#exit
+TVI-HN-ACC01(config)#no ip dhcp snooping information option
+TVI-HN-ACC01(config)#ip dhcp snooping vlan 10,20,30,40,50,60,150,151,152
+TVI-HN-ACC01(config)#ip dhcp snooping
+TVI-HN-ACC01(config)#ip arp inspection filter TVI-STATIC vlan 10,20,30,40,50,$ection filter TVI-STATIC vlan 10,20,30,40,50,6         0,150,151ter TVI-STATIC vlan 10,20,30,40,50,60,150,151,         152
+TVI-HN-ACC01(config)#ip arp inspection vlan 10,20,30,40,50,60,150,151,152
+TVI-HN-ACC01(config)#end
+TVI-HN-ACC01#
+===== 2026-12-19 16:52:06 100.119.42.5:5031 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HN-ACC02(config)#arp access-list TVI-STATIC
+TVI-HN-ACC02(config-arp-nacl)# permit ip host 10.20.8.4 mac host 0050.7966.68$host 10.20.8.4 mac host 0050.7966.680         4
+TVI-HN-ACC02(config-arp-nacl)#exit
+TVI-HN-ACC02(config)#interface range GigabitEthernet0/0 - 1
+TVI-HN-ACC02(config-if-range)# ip dhcp snooping trust
+TVI-HN-ACC02(config-if-range)# ip arp inspection trust
+TVI-HN-ACC02(config-if-range)#exit
+TVI-HN-ACC02(config)#interface GigabitEthernet1/0
+TVI-HN-ACC02(config-if)# switchport port-security maximum 2
+TVI-HN-ACC02(config-if)# switchport port-security violation restrict
+TVI-HN-ACC02(config-if)# switchport port-security
+TVI-HN-ACC02(config-if)# ip dhcp snooping limit rate 15
+TVI-HN-ACC02(config-if)#exit
+TVI-HN-ACC02(config)#interface GigabitEthernet1/1
+TVI-HN-ACC02(config-if)# switchport port-security maximum 2
+TVI-HN-ACC02(config-if)# switchport port-security violation restrict
+TVI-HN-ACC02(config-if)# switchport port-security
+TVI-HN-ACC02(config-if)# ip dhcp snooping limit rate 15
+TVI-HN-ACC02(config-if)#exit
+TVI-HN-ACC02(config)#interface GigabitEthernet1/2
+TVI-HN-ACC02(config-if)# switchport port-security maximum 2
+TVI-HN-ACC02(config-if)# switchport port-security violation restrict
+TVI-HN-ACC02(config-if)# switchport port-security
+TVI-HN-ACC02(config-if)# ip dhcp snooping limit rate 15
+TVI-HN-ACC02(config-if)#exit
+TVI-HN-ACC02(config)#no ip dhcp snooping information option
+TVI-HN-ACC02(config)#ip dhcp snooping vlan 10,20,30,40,50,60,150,151,152
+TVI-HN-ACC02(config)#ip dhcp snooping
+TVI-HN-ACC02(config)#ip arp inspection filter TVI-STATIC vlan 10,20,30,40,50,$ection filter TVI-STATIC vlan 10,20,30,40,50,6         0,150,151ter TVI-STATIC vlan 10,20,30,40,50,60,150,151,         152
+TVI-HN-ACC02(config)#ip arp inspection vlan 10,20,30,40,50,60,150,151,152
+TVI-HN-ACC02(config)#end
+TVI-HN-ACC02#
+===== 2026-12-19 16:52:50 100.119.42.5:5029 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HN-ACC01(config)#arp access-list TVI-STATIC
+TVI-HN-ACC01(config-arp-nacl)# no permit ip host 10.20.8.4 mac host 0050.7966$ip host 10.20.8.4 mac host 0050.7966.         6804
+TVI-HN-ACC01(config-arp-nacl)# permit ip host 10.20.8.4 mac host 0050.7966.68$host 10.20.8.4 mac host 0050.7966.680         5
+TVI-HN-ACC01(config-arp-nacl)#end
+TVI-HN-ACC01#
+===== 2026-12-19 16:52:53 100.119.42.5:5031 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HN-ACC02(config)#arp access-list TVI-STATIC
+TVI-HN-ACC02(config-arp-nacl)# no permit ip host 10.20.8.4 mac host 0050.7966$ip host 10.20.8.4 mac host 0050.7966.         6804
+TVI-HN-ACC02(config-arp-nacl)# permit ip host 10.20.8.4 mac host 0050.7966.68$host 10.20.8.4 mac host 0050.7966.680         5
+TVI-HN-ACC02(config-arp-nacl)#end
+TVI-HN-ACC02#
+===== 2026-12-19 16:54:44 100.119.42.5:5029 =====
+write memory
+Building configuration...
+Compressed configuration from 6210 bytes to 3194 bytes[OK]
+TVI-HN-ACC01#
+===== 2026-12-19 16:54:48 100.119.42.5:5031 =====
+write memory
+Building configuration...
+Compressed configuration from 6214 bytes to 3196 bytes[OK]
+*Dec 19 09:54:32.997: %GRUB-5-CONFIG_WRITING: GRUB configuration is being updated on disk. Please wait...
+*Dec 19 09:54:33.820: %GRUB-5-CONFIG_WRITTEN: GRUB configuration was written to disk successfully.
+TVI-HN-ACC02#### Go DAI VLAN 30,40,50,60,150-152 (gate Nguoi 4)
+
+===== 2026-12-19 16:56:48 100.119.42.5:5029 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HN-ACC01(config)#no ip arp inspection filter TVI-STATIC vlan 30,40,50,60,$nspection filter TVI-STATIC vlan 30,40,50,60,1         50-152
+TVI-HN-ACC01(config)#no ip arp inspection vlan 30,40,50,60,150-152
+TVI-HN-ACC01(config)#end
+TVI-HN-ACC01#write memory
+Building configuration...
+Compressed configuration from 6170 bytes to 3176 bytes[OK]
+*Dec 19 09:56:27.982: %SYS-5-CONFIG_I: Configured from console by console
+TVI-HN-ACC01#
+===== 2026-12-19 16:56:53 100.119.42.5:5031 =====
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HN-ACC02(config)#no ip arp inspection filter TVI-STATIC vlan 30,40,50,60,$nspection filter TVI-STATIC vlan 30,40,50,60,1         50-152
+TVI-HN-ACC02(config)#no ip arp inspection vlan 30,40,50,60,150-152
+TVI-HN-ACC02(config)#end
+TVI-HN-ACC02#write memory
+Building configuration...
+Compressed configuration from 6174 bytes to 3172 bytes
+*Dec 19 09:56:33.077: %SYS-5-CONFIG_I: Configured from console by console[OK]
+TVI-HN-ACC02#
