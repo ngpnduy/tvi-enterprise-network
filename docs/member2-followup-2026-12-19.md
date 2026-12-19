@@ -2,6 +2,8 @@
 
 Base repo đã fast-forward tới `b42442b` trước khi thực hiện. Không sửa config hoặc dừng các node N2-dev khi Người 2 đang dùng; lab kiểm thử mới là project riêng. N2-dev được backup đầy đủ sau khi phiên đó đã đóng.
 
+**Yêu cầu phiên mới 19/12:** owner yêu cầu giữ restore HQ tới 23:00 giờ Việt Nam. [Phiếu phiên và phản hồi T09](member2-session-2026-12-19.md) tách điều kiện chuyển khỏi bản gốc đang chạy, cách mở đủ HQ và các gate DHCP/static; không hiểu dòng này là đã bật một phiên mới.
+
 ## Kết quả
 
 | Hạng mục | Kết quả và giới hạn |
@@ -61,6 +63,8 @@ sudo python3 lab/scripts/run_hq_restore_window.py --hold-for-peer-seconds 600
 ```
 
 Wrapper dùng giới hạn 6 GiB tạm trong `/run` nếu cap nhỏ hơn, kiểm tra giá trị có hiệu lực, chạy HQ có hai DIST, rồi trả cấu hình giới hạn cũ. Guard đóng bản restore nếu N2-dev được mở hoặc thiếu RAM; không dừng bản gốc. Hết cửa sổ thì project restore đóng.
+
+Có thể dùng `--hold-for-peer-seconds 1200` cho 20 phút sau khi host checks hoàn tất. Với phiên dài, `--full-hq --until 2026-12-19T23:00:00+07:00` chọn cả hai ACC và PC10/20/30, yêu cầu ít nhất 6 GiB Windows free trước khi nâng cap. Bản gốc phải đã lưu cấu hình và đóng; kết quả/progress của phiên deadline ghi private, không ghi đè evidence đã review ở trên. Cần supervisor host để phiên tiếp tục sau khi chat kết thúc.
 
 Trong cửa sổ đó, Member 5 dùng inventory hiện có trên Mac:
 
