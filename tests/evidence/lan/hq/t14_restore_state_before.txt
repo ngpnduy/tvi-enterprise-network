@@ -1,0 +1,268 @@
+===== TVI-HQ-DIST01 (port 5011) 21:49:12 =====
+show version | include uptime|returned|System image
+TVI-HQ-DIST01 uptime is 14 minutes
+System returned to ROM by reload
+System image file is "flash0:/vios_l2-adventerprisek9-m"
+TVI-HQ-DIST01#
+show etherchannel summary | begin Group
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)
+
+TVI-HQ-DIST01#
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   110 P Active  local           10.10.20.3      10.10.20.1
+Vl20        20   110 P Active  local           10.10.4.3       10.10.4.1
+Vl30        30   110 P Active  local           10.10.22.3      10.10.22.1
+Vl40        40   110 P Active  local           10.10.16.3      10.10.16.1
+Vl50        50   110 P Active  local           10.10.64.3      10.10.64.1
+Vl60        60   110 P Active  local           10.10.8.3       10.10.8.1
+Vl70        70   110 P Active  local           10.10.2.3       10.10.2.1
+Vl99        99   110 P Active  local           10.10.1.3       10.10.1.1
+Vl150       150  110 P Active  local           10.10.72.3      10.10.72.1
+TVI-HQ-DIST01#
+show vrrp brief
+  Interface          Grp  A-F Pri  Time Own Pre State   Master addr/Group addr
+  Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl20                20 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl30                30 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl40                40 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl50                50 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl60                60 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl70                70 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl99                99 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl150              150 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+TVI-HQ-DIST01#
+show ip interface brief | include Vlan|Port-channel
+Port-channel1          unassigned      YES unset  up                    up
+Vlan10                 10.10.20.2      YES NVRAM  up                    up
+Vlan20                 10.10.4.2       YES NVRAM  up                    up
+Vlan30                 10.10.22.2      YES NVRAM  up                    up
+Vlan40                 10.10.16.2      YES NVRAM  up                    up
+Vlan50                 10.10.64.2      YES NVRAM  up                    up
+Vlan60                 10.10.8.2       YES NVRAM  up                    up
+Vlan70                 10.10.2.2       YES NVRAM  up                    up
+Vlan99                 10.10.1.2       YES NVRAM  up                    up
+Vlan150                10.10.72.2      YES NVRAM  up                    up
+TVI-HQ-DIST01#
+show spanning-tree root | include VLAN00(10|20)
+VLAN0010         24586 0c8d.a768.0000         0    2   20  15
+VLAN0020         24596 0c8d.a768.0000         0    2   20  15
+TVI-HQ-DIST01#
+===== TVI-HQ-DIST02 (port 5013) 21:49:22 =====
+show version | include uptime|returned|System image
+TVI-HQ-DIST02 uptime is 14 minutes
+System returned to ROM by reload
+System image file is "flash0:/vios_l2-adventerprisek9-m"
+TVI-HQ-DIST02#
+show etherchannel summary | begin Group
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)
+
+TVI-HQ-DIST02#
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   100 P Standby 10.10.20.2      local           10.10.20.1
+Vl20        20   100 P Standby 10.10.4.2       local           10.10.4.1
+Vl30        30   100 P Standby 10.10.22.2      local           10.10.22.1
+Vl40        40   100 P Standby 10.10.16.2      local           10.10.16.1
+Vl50        50   100 P Standby 10.10.64.2      local           10.10.64.1
+Vl60        60   100 P Standby 10.10.8.2       local           10.10.8.1
+Vl70        70   100 P Standby 10.10.2.2       local           10.10.2.1
+Vl99        99   100 P Standby 10.10.1.2       local           10.10.1.1
+Vl150       150  100 P Standby 10.10.72.2      local           10.10.72.1
+TVI-HQ-DIST02#
+show vrrp brief
+  Interface          Grp  A-F Pri  Time Own Pre State   Master addr/Group addr
+  Vl10                10 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+  Vl20                20 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+  Vl30                30 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+  Vl40                40 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+  Vl50                50 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+  Vl60                60 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+  Vl70                70 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+  Vl99                99 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+  Vl150              150 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+TVI-HQ-DIST02#
+show ip interface brief | include Vlan|Port-channel
+Port-channel1          unassigned      YES unset  up                    up
+Vlan10                 10.10.20.3      YES NVRAM  up                    up
+Vlan20                 10.10.4.3       YES NVRAM  up                    up
+Vlan30                 10.10.22.3      YES NVRAM  up                    up
+Vlan40                 10.10.16.3      YES NVRAM  up                    up
+Vlan50                 10.10.64.3      YES NVRAM  up                    up
+Vlan60                 10.10.8.3       YES NVRAM  up                    up
+Vlan70                 10.10.2.3       YES NVRAM  up                    up
+Vlan99                 10.10.1.3       YES NVRAM  up                    up
+Vlan150                10.10.72.3      YES NVRAM  up                    up
+TVI-HQ-DIST02#
+show spanning-tree root | include VLAN00(10|20)
+VLAN0010         24586 0c8d.a768.0000         3    2   20  15  Po1
+VLAN0020         24596 0c8d.a768.0000         3    2   20  15  Po1
+TVI-HQ-DIST02#
+===== TVI-HQ-ACC01 (port 5015) 21:49:31 =====
+show version | include uptime|returned|System image
+TVI-HQ-ACC01 uptime is 14 minutes
+System returned to ROM by reload
+System image file is "flash0:/vios_l2-adventerprisek9-m"
+TVI-HQ-ACC01#
+show interfaces trunk | begin Port
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/0       on               802.1q         trunking      999
+Gi0/1       on               802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gi0/0       10,20,30,40,50,60,70,99,150
+Gi0/1       10,20,30,40,50,60,70,99,150
+
+Port        Vlans allowed and active in management domain
+Gi0/0       10,20,30,40,50,60,70,99,150
+Gi0/1       10,20,30,40,50,60,70,99,150
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/0       10,20,30,40,50,60,70,99,150
+Gi0/1       none
+TVI-HQ-ACC01#
+show spanning-tree vlan 10 | begin Interface
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/0               Root FWD 4         128.1    P2p
+Gi0/1               Altn BLK 4         128.2    P2p
+Gi1/0               Desg FWD 4         128.5    P2p Edge
+
+
+TVI-HQ-ACC01#
+show ip dhcp snooping | include Switch DHCP|enabled on|^Gi|trust$p snooping | include Switch DHCP|enabled on|^Gi|truste         d
+Switch DHCP snooping is enabled
+Switch DHCP gleaning is disabled
+Option 82 on untrusted port is not allowed
+GigabitEthernet0/0         yes        yes             unlimited
+GigabitEthernet0/1         yes        yes             unlimited
+TVI-HQ-ACC01#
+show ip arp inspection vlan 10 | include Vlan|----|^ +10
+ Vlan     Configuration    Operation   ACL Match          Static ACL
+ ----     -------------    ---------   ---------          ----------
+    10     Enabled          Active
+   10     Enabled          Active
+ Vlan     ACL Logging      DHCP Logging      Probe Logging
+ ----     -----------      ------------      -------------
+   10     Deny             Deny              Off
+TVI-HQ-ACC01#
+show port-security
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                (Count)       (Count)          (Count)
+---------------------------------------------------------------------------
+      Gi1/0              2            0                  0         Restrict
+---------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 4096
+TVI-HQ-ACC01#
+show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+Total number of bindings: 0
+
+TVI-HQ-ACC01#
+show ip arp inspection statistics vlan 10
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10              6              0              0              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   10              0              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   10                   0                        0                       0
+TVI-HQ-ACC01#
+show etherchannel summary | begin Group
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+
+TVI-HQ-ACC01#
+===== TVI-HQ-ACC02 (port 5017) 21:49:42 =====
+show version | include uptime|returned|System image
+TVI-HQ-ACC02 uptime is 14 minutes
+System returned to ROM by reload
+System image file is "flash0:/vios_l2-adventerprisek9-m"
+TVI-HQ-ACC02#
+show interfaces trunk | begin Port
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/0       on               802.1q         trunking      999
+Gi0/1       on               802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gi0/0       10,20,30,40,50,60,70,99,150
+Gi0/1       10,20,30,40,50,60,70,99,150
+
+Port        Vlans allowed and active in management domain
+Gi0/0       10,20,30,40,50,60,70,99,150
+Gi0/1       10,20,30,40,50,60,70,99,150
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/0       10,20,30,40,50,60,70,99,150
+Gi0/1       none
+TVI-HQ-ACC02#
+show spanning-tree vlan 10 | begin Interface
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/0               Root FWD 4         128.1    P2p
+Gi0/1               Altn BLK 4         128.2    P2p
+
+
+TVI-HQ-ACC02#
+show ip dhcp snooping | include Switch DHCP|enabled on|^Gi|trust$p snooping | include Switch DHCP|enabled on|^Gi|truste         d
+Switch DHCP snooping is disabled
+Switch DHCP gleaning is disabled
+Option 82 on untrusted port is not allowed
+TVI-HQ-ACC02#
+show ip arp inspection vlan 10 | include Vlan|----|^ +10
+ Vlan     Configuration    Operation   ACL Match          Static ACL
+ ----     -------------    ---------   ---------          ----------
+    10     Disabled         Inactive
+   10     Disabled         Inactive
+ Vlan     ACL Logging      DHCP Logging      Probe Logging
+ ----     -----------      ------------      -------------
+   10     Deny             Deny              Off
+TVI-HQ-ACC02#
+show port-security
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                (Count)       (Count)          (Count)
+---------------------------------------------------------------------------
+---------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 4096
+TVI-HQ-ACC02#
+show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+Total number of bindings: 0
+
+TVI-HQ-ACC02#
+show ip arp inspection statistics vlan 10
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10              0              0              0              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   10              0              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   10                   0                        0                       0
+TVI-HQ-ACC02#
+show etherchannel summary | begin Group
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+
+TVI-HQ-ACC02#

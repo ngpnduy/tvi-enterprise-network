@@ -1,0 +1,82 @@
+[21:50:03] show ip
+show ip
+
+NAME        : TVI-HQ-PC10[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         :
+MAC         : 00:50:79:66:68:02
+LPORT       : 20222
+RHOST:PORT  : 127.0.0.1:20223
+MTU         : 1500
+
+TVI-HQ-PC10>
+[21:50:16] ip dhcp
+ip dhcp
+DDD
+Can't find dhcp server
+
+TVI-HQ-PC10>
+[21:50:16] show ip
+show ip
+
+NAME        : TVI-HQ-PC10[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         :
+MAC         : 00:50:79:66:68:02
+LPORT       : 20222
+RHOST:PORT  : 127.0.0.1:20223
+MTU         : 1500
+
+TVI-HQ-PC10>
+[21:50:18] clear ip arp inspection statistics vlan 10
+clear ip arp inspection statistics vlan 10
+TVI-HQ-ACC01#
+[21:50:21] ip 10.10.20.50/22 10.10.20.1
+ip 10.10.20.50/22 10.10.20.1
+Checking for duplicate address...
+TVI-HQ-PC10 : 10.10.20.50 255.255.252.0 gateway 10.10.20.1
+
+TVI-HQ-PC10>
+[21:50:24] ping 10.10.20.1 -c 3
+ping 10.10.20.1 -c 3
+
+host (10.10.20.1) not reachable
+
+TVI-HQ-PC10>
+[21:50:26] show ip arp inspection statistics vlan 10
+show ip arp inspection statistics vlan 10
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10              0              6              6              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   10              0              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   10                   0                        0                       0
+TVI-HQ-ACC01#
+[21:50:27] show port-security interface Gi1/0
+show port-security interface Gi1/0
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 2
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0050.7966.6802:10
+Security Violation Count   : 0
+
+TVI-HQ-ACC01#
+[21:50:28] show ip interface brief | include Vlan
+show ip interface brief | include Vlan
+Vlan99                 10.10.1.11      YES NVRAM  up                    up
+TVI-HQ-ACC01#
