@@ -55,4 +55,12 @@ Run offline tests with `PYTHONPATH=automation .venv/bin/python -m unittest disco
 
 For slow remote consoles, add `--read-timeout 240` to backup_device.py to allow up to 240 seconds per show command. The default remains 90 seconds. The last READING event identifies the command in progress. Retry the affected device in a fresh run and review all three files before recording success.
 
+## Batch backup and continuation
+
 For sequential backups, use `.venv/bin/python automation/backup_batch.py TVI-HN-ACC01 TVI-HQ-ACC02`. Each device prompts separately and keeps its own capture log. A device failure is recorded in the batch log and the next device still runs. The batch exits 1 if any device failed. The default read timeout is 240 seconds per command. For the T13 continuation check, use this pair only while HN-ACC01 is already stopped and HQ-ACC02 is available. Review the individual logs and successful capture before recording the result.
+
+## Release review
+
+See the [12-switch rollout](../tests/evidence/automation/T12_2026-12-19.md), [N5 handoff](../docs/N5-handoff.md) and [restore checklist](../tests/procedures/N5_T14.md). The December 16 startup exports predate the final writes. An offline preview against those files can still propose 55 commands after a successful live repeat. Use a live preview on the restored copy before making changes.
+
+For a connection timeout, check the management route and TCP port 22 from the Mac. A longer show timeout does not change SSH connection timeouts. For a failed apply, inspect every device stage before retrying. A connection failure on one switch does not establish the state of the other switches.

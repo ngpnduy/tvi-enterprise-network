@@ -1,5 +1,7 @@
 # TVI Enterprise Network
 
+[Người 5 · tiến độ và việc còn lại](docs/N5-handoff.md) · [T12 trên 12 switch](tests/evidence/automation/T12_2026-12-19.md) · [T14 khôi phục](tests/procedures/N5_T14.md)
+
 Assignment 2: thiết kế và mô phỏng mạng doanh nghiệp TechViet Innovations tại HQ, Hanoi và Da Nang.
 
 **Bổ sung 19/12:** [bàn giao Người 2](docs/member2-followup-2026-12-19.md): Wireless DRAFT để review, T09 packet/restore canary đạt, N2 backup/reimport và HQ IPv4 sau restore đã kiểm tra; RA Guard còn blocker image, full T14 còn Mac SSH/owner acceptance.
