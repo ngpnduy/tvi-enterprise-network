@@ -1,0 +1,29 @@
+##### 2026-12-19 00:03:54 T14 reload, site DN
+
+=== TVI-DN-DIST01: running vs startup: TRUNG
+=== TVI-DN-DIST01: startup vs repo configurations/danang: 4 dong khac
+--- repo
++++ startup
+@@ -8,0 +9 @@
++username duy privilege 15 secret <da che>
+
+=== TVI-DN-DIST02: running vs startup: TRUNG
+=== TVI-DN-DIST02: startup vs repo configurations/danang: 4 dong khac
+--- repo
++++ startup
+@@ -8,0 +9 @@
++username duy privilege 15 secret <da che>
+
+=== TVI-DN-ACC01: running vs startup: TRUNG
+=== TVI-DN-ACC01: startup vs repo configurations/danang: 4 dong khac
+--- repo
++++ startup
+@@ -8,0 +9 @@
++username duy privilege 15 secret <da che>
+
+=== TVI-DN-ACC02: running vs startup: TRUNG
+=== TVI-DN-ACC02: startup vs repo configurations/danang: 4 dong khac
+--- repo
++++ startup
+@@ -8,0 +9 @@
++username duy privilege 15 secret <da che>
