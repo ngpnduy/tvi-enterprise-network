@@ -128,8 +128,10 @@ def local_aaa_plan(config, username):
         raise ValueError("Unparsed banner")
     if not re.search(rf"^username {re.escape(username)} privilege 15 secret [589] \S+$", config, re.M):
         raise ValueError("Missing privileged local secret")
-    current = {line for line in config.splitlines()
-               if line.startswith("aaa ") and line != "aaa session-id common"}
+    # IOSv can append spaces to the EXEC authorization line. Keep policy
+    # tokens and indentation exact, ignoring only trailing horizontal padding.
+    current = {line.rstrip(" \t") for line in config.splitlines() if line.startswith("aaa ")}
+    current.discard("aaa session-id common")
     if current and current != set(LOCAL_AAA):
         raise ValueError("Existing or incomplete AAA policy")
     vtys = re.findall(r"^line vty [^\n]+\n((?:[ \t]+[^\n]*\n)*)", config, re.M)

@@ -24,7 +24,7 @@ Theo tests/test-matrix.csv, riêng T01–T16 có 6 PASS (02, 04, 05, 09, 12, 13)
 | 6. BGP và WAN | Có tunnel chính HQ–HN và HQ–DN, route gộp, bộ đếm IPsec | T06 thiếu kiểm chứng đầy đủ eBGP biên ISP, đường B và hai chiều. T07 cần thử sự cố và local breakout. IPsec đáp ứng một lựa chọn overlay ở bước 6. T11 EVPN của DC vẫn cần chốt riêng theo tr. 2. |
 | 7. ACL, PAT, bảo mật L2 | T09 PASS có giới hạn. Có mẫu cấu hình N4 | T08 kiểm tra Guest, Corp, IoT, quản trị cả hai họ IP. T07 chứng minh PAT bằng translation và lưu lượng thực. HTTP đang bật trong 12 bản startup. |
 | 8. QoS | Có chính sách và thử riêng trên Linux | T10 chưa chứng minh ưu tiên VoIP trên WAN. Đo trước và sau khi bật chính sách dưới cùng mức tải, lưu đánh dấu và bộ đếm hàng đợi. |
-| 9. Automation | T12, T13 PASS. Inventory, getpass, Netmiko, bản chụp có thời gian và xử lý lỗi | Tr. 9, 15, 18, 23–24. Đã có log chung và chế độ AAA riêng. Cần thử ghi trên bản sao, xác nhận host điều khiển trong lab và chụp hai đầu trên toàn bộ thiết bị triển khai. |
+| 9. Automation | T12, T13 PASS. Inventory, getpass, Netmiko, bản chụp có thời gian và xử lý lỗi | Tr. 9, 15, 18, 23–24. Đã có log chung và chế độ AAA riêng. Đã thử VLAN 998 và AAA local trên HQ-ACC02 ngày 20/12 (AAA lưu thủ công). Cần xác nhận host điều khiển trong lab và chụp hai đầu trên toàn bộ thiết bị triển khai. |
 | 10. Xác minh và tài liệu | Có đoạn nội dung tiếng Anh, bằng chứng CLI và kiểm tra restore | Cần ảnh có ngữ cảnh, trace liên site, sơ đồ vật lý, hồ sơ cấu hình thực và demo đo giờ. Chốt T14 sau thay đổi HN. |
 
 ## Quy mô cần giải trình · trang 1, 3 và 6

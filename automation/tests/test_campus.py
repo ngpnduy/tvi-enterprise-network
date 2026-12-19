@@ -334,6 +334,17 @@ class WorkflowTests(TestCase):
         repeat.save_config.assert_not_called()
         repeat.send_config_set.assert_not_called()
 
+    def test_ios_aaa_padding_preserves_policy_checks(self):
+        from campus_policy import LOCAL_AAA, local_aaa_plan
+        config = self.state(complete=True)[0].replace(
+            "no aaa new-model", "username tester privilege 15 secret 9 REDACTED\n"
+            + "\n".join(LOCAL_AAA) + " \naaa session-id common\t"
+        ).replace(" login local\n", "")
+        self.assertEqual(local_aaa_plan(config, "tester"), [])
+        for invalid in ("", LOCAL_AAA[-1] + " if-authenticated"):
+            with self.assertRaises(ValueError):
+                local_aaa_plan(config.replace(LOCAL_AAA[-1], invalid), "tester")
+
     def test_aaa_failed_new_session_prevents_save(self):
         from campus_policy import LOCAL_AAA
         before = self.state(complete=True)
