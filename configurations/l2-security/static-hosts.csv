@@ -1,0 +1,2 @@
+site,vlan,ipv4,mac,device,note
+HN,20,10.20.8.4,0050.7966.6805,TVI-HN-PC20,May test IP tinh trong lab (D10 .4-.10); MAC VPCS doi sau moi lan khoi dong - doc lai bang show ip va sua dong nay

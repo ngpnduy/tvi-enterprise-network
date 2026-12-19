@@ -26,10 +26,17 @@ class PolicyTests(TestCase):
     def test_twelve_real_exports(self):
         devices = load_inventory(BASE / "inventory.yaml")
         self.assertEqual(len(devices), 12)
+        complete = {"TVI-HQ-DIST01", "TVI-HN-ACC01", "TVI-HN-ACC02"}
+        self.assertTrue(complete <= {d["hostname"] for d in devices})
+        expected = [
+            "ntp server 10.10.2.11", "ntp server 10.10.2.12",
+            "logging host 10.10.2.11", "logging host 10.10.2.12",
+            "banner motd @Authorized TVI lab access only.@",
+        ]
         for device in devices:
             with self.subTest(name=device["hostname"]):
                 changes = offline_plan(device, BASE.parent, *policy())
-                self.assertEqual(len(changes), 0 if device["hostname"] == "TVI-HQ-DIST01" else 5)
+                self.assertEqual(changes, [] if device["hostname"] in complete else expected)
                 self.assertFalse(any(c.startswith("vlan ") for c in changes))
 
     def test_site_vlan_lists(self):

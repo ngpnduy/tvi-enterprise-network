@@ -28,3 +28,7 @@ Theo console của Người 5, HQ-EDGE01 có IKEv2 READY tới 192.0.2.10, BGP n
 ## Kết luận của Người 5
 
 Đã xác thực SSH và kiểm tra chỉ đọc trên 12/12 switch. Cả 12 running-config khớp sau khi bỏ dòng trống, dòng bắt đầu bằng ! và tiêu đề CLI. Bảng VLAN khớp 12/12, VLAN 99 up/up 12/12. Các lần PLAN_ONLY không áp dụng cấu hình. Kết quả này không thay cho phép so sánh startup-config do Người 4 thực hiện. T14 chung chờ biên bản của bản nhập sau T12 và xác nhận phạm vi của các owner. Các vai trò VRRP quan sát được không chứng minh đã sửa lỗi chuyển tiếp IPv6 của T03.
+
+## Phạm vi sau khi tích hợp T09 Hà Nội
+
+Bản chụp HN `20261219T110944_704448Z` có DAI và snooping VLAN 10 trên ACC01. ACC02 chưa có các dòng bật hai tính năng này. Hai startup-config do Người 2 cập nhật ở `6487d58` đã [mở rộng T09](../lan/T09_allvlans_HN_2026-12-19.md). Kết quả 12/12 ở trên áp dụng cho bản sau T12. N4 cần xuất lại bản chứa T09, ghi SHA-256 và nhập riêng. N2 kiểm tra snooping 9 VLAN, DAI 10/20, port security và PC20. N5 kiểm tra SSH và so cấu hình hai ACC với bản mới. PLAN_ONLY chỉ kiểm tra baseline và VLAN, không xác nhận DAI.

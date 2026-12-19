@@ -1,0 +1,250 @@
+===== 2026-12-19 16:52:21 100.119.42.5:5029 =====
+show ip arp inspection vlan 10-152 | include ^ +[0-9]+ +(En|Dis)
+   10     Enabled          Active      TVI-STATIC         No
+   20     Enabled          Active      TVI-STATIC         No
+   30     Enabled          Active      TVI-STATIC         No
+   40     Enabled          Active      TVI-STATIC         No
+   50     Enabled          Active      TVI-STATIC         No
+   60     Enabled          Active      TVI-STATIC         No
+  150     Enabled          Active      TVI-STATIC         No
+  151     Enabled          Active      TVI-STATIC         No
+   152     Enabled          Active      TVI-STATIC         No
+  152     Enabled          Active      TVI-STATIC         No
+TVI-HN-ACC01#show arp access-list
+ARP access list TVI-STATIC
+    permit ip host 10.20.8.4 mac host 0050.7966.6804
+
+TVI-HN-ACC01#clear ip arp inspection statistics
+TVI-HN-ACC01#### A. PC20 dat 10.20.8.4, ACL dang ghi MAC cu 0050.7966.6804 (khong khop)
+
+===== 2026-12-19 16:52:24 100.119.42.5:5035 =====
+ip 10.20.8.4/23 10.20.8.1
+Checking for duplicate address...
+TVI-HN-PC20 : 10.20.8.4 255.255.254.0 gateway 10.20.8.1
+
+TVI-HN-PC20> clear arp
+
+TVI-HN-PC20> ping 10.20.8.1 -c 5
+
+host (10.20.8.1) not reachable
+
+TVI-HN-PC20>
+===== 2026-12-19 16:52:32 100.119.42.5:5029 =====
+show ip arp inspection statistics vlan 20
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   20              0              6              6              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   20              0              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   20                   0                        0                       0
+TVI-HN-ACC01#
+===== 2026-12-19 16:52:57 100.119.42.5:5029 =====
+show arp access-list
+ARP access list TVI-STATIC
+    permit ip host 10.20.8.4 mac host 0050.7966.6805
+
+TVI-HN-ACC01#clear ip arp inspection statistics
+TVI-HN-ACC01#### B. ACL sua thanh MAC that 0050.7966.6805, PC20 van 10.20.8.4
+
+===== 2026-12-19 16:52:59 100.119.42.5:5035 =====
+clear arp
+
+TVI-HN-PC20> ping 10.20.8.1 -c 5
+
+84 bytes from 10.20.8.1 icmp_seq=1 ttl=255 time=2.779 ms
+84 bytes from 10.20.8.1 icmp_seq=2 ttl=255 time=5.924 ms
+84 bytes from 10.20.8.1 icmp_seq=3 ttl=255 time=3.080 ms
+84 bytes from 10.20.8.1 icmp_seq=4 ttl=255 time=5.648 ms
+84 bytes from 10.20.8.1 icmp_seq=5 ttl=255 time=4.140 ms
+
+TVI-HN-PC20>
+===== 2026-12-19 16:53:05 100.119.42.5:5029 =====
+show ip arp inspection statistics vlan 20
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   20              3              0              0              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   20              0              1              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   20                   0                        0                       0
+TVI-HN-ACC01#clear ip arp inspection statistics
+TVI-HN-ACC01#### C. PC20 doi sang 10.20.8.5 (trong dai .4-.10 nhung khong co trong ACL)
+
+===== 2026-12-19 16:53:08 100.119.42.5:5035 =====
+ip 10.20.8.5/23 10.20.8.1
+Checking for duplicate address...
+TVI-HN-PC20 : 10.20.8.5 255.255.254.0 gateway 10.20.8.1
+
+TVI-HN-PC20> clear arp
+
+TVI-HN-PC20> ping 10.20.8.1 -c 5
+
+host (10.20.8.1) not reachable
+
+TVI-HN-PC20>
+===== 2026-12-19 16:53:16 100.119.42.5:5029 =====
+show ip arp inspection statistics vlan 20
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   20              0              6              6              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   20              0              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   20                   0                        0                       0
+TVI-HN-ACC01#clear ip arp inspection statistics
+TVI-HN-ACC01#### D. PC20 doi sang 10.20.8.50 (ngoai dai static)
+
+===== 2026-12-19 16:53:19 100.119.42.5:5035 =====
+ip 10.20.8.50/23 10.20.8.1
+Checking for duplicate address...
+TVI-HN-PC20 : 10.20.8.50 255.255.254.0 gateway 10.20.8.1
+
+TVI-HN-PC20> clear arp
+
+TVI-HN-PC20> ping 10.20.8.1 -c 5
+
+host (10.20.8.1) not reachable
+
+TVI-HN-PC20>
+===== 2026-12-19 16:53:27 100.119.42.5:5029 =====
+
+TVI-HN-ACC01#show port-security
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                (Count)       (Count)          (Count)
+---------------------------------------------------------------------------
+      Gi1/0              2            0                  0         Restrict
+      Gi1/1              2            1                  0         Restrict
+      Gi1/2              2            0                  0         Restrict
+---------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 4096
+TVI-HN-ACC01#### E. Tra PC20 ve 10.20.8.4 va luu
+
+===== 2026-12-19 16:53:50 100.119.42.5:5035 =====
+ip 10.20.8.4/23 10.20.8.1
+Checking for duplicate address...
+TVI-HN-PC20 : 10.20.8.4 255.255.254.0 gateway 10.20.8.1
+
+TVI-HN-PC20> clear arp
+
+TVI-HN-PC20> ping 10.20.8.1 -c 5
+
+84 bytes from 10.20.8.1 icmp_seq=1 ttl=255 time=2.686 ms
+84 bytes from 10.20.8.1 icmp_seq=2 ttl=255 time=4.152 ms
+84 bytes from 10.20.8.1 icmp_seq=3 ttl=255 time=3.968 ms
+84 bytes from 10.20.8.1 icmp_seq=4 ttl=255 time=4.047 ms
+84 bytes from 10.20.8.1 icmp_seq=5 ttl=255 time=5.202 ms
+
+TVI-HN-PC20> save
+Saving startup configuration to startup.vpc
+.  done
+
+TVI-HN-PC20>
+===== 2026-12-19 16:54:10 100.119.42.5:5029 =====
+clear ip arp inspection statistics
+TVI-HN-ACC01#### D (lam lai de lay bo dem). PC20 doi sang 10.20.8.50
+
+===== 2026-12-19 16:54:12 100.119.42.5:5035 =====
+ip 10.20.8.50/23 10.20.8.1
+Checking for duplicate address...
+TVI-HN-PC20 : 10.20.8.50 255.255.254.0 gateway 10.20.8.1
+
+TVI-HN-PC20> clear arp
+
+TVI-HN-PC20> ping 10.20.8.1 -c 5
+
+host (10.20.8.1) not reachable
+
+TVI-HN-PC20>
+===== 2026-12-19 16:54:20 100.119.42.5:5029 =====
+terminal length 0
+TVI-HN-ACC01#show ip arp inspection statistics vlan 20
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   20              0              6              6              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   20              0              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   20                   0                        0                       0
+TVI-HN-ACC01#### E2. Tra PC20 ve 10.20.8.4 va luu
+
+===== 2026-12-19 16:54:23 100.119.42.5:5035 =====
+ip 10.20.8.4/23 10.20.8.1
+Checking for duplicate address...
+TVI-HN-PC20 : 10.20.8.4 255.255.254.0 gateway 10.20.8.1
+
+TVI-HN-PC20> clear arp
+
+TVI-HN-PC20> ping 10.20.8.1 -c 3
+
+84 bytes from 10.20.8.1 icmp_seq=1 ttl=255 time=2.311 ms
+84 bytes from 10.20.8.1 icmp_seq=2 ttl=255 time=4.525 ms
+84 bytes from 10.20.8.1 icmp_seq=3 ttl=255 time=36.370 ms
+
+TVI-HN-PC20> save
+Saving startup configuration to startup.vpc
+.  done
+
+TVI-HN-PC20> ### F. Sau khi go DAI 7 VLAN
+
+===== 2026-12-19 16:56:59 100.119.42.5:5029 =====
+show ip arp inspection vlan 10-152 | include ^ +[0-9]+ +(En|Dis)
+   10     Enabled          Active      TVI-STATIC         No
+    20     Enabled          Active      TVI-STATIC         No
+   20     Enabled          Active      TVI-STATIC         No
+TVI-HN-ACC01#show ip dhcp snooping | include ^Switch|^ +[0-9]
+Switch DHCP snooping is enabled
+Switch DHCP gleaning is disabled
+TVI-HN-ACC01#show running-config | include ^ip (arp|dhcp)
+ip arp inspection vlan 10,20
+ip arp inspection filter TVI-STATIC vlan  10,20
+ip dhcp snooping vlan 10,20,30,40,50,60,150-152
+ip dhcp snooping
+TVI-HN-ACC01#
+===== 2026-12-19 16:57:02 100.119.42.5:5031 =====
+show ip arp inspection vlan 10-152 | include ^ +[0-9]+ +(En|Dis)
+   10     Enabled          Active      TVI-STATIC         No
+    20     Enabled          Active      TVI-STATIC         No
+   20     Enabled          Active      TVI-STATIC         No
+TVI-HN-ACC02#show ip dhcp snooping | include ^Switch|^ +[0-9]
+Switch DHCP snooping is enabled
+Switch DHCP gleaning is disabled
+TVI-HN-ACC02#show running-config | include ^ip (arp|dhcp)
+ip arp inspection vlan 10,20
+ip arp inspection filter TVI-STATIC vlan  10,20
+ip dhcp snooping vlan 10,20,30,40,50,60,150-152
+ip dhcp snooping
+TVI-HN-ACC02#
+===== 2026-12-19 16:57:06 100.119.42.5:5035 =====
+clear arp
+
+TVI-HN-PC20> ping 10.20.8.1 -c 5
+
+84 bytes from 10.20.8.1 icmp_seq=1 ttl=255 time=2.498 ms
+84 bytes from 10.20.8.1 icmp_seq=2 ttl=255 time=5.928 ms
+84 bytes from 10.20.8.1 icmp_seq=3 ttl=255 time=3.189 ms
+84 bytes from 10.20.8.1 icmp_seq=4 ttl=255 time=5.352 ms
+84 bytes from 10.20.8.1 icmp_seq=5 ttl=255 time=3.887 ms
+
+TVI-HN-PC20>

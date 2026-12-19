@@ -19,7 +19,7 @@ Ngày 19/12 có 6 PASS, 1 FAIL, 1 BLOCKED và 8 NOT_RUN. Các hàng M4-H đượ
 | N1 | T01 địa chỉ và dung lượng. Cùng N3 xác nhận phạm vi T11 |
 | N2 | Giữ T03 FAIL theo D11, ghi giới hạn chuyển tiếp IPv6. T09 chỉ trong phạm vi có evidence. Kiểm tra lại switch sau restore |
 | N3 | T06 BGP/IPsec, T07 failover với N4, T11 EVPN theo tài nguyên thực tế, phần WAN của T16 |
-| N4 | T08 ACL, T10 QoS, T15 dịch vụ dự phòng. Cùng N3 và reviewer hoàn tất T16. Đính kèm biên bản export/import sau T12 và kết quả đối chiếu startup-config |
+| N4 | T08 ACL, T10 QoS, T15 dịch vụ dự phòng. Cùng N3 và reviewer hoàn tất T16. Xuất lại sau T09 Hà Nội, đính kèm biên bản import và đối chiếu startup-config. N2 và N5 kiểm tra lại hai ACC Hà Nội |
 | N5 | Gắn run ID và xác nhận từng owner vào biên bản T14. Cập nhật trạng thái, tổng hợp báo cáo, rà soát gói nộp |
 
 ## Trước khi đóng gói
