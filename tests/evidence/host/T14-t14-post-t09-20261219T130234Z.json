@@ -688,5 +688,13 @@
       "removed_line_count": 0,
       "changed_command_prefixes": []
     }
-  ]
+  ],
+  "hn_acc01_followup": {
+    "evidence": "tests/evidence/host/HN-ACC01-nvram-audit-2026-12-19.json",
+    "whole_native_nvram_source_import_match": true,
+    "runtime_ssh_disabled_reported": true,
+    "RSA_key_presence_or_usability_verified": false,
+    "root_cause": "UNDETERMINED",
+    "device_state_preserved_by_audit": true
+  }
 }

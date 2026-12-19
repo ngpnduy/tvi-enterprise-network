@@ -1,0 +1,79 @@
+{
+  "checked_at_utc": "2026-12-19T15:38:02.857252+00:00",
+  "node": "TVI-HN-ACC01",
+  "expected_public_key_label": "TVI-HN-ACC01.tvi.lab",
+  "runtime_report": {
+    "source": "User-relayed teammate report, not independently collected console output in this audit",
+    "project": "N2-T14-post-T12-T09-20261219-2002",
+    "SSH": "Disabled; expected RSA key reported missing",
+    "HQ_switches": "4 passed as reported",
+    "teammate_says_device_configuration_not_changed": true
+  },
+  "native_comparisons_before_first_restore_boot": [
+    {
+      "run": "t14-post-t12-20261219T092731Z",
+      "source_node_id": "79677eff-ed39-4897-99d0-eeaf9d2c3300",
+      "source_native_bytes": 524288,
+      "restored_native_bytes": 524288,
+      "source_native_sha256": "d2536c0fe9a3ab3f7fc64357da8dde1ceab1e1f56c958d0e86d76ed7e8c105be",
+      "restored_native_sha256": "d2536c0fe9a3ab3f7fc64357da8dde1ceab1e1f56c958d0e86d76ed7e8c105be",
+      "native_matches_at_import": true,
+      "source_hash_matches_manifest": true,
+      "source_overlay_matches_manifest": true,
+      "archive_hash_matches_manifest": true,
+      "archive_disk_sha256": "0add8661e3cb5e615223a229cfe1f8c9f7a0cb9cfa29e80f67925545d900aab2",
+      "saved_source_overlay_sha256": "0add8661e3cb5e615223a229cfe1f8c9f7a0cb9cfa29e80f67925545d900aab2",
+      "archive_overlay_byte_equal_to_source_backup": true
+    },
+    {
+      "run": "t14-post-t09-20261219T130234Z",
+      "source_node_id": "79677eff-ed39-4897-99d0-eeaf9d2c3300",
+      "source_native_bytes": 524288,
+      "restored_native_bytes": 524288,
+      "source_native_sha256": "1ef3a2323a1709b02e3ea9fa4cc1727e3a7ec434e8a2328256991994a9caaa0b",
+      "restored_native_sha256": "1ef3a2323a1709b02e3ea9fa4cc1727e3a7ec434e8a2328256991994a9caaa0b",
+      "native_matches_at_import": true,
+      "source_hash_matches_manifest": true,
+      "source_overlay_matches_manifest": true,
+      "archive_hash_matches_manifest": true,
+      "archive_disk_sha256": "80b801f019a6605e0ed57b1d38af841e23dc41b44bb54c0cbb1c14b4918557c9",
+      "saved_source_overlay_sha256": "80b801f019a6605e0ed57b1d38af841e23dc41b44bb54c0cbb1c14b4918557c9",
+      "archive_overlay_byte_equal_to_source_backup": true
+    }
+  ],
+  "current_stopped_source": {
+    "project": "N2-dev",
+    "status": "closed",
+    "overlay_sha256": "80b801f019a6605e0ed57b1d38af841e23dc41b44bb54c0cbb1c14b4918557c9",
+    "matches_source_backup_at_2002": true,
+    "checked_at_utc": "2026-12-19T15:39:09.721791+00:00"
+  },
+  "base_image_check": {
+    "filename": "vios_l2-adventerprisek9-m.ssa.high_iron_20200929.qcow2",
+    "sha256": "24c79d9cc59a40d44bca3bb47f9ecc3020429fc20f6950011d9cf045882c5deb",
+    "matches_export_manifest": true
+  },
+  "conclusions": {
+    "export_archive_preserved_source_HN_ACC01_disk_bytes": true,
+    "whole_native_nvram_preserved_at_import_both_snapshots": true,
+    "current_stopped_original_still_matches_2002_backup": true,
+    "RSA_key_present_or_usable_proven_by_these_hashes": false,
+    "key_loss_during_export_import_established": false,
+    "root_cause": "UNDETERMINED: saved-key state versus IOS key loading/runtime state needs read-only device evidence."
+  },
+  "limits": [
+    "Imported NVRAM comparison uses the immutable extraction made before first guest boot, not the currently running guest disk.",
+    "The decoded startup text contains the expected keypair-name reference in both snapshots; a label/reference alone is not proof of a stored or loaded key.",
+    "Old/new NVRAM hashes differ while T09 config also changed; this difference alone does not isolate a key-related change.",
+    "No private key content decoded, extracted or published. No active guest disk copied, console input sent, keys generated/deleted/imported, node stopped or source booted."
+  ],
+  "next_read_only_checks_by_current_console_owner": [
+    "show ip ssh",
+    "show crypto key mypubkey rsa | include Key name|Key type|Usage|protected|LOCKED|Storage",
+    "dir nvram:"
+  ],
+  "references": {
+    "saved_vs_runtime_key_state": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/a1/sec-a1-cr-book/sec-cr-c4.html",
+    "public_key_metadata_command": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/s1/sec-s1-cr-book/sec-cr-s3.html"
+  }
+}

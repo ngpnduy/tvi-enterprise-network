@@ -1,5 +1,7 @@
 # T14: biên bản export/import và các mốc cấu hình — 19/12/2026
 
+**HN-ACC01 SSH Disabled trên bản 20:02:** [audit NVRAM](hn-acc01-ssh-restore-audit-2026-12-19.md) xác nhận toàn bộ blob NVRAM nguồn/import khớp trước boot; disk trong archive cũng khớp nguồn. Điều này chưa chứng minh RSA key tồn tại/được IOS nạp. Giữ nguyên switch đang lỗi, chờ metadata chỉ đọc và điều tra tiếp; chưa chốt T14 từ kết quả startup-config khớp.
+
 **Bổ sung phiên LAN bản cũ 21:49–21:54:** [Người 2 báo Po1/STP, HSRP và DAI đạt](../tests/evidence/lan/T14_HQ_old_restore_peer_2026-12-19.md); DHCP binding PC10 chưa chạy vì SRV01 tắt. Bản cũ đã đóng và cap về 4 GiB. Lượt DHCP sau cần SRV01; kết quả này không thay recheck bản post-T09 bên dưới.
 
 ## 1. Bản sau T12 lúc 16:27: đã có host evidence và Mac evidence
