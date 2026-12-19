@@ -694,7 +694,13 @@
     "whole_native_nvram_source_import_match": true,
     "runtime_ssh_disabled_reported": true,
     "RSA_key_presence_or_usability_verified": false,
-    "root_cause": "UNDETERMINED",
-    "device_state_preserved_by_audit": true
+    "root_cause": "UNDETERMINED; see audit. Do not infer key loss from byte count or mark T14 PASS.",
+    "device_state_preserved_by_audit": true,
+    "postboot_native_differs": true,
+    "postboot_native_differing_bytes": 39,
+    "saved_startup_unchanged_after_boot": true,
+    "expected_ssh_key_missing_in_reported_runtime_metadata": true,
+    "operator_stopped_node_for_read_only_audit": true,
+    "node_left_stopped": true
   }
 }

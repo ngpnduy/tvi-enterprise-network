@@ -59,13 +59,17 @@
     "current_stopped_original_still_matches_2002_backup": true,
     "RSA_key_present_or_usable_proven_by_these_hashes": false,
     "key_loss_during_export_import_established": false,
-    "root_cause": "UNDETERMINED: saved-key state versus IOS key loading/runtime state needs read-only device evidence."
+    "root_cause": "UNDETERMINED: export/import preserved native NVRAM; 39 bytes differ after boot/session/stop while saved startup is identical. The byte count alone does not identify key storage or loading failure.",
+    "native_nvram_changed_during_boot_session_or_stop": true,
+    "startup_config_unchanged_after_boot": true,
+    "expected_ssh_key_absent_from_reported_runtime_list": true
   },
   "limits": [
-    "Imported NVRAM comparison uses the immutable extraction made before first guest boot, not the currently running guest disk.",
-    "The decoded startup text contains the expected keypair-name reference in both snapshots; a label/reference alone is not proof of a stored or loaded key.",
-    "Old/new NVRAM hashes differ while T09 config also changed; this difference alone does not isolate a key-related change.",
-    "No private key content decoded, extracted or published. No active guest disk copied, console input sent, keys generated/deleted/imported, node stopped or source booted."
+    "Pre-import comparisons and the post-boot stopped-disk comparison are separate timestamps.",
+    "Runtime metadata was relayed by the user; raw CLI was not supplied in this message.",
+    "A keypair-name reference, private-config file length, or the presence of a self-signed key does not prove that the named SSH key is stored or usable.",
+    "The 39 changed bytes have not been interpreted as key material; the responsible fields or event are not established.",
+    "No private-config/key material decoded or extracted. Operator stopped HN-ACC01; host audit copied only its stopped disk. No keys generated, written, deleted or imported; no guest console input sent."
   ],
   "next_read_only_checks_by_current_console_owner": [
     "show ip ssh",
@@ -75,5 +79,81 @@
   "references": {
     "saved_vs_runtime_key_state": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/a1/sec-a1-cr-book/sec-cr-c4.html",
     "public_key_metadata_command": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/s1/sec-s1-cr-book/sec-cr-s3.html"
-  }
+  },
+  "runtime_metadata_reported": {
+    "provenance": "User-relayed teammate read-only metadata; no raw CLI attached in this turn",
+    "node": "TVI-HN-ACC01",
+    "project": "N2-T14-post-T12-T09-20261219-2002",
+    "ssh_disabled": true,
+    "ssh_version": "2.0",
+    "secsh_keys": "NONE",
+    "key_names_reported": [
+      "TP-self-signed-4294967295"
+    ],
+    "missing_expected_key_name": "TVI-HN-ACC01.tvi.lab",
+    "key_type": "RSA KEYS",
+    "usage": "General Purpose Key",
+    "storage_device": "not specified",
+    "locked_or_protected_line_seen": false,
+    "dir_nvram_reported": {
+      "startup_config_bytes": 3176,
+      "private_config_bytes": 1922,
+      "vlan_dat_bytes": 1216,
+      "total_bytes": 262144
+    },
+    "operator_reports_no_generate_save_reload": true,
+    "offline_public_startup_metadata": [
+      {
+        "run": "t14-post-t12-20261219T092731Z",
+        "native_blob_bytes": 524288,
+        "startup_compressed_payload_bytes": 2957,
+        "startup_decoded_bytes": 5713,
+        "expected_key_reference_present_in_startup": true
+      },
+      {
+        "run": "t14-post-t09-20261219T130234Z",
+        "native_blob_bytes": 524288,
+        "startup_compressed_payload_bytes": 3176,
+        "startup_decoded_bytes": 6170,
+        "expected_key_reference_present_in_startup": true
+      }
+    ],
+    "startup_size_interpretation": {
+      "reported_startup_bytes": 3176,
+      "matches_2002_compressed_payload": true,
+      "decoded_saved_startup_bytes": 6170,
+      "note": "The reported startup size matches the compressed payload length; it does not establish config truncation."
+    },
+    "nvram_capacity_note": "Reported IOS dir nvram total 262144 bytes and native backing blob length 524288 bytes are different measurements; this alone does not establish truncation."
+  },
+  "postboot_stopped_disk_audit": {
+    "checked_at_utc": "2026-12-19T15:55:42.313026+00:00",
+    "project": "N2-T14-post-T12-T09-20261219-2002",
+    "project_id": "f6f3a0ac-9ec1-4555-8372-2c86280f5703",
+    "node": "TVI-HN-ACC01",
+    "node_id": "6e785cab-3a89-4360-9e38-ea1134ece4dc",
+    "operator_confirmed_stopped": true,
+    "api_verified_stopped_before_after": true,
+    "postboot_overlay_sha256": "aa4671f641be9a52fa44c6533075d068e505b3cc3115d67eb24ffd9e7fba1e28",
+    "postboot_native_sha256": "8afa1f0902b223e1a48203b3f472905cc855892fd763de63ae2317356fff46a9",
+    "postboot_native_bytes": 524288,
+    "preboot_native_sha256": "1ef3a2323a1709b02e3ea9fa4cc1727e3a7ec434e8a2328256991994a9caaa0b",
+    "preboot_native_bytes": 524288,
+    "native_bytes_equal_preboot": false,
+    "native_differing_byte_count": 39,
+    "postboot_startup_sha256": "5d3817f1a12c10a9da06a4a75fdf2e01cd679f4ddfcfbdd4b5cafb8ce5626faf",
+    "preboot_startup_sha256": "5d3817f1a12c10a9da06a4a75fdf2e01cd679f4ddfcfbdd4b5cafb8ce5626faf",
+    "startup_bytes_equal_preboot": true,
+    "postboot_startup_compressed_bytes": 3176,
+    "postboot_startup_decoded_bytes": 6170,
+    "original_stopped_disk_unchanged_during_audit": true,
+    "node_left_stopped": true,
+    "key_material_decoded_or_extracted": false,
+    "guest_configuration_changed": false,
+    "private_artifact_directory": "lab/runtime/hn-acc01-postboot-20261219T155541Z",
+    "scope": "Read-only stopped-disk clone; extracted native NVRAM as opaque bytes and decoded public startup configuration only. No private-config/key parsing.",
+    "other_started_nodes_unchanged": true
+  },
+  "next_read_only_checks_by_current_console_owner_status": "Requested metadata supplied via user; no automatic further console commands or restart.",
+  "last_updated_at_utc": "2026-12-19T15:58:19.976393+00:00"
 }
