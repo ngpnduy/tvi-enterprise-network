@@ -10,3 +10,9 @@ Người 4 báo đã nhập bản sao sau T12 thành `N2-T14-post-T12-20261219-1
 - PC10 nhận 10.10.20.21/23 qua DHCP, gateway 10.10.20.1, DHCP và DNS 10.10.2.11, lease 3600 giây. Ping gateway, IP SRV01 và tvi-hq-srv01.lab.tvi.test đều 5/5. Tên miền phân giải thành 10.10.2.11.
 
 Các kết quả console do Người 5 cung cấp. Chưa xác minh failover IPv6, dự phòng dịch vụ hoặc các site khác trong lượt HQ.
+
+## Hà Nội · Lượt đầu đạt 3/4
+
+Run `20261219T110944_704448Z` qua utun6. Cả bốn cổng TCP/22 phản hồi trước lượt chạy. HN-DIST01 gặp NetmikoTimeoutException ở bước connect, chưa thu được cấu hình. Trường changes=0 trên dòng lỗi không xác nhận baseline. Ba switch HN-DIST02, HN-ACC01 và HN-ACC02 đều PLAN_ONLY với 0 lệnh. Đối chiếu từng bản before với after của T12 `20261219T074529_183147Z` cho thấy running-config sau chuẩn hóa và bảng VLAN trùng khớp, VLAN 99 up/up.
+
+Console HN-DIST01 ghi nhận Po1(SU) với hai member (P), HSRP Active và VRRP MASTER trên VLAN 10 và 99. Hai đích NTP và Syslog khớp giữa running và startup. HN-ACC01 còn khóa TVI-HN-ACC01.tvi.lab, SSHv2 bật, VLAN 10 có Gi0/0 Root FWD và Gi0/1 Altn BLK. HQ-EDGE01 có IKEv2 READY tới 192.0.2.6 và học 10.20.0.0/16 qua 10.255.1.2. Cần chạy riêng HN-DIST01 để đối chiếu đủ bốn switch.
