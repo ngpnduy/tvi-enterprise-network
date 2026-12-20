@@ -78,8 +78,12 @@ class Console:
         self.prompt = VPCS_PROMPT if vpcs else IOS_PROMPT
         self.sock = socket.create_connection((HOST, port), timeout=10)
         self.sock.settimeout(0.3)
+        # GNS3's Telnet proxy waits for ECHO/SGA/BINARY negotiation before
+        # reliably forwarding console input. Stripping IAC on reads alone
+        # leaves commands buffered until another Telnet client connects.
+        self.sock.sendall(b"\xff\xfd\x01\xff\xfd\x03\xff\xfd\x00\xff\xfb\x00")
         self.log(f"\n===== {datetime.now():%Y-%m-%d %H:%M:%S} {name} =====\n")
-        out = self.read(8, wake=True)
+        out = self.read(45, wake=True)
         if not vpcs:
             m = self.prompt.search(out)
             if not m:
@@ -90,15 +94,37 @@ class Console:
                 out = self.run("enable")
                 if not self.prompt.search(out) or self.prompt.search(out)[2] != "#":
                     raise RuntimeError(f"{name}: cần vào enable bằng tay trước.")
-            self.run("end")
+            if re.search(r"\([^\n)]*\)#$", self.prompt.search(out)[0].strip()):
+                self.run("end")
+            # The proxy replays console history on reconnect. A unique,
+            # read-only command is a barrier against old command echoes.
+            marker = "TVI" + str(time.time_ns())[-12:]
+            self.sock.sendall(f"show clock | include {marker}\r\n".encode())
+            synced = self.read(40, expected=marker)
+            actual = self.prompt.search(synced)
+            if not actual or actual[1] != name or actual[2] != "#" or marker not in synced:
+                self.sock.close()
+                raise RuntimeError(f"{name}: chưa đồng bộ được console EXEC; chưa gửi cấu hình.")
             self.run("terminal length 0")
+            self.run("terminal width 512")
+        else:
+            marker = "TVI" + str(time.time_ns())[-12:]
+            self.sock.sendall(f"echo {marker}\r\n".encode())
+            synced = self.read(20, expected=marker)
+            if marker not in synced or not self.prompt.search(synced):
+                self.sock.close()
+                raise RuntimeError(f"{name}: chưa đồng bộ được console VPCS.")
 
-    def read(self, timeout, wake=False):
+    def read(self, timeout, wake=False, expected=None):
         """Đọc tới khi thấy dấu nhắc và console im lặng; log xen vào thì gõ Enter để lấy lại dấu nhắc."""
         buf, start, last = b"", time.monotonic(), time.monotonic()
         if wake:
-            self.sock.sendall(b"\r")
+            self.sock.sendall(b"\r\n")
         while True:
+            if time.monotonic() - start > timeout:
+                text = self.clean(buf) + "\n[hết thời gian chờ]\n"
+                self.log(text)
+                return text
             try:
                 chunk = self.sock.recv(65536)
                 if not chunk:
@@ -108,15 +134,16 @@ class Console:
             except socket.timeout:
                 pass
             text = self.clean(buf)
-            if self.prompt.search(text):
+            if self.prompt.search(text) and (expected is None or expected in text):
                 self.log(text)
                 return text
             now = time.monotonic()
             if now - start > timeout:
-                self.log(text + "\n[hết thời gian chờ]\n")
+                text += "\n[hết thời gian chờ]\n"
+                self.log(text)
                 return text
             if not self.vpcs and buf and now - last > 4:
-                self.sock.sendall(b"\r")
+                self.sock.sendall(b"\r\n")
                 last = now
 
     @staticmethod
@@ -126,8 +153,13 @@ class Console:
         return text.replace("\r", "").replace("\x00", "")
 
     def run(self, command, timeout=30):
-        self.sock.sendall(command.encode() + b"\r")
-        return self.read(timeout)
+        self.sock.sendall(command.encode() + b"\r\n")
+        # A booting console may still have queued prompts from earlier Enter
+        # keys. Do not mistake one of them for completion of this command.
+        out = self.read(timeout, expected=command.strip()[:24])
+        if "[hết thời gian chờ]" in out:
+            raise RuntimeError(f"{self.name}: lệnh console chưa hoàn tất; dừng trước lệnh tiếp theo.")
+        return out
 
     def close(self):
         self.sock.close()
@@ -238,6 +270,14 @@ def reachable(out):
     return bool(re.search(r"bytes from|^Connect\s+\d+@\S+ seq=\d+ ttl=", out, re.M))
 
 
+def has_dhcp_lease(out):
+    """A static address is not proof of a lease from an approved HQ server."""
+    address = re.search(r"IP/MASK\s*:\s*(\d\S+)/", out)
+    server = re.search(r"DHCP SERVER\s*:\s*(\d+\.\d+\.\d+\.\d+)", out)
+    return bool(address and address[1] != "0.0.0.0" and server
+                and server[1] in {"10.10.2.11", "10.10.2.12"})
+
+
 def deny_hits(out):
     """Keep per-rule counters, including specific denies before the final deny."""
     hits = {}
@@ -277,7 +317,10 @@ def t08(g, site, wan):
         for d in ("DIST01", "DIST02"):
             c = g.console(node(d), log)
             c.run("show standby brief"); c.run("show vrrp brief")
-            hits[d] = deny_hits(c.run("show ip access-lists", 60) + "\n" + c.run("show ipv6 access-list", 60))
+            # Preserve ACL headers and per-rule deny counters without replaying
+            # every permit on a serial console. Positive flows are tested below.
+            hits[d] = deny_hits(c.run("show ip access-lists | include access list|deny", 60)
+                                + "\n" + c.run("show ipv6 access-list | include access list|deny", 60))
             c.close()
         print(f"deny counter {when}: {hits}")
         return hits
@@ -289,13 +332,16 @@ def t08(g, site, wan):
             print(f"Bỏ qua {node(n)}: không có hoặc đang tắt.")
             continue
         c = pcs[n] = g.console(node(n), log)
-        c.run("ip dhcp -r", 40)
-        m = re.search(r"IP/MASK\s*:\s*(\d\S+)/", c.run("show ip"))
+        current = c.run("show ip")
+        # VPCS cannot renew a lease it has never obtained after boot.
+        c.run("ip dhcp -r" if has_dhcp_lease(current) else "ip dhcp", 40)
+        status = c.run("show ip")
+        m = re.search(r"IP/MASK\s*:\s*(\d\S+)/", status)
         ip4[n] = m[1] if m and m[1] != "0.0.0.0" else None
         c.run("ip auto", 15)
         m = re.search(r"GLOBAL SCOPE\s*:\s*([0-9a-f:]+)/", c.run("show ipv6"), re.I)
         ip6[n] = m[1] if m else None
-        results.append((f"{n} nhận DHCP", True, bool(ip4[n])))
+        results.append((f"{n} nhận DHCP", True, has_dhcp_lease(status)))
         print(f"{n}: IPv4 {ip4[n]}, IPv6 {ip6[n]}")
     ping = lambda n, target, extra="": pcs[n].run(f"ping {target} {extra}".strip(), 60)
     mgmt4, mgmt6 = f"10.{octet}.1.2", f"2001:db8:{octet}:99::2"
@@ -332,6 +378,10 @@ def t08(g, site, wan):
     wrong = sum(w != r for _, w, r in results)
     print(f"\n{len(results) - wrong}/{len(results)} bước đúng mong đợi. Evidence: {path.relative_to(ROOT)}")
     print("Đọc lại file trước khi ghi PASS. Bước 'không thông' chỉ có giá trị khi deny counter tăng.")
+    return {"traffic_checks_passed": wrong == 0, "passed": len(results) - wrong,
+            "total": len(results), "evidence": str(path.relative_to(ROOT)),
+            "client_ipv4": ip4, "client_ipv6": ip6,
+            "deny_before": before, "deny_after": after}
 
 
 def main():

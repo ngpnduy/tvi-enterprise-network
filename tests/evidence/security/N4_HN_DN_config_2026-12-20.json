@@ -1,0 +1,53 @@
+{
+  "recorded_utc": "2026-12-20T15:25:37.457852+00:00",
+  "project": "TVI-Final-Integrated",
+  "scope": "Configuration applied, verified in running-config and write memory confirmed; traffic acceptance separate",
+  "devices": [
+    {
+      "node": "TVI-HN-DIST01",
+      "ipv4_svi_bindings": 9,
+      "ipv6_svi_bindings": 9,
+      "saved": true,
+      "runtime_tests": "PENDING",
+      "observed_utc": "2026-12-20T15:17:34.914768+00:00"
+    },
+    {
+      "node": "TVI-HN-DIST02",
+      "ipv4_svi_bindings": 9,
+      "ipv6_svi_bindings": 9,
+      "saved": true,
+      "runtime_tests": "PENDING",
+      "utc": "2026-12-20T15:20:17.277022+00:00"
+    },
+    {
+      "node": "TVI-HN-EDGE01",
+      "nat_wan_qos_configured": true,
+      "saved": true,
+      "runtime_tests": "PENDING",
+      "utc": "2026-12-20T15:21:22.249735+00:00"
+    },
+    {
+      "node": "TVI-DN-DIST01",
+      "ipv4_svi_bindings": 9,
+      "ipv6_svi_bindings": 9,
+      "saved": true,
+      "runtime_tests": "PENDING",
+      "utc": "2026-12-20T15:19:45.021859+00:00"
+    },
+    {
+      "node": "TVI-DN-DIST02",
+      "ipv4_svi_bindings": 9,
+      "ipv6_svi_bindings": 9,
+      "saved": true,
+      "runtime_tests": "PENDING",
+      "utc": "2026-12-20T15:21:48.517018+00:00"
+    },
+    {
+      "node": "TVI-DN-EDGE01",
+      "nat_wan_qos_configured": true,
+      "saved": true,
+      "runtime_tests": "PENDING",
+      "utc": "2026-12-20T15:22:54.990443+00:00"
+    }
+  ]
+}

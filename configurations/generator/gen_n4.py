@@ -212,6 +212,7 @@ def edge_files(d, site, no):
              "ip reflexive-list timeout 300"]
     prep += acl_block("TVI-WAN-OUT-V4", 4,
                       [" remark Sau NAT nguon phai la IP WAN; goi 10/8 chua NAT bi bo"]
+                      + [f" permit esp host {wan4} host {p}" for p in peers]
                       + [f" permit {p} host {wan4} any reflect TVI-RFLX-V4" for p in ("tcp", "udp", "icmp")]
                       + [" deny ip any any"])
     body = []
@@ -224,7 +225,9 @@ def edge_files(d, site, no):
              " evaluate TVI-RFLX-V4", " deny ip any any"]
     prep += acl_block("TVI-WAN-IN-V4", 4, body)
     prep += acl_block("TVI-WAN-OUT-V6", 6,
-                      [f" permit {p} {spec(n, 6)} any reflect TVI-RFLX-V6 timeout 300"
+                      [f" permit tcp host {wan6} host {isp6} eq bgp",
+                       f" permit tcp host {wan6} eq bgp host {isp6}"]
+                      + [f" permit {p} {spec(n, 6)} any reflect TVI-RFLX-V6 timeout 300"
                        for n in n6 for p in ("tcp", "udp", "icmp")]
                       + [" permit icmp any any nd-na", " permit icmp any any nd-ns", " deny ipv6 any any"])
     prep += acl_block("TVI-WAN-IN-V6", 6, [

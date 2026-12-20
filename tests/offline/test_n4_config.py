@@ -138,6 +138,25 @@ class SviPolicy(unittest.TestCase):
 
 
 class Edge(unittest.TestCase):
+    def test_outbound_wan_control_survives_filter(self):
+        design = gen_n4.Design(gen_n4.load()[0])
+        for site in gen_n4.SITES:
+            for no in (1, 2):
+                host = f"TVI-{site}-EDGE0{no}"
+                me4 = design.ip(host, "Gi0/0")
+                me6 = design.ip(host, "Gi0/0", 6)
+                isp6 = me6.rsplit("::", 1)[0] + "::1"
+                a4 = parse(host, "TVI-WAN-OUT-V4")
+                peers = ("HN", "DN") if site == "HQ" else ("HQ",)
+                for peer in peers:
+                    ip = design.ip(f"TVI-{peer}-EDGE0{no}", "Gi0/0")
+                    self.assertEqual(verdict(a4, "esp", me4, ip), "permit")
+                self.assertEqual(verdict(a4, "esp", me4, WEB), "deny")
+                a6 = parse(host, "TVI-WAN-OUT-V6")
+                for sport, dport in ((179, 40000), (40000, 179)):
+                    self.assertEqual(verdict(a6, "tcp", me6, isp6, sport, dport), "permit")
+                self.assertEqual(verdict(a6, "tcp", me6, WEB6, 40000, 179), "deny")
+
     def test_nat_scope(self):
         acl = parse("TVI-HN-EDGE01", "TVI-NAT-INSIDE")
         for src, dst, want in (("10.20.14.21", WEB, "permit"), ("10.20.12.21", WEB, "permit"),

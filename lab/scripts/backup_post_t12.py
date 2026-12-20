@@ -1,4 +1,6 @@
-"""Back up a stopped N2-dev and saved Cisco NVRAM, import a separate closed copy.
+"""Back up a closed GNS3 project and Cisco NVRAM, import a separate closed copy.
+
+Defaults to N2-dev; use --source-project for the integrated project.
 
 Run in WSL as root; needs qemu-img, mtools and gzip. Source disks are read-only.
 Raw configs/native overlays/portable archives stay in ignored lab/runtime.
@@ -127,15 +129,17 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-id',required=True)
     parser.add_argument('--restore-name',required=True)
+    parser.add_argument('--source-project',default=SOURCE,help='Closed source project; default preserves the historical N2-dev workflow')
     parser.add_argument('--require-baseline',action='store_true',help='Require all saved campus NTP/syslog/MOTD settings before export; does not approve or deploy N4 configs')
     parser.add_argument('--require-hn-t09',action='store_true',help='Require both saved Hanoi ACC T09 projections to match the current repository before export')
     parser.add_argument('--source-revision',help='Git checkout revision recorded by the operator; device state is identified separately by hashes')
     args=parser.parse_args()
     assert re.fullmatch(r'[A-Za-z0-9_-]+',args.run_id)
-    assert args.restore_name.startswith('N2-T14-post-T12-')
+    assert re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_. -]{0,120}',args.restore_name),'Invalid restore name'
+    assert args.restore_name!=args.source_project,'Restore must use a separate project name'
     if args.source_revision:assert re.fullmatch(r'[0-9a-f]{40}',args.source_revision)
     projects=gns3.api('GET','/projects')
-    source=next(p for p in projects if p['name']==SOURCE)
+    source=next(p for p in projects if p['name']==args.source_project)
     stopped(source['project_id'])
     assert not any(p['name']==args.restore_name for p in projects),'Keep existing restore; choose a new name'
     assert not source['auto_start'],'Source must not auto-start guests on import'
@@ -149,7 +153,7 @@ def main():
     assert len(campus)==12,'Expected all 12 campus switches'
     disks={n['name']:source_dir/'project-files/qemu'/n['node_id']/'hda_disk.qcow2' for n in cisco}
     originals={name:digest(path) for name,path in disks.items()}
-    record={'started_at_utc':datetime.now(timezone.utc).isoformat(),'source_project':SOURCE,'source_project_id':source['project_id'],'operator_report':'User relayed teammate report: T12 completed on all 12 campus switches and configurations saved. This manifest does not independently mark T12 PASS.','source_kept_closed':True,'startup_backups':[],'status':'IN_PROGRESS'}
+    record={'started_at_utc':datetime.now(timezone.utc).isoformat(),'source_project':args.source_project,'source_project_id':source['project_id'],'operator_report':'Operator selected a closed project. This manifest validates saved configurations and offline import only; it does not mark live T12/T14 acceptance PASS.','source_kept_closed':True,'startup_backups':[],'status':'IN_PROGRESS'}
     baseline_path=ROOT/'automation/payloads/baseline.yaml'
     baseline=yaml.safe_load(baseline_path.read_text()) if args.require_baseline else None
     record['require_saved_baseline']=args.require_baseline
@@ -180,7 +184,7 @@ def main():
                 item['hn_t09']={'matches_repository':observed==expected,'expected_file':str(expected_path.relative_to(ROOT)),'expected_file_sha256':digest(expected_path),'projection_sha256':hashlib.sha256(json.dumps(observed).encode()).hexdigest(),'statements':len(observed)}
                 assert observed==expected,'Saved HN T09 differs from repository: '+n['name']
             print(json.dumps({'saved_startup':n['name'],'bytes':item['bytes'],'hostname_verified':item['saved_hostname']==n['name']}),flush=True)
-        archive=work/'N2-dev-post-T12-private.gns3project'
+        archive=work/('N2-dev-post-T12-private.gns3project' if args.source_project==SOURCE else 'source-saved-private.gns3project')
         assert not archive.exists(),'Do not replace an existing portable backup'
         stopped(source['project_id'])
         req=urllib.request.Request('http://127.0.0.1:80/v2/projects/'+source['project_id']+'/export?include_images=no&include_snapshots=no',headers={'Authorization':'Basic '+gns3.token})

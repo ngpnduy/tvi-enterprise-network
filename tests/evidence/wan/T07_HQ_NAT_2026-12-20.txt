@@ -1,0 +1,44 @@
+UTC recorded 2026-12-20T14:41:05.178140+00:00
+Project TVI-Final-Integrated. HQ only, after OOM recovery.
+Ubuntu console timestamps use UTC+08, Vietnam UTC+07.
+
+SOURCE TVI-HQ-PC40-1797777338190043456.txt
+ip dhcp
+DORA IP 10.10.16.23/22 GW 10.10.16.1
+
+VPCS> ping 203.0.113.20 -c 5
+
+84 bytes from 203.0.113.20 icmp_seq=1 ttl=61 time=14.678 ms
+84 bytes from 203.0.113.20 icmp_seq=2 ttl=61 time=21.598 ms
+84 bytes from 203.0.113.20 icmp_seq=3 ttl=61 time=34.241 ms
+84 bytes from 203.0.113.20 icmp_seq=4 ttl=61 time=17.855 ms
+84 bytes from 203.0.113.20 icmp_seq=5 ttl=61 time=33.314 ms
+
+VPCS> ping 203.0.113.20 -P 6 -p 80 -c 3
+
+Connect   80@203.0.113.20 seq=1 ttl=61 time=12.929 ms
+SendData  80@203.0.113.20 seq=1 ttl=61 time=8.828 ms
+Close     80@203.0.113.20 seq=1 ttl=61 time=13.075 ms
+Connect   80@203.0.113.20 seq=2 ttl=61 time=15.842 ms
+SendData  80@203.0.113.20 seq=2 ttl=61 time=9.788 ms
+Close     80@203.0.113.20 seq=2 ttl=61 time=13.818 ms
+Connect   80@203.0.113.20 seq=3 ttl=61 time=7.528 ms
+SendData  80@203.0.113.20 seq=3 ttl=61 time=15.830 ms
+Close     80@203.0.113.20 seq=3 ttl=61 time=13.352 ms
+
+VPCS> 
+SOURCE TVI-HQ-EDGE01-1797777344057742976.txt
+show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+tcp 192.0.2.2:43779       10.10.16.23:43779     203.0.113.20:80       203.0.113.20:80
+icmp 192.0.2.2:45799      10.10.16.23:45799     203.0.113.20:45799    203.0.113.20:45799
+icmp 192.0.2.2:46055      10.10.16.23:46055     203.0.113.20:46055    203.0.113.20:46055
+icmp 192.0.2.2:46311      10.10.16.23:46311     203.0.113.20:46311    203.0.113.20:46311
+icmp 192.0.2.2:46567      10.10.16.23:46567     203.0.113.20:46567    203.0.113.20:46567
+icmp 192.0.2.2:46823      10.10.16.23:46823     203.0.113.20:46823    203.0.113.20:46823
+TVI-HQ-EDGE01#
+TVI-HQ-EDGE01#write memory
+Building configuration...
+[OK]
+TVI-HQ-EDGE01#
+TVI-HQ-EDGE01#

@@ -1,5 +1,7 @@
 # TVI Enterprise Network
 
+**M4 cập nhật 20/12:** [triển khai và việc còn lại](docs/member4-implementation-2026-12-20.md): HQ đạt 23/23 kiểm tra policy; HN đạt 19/20 và chưa chốt; HN/DN đã lưu cấu hình, còn kiểm thử NAT/QoS và restore cuối. Không coi đây là nghiệm thu toàn mạng.
+
 [Trình tự B12–B16](tests/procedures/B12_B16.md) · [B13 trên hai Leaf](lab/modules/dc/README.md)
 
 [Người 5 · tiến độ và việc còn lại](docs/N5-handoff.md) · [T12 trên 12 switch](tests/evidence/automation/T12_2026-12-19.md) · [T14 khôi phục](tests/procedures/N5_T14.md)
