@@ -87,3 +87,21 @@ IPv6 access list preauth_ipv6_acl (per-user)
     deny ipv6 any any sequence 100"""
         self.assertEqual(deny_hits(output), {"TVI-GUEST-IN-V4#150": 8, "TVI-GUEST-IN-V4#200": 0,
                                             "TVI-GUEST-IN-V6#180": 3, "TVI-GUEST-IN-V6#260": 1})
+
+    def test_ipv6_vpcs_reply(self):
+        from lab.tools.n4_lab import reachable
+        timeout = "2001:db8:10:20::11 icmp6_seq=1 timeout"
+        reply = "2001:db8:10:20::11 icmp6_seq=2 ttl=62 time=10.399 ms"
+        self.assertTrue(reachable(timeout + "\n" + reply))
+        self.assertFalse(reachable(timeout))
+        self.assertFalse(reachable("*2001:db8:10:40::3 icmp6_seq=1 ttl=64 time=9.621 ms (ICMP type:1, code:1)"))
+
+    def test_hq_vty_definitions_only(self):
+        from lab.tools.console_steps import hq_vty_prepare
+        block = hq_vty_prepare()
+        for site in (10, 20, 30):
+            self.assertIn(f" permit 10.{site}.1.0 0.0.0.127", block)
+            self.assertIn(f" permit tcp 2001:DB8:{site}:99::/64 any eq 22", block)
+        self.assertEqual(block.count(" permit "), 6)
+        for token in ("line vty", "access-class", "interface ", "no ", "write memory"):
+            self.assertNotIn(token, block)

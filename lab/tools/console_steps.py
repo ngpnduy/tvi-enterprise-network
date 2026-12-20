@@ -57,6 +57,27 @@ def n4(device, stage):
     return "\n".join(["configure terminal", *lines, "end"])
 
 
+def hq_vty_prepare():
+    """Define management ACLs only. Bind lines manually after checking console and SSH."""
+    blocks = []
+    for device in ("TVI-HQ-DIST01", "TVI-HQ-DIST02"):
+        prep = n4(device, "prepare")
+        lines = ["configure terminal"]
+        for header, last in (("ip access-list standard TVI-VTY-V4", " deny any log"),
+                             ("ipv6 access-list TVI-VTY-V6", " deny ipv6 any any log")):
+            matches = re.findall(rf"^{header}\n((?: (?:permit|deny) [^\n]+\n)+)", prep, re.M)
+            if len(matches) != 1:
+                raise ValueError(f"Kiểm tra lại {device} {header}")
+            rules = matches[0].splitlines()
+            if len(rules) != 4 or rules[-1] != last:
+                raise ValueError(f"Kiểm tra lại chính sách quản trị {device}")
+            lines.extend([header, *rules, "exit"])
+        blocks.append(lines)
+    if blocks[0] != blocks[1]:
+        raise ValueError("Hai DIST có ACL VTY khác nhau")
+    return "\n".join([*blocks[0], "end"])
+
+
 def t08_hq(stage, corp=False):
     """Print identical console commands for both HQ switches, after B16.4."""
     devices = ("TVI-HQ-DIST01", "TVI-HQ-DIST02")
@@ -121,8 +142,9 @@ if __name__ == "__main__":
     hq = sub.add_parser("t08-hq")
     hq.add_argument("stage", choices=["prepare", "apply", "detach", "check"])
     hq.add_argument("--corp", action="store_true", help="Chỉ VLAN 10/20/30, giữ nguyên VTY")
+    sub.add_parser("hq-vty-prepare")
     args = vars(parser.parse_args())
-    fn = {"dc": dc, "wan": wan, "n4": n4, "t08-hq": t08_hq}[args.pop("module")]
+    fn = {"dc": dc, "wan": wan, "n4": n4, "t08-hq": t08_hq, "hq-vty-prepare": hq_vty_prepare}[args.pop("module")]
     try:
         print(fn(**args))
     except (ValueError, OSError) as exc:

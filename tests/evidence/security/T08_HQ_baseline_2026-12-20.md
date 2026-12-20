@@ -28,3 +28,17 @@ Chạy `python3 lab/tools/console_steps.py t08-hq STAGE` trong repo để in l�
 GUEST IPv6 sequence 260 còn một match chưa xác định. Không quy mọi hit cho các gói thử. Phản hồi cấm IPv6 từ ::3 của VLAN 40 và 50 dù DIST01 là VRRP MASTER. Giữ ACL trên cả hai DIST.
 
 Cả hai client gia hạn với .11, giữ IP, phân giải SRV01 thành 10.10.2.11 và nhận SLAAC. DNS được kiểm tra qua IPv4. DIST01 nguồn Vlan99 ping từng client thành công 5/5. Chưa có xác nhận lưu cấu hình. T08 tổng thể còn thiếu các bước CORP, VTY, Guest tới PC10 IPv6, WAN/NAT và các site còn lại.
+
+## CORP và Guest IPv6 · T08 bước 6, 10, 11, 12
+
+[Trích console](T08_HQ_corp_2026-12-20.txt). PC10 và PC20 gia hạn lần lượt 10.10.20.21/23 và 10.10.4.21/22 từ 10.10.2.11. PC10 ping PC20 IPv4 5/5, ping SRV01 bằng IP và tên đều 5/5. IPv6 tới PC20 có phản hồi 9/10, gói đầu timeout chưa rõ nguyên nhân.
+
+| Phép thử | Bằng chứng |
+|---|---|
+| PC10 → 10.10.1.2 TCP/22 | DIST01 CORP V4 seq 260 từ 0 lên 2. Hai phản hồi ICMP 3/13 |
+| PC10 → 2001:DB8:10:99::2 | DIST02 CORP V6 seq 270 từ 0 lên 3. Ba phản hồi ICMPv6 1/1 |
+| PC10 → PC20 IPv6 | DIST02 CORP V6 seq 310 có 10 match và seq 300 có 9 |
+| PC40 → PC10 IPv6 | DIST02 GUEST V6 seq 180 tăng 3 lên 6 và ba phản hồi cấm |
+| Gateway | Cả 9 VLAN giữ DIST01 Active/MASTER và DIST02 Standby/BACKUP |
+
+Chưa quy 7 match CORP V6 seq 440 cho luồng cụ thể. Cả hai DIST chỉ có con 0 khi kiểm tra. VTY 0–4 dùng login local và SSH, chưa có access-class. Cần thử nguồn cùng VLAN 10 tới 10.10.20.2 và SSH từ VLAN 99 để phân biệt lọc VTY với ACL trên SVI. Chưa xác nhận lưu CORP.

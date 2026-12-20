@@ -232,6 +232,9 @@ def push(g, name, step, only, vty):
 
 
 def reachable(out):
+    # VPCS IPv6 replies omit "bytes from". A leading * marks an ICMP error.
+    if re.search(r"^[ \t]*[0-9a-f:]+:[0-9a-f:]+ icmp6_seq=\d+ ttl=\d+ time=", out, re.I | re.M):
+        return True
     return bool(re.search(r"bytes from|^Connect\s+\d+@\S+ seq=\d+ ttl=", out, re.M))
 
 
