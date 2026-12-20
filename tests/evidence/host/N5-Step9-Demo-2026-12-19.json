@@ -1,0 +1,104 @@
+{
+  "created_at_utc": "2026-12-19T16:46:41.320513+00:00",
+  "name": "N5-Step9-Demo",
+  "project_id": "650ef60e-ddb2-49e8-b1c7-691193479e1f",
+  "status": "PASS_OFFLINE_IMPORT_AND_BASELINE_BACKUP",
+  "source_manifest": "tests/evidence/host/T14-t14-post-t09-20261219T130234Z.json",
+  "source_archive_sha256": "675d991baab6ddb42f9e535955097f41c136d188b1800ca906a89d491578c4df",
+  "source_snapshot": "N2-T14-post-T12-T09-20261219-2002",
+  "scope": "HQ-only disposable demo for Member 5 VLAN/local-AAA tests on HQ-ACC02. No tests or guest configuration changes performed by host.",
+  "guest_nodes_started_by_host": false,
+  "saved_state_comparisons": [
+    {
+      "name": "TVI-HQ-DIST01",
+      "startup_sha256": "aa8bdd83f746979e86b2a47ff4502cf4ae5d104ffe3fe5647a671430abdbd9b8",
+      "native_nvram_sha256": "f821165e1338f298c07d788c601c58436280012feb9df50acc75a997a85a5e7e",
+      "startup_and_native_match_source_archive": true
+    },
+    {
+      "name": "TVI-HQ-DIST02",
+      "startup_sha256": "6842fd5652752aabd91707c896005742c037c92335678f0e41f26ce758bd72bd",
+      "native_nvram_sha256": "deeeac1721e38bbbc5b9fa506fadd6ad80d05db4473cb3c2e3c85cd828931ae8",
+      "startup_and_native_match_source_archive": true
+    },
+    {
+      "name": "TVI-HQ-ACC01",
+      "startup_sha256": "f52fb5026f482bbcc879c827e81cee0e2ba41784e6b4e3e862fd45a323b77b9f",
+      "native_nvram_sha256": "9f1e21ae99cf4cc4806f60a9f5bcc2b1547269bf666a16e7881710be7fdc195e",
+      "startup_and_native_match_source_archive": true
+    },
+    {
+      "name": "TVI-HQ-ACC02",
+      "startup_sha256": "1fb38591bdd4c58b4d7a701beaa524173fe0231cfdb82d77ff1c13068e97044e",
+      "native_nvram_sha256": "a7a81319c9739bd002d47d847b11e8795e384634a258216941c16c258bc1149e",
+      "startup_and_native_match_source_archive": true
+    }
+  ],
+  "finished_at_utc": "2026-12-19T16:49:16.140083+00:00",
+  "left_closed": true,
+  "private_work_directory": "lab/runtime/n5-step9-demo-20261219T164640Z",
+  "protected_projects": [
+    {
+      "name": "N2-dev",
+      "project_id": "ec551951-118e-4078-8f7e-3f4314302073",
+      "checked_files": 32,
+      "state_sha256_before": "7521617bbbb0dd57025e264bdcf885cc697c0cadf37b802e9a07f6f33ac47512",
+      "state_sha256_after": "7521617bbbb0dd57025e264bdcf885cc697c0cadf37b802e9a07f6f33ac47512",
+      "saved_state_unchanged": true,
+      "left_closed": true
+    },
+    {
+      "name": "N2-T14-post-T12-T09-20261219-2002",
+      "project_id": "f6f3a0ac-9ec1-4555-8372-2c86280f5703",
+      "checked_files": 32,
+      "state_sha256_before": "6a721a65feedb287c090b8206d8c99633a78466f0991d5ee01a3a239fe52ef40",
+      "state_sha256_after": "6a721a65feedb287c090b8206d8c99633a78466f0991d5ee01a3a239fe52ef40",
+      "saved_state_unchanged": true,
+      "left_closed": true
+    },
+    {
+      "name": "N2-T14-post-T12-20261219-1627",
+      "project_id": "749b583a-93c2-4f34-a7f5-868c3a513d9c",
+      "checked_files": 32,
+      "state_sha256_before": "bf05e013385b6943d5b2715abc5ca2312f2b9f0fe130248546cc92042cb36bd6",
+      "state_sha256_after": "bf05e013385b6943d5b2715abc5ca2312f2b9f0fe130248546cc92042cb36bd6",
+      "saved_state_unchanged": true,
+      "left_closed": true
+    }
+  ],
+  "baseline_archive": {
+    "private_path": "lab/runtime/n5-step9-demo-20261219T164640Z/N5-Step9-Demo-baseline-private.gns3project",
+    "bytes": 468780,
+    "sha256": "39f477fd7f06cf78aa891b331fd14d6d7884a63c48cd862f6154e7e648c656e9",
+    "crc_verified": true,
+    "base_images_included": false,
+    "authenticated_download_url": "http://100.119.42.5:80/v2/projects/650ef60e-ddb2-49e8-b1c7-691193479e1f/files/demo-artifacts/N5-Step9-Demo-baseline-private.gns3project",
+    "authenticated_download_verified": true,
+    "warning": "Contains real device credentials and opaque native NVRAM. Do not commit or share publicly."
+  },
+  "nodes": [
+    "MGMT-CLOUD",
+    "TVI-HQ-ACC01",
+    "TVI-HQ-ACC02",
+    "TVI-HQ-DIST01",
+    "TVI-HQ-DIST02"
+  ],
+  "links": 8,
+  "management_link": [
+    [
+      {
+        "node": "MGMT-CLOUD",
+        "adapter": 0,
+        "port": 0
+      },
+      {
+        "node": "TVI-HQ-ACC01",
+        "adapter": 8,
+        "port": 0
+      }
+    ]
+  ],
+  "gns3_version": "2.2.61",
+  "guest_boot_and_remote_ssh": "NOT_RUN: project left closed as requested",
+  "import_archive": "lab/runtime/n5-step9-demo-20261219T164640Z/N5-Step9-Demo-HQ-import-private.gns3project"
+}

@@ -1,0 +1,94 @@
+{
+  "checked_at_utc": "2026-12-20T02:09:51.062488+00:00",
+  "windows_measurement_at_vietnam": "2026-12-20T09:10:34+07:00",
+  "windows": {
+    "physical_usable_ram_gib": 15.71,
+    "free_ram_gib": 3.95,
+    "pagefile_allocated_mib": 6549,
+    "pagefile_used_mib": 190
+  },
+  "wsl": {
+    "memory_total_gib": 7.61,
+    "available_gib": 4.23
+  },
+  "gns3": {
+    "cap_bytes": 4294967296,
+    "current_bytes": 3151732736,
+    "headroom_bytes": 1143234560,
+    "cap_gib": 4.0,
+    "current_gib": 2.94,
+    "headroom_gib": 1.06,
+    "memory_events": "low 0\nhigh 0\nmax 2536\noom 0\noom_kill 0\noom_group_kill 0\n"
+  },
+  "measurement_note": "Windows free, WSL available and GNS3 headroom are nested/shared limits; do not add them together. Guest configured RAM is not the same as measured resident RAM.",
+  "projects": [
+    {
+      "name": "N2-dev",
+      "project_id": "ec551951-118e-4078-8f7e-3f4314302073",
+      "status": "opened",
+      "node_count": 34,
+      "link_count": 49,
+      "configured_guest_ram_gib": 19.0,
+      "started_nodes": [
+        "MGMT-CLOUD",
+        "TVI-HQ-DIST01",
+        "TVI-HQ-DIST02",
+        "TVI-HQ-ACC01",
+        "TVI-HQ-ACC02",
+        "TVI-HQ-PC10",
+        "TVI-HQ-PC20",
+        "TVI-HQ-SRV01",
+        "TVI-HQ-PC40",
+        "TVI-HQ-IOT50"
+      ]
+    },
+    {
+      "name": "M4-DC-2leaf-ready",
+      "project_id": "b15d80fb-c222-436d-96f0-c234f38018eb",
+      "status": "closed",
+      "node_count": 4,
+      "link_count": 3,
+      "configured_guest_ram_gib": 4.0,
+      "started_nodes": []
+    },
+    {
+      "name": "N5-Step9-Demo",
+      "project_id": "650ef60e-ddb2-49e8-b1c7-691193479e1f",
+      "status": "closed",
+      "node_count": 5,
+      "link_count": 8,
+      "configured_guest_ram_gib": 4.0,
+      "started_nodes": []
+    }
+  ],
+  "veos_image_files": [
+    {
+      "name": "Aboot-veos-community.iso",
+      "bytes": 6291456,
+      "modified_utc": "2026-12-09T18:16:23.951795+00:00"
+    },
+    {
+      "name": "veos-4.29.2F-community.qcow2",
+      "bytes": 548929536,
+      "modified_utc": "2026-12-09T18:16:23.463795+00:00"
+    }
+  ],
+  "dc_last_evidence": {
+    "finished_at_utc": "2026-12-09T18:41:54.446562+00:00",
+    "result": "FAILED",
+    "error": "Console disconnected: TVI-HQ-LEAF01",
+    "interruption_reason": "WINDOWS_RAM_GUARD_STOPPED_MODULE_BELOW_1400_MIB_FREE",
+    "two_leaf_boot_acceptance": "BLOCKED_CAP_RAM",
+    "evpn_protocol_test": "NOT_RUN",
+    "image_availability": "BOTH_QCOW2_AND_ABOOT_INSTALLED; SOURCE_LABEL_EOS_4.29.2F; ABoot_8.0.1_observed_on_console"
+  },
+  "dc_last_evidence_path": "tests/evidence/host/dc-2leaf-host-readiness-2026-12-10.json",
+  "integration_project_exists": false,
+  "actions": "Read-only inspection; no projects/nodes stopped, booted, removed or edited.",
+  "recommendation": "Keep a common final topology and run dependency-complete modules in turns. Do not add DC alongside current HQ load. Recheck capacity after owners release the running module before testing the DC pair.",
+  "blockers": [
+    "N2-dev is active; latest saved/frozen integration checkpoint must be coordinated with owners.",
+    "Two-leaf boot acceptance remains blocked; EVPN not tested.",
+    "Full services/security/QoS/WAN/DC readiness is not established by consolidating topology."
+  ]
+}
