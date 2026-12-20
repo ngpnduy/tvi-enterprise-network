@@ -1,0 +1,62 @@
+[Trích console người vận hành · SRV01 stop]
+Sun Dec 20 11:53:33 UTC 2026
+Sun Dec 20 11:53:33 UTC 2026
+inactive
+inactive
+
+[SRV02]
+Dec 20 11:53:47 tvi-hq-srv02 kea-dhcp4[2896]: 2026-12-20 11:53:47.412 INFO  [kea-dhcp4.ha-hooks/2896.130871989917376] HA_STATE_TRANSITION server transitions from HOT-STANDBY to PARTNER-DOWN state, partner state is UNDEFINED
+active
+active
+tvi-hq-srv01.lab.tvi.test. hostmaster.lab.tvi.test. 2026121901 300 60 86400 300
+
+[PC20]
+DORA IP 10.10.4.21/22 GW 10.10.4.1
+DHCP SERVER : 10.10.2.12
+TVI-HQ-PC20> ip dns 10.10.2.12
+TVI-HQ-PC20> ping tvi-hq-srv02.lab.tvi.test -c 5
+tvi-hq-srv02.lab.tvi.test resolved to 10.10.2.12
+
+[PC10]
+DORA IP 10.10.20.21/23 GW 10.10.20.1
+DHCP SERVER : 10.10.2.12
+
+[SRV01 start]
+Sun Dec 20 11:56:03 UTC 2026
+Sun Dec 20 11:56:03 UTC 2026
+active
+active
+Dec 20 11:56:08 tvi-hq-srv01 kea-dhcp4[1311]: 2026-12-20 11:56:08.343 INFO  [kea-dhcp4.ha-hooks/1311.137419468007104] HA_SYNC_SUCCESSFUL lease database synchronization with tvi-hq-srv02 completed successfully in 37.914 ms
+Dec 20 11:56:14 tvi-hq-srv01 kea-dhcp4[1311]: 2026-12-20 11:56:14.304 INFO  [kea-dhcp4.ha-hooks/1311.137419476399808] HA_STATE_TRANSITION server transitions from READY to HOT-STANDBY state, partner state is HOT-STANDBY
+tvi-hq-srv01.lab.tvi.test. hostmaster.lab.tvi.test. 2026121901 300 60 86400 300
+tvi-hq-srv01.lab.tvi.test. hostmaster.lab.tvi.test. 2026121901 300 60 86400 300
+
+[SRV02]
+Dec 20 11:56:10 tvi-hq-srv02 kea-dhcp4[2896]: 2026-12-20 11:56:10.358 INFO  [kea-dhcp4.ha-hooks/2896.130871998310080] HA_STATE_TRANSITION server transitions from PARTNER-DOWN to HOT-STANDBY state, partner state is READY
+
+[PC30]
+DORA IP 10.10.22.21/24 GW 10.10.22.1
+DHCP SERVER : 10.10.2.11
+
+tvi-hq-srv02
+address,hwaddr,client_id,valid_lifetime,expire,subnet_id,fqdn_fwd,fqdn_rev,hostname,state,user_context,pool_id
+10.10.20.21,00:50:79:66:68:01,01:00:50:79:66:68:01,3600,1797770876,10010,0,0,tvi-hq-pc10,0,,0
+10.10.20.21,00:50:79:66:68:01,01:00:50:79:66:68:01,3600,1797770876,10010,0,0,tvi-hq-pc10,0,,0
+10.10.20.21,00:50:79:66:68:01,01:00:50:79:66:68:01,3600,1797771088,10010,0,0,tvi-hq-pc10,0,,0
+10.10.20.21,00:50:79:66:68:01,01:00:50:79:66:68:01,3600,1797771088,10010,0,0,tvi-hq-pc10,0,,0
+10.10.4.21,00:50:79:66:68:09,01:00:50:79:66:68:09,3600,1797771283,10020,0,0,tvi-hq-pc20,0,,0
+10.10.4.21,00:50:79:66:68:09,01:00:50:79:66:68:09,3600,1797771283,10020,0,0,tvi-hq-pc20,0,,0
+10.10.20.21,00:50:79:66:68:01,01:00:50:79:66:68:01,3600,1797771323,10010,0,0,tvi-hq-pc10,0,,0
+10.10.22.21,00:50:79:66:68:02,01:00:50:79:66:68:02,3600,1797771459,10030,0,0,tvi-hq-pc30,0,,0
+10.10.22.21,00:50:79:66:68:02,01:00:50:79:66:68:02,3600,1797771459,10030,0,0,tvi-hq-pc30,0,,0
+
+tvi-hq-srv01
+address,hwaddr,client_id,valid_lifetime,expire,subnet_id,fqdn_fwd,fqdn_rev,hostname,state,user_context,pool_id
+10.10.20.21,00:50:79:66:68:01,01:00:50:79:66:68:01,3600,1797770876,10010,0,0,tvi-hq-pc10,0,,0
+10.10.20.21,00:50:79:66:68:01,01:00:50:79:66:68:01,3600,1797770876,10010,0,0,tvi-hq-pc10,0,,0
+10.10.20.21,00:50:79:66:68:01,01:00:50:79:66:68:01,3600,1797771088,10010,0,0,tvi-hq-pc10,0,,0
+10.10.20.21,00:50:79:66:68:01,01:00:50:79:66:68:01,3600,1797771088,10010,0,0,tvi-hq-pc10,0,,0
+10.10.4.21,00:50:79:66:68:09,01:00:50:79:66:68:09,3600,1797771283,10020,0,0,tvi-hq-pc20,0,,0
+10.10.20.21,00:50:79:66:68:01,01:00:50:79:66:68:01,3600,1797771323,10010,0,0,tvi-hq-pc10,0,,0
+10.10.22.21,00:50:79:66:68:02,01:00:50:79:66:68:02,3600,1797771459,10030,0,0,tvi-hq-pc30,0,,0
+10.10.22.21,00:50:79:66:68:02,01:00:50:79:66:68:02,3600,1797771459,10030,0,0,tvi-hq-pc30,0,,0
