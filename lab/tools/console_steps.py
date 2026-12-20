@@ -78,10 +78,12 @@ def hq_vty_prepare():
     return "\n".join([*blocks[0], "end"])
 
 
-def t08_hq(stage, corp=False):
+def t08_hq(stage, corp=False, voice_iot150=False):
     """Print identical console commands for both HQ switches, after B16.4."""
     devices = ("TVI-HQ-DIST01", "TVI-HQ-DIST02")
     zones = {10: "CORP", 20: "CORP", 30: "CORP"} if corp else {40: "GUEST", 50: "IOT"}
+    if voice_iot150:
+        zones = {60: "VOICE", 150: "IOT"}
     definitions, bindings, checks = [], [], []
     for vlan, zone in zones.items():
         for family, kind in ((4, "ip access-list extended"), (6, "ipv6 access-list")):
@@ -102,7 +104,9 @@ def t08_hq(stage, corp=False):
                 blocks.append([header, *rules, "exit"])
             if blocks[0] != blocks[1]:
                 raise ValueError(f"Hai DIST khác nhau ở {name}")
-            definitions.extend(blocks[0])
+            # VLAN 50 already uses the IoT ACL. Never edit it while adding VLAN 150.
+            if not (voice_iot150 and vlan == 150):
+                definitions.extend(blocks[0])
             show = "show ip access-lists" if family == 4 else "show ipv6 access-list"
             checks.append(f"{show} {name}")
         pair = [n4(device, f"Vlan{vlan}").splitlines()[1:-1] for device in devices]
@@ -141,7 +145,9 @@ if __name__ == "__main__":
             p.add_argument("stage")
     hq = sub.add_parser("t08-hq")
     hq.add_argument("stage", choices=["prepare", "apply", "detach", "check"])
-    hq.add_argument("--corp", action="store_true", help="Chỉ VLAN 10/20/30, giữ nguyên VTY")
+    scope = hq.add_mutually_exclusive_group()
+    scope.add_argument("--voice-iot150", action="store_true", help="Tạo ACL Voice, dùng lại ACL IoT của VLAN 50 cho VLAN 150")
+    scope.add_argument("--corp", action="store_true", help="Chỉ VLAN 10/20/30, giữ nguyên VTY")
     sub.add_parser("hq-vty-prepare")
     args = vars(parser.parse_args())
     fn = {"dc": dc, "wan": wan, "n4": n4, "t08-hq": t08_hq, "hq-vty-prepare": hq_vty_prepare}[args.pop("module")]

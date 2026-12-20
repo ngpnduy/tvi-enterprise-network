@@ -105,3 +105,18 @@ IPv6 access list preauth_ipv6_acl (per-user)
         self.assertEqual(block.count(" permit "), 6)
         for token in ("line vty", "access-class", "interface ", "no ", "write memory"):
             self.assertNotIn(token, block)
+
+    def test_voice_reuses_active_iot_lists(self):
+        from lab.tools.console_steps import t08_hq
+        prep, apply, detach, check = [t08_hq(s, voice_iot150=True)
+                                      for s in ("prepare", "apply", "detach", "check")]
+        self.assertNotIn("TVI-IOT", prep)
+        self.assertIn("permit udp 10.10.8.2 0.0.0.1 host 224.0.0.102 eq 1985", prep)
+        self.assertEqual(apply.count("interface Vlan"), 2)
+        for vlan, zone in ((60, "VOICE"), (150, "IOT")):
+            self.assertIn(f"interface Vlan{vlan}\n ip access-group TVI-{zone}-IN-V4 in\n"
+                          f" ipv6 traffic-filter TVI-{zone}-IN-V6 in", apply)
+            self.assertIn(f"show ipv6 access-list TVI-{zone}-IN-V6", check)
+        self.assertEqual(detach.replace(" no ", " "), apply)
+        for token in ("interface Vlan50", "helper-address", "line vty", "write memory"):
+            self.assertNotIn(token, prep + apply + detach)

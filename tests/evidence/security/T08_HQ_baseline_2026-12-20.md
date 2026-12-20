@@ -50,3 +50,7 @@ ACC01 có Vlan99 10.10.1.11 up/up. Hai DIST ghi nhận phiên VTY từ địa ch
 - DIST01 đã gắn hai access-class. PC10 tới 10.10.20.2 TCP/22 nhận RST cả ba lần. ACL IPv4 seq 10 có 2 match và seq 40 có 3 match. Đạt kiểm tra IPv4 trên DIST01.
 - DIST02 có định nghĩa ACL nhưng thiếu cả hai access-class trên VTY 0–4. PC10 kết nối TCP thành công 3/3 tới 10.10.20.3 cổng 22. Chưa có bằng chứng đăng nhập SSH từ PC10. Cần gắn hai ACL, kiểm tra lại từ ACC01 và PC10 rồi xác nhận bộ đếm.
 - Chưa kiểm thử SSH qua IPv6 hoặc xác nhận lưu VTY.
+
+## VTY HQ · Lượt 2
+
+[Console DIST02 và PC10](T08_HQ_vty_2026-12-20.txt). Sau khi gắn hai access-class vào VTY 0–4 trên DIST02, PC10 nhận RST cả 3 lần tới 10.10.20.3 TCP/22. TVI-VTY-V4 seq 40 tăng từ 0 lên 3, seq 10 từ 0 lên 2. Người vận hành xác nhận ACC01 vẫn đăng nhập được và đã lưu trên cả hai DIST. Đạt kiểm tra VTY IPv4 tại HQ. Đã thấy cấu hình VTY IPv6, chưa thử phiên SSH qua IPv6.
