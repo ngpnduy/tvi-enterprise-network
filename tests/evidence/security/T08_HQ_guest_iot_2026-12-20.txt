@@ -1,0 +1,40 @@
+[PC40]
+DORA IP 10.10.16.21/22 GW 10.10.16.1
+tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
+*10.10.16.2 icmp_seq=1 ttl=255 time=3.648 ms (ICMP type:3, code:13, Communication administratively prohibited)
+VPCS> ping 10.10.20.21 -c 3
+*10.10.16.2 icmp_seq=1 ttl=255 time=5.972 ms (ICMP type:3, code:13, Communication administratively prohibited)
+VPCS> ping 10.10.1.2 -P 6 -p 22 -c 3
+*10.10.16.2 tcp_seq=1 ttl=255 time=6.501 ms (ICMP type:3, code:13, Communication administratively prohibited)
+*10.10.16.2 tcp_seq=3 ttl=255 time=5.538 ms (ICMP type:3, code:13, Communication administratively prohibited)
+GLOBAL SCOPE      : 2001:db8:10:40:2050:79ff:fe66:680a/64
+VPCS> ping 2001:DB8:10:99::2 -c 3
+*2001:db8:10:40::3 icmp6_seq=1 ttl=64 time=31.930 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)
+
+[IOT50]
+DORA IP 10.10.64.21/21 GW 10.10.64.1
+tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
+*10.10.64.2 icmp_seq=1 ttl=255 time=5.509 ms (ICMP type:3, code:13, Communication administratively prohibited)
+VPCS> ping 10.10.20.21 -c 3
+*10.10.64.2 icmp_seq=1 ttl=255 time=3.999 ms (ICMP type:3, code:13, Communication administratively prohibited)
+VPCS> ping 10.10.1.2 -c 3
+*10.10.64.2 icmp_seq=1 ttl=255 time=4.441 ms (ICMP type:3, code:13, Communication administratively prohibited)
+GLOBAL SCOPE      : 2001:db8:10:50:2050:79ff:fe66:6810/64
+VPCS> ping 2001:DB8:10:99::2 -c 3
+*2001:db8:10:50::3 icmp6_seq=1 ttl=64 time=21.911 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)
+
+[DIST01]
+TVI-HQ-DIST01#ping 10.10.16.21 source Vlan99 repeat 5
+Success rate is 100 percent (5/5), round-trip min/avg/max = 2/2/3 ms
+TVI-HQ-DIST01#ping 10.10.64.21 source Vlan99 repeat 5
+Success rate is 100 percent (5/5), round-trip min/avg/max = 2/3/6 ms
+Extended IP access list TVI-GUEST-IN-V4
+    150 deny ip any 10.0.0.0 0.255.255.255 (8 matches)
+Extended IP access list TVI-IOT-IN-V4
+    180 deny ip any any (9 matches)
+[DIST02]
+IPv6 access list TVI-GUEST-IN-V6
+    deny ipv6 any 2001:DB8:10::/48 (3 matches) sequence 180
+    deny ipv6 any any (1 match) sequence 260
+IPv6 access list TVI-IOT-IN-V6
+    deny ipv6 any any (5 matches) sequence 200

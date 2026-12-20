@@ -57,15 +57,17 @@ def n4(device, stage):
     return "\n".join(["configure terminal", *lines, "end"])
 
 
-def t08_hq(stage):
+def t08_hq(stage, corp=False):
     """Print identical console commands for both HQ switches, after B16.4."""
     devices = ("TVI-HQ-DIST01", "TVI-HQ-DIST02")
-    zones = {40: "GUEST", 50: "IOT"}
+    zones = {10: "CORP", 20: "CORP", 30: "CORP"} if corp else {40: "GUEST", 50: "IOT"}
     definitions, bindings, checks = [], [], []
     for vlan, zone in zones.items():
         for family, kind in ((4, "ip access-list extended"), (6, "ipv6 access-list")):
             name = f"TVI-{zone}-IN-V{family}"
             header = f"{kind} {name}"
+            if header in definitions:
+                continue
             blocks = []
             for device in devices:
                 prep = n4(device, "prepare")
@@ -116,7 +118,9 @@ if __name__ == "__main__":
             p.add_argument("action", choices=["config", "check"])
         if name == "n4":
             p.add_argument("stage")
-    sub.add_parser("t08-hq").add_argument("stage", choices=["prepare", "apply", "detach", "check"])
+    hq = sub.add_parser("t08-hq")
+    hq.add_argument("stage", choices=["prepare", "apply", "detach", "check"])
+    hq.add_argument("--corp", action="store_true", help="Chỉ VLAN 10/20/30, giữ nguyên VTY")
     args = vars(parser.parse_args())
     fn = {"dc": dc, "wan": wan, "n4": n4, "t08-hq": t08_hq}[args.pop("module")]
     try:

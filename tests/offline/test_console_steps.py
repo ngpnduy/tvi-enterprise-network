@@ -61,3 +61,29 @@ class ConsoleTest(unittest.TestCase):
         self.assertEqual(prepare.count("eq 1985"), 3)
         self.assertEqual(prepare.count("host FF02::12"), 4)
         self.assertEqual(prepare.count("host 10.10.2.12 eq bootps"), 2)
+
+    def test_corp_separate_from_guest_and_vty(self):
+        from lab.tools.console_steps import t08_hq
+        prep, apply, detach = [t08_hq(action, corp=True) for action in ("prepare", "apply", "detach")]
+        for family in (4, 6):
+            name = f"TVI-CORP-IN-V{family}"
+            self.assertEqual(prep.count(name), 1)
+            self.assertEqual(apply.count(name), 3)
+        self.assertEqual(detach.replace(" no ", " "), apply)
+        for vlan in (10, 20, 30):
+            self.assertIn(f"interface Vlan{vlan}\n", apply)
+        for token in ("helper-address", "VTY", "GUEST", "IOT", "Vlan99", "write memory"):
+            self.assertNotIn(token, prep + apply + detach)
+
+    def test_t08_specific_deny(self):
+        from lab.tools.n4_lab import deny_hits
+        output = """Extended IP access list TVI-GUEST-IN-V4
+    150 deny ip any 10.0.0.0 0.255.255.255 (8 matches)
+    200 deny ip any any
+IPv6 access list TVI-GUEST-IN-V6
+    deny ipv6 any 2001:DB8:10::/48 (3 matches) sequence 180
+    deny ipv6 any any (1 match) sequence 260
+IPv6 access list preauth_ipv6_acl (per-user)
+    deny ipv6 any any sequence 100"""
+        self.assertEqual(deny_hits(output), {"TVI-GUEST-IN-V4#150": 8, "TVI-GUEST-IN-V4#200": 0,
+                                            "TVI-GUEST-IN-V6#180": 3, "TVI-GUEST-IN-V6#260": 1})

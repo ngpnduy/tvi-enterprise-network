@@ -236,8 +236,25 @@ def reachable(out):
 
 
 def deny_hits(out):
-    return {m[1]: int(m[2]) for a in re.split(r"\n(?=Extended IP|IPv6 access)", "\n" + out)
-            if (m := re.search(r"access list (TVI-\w+-IN-V[46])[\s\S]*?deny ip(?:v6)? any any \((\d+) match", a))}
+    """Keep per-rule counters, including specific denies before the final deny."""
+    hits = {}
+    acl = None
+    for line in out.splitlines():
+        line = line.strip()
+        header = re.match(r"^(?:Extended IP|Standard IP|IPv6) access list (\S+)", line)
+        if header:
+            acl = header[1]
+            continue
+        if not acl or not acl.startswith("TVI-"):
+            continue
+        rule = re.match(r"(?:(\d+)\s+)?deny\s+(.+)", line)
+        if not rule:
+            continue
+        seq = re.search(r"\bsequence (\d+)$", line)
+        key = rule[1] or (seq[1] if seq else rule[2].split(" (")[0])
+        count = re.search(r"\((\d+) match(?:es)?\)", line)
+        hits[f"{acl}#{key}"] = int(count[1]) if count else 0
+    return hits
 
 
 def t08(g, site, wan):
