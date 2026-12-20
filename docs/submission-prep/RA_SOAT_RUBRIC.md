@@ -10,7 +10,7 @@ Bổ sung Step 9 trên nhánh N5 ngày 19/12. Các số liệu ngoài Step 9 v�
 - [IP_CAMPUS.md](IP_CAMPUS.md) liệt kê 29 VLAN theo site và pool mẫu. [KIEM_KE_SWITCH.csv](KIEM_KE_SWITCH.csv) kiểm tra từng startup trên Git, 1 là có và 0 là không.
 - [TU_LIEU_REPORT.md](TU_LIEU_REPORT.md) chỉ nơi lấy số liệu, ảnh cần thu và cách diễn tập. Các đường dẫn nguồn tính từ gốc repo ở commit trên.
 
-Theo tests/test-matrix.csv, riêng T01–T16 có 6 PASS (02, 04, 05, 09, 12, 13), T03 FAIL, T14 BLOCKED và 8 NOT_RUN (01, 06, 07, 08, 10, 11, 15, 16). T16 là rà soát thiết kế. Không quy đổi tỷ lệ này thành điểm. Các kiểm tra M4-Hxx được quản lý riêng.
+Theo tests/test-matrix.csv, riêng T01–T16 có 6 PASS (02, 04, 05, 09, 12, 13), T03 FAIL, T01/T06/T14 BLOCKED và 6 NOT_RUN (07, 08, 10, 11, 15, 16). T16 là rà soát thiết kế. Không quy đổi tỷ lệ này thành điểm. Các kiểm tra M4-Hxx được quản lý riêng.
 
 ## Mười bước triển khai · trang 3–4 · mỗi bước 1 điểm
 
@@ -41,7 +41,7 @@ Giả sử mỗi người cần một lease đồng thời tại VLAN 10, 20 ho�
 Dư tại Đà Nẵng không bù cho HQ và Hà Nội. Ngay cả khi tổng đủ, từng phòng ban có thể hết địa chỉ. N1 cần thống nhất phân bổ người theo site/phòng, số thiết bị mỗi người và mức đồng thời. Tính lại từng pool cho hiện tại và 10.000+ người năm 2030. Có thể giữ lab thu nhỏ và trình bày riêng phương án mở rộng có bảng subnet kiểm chứng. Nếu giữ tỷ lệ 50/37,5/12,5%, mốc 10.000 tương ứng 5.000/3.750/1.250 người trước dự phòng. Đây là kịch bản đề xuất.
 
 - IoT có 10 vùng /21, giả định 1.000 thiết bị/vùng. Nếu giữ trần này cần vùng mới khi vượt 10.000. Ghi rõ phân bố tải kho Đà Nẵng.
-- Pool trong ip-plan bắt đầu ở địa chỉ mạng +11 tại các VLAN người dùng, Kea dùng +21. Chốt vùng tĩnh và đồng bộ nguồn sinh, giữ nguyên IP lab đến khi duyệt. Một lease .21 riêng lẻ không xác định đầu pool.
+- Ngày 20/12 đã đồng bộ 25 pool trong ip-plan và Kea ở +21, giữ nguyên subnet lab. Một lease .21 riêng lẻ không xác định đầu pool.
 - D08 mô tả dự trữ 10.S.128.0/17. Tại HQ phải loại 10.10.200.0/21 dành cho DC khi tính phần còn trống. Không phát hiện đụng địa chỉ đã cấp trong lần chạy bộ sinh.
 - 10/40 Gbps và 99,99% là mục tiêu. Không suy ra SLA từ vài lần ping hoặc từ tốc độ cổng ảo.
 
@@ -59,7 +59,7 @@ Dư tại Đà Nẵng không bù cho HQ và Hà Nội. Ngay cả khi tổng đ�
 
 ## Thứ tự xử lý đề xuất
 
-1. **Làm ngay, không cần bật lab.** N1 chốt T01 và sơ đồ. N1/N3 thống nhất cổng ISPA-R01 nối INET-SRV01 (link-map Gi1/0, mẫu IOSv Gi0/4), sửa nguồn sinh rồi kiểm lại. N3/N4 trình thiết kế T16 để N1/N2 nhận xét. N5 đã kiểm tra log chung trên ba lượt preview. Chốt phạm vi AAA, chụp tất cả node và thử tạo/đổi tên VLAN trên bản sao có console dự phòng.
+1. **Làm ngay, không cần bật lab.** N1 chốt T01 và sơ đồ. Đã đồng bộ ISP-A Gi0/4 và bổ sung sơ đồ vật lý mục tiêu. N3/N4 trình thiết kế T16 để N1/N2 nhận xét. N5 đã kiểm tra log chung trên ba lượt preview. Chốt phạm vi AAA, chụp tất cả node và thử tạo/đổi tên VLAN trên bản sao có console dự phòng.
 2. **Ưu tiên thời gian GNS3 cho phần chấm trực tiếp.** N3 chạy T06 trước T07 cùng N4. N4 thu PAT và T08, sau đó T10 khi đường WAN ổn định. N2/N4 xác minh tắt HTTP/Telnet và SNMPv1/v2c, chứng minh SSHv2, HTTPS và SNMPv3 theo tr. 23. N4 kiểm tra relay trước T15. N3/N1 ghi quyết định T11 và mọi giới hạn nếu không chạy được.
 3. **Chốt sau thay đổi cuối.** Mỗi người xuất startup thật. N4 xuất dự án, N5 kiểm tra T14 trên bản nhập tách biệt, N2 rà lại HN. N1 kiểm tra hình và nguồn. Nhóm diễn tập demo trước khi xác nhận trạng thái. Không sửa kết quả FAIL thành PASS chỉ vì đã giải thích nguyên nhân.
 
