@@ -62,7 +62,7 @@ AP cần đường quản lý tới WLC, DNS/NTP phù hợp và CAPWAP UDP 5246/
 
 Checklist Người 2 đối chiếu trước khi có cấu hình thật:
 
-- Port AP là trunk cho local switching; allowed list chỉ chứa user VLAN cần thiết tại AP group và VLAN quản trị AP theo thiết kế nền tảng.
+- Port AP là trunk cho local switching; allowed list chỉ chứa user VLAN cần thiết tại AP group và VLAN quản trị AP 98 có tag theo đề xuất D22. Giữ native 999 ngoài allowed list. Không dùng mẫu port PC giới hạn 2 MAC và 15 pps cho AP. Tính giới hạn riêng theo số client và tải DHCP tối đa, chỉ cho phép CAPWAP đến WLC, DHCP/DNS/NTP đến máy chủ được chỉ định. Xem design/capacity-plan.csv.
 - Chọn tagging/native management nhất quán với D16 (native 999 không dùng truyền user); xác minh AP hỗ trợ tagged management trước khi phát cấu hình.
 - Không copy giới hạn port-security 2 MAC của cổng PC sang port AP: AP local switching có nhiều MAC client.
 - Trust DHCP/DAI/RA theo hướng và nguồn thực tế. Port AP mang client không được coi là nguồn router/DHCP server hợp lệ chỉ vì là trunk.
@@ -79,9 +79,9 @@ Không có bằng chứng AP join, CAPWAP capture, dynamic VLAN, roaming, WPA3, 
 
 | Việc cần xác nhận | Owner | Trạng thái |
 |---|---|---|
-| VLAN/site/subnet và phạm vi IoT zone khớp canonical | Người 1 + Người 2 | Người 2 REVIEWED 19/12: khớp ([review](wireless-review-member2-2026-12-19.md)); chờ Người 1 |
+| VLAN/site/subnet và phạm vi IoT zone khớp canonical | Người 1 + Người 2 | Người 2 REVIEWED 19/12: khớp ([review](wireless-review-member2-2026-12-19.md)); [đã đối chiếu kỹ thuật 20/12](../tests/evidence/offline/T16_design_2026-12-20.md), chờ nhóm xác nhận |
 | Port/trunk/AP group, MAC limits và FHS phù hợp local switching | Người 2 | REVIEWED 19/12 ([review](wireless-review-member2-2026-12-19.md)); còn chờ chốt VLAN quản trị AP |
 | SSID/role, Guest/IoT policy, PKI/RADIUS và CAPWAP flows | Người 4 + nhóm | DRAFT_READY_FOR_REVIEW |
-| Đối chiếu WAN/local breakout và failure modes | Người 3 + Người 4 | PENDING_REVIEW |
+| Đối chiếu WAN/local breakout và failure modes | Người 3 + Người 4 | Đã đối chiếu B12 và T16, chờ thử PAT thực tế tại T07 |
 
 Không thay trạng thái toàn T16 thành PASS chỉ vì đã viết xong tài liệu; các phần SD-WAN/MPLS/EVPN và ZTNA có owner/phạm vi review riêng.

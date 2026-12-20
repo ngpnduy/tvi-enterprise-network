@@ -1,12 +1,28 @@
 # Thiết kế công nghệ nâng cao
 
-**Trạng thái:** phần SD-WAN/MPLS và EVPN (Người 3) đã có nội dung thiết kế, chờ review T16; phần ZTNA/SASE/NGFW và Wireless (Người 4) có nội dung từ 19/12, cũng chờ review T16. Phạm vi đã chốt ở phần 2 của kế hoạch; nội dung dưới đây là các đầu ra cần bổ sung, không phải mô tả triển khai đã hoàn tất.
+[T16 · Review kỹ thuật 20/12](../tests/evidence/offline/T16_design_2026-12-20.md) bao phủ R18–R20 ở mức thiết kế. EVPN thuộc T11, đang vướng tài nguyên host.
+
+```mermaid
+flowchart TD
+    C["Controller dự phòng HQ và HN"] -.-> E["Cặp SD-WAN edge tại site"]
+    E --> M["MPLS L3VPN"]
+    E --> A["ISP-A"]
+    E --> B["ISP-B"]
+    M --> P["Ứng dụng nội bộ"]
+    A --> S["SASE và SaaS"]
+    B --> S
+    A --> V["IPsec dự phòng"]
+    B --> V
+    V --> P
+```
+
+Sơ đồ mô tả phương án mở rộng ngoài lab.
 
 ## SD-WAN và MPLS — Người 3
 
-**Phạm vi:** chỉ thiết kế. Lab triển khai BGP + GRE/IPsec hub-and-spoke trên hai ISP (`docs/wan-dc/N3_wan_design.md`); lab **không** có SD-WAN controller, orchestrator, MPLS label hay provider core. Không gọi phần lab là SD-WAN.
+**Phạm vi:** chỉ thiết kế. Thiết kế WAN dùng BGP + GRE/IPsec hub-and-spoke trên hai ISP. N2-dev hiện chỉ có ISP-A (`docs/wan-dc/N3_wan_design.md`); lab **không** có SD-WAN controller, orchestrator, MPLS label hay provider core. Không gọi phần lab là SD-WAN.
 
-**Transport mục tiêu tại mỗi site:** MPLS L3VPN (SLA, dành cho voice/ERP), Internet ISP-A, Internet ISP-B (băng rộng, dành cho SaaS/Internet và dự phòng). Mỗi site đặt 2 SD-WAN edge (thay cho 2 WAN edge hiện tại), mỗi edge gắn ít nhất 2 transport ⇒ mất một edge hay một transport vẫn còn đường.
+**Transport mục tiêu tại mỗi site:** MPLS L3VPN (SLA, dành cho voice/ERP), Internet ISP-A, Internet ISP-B (băng rộng, dành cho SaaS/Internet và dự phòng). Mỗi site đặt 2 SD-WAN edge (thay cho cặp WAN edge dự kiến), mỗi edge gắn ít nhất 2 transport ⇒ mất một edge hay một transport vẫn còn đường.
 
 **Thành phần:** controller/orchestrator (đặt ở cloud hoặc DC HQ, có bản dự phòng ở Hanoi) phát policy tập trung; edge dựng tunnel IPsec full-mesh động (khác lab: hub-and-spoke tĩnh) nên HN↔DN không phải vòng qua HQ; đo liên tục loss/latency/jitter từng tunnel bằng probe.
 
@@ -22,11 +38,11 @@
 
 **MPLS:** nhà mạng cung cấp L3VPN; edge chạy eBGP với PE (AS riêng mỗi site, giống thiết kế lab). Nếu MPLS chết, overlay Internet thay thế, như cặp ISP-A/ISP-B trong lab. MPLS không mã hóa ⇒ vẫn chạy IPsec của SD-WAN trên MPLS cho Exec/Finance.
 
-**Ánh xạ sang lab:** hai tunnel mỗi chi nhánh (ISP-A LP200, ISP-B LP150) mô phỏng đường chính/dự phòng; local breakout tại từng site là NAT/PAT của Người 4; failover kiểm chứng bằng T07. Những phần sau chỉ có trong thiết kế: probe SLA, chọn đường theo ứng dụng, full-mesh động, controller, MPLS.
+**Ánh xạ sang lab:** hai tunnel mỗi chi nhánh (ISP-A LP200, ISP-B LP150) mô phỏng đường chính/dự phòng; local breakout tại từng site là NAT/PAT của Người 4; đã đo failover riêng từng chi nhánh, PAT chờ T07. Những phần sau chỉ có trong thiết kế: probe SLA, chọn đường theo ứng dụng, full-mesh động, controller, MPLS.
 
 ## ZTNA/SASE/NGFW — Người 4
 
-**Phạm vi:** chỉ thiết kế. Lab có VLAN, ACL stateless tại SVI và ACL phản hồi tại EDGE. Lab **không** có kiểm tra danh tính, trạng thái thiết bị, IPS, giải mã TLS hay dịch vụ cloud. Không gọi ACL của lab là ZTNA hoặc NGFW.
+**Phạm vi:** chỉ thiết kế. Lab có VLAN. ACL tại SVI và EDGE đã có cấu hình dự kiến, chờ T08. Lab **không** có kiểm tra danh tính, trạng thái thiết bị, IPS, giải mã TLS hay dịch vụ cloud. Không gọi ACL của lab là ZTNA hoặc NGFW.
 
 ACL của lab quyết định theo *máy nằm ở VLAN nào*. ZTNA quyết định theo *ai đang dùng, thiết bị có đạt không, và xin vào ứng dụng nào*, rồi chỉ mở đúng ứng dụng đó.
 
@@ -67,7 +83,7 @@ Connector chỉ mở kết nối đi ra, nên ứng dụng nội bộ không c�
 | SASE PoP | ZTNA, lọc web, kiểm soát SaaS cho Internet breakout | Không có; breakout đi thẳng qua NAT tại EDGE |
 | Cặp NGFW tại HQ, giữa DIST và DC | Nhận diện ứng dụng, IPS, kiểm soát vào DC | Không có; chỉ ACL |
 | NGFW hoặc SD-WAN edge có tường lửa tại chi nhánh | Lọc tại chỗ khi PoP không truy cập được | ACL phản hồi trên EDGE |
-| SVI tại DIST | Tách zone Corp/Guest/IoT/Voice | **Có**, theo `design/access-policy.csv` |
+| SVI tại DIST | Tách zone Corp/Guest/IoT/Voice | Chính sách dự kiến theo `design/access-policy.csv`, chờ T08 |
 | Cổng access | Danh tính thiết bị qua 802.1X | Không có; có port security, snooping, DAI trên VLAN 10 |
 
 Giải mã TLS bỏ qua ngân hàng, y tế và ứng dụng ghim chứng chỉ; cần chính sách nhân sự và pháp lý trước khi bật. Khi IdP hoặc PoP ngừng, phiên mới bị từ chối; giữ một tài khoản khẩn cấp và đường console cho quản trị mạng.
@@ -80,7 +96,7 @@ Theo [bản bàn giao wireless](wireless-design.md), phương án cơ sở dùng
 
 **Phạm vi:** chỉ thiết kế. Không có AP, WLC, RADIUS, phép thử CAPWAP join, roaming, RF hoặc dynamic VLAN.
 
-**Vị trí:** một cặp WLC active/standby tại HQ. AP tại cả ba site chạy FlexConnect: điều khiển về WLC ở HQ (qua IPsec đối với chi nhánh), dữ liệu ra VLAN tại chỗ. Mất WAN thì SSID chi nhánh vẫn phục vụ máy đang kết nối, và Guest không phải đi vòng qua HQ. Đăng nhập 802.1X mới cần thêm RADIUS dự phòng tại chi nhánh.
+**Vị trí:** một cặp WLC active/standby tại HQ. AP tại cả ba site chạy FlexConnect: điều khiển về WLC ở HQ (qua IPsec đối với chi nhánh), dữ liệu ra VLAN tại chỗ. Khi mất đường về WLC, mục tiêu là duy trì client đã kết nối nếu AP hỗ trợ. Guest cần đường Internet tại site. DHCP/DNS tại HQ vẫn phụ thuộc đường về HQ. Đăng nhập 802.1X mới cần thêm RADIUS dự phòng tại chi nhánh.
 
 | SSID | VLAN | Xác thực | Ghi chú |
 |---|---|---|---|
@@ -107,7 +123,7 @@ sequenceDiagram
   Note over AP,W: Cả ba site chuyển dữ liệu vào VLAN tại chỗ
 ```
 
-**Cần bổ sung nếu triển khai:** một VLAN riêng cho AP (không dùng VLAN 99, vì AP nằm ở nơi công cộng); DHCP option 43; cổng AP dạng trunk tại cả ba site; luật AP → WLC UDP 5246/5247 và WLC → RADIUS UDP 1812/1813. Các mục này **chưa** có trong ip-plan và access-policy.
+**Cần bổ sung nếu triển khai:** VLAN 98 theo đề xuất D22 cho AP (không dùng VLAN 99, vì AP nằm ở nơi công cộng); DHCP option 43; cổng AP dạng trunk tại cả ba site; luật AP → WLC UDP 5246/5247 và WLC → RADIUS UDP 1812/1813. Các mục này **chưa** có trong ip-plan và access-policy.
 
 **Wi-Fi 6/6E/7:** Wi-Fi 6 đủ cho mật độ văn phòng. Kho Da Nang ưu tiên phủ sóng và thiết bị 2,4/5 GHz, nên khảo sát RF quan trọng hơn chuẩn mới. Wi-Fi 6E/7 cần băng 6 GHz, phải kiểm tra quy định tần số tại Việt Nam khi mua, và uplink AP 2,5 Gbps trở lên.
 
@@ -115,4 +131,4 @@ sequenceDiagram
 
 Fabric 2 spine + 2 leaf vEOS: OSPF underlay riêng chỉ IPv4 (Lo0 router-id, Lo1 VTEP), iBGP EVPN AS65040 với spine làm route reflector, VLAN110/120 → L2VNI 10110/10120, VRF TENANT1 → L3VNI 50001 (symmetric IRB, anycast gateway), biên OSPF trong VRF tới HQ-DIST01/02 (đề xuất area 1 NSSA). Chi tiết: `wan-dc/N3_dc_evpn_design.md`; cấu hình: `../configurations/dc/`; PoC: `../lab/modules/dc/poc-2node/`.
 
-Trạng thái: chưa boot/kiểm thử. Quyết định triển khai hay thiết kế-only theo `wan-dc/N3_image_feasibility.md` §5. Nếu nhánh giới hạn được kích hoạt, dẫn tới kết quả trong `../lab/environment.md` và ghi rõ phần không triển khai.
+Lần boot vEOS bị dừng do RAM, chưa kiểm thử giao thức. Quyết định triển khai hay thiết kế-only theo `wan-dc/N3_image_feasibility.md` §5. Nếu nhánh giới hạn được kích hoạt, dẫn tới kết quả trong `../lab/environment.md` và ghi rõ phần không triển khai.
