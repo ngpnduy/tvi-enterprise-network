@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 SOURCE = Path(__file__).resolve().parent
 FILES = (
     "inventory.yaml", "requirements.txt", "auto_provision.py", "backup_device.py",
-    "backup_batch.py", "build_inventory.py", "campus_policy.py", "check_fleet.py",
+    "backup_batch.py", "export_startup.py", "build_inventory.py", "campus_policy.py", "check_fleet.py",
     "run_events.py", "verify_host_key.py", "payloads/baseline.yaml", "payloads/vlans.yaml",
     "SUBMISSION.md",
 )

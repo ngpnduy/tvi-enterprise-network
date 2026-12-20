@@ -32,7 +32,7 @@ All three sites use VLANs 10, 20, 30, 40, 50, 60, 99, 150 and 999. HQ also uses 
 Read the [isolated lab procedure](../tests/procedures/N5_Step9.md) before testing changes. See [offline results](../tests/evidence/automation/Step9_offline_2026-12-19.md). Generate a fresh preview after upgrading. Earlier run IDs are deliberately incompatible.
 
 - `logs/automation.log` contains one JSON object per line, including UTC time, run ID, mode, device, stage, status, change count and exception class. Single-device and batch child backups share this log. Raw exception text and configuration output stay out of it. Private snapshots use `<hostname>_<run-id>_backup.cfg`, including new standalone IOS backups.
-- `build_inventory.py` prints design candidates offline. The checked-in inventory remains the 12 verified campus endpoints. Confirm any additional endpoint and use the same `--inventory FILE` with both verify_host_key.py and auto_provision.py.
+- `build_inventory.py` prints design candidates offline. EOS candidates use Management1 in the MGMT VRF (10.10.1.13–16), EDGE uses Loopback0 and ISP uses the HQ-facing Gi0/0. The isolated two-leaf lab has no management uplink. Use its consoles. The checked-in inventory remains the 12 verified campus endpoints. Confirm any additional endpoint and use the same `--inventory FILE` with both verify_host_key.py and auto_provision.py.
 - `--fleet` captures running configuration and interface summaries across the entire selected inventory, including read-only routers and EOS. The preview captures fleet_before. A reviewed apply repeats fleet_before, then runs the device/site workflow, then captures fleet_after. A failed pre-capture blocks all writes. A failed post-capture returns exit 1 even if a switch already saved. Check the top-level result and both phase maps in summary.json. Counts cover the selected device/site only. The flag increases SSH sessions and assumes one account across the inventory.
 - `--vlan-demo` and `--aaa-local` are separate single-switch lab exercises. Each requires a matching live preview and a clean baseline. Local AAA is opt-in and supports local login and EXEC authorization only. No accounting collector is configured. The shared YAML remains disabled for arbitrary AAA commands.
 
@@ -86,3 +86,14 @@ From the repository root, check a completed campus preview without SSH. Supply t
 On command rejection, inspect failure_capture in the device entry. A best-effort after capture runs only at the expected EXEC prompt. The original exception type and failed outcome remain recorded even if collection also fails.
 
 The packager creates a new ZIP and refuses overwrite. Extract its Automation directory alongside the reviewed Configurations and Report directories. The package omits raw logs, device backups and private host keys. See [submission instructions](SUBMISSION.md). Regenerate after final code or policy changes.
+
+### Saved configuration export for B15 and T14
+
+From the repository root, preview a scope first. Use only a verified inventory and trusted SSH host keys. Select the running project, since a restored copy can reuse the same addresses.
+
+```sh
+.venv/bin/python automation/export_startup.py --device TVI-HQ-DIST01
+.venv/bin/python automation/export_startup.py --device TVI-HQ-DIST01 --capture
+```
+
+Repeat --device for several nodes or select --site HQ or --all. For additional routers, generate a separate inventory with build_inventory.py and use --inventory FILE after checking addresses. Without --capture there is no SSH. The only configuration query is show startup-config. This does not save unsaved changes. Verify the hostname and final end marker, review any FAILED rows and retain the private manifest with SHA-256 hashes in automation/backups/startup-*/. Raw CLI output can include passwords, keys and platform headers. Keep it private and sanitize a separate copy before sharing. No captured file is automatically applied or included in the Step 9 archive.
