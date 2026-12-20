@@ -54,3 +54,9 @@ ACC01 có Vlan99 10.10.1.11 up/up. Hai DIST ghi nhận phiên VTY từ địa ch
 ## VTY HQ · Lượt 2
 
 [Console DIST02 và PC10](T08_HQ_vty_2026-12-20.txt). Sau khi gắn hai access-class vào VTY 0–4 trên DIST02, PC10 nhận RST cả 3 lần tới 10.10.20.3 TCP/22. TVI-VTY-V4 seq 40 tăng từ 0 lên 3, seq 10 từ 0 lên 2. Người vận hành xác nhận ACC01 vẫn đăng nhập được và đã lưu trên cả hai DIST. Đạt kiểm tra VTY IPv4 tại HQ. Đã thấy cấu hình VTY IPv6, chưa thử phiên SSH qua IPv6.
+
+## Voice và IoT zone 2 · Trước T07 NAT
+
+[Trích console](T08_HQ_voice_2026-12-20.txt). PHONE60 gia hạn 10.10.8.21/21 từ SRV01, phân giải tên SRV01 và nhận IPv6. Mỗi đích SRV01, PC10 và quản trị IPv4 trả ba phản hồi cấm từ DIST01, khớp 9 lượt deny seq 200. Quản trị IPv6 trả ba phản hồi cấm từ DIST02, seq 230 có tổng cộng 5 match. DIST01 nguồn VLAN 99 ping PHONE60 đạt 5/5.
+
+Hai DIST có ACL Voice trên VLAN 60 và ACL IoT trên VLAN 150 cho cả hai họ địa chỉ, mỗi SVI giữ hai helper. HSRP và VRRP giữ vai trò trên cả 9 VLAN. Chưa có client kiểm thử VLAN 150 hay lưu lượng thoại liên site. Chưa xác nhận lưu cấu hình lượt này. Tiếp theo là T07 NAT tại HQ.
