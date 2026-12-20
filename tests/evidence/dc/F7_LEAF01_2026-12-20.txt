@@ -1,0 +1,25 @@
+B13.2 · F7 · Boot 1/2 · TVI-HQ-LEAF01 theo console GNS3 do người thực hành chọn.
+Trích đoạn EOS bỏ serial, MAC và build ID. Chưa có hostname riêng trên EOS.
+
+localhost#show version
+Arista vEOS-lab
+Software image version: 4.29.2F
+Architecture: x86_64
+Uptime: 1 minute
+Total memory: 2005240 kB
+Free memory: 1002100 kB
+
+localhost#show interfaces status
+Port       Name   Status       Vlan     Duplex Speed  Type            Flags Encapsulation
+Et1               connected    1        full   1G     EbraTestPhyPort
+Et2               connected    1        full   1G     EbraTestPhyPort
+Et3               connected    1        full   1G     EbraTestPhyPort
+Et4               connected    1        full   1G     EbraTestPhyPort
+Et5               connected    1        full   1G     EbraTestPhyPort
+Ma1               notconnect   routed   auto   auto   10/100/1000
+localhost#show ip interface brief
+Management1      unassigned      down         down              1500
+localhost#show running-config | include hostname
+localhost#show running-config | section router bgp
+
+RAM nêu trên thuộc VM. Chờ kiểm tra sau reload và F8 hai Leaf.
