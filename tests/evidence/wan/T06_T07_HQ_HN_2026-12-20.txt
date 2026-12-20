@@ -168,3 +168,99 @@ Sending 10, 1401-byte ICMP Echos to 10.255.1.6, timeout is 2 seconds:
 Packet sent with the DF bit set
 ..........
 Success rate is 0 percent (0/10)
+
+[B11.11c · HN-EDGE01 · trích dòng kết quả IOS]
+VI-HN-EDGE01#show ip bgp neighbors 192.0.2.5 advertised-routes
+Total number of prefixes 0
+TVI-HN-EDGE01#show ip bgp neighbors 192.0.2.5 routes
+ *>   0.0.0.0          192.0.2.5                              0 65100 i
+Total number of prefixes 1
+TVI-HN-EDGE01#$v6 unicast neighbors 2001:DB8:A:2::1 advertised-routes
+ *>   2001:DB8:20::/48 ::                                 32768 i
+Total number of prefixes 1
+TVI-HN-EDGE01#show bgp ipv6 unicast neighbors 2001:DB8:A:2::1 routes
+ *>   ::/0             2001:DB8:A:2::1                        0 65100 i
+Total number of prefixes 1
+TVI-HN-EDGE01#show ip bgp neighbors 10.255.1.1 advertised-routes
+ *>   10.20.0.0/16     0.0.0.0                            32768 i
+Total number of prefixes 1
+TVI-HN-EDGE01#show ip bgp neighbors 10.255.1.1 routes
+ *>   10.10.0.0/16     10.255.1.1               0    200      0 65010 i
+Total number of prefixes 1
+TVI-HN-EDGE01#$v6 unicast neighbors 2001:DB8:FF:1::1 advertised-routes
+ *>   2001:DB8:20::/48 ::                                 32768 i
+Total number of prefixes 1
+TVI-HN-EDGE01#show bgp ipv6 unicast neighbors 2001:DB8:FF:1::1 routes
+ *>   2001:DB8:10::/48 2001:DB8:FF:1::1
+                                                0    200      0 65010 i
+Total number of prefixes 1
+TVI-HN-EDGE01#show running-config interface Tunnel1
+interface Tunnel1
+ description TUN-HQHN-A GRE/IPsec to TVI-HQ-EDGE01 via ISP-A
+ bandwidth 10000
+ ip address 10.255.1.2 255.255.255.252
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ipv6 address 2001:DB8:FF:1::2/64
+ ipv6 mtu 1380
+ ipv6 tcp adjust-mss 1340
+ tunnel source GigabitEthernet0/0
+ tunnel destination 192.0.2.2
+ tunnel protection ipsec profile TVI-IPSEC-PROF
+end
+TVI-HN-EDGE01#ping 10.255.1.1 size 1400 df-bit repeat 10
+Packet sent with the DF bit set
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 9/13/19 ms
+TVI-HN-EDGE01#ping 10.255.1.1 size 1401 df-bit repeat 10
+Packet sent with the DF bit set
+..........
+Success rate is 0 percent (0/10)
+
+[B11.11d · HN-EDGE02 · trích dòng kết quả IOS]
+VI-HN-EDGE02#show ip bgp neighbors 198.51.100.5 advertised-routes
+Total number of prefixes 0
+TVI-HN-EDGE02#show ip bgp neighbors 198.51.100.5 routes
+ *>   0.0.0.0          198.51.100.5                           0 65200 i
+Total number of prefixes 1
+TVI-HN-EDGE02#$v6 unicast neighbors 2001:DB8:B:2::1 advertised-routes
+ *>   2001:DB8:20::/48 ::                                 32768 i
+Total number of prefixes 1
+TVI-HN-EDGE02#show bgp ipv6 unicast neighbors 2001:DB8:B:2::1 routes
+ *>   ::/0             2001:DB8:B:2::1                        0 65200 i
+Total number of prefixes 1
+TVI-HN-EDGE02#show ip bgp neighbors 10.255.1.5 advertised-routes
+ *>   10.20.0.0/16     0.0.0.0                            32768 i
+Total number of prefixes 1
+TVI-HN-EDGE02#show ip bgp neighbors 10.255.1.5 routes
+ r    10.10.0.0/16     10.255.1.5               0    150      0 65010 i
+Total number of prefixes 1
+TVI-HN-EDGE02#$v6 unicast neighbors 2001:DB8:FF:2::1 advertised-routes
+ *>   2001:DB8:20::/48 ::                                 32768 i
+Total number of prefixes 1
+TVI-HN-EDGE02#show bgp ipv6 unicast neighbors 2001:DB8:FF:2::1 routes
+ r    2001:DB8:10::/48 2001:DB8:FF:2::1
+                                                0    150      0 65010 i
+Total number of prefixes 1
+TVI-HN-EDGE02#show running-config interface Tunnel1
+interface Tunnel1
+ description TUN-HQHN-B GRE/IPsec to TVI-HQ-EDGE02 via ISP-B
+ bandwidth 10000
+ ip address 10.255.1.6 255.255.255.252
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ipv6 address 2001:DB8:FF:2::2/64
+ ipv6 mtu 1380
+ ipv6 tcp adjust-mss 1340
+ tunnel source GigabitEthernet0/0
+ tunnel destination 198.51.100.2
+ tunnel protection ipsec profile TVI-IPSEC-PROF
+end
+TVI-HN-EDGE02#ping 10.255.1.5 size 1400 df-bit repeat 10
+Packet sent with the DF bit set
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 11/15/31 ms
+TVI-HN-EDGE02#ping 10.255.1.5 size 1401 df-bit repeat 10
+Packet sent with the DF bit set
+..........
+Success rate is 0 percent (0/10)
