@@ -2,7 +2,7 @@
 
 **HN-ACC01 SSH Disabled trên bản 20:02:** [audit NVRAM sau boot](hn-acc01-ssh-restore-audit-2026-12-19.md) xác nhận nguồn/import khớp trước boot; startup vẫn khớp sau boot nhưng blob NVRAM khác 39 byte. Metadata member cung cấp không thấy khóa SSH được chỉ định. Member đã dừng riêng node; host lấy bản sao rồi để Stop, không sửa khóa hoặc tác động node khác. Nguyên nhân chưa chốt; T14 vẫn chờ xử lý và kiểm thử lại.
 
-**Bổ sung phiên LAN bản cũ 21:49–21:54:** [Người 2 báo Po1/STP, HSRP và DAI đạt](../tests/evidence/lan/T14_HQ_old_restore_peer_2026-12-19.md); DHCP binding PC10 chưa chạy vì SRV01 tắt. Bản cũ đã đóng và cap về 4 GiB. Lượt DHCP sau cần SRV01; kết quả này không thay recheck bản post-T09 bên dưới.
+**Bổ sung phiên LAN bản cũ 21:49–21:54:** [CLI Người 2 xác nhận Po1/STP, HSRP và phép chặn DAI](../tests/evidence/lan/T14_restore_HQ_LAN_2026-12-19.md); DHCP binding PC10 chưa chạy vì SRV01 tắt. Bản cũ đã đóng và cap về 4 GiB. Lượt DHCP sau cần SRV01; kết quả này không thay recheck bản post-T09 bên dưới.
 
 ## 1. Bản sau T12 lúc 16:27: đã có host evidence và Mac evidence
 

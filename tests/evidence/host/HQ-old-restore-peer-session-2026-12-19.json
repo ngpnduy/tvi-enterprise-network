@@ -7,7 +7,16 @@
     "reported_by": "Member 2",
     "via": "User forwarded teammate text",
     "raw_cli_transcript_supplied_in_this_message": false,
-    "host_agent_ran_peer_tests": false
+    "host_agent_ran_peer_tests": false,
+    "raw_cli_now_available_in_repository": true,
+    "reviewed_cli_paths": [
+      "tests/evidence/lan/hq/t14_restore_state_before.txt",
+      "tests/evidence/lan/hq/t14_restore_hsrp_failover.txt",
+      "tests/evidence/lan/hq/t14_restore_hsrp_after.txt",
+      "tests/evidence/lan/hq/t14_restore_pc10_tests.txt"
+    ],
+    "source_branch_commit": "a589b04126ab06356d4a0c236dd7a9228a148ad2",
+    "evidence_summary": "Member 2 executed tests; host reviewed committed CLI. Historical user-relayed-only classification superseded."
   },
   "reported_window_vietnam": {
     "start": "2026-12-19T21:49:00+07:00",
@@ -15,17 +24,21 @@
   },
   "reported_results": {
     "Po1_STP": {
-      "status": "PASS_REPORTED"
+      "status": "PASS_WITH_N2_CLI_EVIDENCE"
     },
     "HSRP_bidirectional_failover": {
-      "status": "PASS_REPORTED",
+      "status": "PASS_WITH_N2_CLI_EVIDENCE",
       "packets_lost": 14,
       "packets_total": 30000,
-      "note": "No failover duration inferred from packet counts; no IPv6 recovery claim."
+      "note": "ACC01 SVI VLAN99 to VIP 10.10.1.1. No user transit/IPv6 failover or duration inference."
     },
     "DAI_spoofed_IP_block": {
-      "status": "PASS_REPORTED",
-      "note": "VLAN scope and raw command output not supplied; not all-VLAN coverage."
+      "status": "PASS_WITH_N2_CLI_EVIDENCE",
+      "note": "Negative ARP test without DHCP binding; does not establish DHCP positive traffic or full port-security enforcement.",
+      "vlan": 10,
+      "interface": "GigabitEthernet1/0",
+      "dai_dhcp_drops": 6,
+      "port_security_violations": 0
     },
     "PC10_DHCP_binding": {
       "status": "NOT_RUN",
