@@ -42,3 +42,11 @@ Cả hai client gia hạn với .11, giữ IP, phân giải SRV01 thành 10.10.2
 | Gateway | Cả 9 VLAN giữ DIST01 Active/MASTER và DIST02 Standby/BACKUP |
 
 Chưa quy 7 match CORP V6 seq 440 cho luồng cụ thể. Cả hai DIST chỉ có con 0 khi kiểm tra. VTY 0–4 dùng login local và SSH, chưa có access-class. Cần thử nguồn cùng VLAN 10 tới 10.10.20.2 và SSH từ VLAN 99 để phân biệt lọc VTY với ACL trên SVI. Chưa xác nhận lưu CORP.
+
+## VTY HQ · Lượt 1
+
+ACC01 có Vlan99 10.10.1.11 up/up. Hai DIST ghi nhận phiên VTY từ địa chỉ này. Người vận hành xác nhận vẫn đăng nhập được cả hai. [Trích console](T08_HQ_vty_2026-12-20.txt).
+
+- DIST01 đã gắn hai access-class. PC10 tới 10.10.20.2 TCP/22 nhận RST cả ba lần. ACL IPv4 seq 10 có 2 match và seq 40 có 3 match. Đạt kiểm tra IPv4 trên DIST01.
+- DIST02 có định nghĩa ACL nhưng thiếu cả hai access-class trên VTY 0–4. PC10 kết nối TCP thành công 3/3 tới 10.10.20.3 cổng 22. Chưa có bằng chứng đăng nhập SSH từ PC10. Cần gắn hai ACL, kiểm tra lại từ ACC01 và PC10 rồi xác nhận bộ đếm.
+- Chưa kiểm thử SSH qua IPv6 hoặc xác nhận lưu VTY.
