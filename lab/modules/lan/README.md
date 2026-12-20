@@ -59,3 +59,19 @@ ip 2001:db8:f0:10::11/64
 
 - Nối dây lúc switch đang chạy thì Po1 kẹt ở `SD`, member `(s)`. `shutdown` rồi `no shutdown` hai member trên cả hai DIST là lên `SU`.
 - Ping địa chỉ ảo IPv6 `2001:db8:f0:10::1` không trả lời dù VRRP đang Master; PC vẫn đi qua gateway IPv6 bình thường. Chưa tìm ra nguyên nhân.
+
+## Tắt HTTP trên 12 switch campus (20/12/2026)
+
+Cả 12 bản `configurations/*/TVI-*_startup.cfg` đang có `ip http server` và `ip http secure-server`. Checklist trang 23 của đề yêu cầu tắt HTTP, Telnet, SNMPv1/v2c và chỉ dùng SSHv2, HTTPS, SNMPv3. VTY đã chỉ nhận SSH, không có SNMP community, nên chỉ còn HTTP.
+
+- `http-off.cfg`: `no ip http server`. Giữ `ip http secure-server` vì đề cho phép HTTPS.
+- `http-off-rollback.cfg`: bật lại `ip http server`.
+
+Chỉ nạp trên project nghiệm thu khi Người 5 cho phép, làm qua console từng switch:
+
+1. Dán `http-off.cfg`.
+2. `show running-config | include ^ip http`, phải chỉ còn `ip http secure-server`.
+3. Thử SSH vào switch đó vẫn được, rồi `write memory`.
+4. Export lại startup và thay bản trong `configurations/`, không sửa tay file export.
+
+Module này không đổi cấu hình EDGE/ISP. Router WAN thuộc phần Người 3.
