@@ -546,7 +546,8 @@ def bundle(files, which):
     else:
         members = {k.split("/", 1)[1]: v for k, v in files.items() if k.startswith(which + "/")}
     if which == "srv02":
-        members["prepare-srv02.sh"] = (ROOT / "lab/modules/services/prepare-srv02.sh").read_text()
+        for script in ("prepare-srv02.sh", "import-srv02.sh"):
+            members[script] = (ROOT / "lab/modules/services" / script).read_text()
     raw = io.BytesIO()
     with tarfile.open(fileobj=raw, mode="w") as tar:
         for name, text in sorted(members.items()):

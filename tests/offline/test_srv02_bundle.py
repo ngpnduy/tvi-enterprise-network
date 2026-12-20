@@ -14,9 +14,11 @@ class ServerBundle(unittest.TestCase):
             blob = base64.b64decode(text.split("\n", 1)[1].split("\nTVI_EOF")[0])
             with tarfile.open(fileobj=io.BytesIO(blob)) as archive:
                 self.assertEqual("prepare-srv02.sh" in archive.getnames(), name == "srv02")
+                self.assertEqual("import-srv02.sh" in archive.getnames(), name == "srv02")
                 if name != "srv02":
                     continue
                 self.assertIn("etc/netplan/90-tvi-hq-srv02.yaml", archive.getnames())
+                subprocess.run(["bash", "-n"], input=archive.extractfile("import-srv02.sh").read(), check=True)
                 script = archive.extractfile("prepare-srv02.sh").read()
                 subprocess.run(["bash", "-n"], input=script, check=True)
                 self.assertIn(b'$(hostname -s) == tvi-hq-srv02', script)
