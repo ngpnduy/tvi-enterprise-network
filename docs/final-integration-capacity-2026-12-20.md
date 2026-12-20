@@ -1,5 +1,7 @@
 # TVI-Final-Integrated: capacity và trạng thái DC
 
+**Cập nhật sau khi owner đóng N2-dev:** đã tạo [TVI-Final-Integrated](final-integrated-handoff.md), 48 node/77 link, đang đóng. Số đo và trạng thái N2-dev đang chạy bên dưới là snapshot lúc 09:10; không phải trạng thái live sau khi tạo. Các giới hạn boot/DC và bước nạp cấu hình vẫn còn.
+
 Kiểm tra khoảng **09:10 ngày 20/12/2026, giờ Việt Nam**. [Snapshot số đo](../tests/evidence/host/final-integration-capacity-2026-12-20.json). Chưa tạo hoặc bật project tích hợp trong lượt kiểm tra này; các project cũ giữ nguyên.
 
 | Lớp giới hạn | Số đo |

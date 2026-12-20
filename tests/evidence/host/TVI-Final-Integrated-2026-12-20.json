@@ -1,0 +1,483 @@
+{
+  "started_at_utc": "2026-12-20T02:37:03.642747+00:00",
+  "name": "TVI-Final-Integrated",
+  "project_id": "e4f3df65-a9d2-4bb0-b2e0-e39278559062",
+  "status": "CREATED_CLOSED_TOPOLOGY_PENDING_RUNTIME",
+  "guest_nodes_started": false,
+  "private_directory": "lab/runtime/final-integrated-20261220T023703Z",
+  "source_project_id": "ec551951-118e-4078-8f7e-3f4314302073",
+  "source_archive": {
+    "private_path": "lab/runtime/final-integrated-20261220T023703Z/N2-dev-latest-private.gns3project",
+    "bytes": 37671451,
+    "sha256": "4304f6a2d5ca84875643f0d066b03143e8b1abcb0d1ac699c4ecf625f62fb0dd",
+    "crc_verified": true,
+    "base_images_included": false
+  },
+  "inherited_nodes": [
+    "MGMT-CLOUD",
+    "TVI-DN-ACC01",
+    "TVI-DN-ACC02",
+    "TVI-DN-DIST01",
+    "TVI-DN-DIST02",
+    "TVI-DN-EDGE01",
+    "TVI-DN-PC10",
+    "TVI-DN-PC20",
+    "TVI-DN-PC30",
+    "TVI-HN-ACC01",
+    "TVI-HN-ACC02",
+    "TVI-HN-DIST01",
+    "TVI-HN-DIST02",
+    "TVI-HN-EDGE01",
+    "TVI-HN-PC10",
+    "TVI-HN-PC20",
+    "TVI-HN-PC30",
+    "TVI-HQ-ACC01",
+    "TVI-HQ-ACC02",
+    "TVI-HQ-DIST01",
+    "TVI-HQ-DIST02",
+    "TVI-HQ-EDGE01",
+    "TVI-HQ-IOT50",
+    "TVI-HQ-PC10",
+    "TVI-HQ-PC20",
+    "TVI-HQ-PC30",
+    "TVI-HQ-PC40",
+    "TVI-HQ-SRV01",
+    "TVI-ISPA-R01"
+  ],
+  "finished_at_utc": "2026-12-20T02:40:12.644180+00:00",
+  "added_nodes": [
+    "TVI-DN-EDGE02",
+    "TVI-DN-IOT50",
+    "TVI-DN-PC40",
+    "TVI-DN-PHONE60",
+    "TVI-HN-EDGE02",
+    "TVI-HN-IOT50",
+    "TVI-HN-PC40",
+    "TVI-HN-PHONE60",
+    "TVI-HQ-DCHOST01",
+    "TVI-HQ-DCHOST02",
+    "TVI-HQ-EDGE02",
+    "TVI-HQ-LEAF01",
+    "TVI-HQ-LEAF02",
+    "TVI-HQ-PHONE60",
+    "TVI-HQ-SPINE01",
+    "TVI-HQ-SPINE02",
+    "TVI-HQ-SRV02",
+    "TVI-INET-SRV01",
+    "TVI-ISPB-R01"
+  ],
+  "omitted_legacy_sample_nodes": [
+    "LAB-ACC01",
+    "LAB-DIST01",
+    "LAB-DIST02",
+    "PC1",
+    "PC2"
+  ],
+  "canonical_physical_links_covered": [
+    "HQ-L2-01",
+    "HQ-L2-02",
+    "HQ-L2-03",
+    "HQ-L2-04",
+    "HQ-L2-05",
+    "HQ-L2-06",
+    "HQ-L3-01",
+    "HQ-L3-02",
+    "HQ-L3-03",
+    "HQ-L3-04",
+    "HQ-L3-05",
+    "HQ-L3-06",
+    "HQ-ACC-01",
+    "HQ-ACC-02",
+    "HQ-ACC-03",
+    "HQ-ACC-04",
+    "HQ-ACC-05",
+    "HQ-ACC-06",
+    "HQ-ACC-07",
+    "HQ-ACC-08",
+    "HQ-ACC-09",
+    "HQ-OOB-01",
+    "HQ-OOB-02",
+    "HQ-OOB-03",
+    "HQ-OOB-04",
+    "HQ-WAN-A",
+    "HQ-WAN-B",
+    "HN-L2-01",
+    "HN-L2-02",
+    "HN-L2-03",
+    "HN-L2-04",
+    "HN-L2-05",
+    "HN-L2-06",
+    "HN-L3-01",
+    "HN-L3-02",
+    "HN-L3-03",
+    "HN-L3-04",
+    "HN-L3-05",
+    "HN-L3-06",
+    "HN-ACC-01",
+    "HN-ACC-02",
+    "HN-ACC-03",
+    "HN-ACC-04",
+    "HN-ACC-05",
+    "HN-ACC-06",
+    "HN-WAN-A",
+    "HN-WAN-B",
+    "DN-L2-01",
+    "DN-L2-02",
+    "DN-L2-03",
+    "DN-L2-04",
+    "DN-L2-05",
+    "DN-L2-06",
+    "DN-L3-01",
+    "DN-L3-02",
+    "DN-L3-03",
+    "DN-L3-04",
+    "DN-L3-05",
+    "DN-L3-06",
+    "DN-ACC-01",
+    "DN-ACC-02",
+    "DN-ACC-03",
+    "DN-ACC-04",
+    "DN-ACC-05",
+    "DN-ACC-06",
+    "DN-WAN-A",
+    "DN-WAN-B",
+    "ISP-01",
+    "ISP-02",
+    "DC-FAB-01",
+    "DC-FAB-02",
+    "DC-FAB-03",
+    "DC-FAB-04",
+    "DC-BND-01",
+    "DC-BND-02",
+    "DC-ACC-01",
+    "DC-ACC-02"
+  ],
+  "port_conflicts": [],
+  "automation_endpoint": "AUTO01 is represented by existing MGMT-CLOUD/host management path, not a duplicate .20 guest.",
+  "node_count": 48,
+  "link_count": 77,
+  "inherited_cisco_saved_state_checks": [
+    {
+      "name": "TVI-HQ-DIST01",
+      "startup_sha256": "aa8bdd83f746979e86b2a47ff4502cf4ae5d104ffe3fe5647a671430abdbd9b8",
+      "native_nvram_sha256": "c79b321f037ed2cd4f92f371339ab2f467e786a9c4cb0990237831f899951a59",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-HQ-DIST02",
+      "startup_sha256": "6842fd5652752aabd91707c896005742c037c92335678f0e41f26ce758bd72bd",
+      "native_nvram_sha256": "c57b27976b193e583b9762738d93d5439ca98573a2363682ad9942a441275e17",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-HQ-ACC01",
+      "startup_sha256": "f52fb5026f482bbcc879c827e81cee0e2ba41784e6b4e3e862fd45a323b77b9f",
+      "native_nvram_sha256": "56e07def55b47be7da9bedb7a690806b84bcb732b46c00cdc49667b80ea1755d",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-HQ-ACC02",
+      "startup_sha256": "1fb38591bdd4c58b4d7a701beaa524173fe0231cfdb82d77ff1c13068e97044e",
+      "native_nvram_sha256": "bd8d0f18ce16624ca2d21f9cc545ae2429b7b824f8248127823c97a0672d506a",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-HN-DIST01",
+      "startup_sha256": "b1c060cb64dce7a00f1c0bec97456175853e90f80a0c1a1483631968be58451d",
+      "native_nvram_sha256": "402e15526a251d89102512940d83a042d9d867cf345f54bde58fcb870c272db3",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-HN-DIST02",
+      "startup_sha256": "6ce243b3db40ae4b039f3ae837956da928a5223af742406f4f08c5dfb32ee8bb",
+      "native_nvram_sha256": "28417955c9e04668ba81bc20849ffbc61746c0215a6da5561f7cea82e19c3b1c",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-HN-ACC01",
+      "startup_sha256": "5d3817f1a12c10a9da06a4a75fdf2e01cd679f4ddfcfbdd4b5cafb8ce5626faf",
+      "native_nvram_sha256": "1ef3a2323a1709b02e3ea9fa4cc1727e3a7ec434e8a2328256991994a9caaa0b",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-HN-ACC02",
+      "startup_sha256": "c748c2998fa2839721d2ad6f25a6352107704c577084b2f3734e7288498d7df7",
+      "native_nvram_sha256": "f8b44389a4c336bec2f7a0c23fbcbe7ff2ea56b7e6e3f80e9d3c642f4f24d0b9",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-DN-DIST01",
+      "startup_sha256": "a846c6582833215435cf1ce8049b47ac1b4d10ebcbcd9aa905f2ffabe3badd29",
+      "native_nvram_sha256": "805874ed8bf5d4503d5bfc6addc4ab7a11a19040d9989d038452950d3e4d5e75",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-DN-DIST02",
+      "startup_sha256": "e711ca469461b1de283029591be9dd63feb0c1663d1cf2d6725c096e5008bb13",
+      "native_nvram_sha256": "5c0103afce0bf7ab90faafa9f37a6f5132dc525ae5792096f2423cbcb0c67d22",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-DN-ACC01",
+      "startup_sha256": "6da087a8cd47e506d5c0099c226c2d4360a154db935b9705a07df267a9e3d43b",
+      "native_nvram_sha256": "133f874f51404b8f65ee8f58d4e82eff65e5d1f7ddc89c67828ed5a6e3e696c8",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-DN-ACC02",
+      "startup_sha256": "18fe93bba385ec9ef506af022b58a9cf8c7eec822aaf4dd4de040d9096ed47d2",
+      "native_nvram_sha256": "125d99e85742848375e43bc24c0a924ba41fd5c77f2dc361fd6a1e8f905390a0",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-HQ-EDGE01",
+      "startup_sha256": "fe5dfd2a3c66eb2db18e0ff9b41fcb76ac0d53ae9615503695fa90d543082d91",
+      "native_nvram_sha256": "b7b3e5853be4310973c723945efd89b19610056784bd26ce12e1090c49b5f479",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-HN-EDGE01",
+      "startup_sha256": "cf159aceaf2b04ee20f2301838d97df307ea9b2b50241b158820c9bd99796a04",
+      "native_nvram_sha256": "4810dfda6c95497bed244ba937ad3ff246c65f20f71e7edf6431c903575ed325",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-DN-EDGE01",
+      "startup_sha256": "a5567712b9d79eeb611005660f03525f77194df918897dc0986eacc38cce50c0",
+      "native_nvram_sha256": "31548cee06d97b62f4ed399ef0c28246d7b3ea2fe1a5703ebad8bcbe668764a2",
+      "exact_match": true
+    },
+    {
+      "name": "TVI-ISPA-R01",
+      "startup_sha256": "ae6fb5dd2092a802975b65a1f9dea0a24ba588d284f1038ba2cdda95e15e72eb",
+      "native_nvram_sha256": "27a625a167a5c8a275d0656e1020d91641045a1ddd396f9c8f0a5aed81aee3df",
+      "exact_match": true
+    }
+  ],
+  "configuration_staging": "Repo configurations copied to project integration-configs; not applied. New routers/EOS/Linux/client nodes require owner configuration and runtime checks.",
+  "baseline_archive": {
+    "private_path": "lab/runtime/final-integrated-20261220T023703Z/TVI-Final-Integrated-baseline-private.gns3project",
+    "bytes": 37514460,
+    "sha256": "a15b4e1187b8a58663a3caa695f19bc8adb73a5ea631730c030d5c48a8ca999b",
+    "crc_verified": true,
+    "base_images_included": false,
+    "authenticated_download_url": "http://100.119.42.5:80/v2/projects/e4f3df65-a9d2-4bb0-b2e0-e39278559062/files/integration-artifacts/TVI-Final-Integrated-baseline-private.gns3project",
+    "authenticated_download_verified": true
+  },
+  "old_projects_preserved": [
+    {
+      "name": "M4-WSL-reimport-check",
+      "project_id": "55cb4e53-561b-4586-b804-7e13b43c7126",
+      "checked_files": 3,
+      "state_sha256_before": "6115df7807c9fecf415b329695d0441fb70314b610386e7bb788f474b6bb76dd",
+      "state_sha256_after": "6115df7807c9fecf415b329695d0441fb70314b610386e7bb788f474b6bb76dd",
+      "unchanged": true
+    },
+    {
+      "name": "M4-L2-acceptance-20261219-restored",
+      "project_id": "d5db41f0-24cc-4efe-a2c2-c6aa52b05f2c",
+      "checked_files": 2,
+      "state_sha256_before": "28ada46e7328f87a0c20a6ee39cb359b7487fe92af736c2793cfcf2782705ada",
+      "state_sha256_after": "28ada46e7328f87a0c20a6ee39cb359b7487fe92af736c2793cfcf2782705ada",
+      "unchanged": true
+    },
+    {
+      "name": "M4-OSPF-ready",
+      "project_id": "5da0c466-c27d-42e1-8e31-52fc0d2e1fba",
+      "checked_files": 3,
+      "state_sha256_before": "4006fde8a5e34060c8964d39d0955e758c514634d5127698e250150cf67d718b",
+      "state_sha256_after": "4006fde8a5e34060c8964d39d0955e758c514634d5127698e250150cf67d718b",
+      "unchanged": true
+    },
+    {
+      "name": "N2-dev",
+      "project_id": "ec551951-118e-4078-8f7e-3f4314302073",
+      "checked_files": 32,
+      "state_sha256_before": "9584fbe75e685bd38adbf01e0b8de38393d0768d13cb22f11967c1b20f5c6fce",
+      "state_sha256_after": "9584fbe75e685bd38adbf01e0b8de38393d0768d13cb22f11967c1b20f5c6fce",
+      "unchanged": true
+    },
+    {
+      "name": "M4-services-ready",
+      "project_id": "a5beb890-b46a-483c-b091-46c63d352ee5",
+      "checked_files": 3,
+      "state_sha256_before": "c33c6da676869f56e8e3affa0ae643b0de2e883ce441fcc8a9b94d78eac18eff",
+      "state_sha256_after": "c33c6da676869f56e8e3affa0ae643b0de2e883ce441fcc8a9b94d78eac18eff",
+      "unchanged": true
+    },
+    {
+      "name": "M4-WAN-ready",
+      "project_id": "addcac20-0bcd-45ee-b58b-88b21130e1b7",
+      "checked_files": 4,
+      "state_sha256_before": "851ba2f7f6bf8c4646a508ccd7c43bb7a402a764808e0bcf85a73a07cbbfc43f",
+      "state_sha256_after": "851ba2f7f6bf8c4646a508ccd7c43bb7a402a764808e0bcf85a73a07cbbfc43f",
+      "unchanged": true
+    },
+    {
+      "name": "M4-DC-2leaf-ready",
+      "project_id": "b15d80fb-c222-436d-96f0-c234f38018eb",
+      "checked_files": 2,
+      "state_sha256_before": "5cd0e973c0b1a0e6f1c5df6ca6ee6e1de4fe49726f848b4ab58c530d846764d1",
+      "state_sha256_after": "5cd0e973c0b1a0e6f1c5df6ca6ee6e1de4fe49726f848b4ab58c530d846764d1",
+      "unchanged": true
+    },
+    {
+      "name": "M4-L2-acceptance-20261219",
+      "project_id": "62af87a0-4147-4334-9ce1-bc88e432d5f1",
+      "checked_files": 2,
+      "state_sha256_before": "1add1a29183492b048faa10944238d68ab416eb93b3a3aa094850096d745be52",
+      "state_sha256_after": "1add1a29183492b048faa10944238d68ab416eb93b3a3aa094850096d745be52",
+      "unchanged": true
+    },
+    {
+      "name": "M4-WSL-VPCS-recovery",
+      "project_id": "55021699-5d50-4e7a-beb1-a102118a6ef2",
+      "checked_files": 3,
+      "state_sha256_before": "e2a1a69add90967531275c73c819c8384c0193e3ebc9b90e80b0a3d4a0f23bf7",
+      "state_sha256_after": "e2a1a69add90967531275c73c819c8384c0193e3ebc9b90e80b0a3d4a0f23bf7",
+      "unchanged": true
+    },
+    {
+      "name": "N2-T14-restore-20261219",
+      "project_id": "434a9b6f-fd10-49ec-8551-50186fb0b628",
+      "checked_files": 32,
+      "state_sha256_before": "3a09d5e9190f63576cb5e8b3519c85bd8bce461b952d60205580f87b6dfdfd14",
+      "state_sha256_after": "3a09d5e9190f63576cb5e8b3519c85bd8bce461b952d60205580f87b6dfdfd14",
+      "unchanged": true
+    },
+    {
+      "name": "M4-WSL-KVM-canary",
+      "project_id": "49cf322a-83ee-4466-882e-c4205fb22987",
+      "checked_files": 2,
+      "state_sha256_before": "a503877460a09cc98b16ba078b93d5cb5c60e96110866e8ae888fc37c47a1c54",
+      "state_sha256_after": "a503877460a09cc98b16ba078b93d5cb5c60e96110866e8ae888fc37c47a1c54",
+      "unchanged": true
+    },
+    {
+      "name": "N2-restore-check",
+      "project_id": "c28eabe3-7f58-457b-81ae-18b38ab0f9be",
+      "checked_files": 6,
+      "state_sha256_before": "7854db719c426fe0492273dcf28b0b02fc9643aa4a7750849c71ce5752edeb85",
+      "state_sha256_after": "7854db719c426fe0492273dcf28b0b02fc9643aa4a7750849c71ce5752edeb85",
+      "unchanged": true
+    },
+    {
+      "name": "N2-T14-post-T12-20261219-1627",
+      "project_id": "749b583a-93c2-4f34-a7f5-868c3a513d9c",
+      "checked_files": 32,
+      "state_sha256_before": "bf05e013385b6943d5b2715abc5ca2312f2b9f0fe130248546cc92042cb36bd6",
+      "state_sha256_after": "bf05e013385b6943d5b2715abc5ca2312f2b9f0fe130248546cc92042cb36bd6",
+      "unchanged": true
+    },
+    {
+      "name": "N2-T14-post-T12-T09-20261219-2002",
+      "project_id": "f6f3a0ac-9ec1-4555-8372-2c86280f5703",
+      "checked_files": 32,
+      "state_sha256_before": "6a721a65feedb287c090b8206d8c99633a78466f0991d5ee01a3a239fe52ef40",
+      "state_sha256_after": "6a721a65feedb287c090b8206d8c99633a78466f0991d5ee01a3a239fe52ef40",
+      "unchanged": true
+    },
+    {
+      "name": "N5-Step9-Demo",
+      "project_id": "650ef60e-ddb2-49e8-b1c7-691193479e1f",
+      "checked_files": 5,
+      "state_sha256_before": "361134c36146fd5434bf3d8851f87db5394b2ff326875204d899db3f2db2b26d",
+      "state_sha256_after": "361134c36146fd5434bf3d8851f87db5394b2ff326875204d899db3f2db2b26d",
+      "unchanged": true
+    },
+    {
+      "name": "N3-WAN-Demo",
+      "project_id": "3d2a7bac-c74b-43a3-89ac-918135dacbc0",
+      "checked_files": 1,
+      "state_sha256_before": "48704a5709de3f01fe41a0db3592b419a9581abc59d0f7ea930825967c0c198c",
+      "state_sha256_after": "48704a5709de3f01fe41a0db3592b419a9581abc59d0f7ea930825967c0c198c",
+      "unchanged": true
+    }
+  ],
+  "left_closed": true,
+  "configured_guest_ram_gib": 29.0,
+  "gns3_version": "2.2.61",
+  "runtime_tests": "NOT_RUN",
+  "blockers": [
+    "New nodes need owner configuration; staged files are not deployed.",
+    "DC two-leaf boot/EVPN remains unverified and RAM constrained.",
+    "VLAN/AAA automation experiments must use rollback; no test execution performed.",
+    "Inherited SSH/key loading, especially HN-ACC01 history, must be verified on the new project; no key regeneration performed."
+  ],
+  "required_images": [
+    {
+      "filename": "Aboot-veos-community.iso",
+      "bytes": 6291456,
+      "sha256": "a1d2c3a751619feb3e3367a7e0c660ebc34b8c72e51b6a05498169d70d7953f4",
+      "provide_separately": true,
+      "private_cloud_init_seed": false
+    },
+    {
+      "filename": "TVI-Final-Integrated-TVI-HQ-SRV02-seed.iso",
+      "bytes": 376832,
+      "sha256": "ca8aeea603b791bf4018f293b9f248b76599836b8e61a4b408d8d6b5fad04ca9",
+      "provide_separately": true,
+      "private_cloud_init_seed": true
+    },
+    {
+      "filename": "TVI-Final-Integrated-TVI-INET-SRV01-seed.iso",
+      "bytes": 376832,
+      "sha256": "2e04e8ffbfd7643322cb72b67e4e3b7497e732eab5772641a63a046331a1adf0",
+      "provide_separately": true,
+      "private_cloud_init_seed": true
+    },
+    {
+      "filename": "TVI-HQ-SRV01-offline-seed.iso",
+      "bytes": 51134464,
+      "sha256": "0d483169c59c66beec2deeafb6375da26363371662287d50800cf96bb471fb26",
+      "provide_separately": true,
+      "private_cloud_init_seed": false
+    },
+    {
+      "filename": "ubuntu-noble-20261017.qcow2",
+      "bytes": 621284352,
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "provide_separately": true,
+      "private_cloud_init_seed": false
+    },
+    {
+      "filename": "veos-4.29.2F-community.qcow2",
+      "bytes": 548929536,
+      "sha256": "f6d90cd479ddcdd7a3751985b699a27c9ff587117fcc795c66e4a946b5bc66b8",
+      "provide_separately": true,
+      "private_cloud_init_seed": false
+    },
+    {
+      "filename": "vios-adventerprisek9-m.spa.159-3.m6.qcow2",
+      "bytes": 57309696,
+      "sha256": "3a1aac6ea18d641206a8ccb511122b3ae25b71f139c90b2a9a3d02350ff8d857",
+      "provide_separately": true,
+      "private_cloud_init_seed": false
+    },
+    {
+      "filename": "vios_l2-adventerprisek9-m.ssa.high_iron_20200929.qcow2",
+      "bytes": 90409984,
+      "sha256": "24c79d9cc59a40d44bca3bb47f9ecc3020429fc20f6950011d9cf045882c5deb",
+      "provide_separately": true,
+      "private_cloud_init_seed": false
+    }
+  ],
+  "canonical_physical_link_count": 77,
+  "link_map_sha256": "3136d2056bfb613c03df1c7abae26898dbf9d59a52a4b769689256c6bfb02a76",
+  "new_linux_console_access": {
+    "account": "labadmin",
+    "credentials_private_path": "lab/runtime/final-integrated-20261220T023703Z/linux-access-private.json",
+    "status": "Cloud-init seed prepared; first boot and role installation NOT_RUN."
+  },
+  "source_checkout_revision": "dd14f9fec5a32805c79be33e430c6273c093fe26",
+  "interface_mapping_notes": [
+    {
+      "link_id": "ISP-02",
+      "node": "TVI-ISPA-R01",
+      "canonical_port": "Gi1/0",
+      "gns3_adapter": 4,
+      "template_interface": "Gi0/4",
+      "note": "Six-port IOSv uses Gi0/0 through Gi0/5; use its actual interface name when applying ISP/INET config."
+    }
+  ]
+}
