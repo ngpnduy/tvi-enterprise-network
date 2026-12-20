@@ -2,7 +2,7 @@
 
 **Trạng thái:** kế hoạch kiểm tra và cấu hình đã sẵn sàng; **chưa chạy trên host của Người 4**. Mọi kết quả trong bảng §3 đang `NOT_RUN`. Không đổi sang PASS khi chưa có output CLI lưu trong `tests/evidence/`.
 
-Quyết định EVPN theo `task_assignment.md` phần 2 lẽ ra chốt trước cuối 03/12; `lab/environment.md` vẫn ghi `PENDING_TECHNICAL_CHECK`. F7 đạt ngày 20/12/2026. Cần chạy F8 và chốt bằng §5 (D04/D15 đang CONDITIONAL vì điểm này).
+Quyết định EVPN theo `task_assignment.md` phần 2 lẽ ra chốt trước cuối 03/12; `lab/environment.md` vẫn ghi `PENDING_TECHNICAL_CHECK`. F7 và F8 đạt ngày 20/12/2026. Theo §5, chuyển sang chuẩn bị fabric khi đủ RAM (D04/D15 đang CONDITIONAL vì điểm này).
 
 ## 1. Danh sách image/phiên bản đề xuất
 
@@ -42,7 +42,7 @@ Chạy trên lab riêng `lab/modules/wan` hoặc `lab/modules/dc`, không phải
 | F5 | MTU tunnel | `ping 10.255.1.2 size 1400 df-bit` (đạt) và `size 1401 df-bit` (phải lỗi/ fragmentation needed) | Hành vi đúng như mô tả | PASS tích hợp | [B11](../../tests/evidence/wan/T06_T07_HQ_HN_2026-12-20.md) |
 | F6 | Gắn QoS lên WAN (cho Người 4) | Policy thử `policy-map TEST-SHAPE / class class-default / shape average 2000000` gắn `service-policy output` lên Gi0/0; rồi thử trên Tunnel1 | IOSv chấp nhận ở vị trí nào; `show policy-map interface` có counters | NOT_RUN | |
 | F7 | vEOS boot | 1 vEOS: `zerotouch cancel` (lần đầu), `show version`, `show interfaces status` | Boot ổn định 2 lần liên tiếp; đủ Ethernet1–5 | PASS (2/2 lần boot) | [LEAF01 EOS 4.29.2F](../../tests/evidence/dc/F7_LEAF01_2026-12-20.txt) · [Giới hạn host trước đây](../../tests/evidence/host/dc-2leaf-host-readiness-2026-12-10.json) |
-| F8 | EVPN PoC 2 node | Nạp `lab/modules/dc/poc-2node/*`, `write memory`, `reload` (do lệnh multi-agent); TVI-HQ-DCHOST01/02 (VPCS) 10.10.204.11/.12 cùng VLAN 110 | `show bgp evpn summary` Established; `show bgp evpn route-type mac-ip` thấy MAC host bên kia; `show vxlan address-table` có entry remote; DCHOST01 ping DCHOST02 | Đang chạy, chờ MAC và ping VPCS | [OSPF, EVPN, VTEP](../../tests/evidence/dc/F8_two_leaf_2026-12-20.txt) |
+| F8 | EVPN PoC 2 node | Nạp `lab/modules/dc/poc-2node/*`, `write memory`, `reload` (do lệnh multi-agent); TVI-HQ-DCHOST01/02 (VPCS) 10.10.204.11/.12 cùng VLAN 110 | `show bgp evpn summary` Established; `show bgp evpn route-type mac-ip` thấy MAC host bên kia; `show vxlan address-table` có entry remote; DCHOST01 ping DCHOST02 | PASS · MAC hai chiều, ping host 20/20 | [OSPF, EVPN, VTEP](../../tests/evidence/dc/F8_two_leaf_2026-12-20.txt) |
 | F9 | Tài nguyên thực | Đo như §2 | Ghi RAM/CPU thực của 1 IOSv, 1 vEOS, cả module | NOT_RUN | |
 | F10 | VXLAN với frame lớn | Từ DCHOST01 ping DCHOST02 kích thước 1400 rồi 1472 | Biết ngưỡng MTU thực của link GNS3 để chọn MTU host | NOT_RUN | |
 
