@@ -330,3 +330,67 @@ Type escape sequence to abort.
 Sending 10, 1381-byte ICMP Echos to 2001:DB8:FF:2::1, timeout is 2 seconds:
 !!!!!!!!!!
 Success rate is 100 percent (10/10), round-trip min/avg/max = 18/22/27 ms
+
+[B11.13 · Trích đoạn IOS · ping giữa Loopback0 hai DIST01]
+TVI-HQ-DIST01#$001:DB8:20:FFFF::1 source Loopback0 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:20:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 10/43/133 ms
+TVI-HQ-DIST01#$001:DB8:20:FFFF::1 source Loopback0 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:20:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::1
+B.!!!!!!!!
+Success rate is 80 percent (8/10), round-trip min/avg/max = 13/35/102 ms
+TVI-HQ-DIST01#$001:DB8:20:FFFF::1 source Loopback0 size 1450 repeat 10
+Type escape sequence to abort.
+Sending 10, 1450-byte ICMP Echos to 2001:DB8:20:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 16/83/260 ms
+TVI-HQ-DIST01#$001:DB8:20:FFFF::1 source Loopback0 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:20:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 12/46/271 ms
+TVI-HN-DIST01#$001:DB8:10:FFFF::1 source Loopback0 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:10:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 11/21/48 ms
+TVI-HN-DIST01#$001:DB8:10:FFFF::1 source Loopback0 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:10:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 14/28/56 ms
+TVI-HN-DIST01#$001:DB8:10:FFFF::1 source Loopback0 size 1450 repeat 10
+Type escape sequence to abort.
+Sending 10, 1450-byte ICMP Echos to 2001:DB8:10:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 17/56/168 ms
+
+TVI-HQ-EDGE01#show ipv6 traffic
+IPv6 statistics:
+               40 fragments, 20 total reassembled
+               0 reassembly timeouts, 0 reassembly failures
+               20 fragmented into 40 fragments, 0 failed
+               0 encapsulation failed, 1 no route, 1 too big
+ICMP statistics:
+        Sent: 430 output, 0 rate-limited
+              33 hopcount expired, 0 reassembly timeout,1 too big
+
+TVI-HN-EDGE01#show ipv6 traffic
+IPv6 statistics:
+               40 fragments, 20 total reassembled
+               0 reassembly timeouts, 0 reassembly failures
+               20 fragmented into 40 fragments, 0 failed
+               3 encapsulation failed, 0 no route, 1 too big
+ICMP statistics:
+        Sent: 173 output, 0 rate-limited
+              6 hopcount expired, 0 reassembly timeout,1 too big
