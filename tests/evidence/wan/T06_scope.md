@@ -140,7 +140,7 @@ B11.11–14 bổ sung kiểm tra lọc BGP tại bốn EDGE của HQ và HN, bi�
 | HN → DN | 10/10, 502 ms | 10/10, 449 ms |
 | DN → HN | 10/10, 635 ms | 10/10, 596 ms |
 
-Đạt kiểm tra liên thông ba site (40/40). RTT cao, chưa có số đo tải cùng thời điểm để quy nguyên nhân. T06 còn cần xác minh client, dịch vụ và tập prefix quảng bá khi đủ ba site. T07 cần đo DN khi HN mất tunnel, Internet/NAT và E–G. Kết quả này không thay T10.
+Đạt kiểm tra liên thông ba site (40/40). RTT cao, chưa có số đo tải cùng thời điểm để quy nguyên nhân. T06 còn cần xác minh client, dịch vụ và tập prefix quảng bá khi đủ ba site. T07-C đã có [kết quả ba site](T07_HQ_DN_2026-12-20.md). Còn Internet/NAT và E–G. Kết quả này không thay T10.
 
 ## B12.3 · Quảng bá từ HQ tới hai chi nhánh · 20/12/2026
 
