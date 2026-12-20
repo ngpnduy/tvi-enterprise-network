@@ -22,3 +22,17 @@ class ServerBundle(unittest.TestCase):
                 self.assertIn(b'$(hostname -s) == tvi-hq-srv02', script)
                 self.assertNotIn(b"install.sh secrets", script)
                 self.assertFalse(any(n.endswith((".pass", ".key")) for n in archive.getnames()))
+
+    def test_local_repo_does_not_mount_iso(self):
+        script = (gen_n4.ROOT / "lab/modules/services/prepare-srv02.sh").read_text()
+        selection = script[script.index("case "):script.index("list=$(mktemp")]
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            index = Path(folder) / "Packages"
+            selection = selection.replace("/var/local/tvi-offline-repo", folder)
+            command = ['bash', '-ec', 'fail() { exit 1; }\nstat() { echo 0; }\n'
+                       'mount() { exit 2; }\n' + selection, 'test', '--local']
+            self.assertEqual(subprocess.run(command).returncode, 1)
+            index.write_text("Package: kea-dhcp4-server\nPackage: bind9\nPackage: chrony\n")
+            subprocess.run(command, check=True)

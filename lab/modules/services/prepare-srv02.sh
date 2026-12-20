@@ -17,15 +17,29 @@ fi
 if ip -4 route show default | grep -v '^default via 10.10.2.1 dev lab0 ' | grep -q .; then
     fail "Unexpected IPv4 default"
 fi
-media=/mnt/tvi-media
-mkdir -p "$media"
-if ! mountpoint -q "$media"; then
-    mount -o ro /dev/sr0 "$media" || { lsblk -o NAME,TYPE,SIZE,LABEL,MOUNTPOINT; fail "Check SRV02 offline ISO"; }
-fi
-[[ -s $media/offline-repo/Packages ]] || fail "Missing offline-repo/Packages on SRV02 ISO"
+case ${1:-iso} in
+    iso)
+        media=/mnt/tvi-media
+        mkdir -p "$media"
+        if ! mountpoint -q "$media"; then
+            mount -o ro /dev/sr0 "$media" || fail "Check SRV02 offline ISO or use --local"
+        fi
+        repo=$media/offline-repo
+        ;;
+    --local)
+        # Only use a copy from the team's authenticated SRV01 console.
+        repo=/var/local/tvi-offline-repo
+        [[ $(stat -c %u "$repo") == 0 && ! -L $repo ]] || fail "Expected root-owned $repo"
+        ;;
+    *) fail "Usage: prepare-srv02.sh [--local]" ;;
+esac
+[[ -s $repo/Packages ]] || fail "Missing $repo/Packages. Copy offline-repo from SRV01 and use --local."
+for pkg in kea-dhcp4-server bind9 chrony; do
+    grep -Fxq "Package: $pkg" "$repo/Packages" || fail "Missing $pkg in $repo"
+done
 list=$(mktemp --suffix=.list)
 trap 'rm -f "$list"' EXIT
-echo 'deb [trusted=yes] file:/mnt/tvi-media/offline-repo ./' > "$list"
+echo "deb [trusted=yes] file:$repo ./" > "$list"
 apt=(apt-get -o Dir::Etc::sourcelist="$list" -o Dir::Etc::sourceparts=- -o Acquire::Languages=none)
 export DEBIAN_FRONTEND=noninteractive
 "${apt[@]}" update
