@@ -545,6 +545,8 @@ def bundle(files, which):
         members = {"tvi_traffic.py": (ROOT / "lab/tools/tvi_traffic.py").read_text(encoding="utf-8")}
     else:
         members = {k.split("/", 1)[1]: v for k, v in files.items() if k.startswith(which + "/")}
+    if which == "srv02":
+        members["prepare-srv02.sh"] = (ROOT / "lab/modules/services/prepare-srv02.sh").read_text()
     raw = io.BytesIO()
     with tarfile.open(fileobj=raw, mode="w") as tar:
         for name, text in sorted(members.items()):
