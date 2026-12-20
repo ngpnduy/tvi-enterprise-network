@@ -141,3 +141,9 @@ B11.11–14 bổ sung kiểm tra lọc BGP tại bốn EDGE của HQ và HN, bi�
 | DN → HN | 10/10, 635 ms | 10/10, 596 ms |
 
 Đạt kiểm tra liên thông ba site (40/40). RTT cao, chưa có số đo tải cùng thời điểm để quy nguyên nhân. T06 còn cần xác minh client, dịch vụ và tập prefix quảng bá khi đủ ba site. T07 cần đo DN khi HN mất tunnel, Internet/NAT và E–G. Kết quả này không thay T10.
+
+## B12.3 · Quảng bá từ HQ tới hai chi nhánh · 20/12/2026
+
+[8 bảng quảng bá đã chuẩn hóa](T06_B12_3_advertised_2026-12-20.txt) khớp cả 8 prefix-list outbound PL-TVI-EXCEPT-{HN,DN}-V{4,6} trên HQ-EDGE01 và HQ-EDGE02. Mỗi peer nhận quảng bá từ HQ gồm hai mạng theo từng họ. Hướng HN gồm HQ và DN, hướng DN gồm HQ và HN. Không thấy default, subnet con hoặc mạng của bên nhận.
+
+Trên EDGE02, tuyến chi nhánh còn lại mang cờ r>i (best iBGP, RIB-failure) và vẫn xuất hiện trong advertised-routes. Kết luận áp dụng cho quảng bá ở HQ. Chưa xác minh việc cài tuyến ở từng peer bằng phép đo này. Đạt bước 7 mở rộng. T06 vẫn BLOCKED, cần bằng chứng client và dịch vụ bước 9 cùng đối chiếu bộ đếm IPsec khi chạy lưu lượng client.
