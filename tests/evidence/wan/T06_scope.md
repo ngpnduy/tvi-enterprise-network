@@ -128,3 +128,5 @@ IKEv2 READY giữa 192.0.2.2 và 192.0.2.10, ESP ACTIVE. Bộ đếm gồm cả 
 ## B11 · HQ–HN · 20/12/2026
 
 [Lượt HQ–HN](T06_T07_HQ_HN_2026-12-20.md) xác nhận hai đường GRE/IPsec, ping loopback dual-stack 320/320 và SVI 396/400, thử lại riêng ba lượt có timeout đạt 150/150. HQ–DN và HQ–HN được kiểm tra riêng. T06 vẫn BLOCKED.
+
+B11.11–14 bổ sung kiểm tra lọc BGP tại bốn EDGE của HQ và HN, biên IPv4 DF hai chiều trên A/B và MTU IPv6 1380 trên bốn đầu tunnel. Trên đường A, HQ-DIST02 nhận thêm một ICMPv6 Packet Too Big và cả hai DIST02 ghi nhận phân mảnh tại nguồn. Chưa thử đồng thời ba site hoặc xác minh luồng client theo T06 bước 9.
