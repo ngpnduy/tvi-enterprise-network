@@ -59,9 +59,8 @@ def scopes(site=None):
 def kea():
     subnets = []
     for r in scopes():
-        # Existing static test PCs use .11. Reserve the first ten plan pool addresses
-        # during coexistence and check other static clients before deployment.
-        start = ipaddress.IPv4Address(r["dhcp_start"]) + 10
+        # The plan already reserves offsets 11 through 20 for static test clients.
+        start = ipaddress.IPv4Address(r["dhcp_start"])
         end = ipaddress.IPv4Address(r["dhcp_end"])
         network = ipaddress.ip_network(r["ipv4_subnet"])
         if not (start in network and end in network and start <= end):

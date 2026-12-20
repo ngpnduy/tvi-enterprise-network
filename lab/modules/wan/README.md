@@ -19,7 +19,7 @@ Bắt đầu nhỏ: ISP-A + HQ-EDGE01 + HN-EDGE01 cho F2–F6, rồi thêm DN-ED
 | TVI-ISPA-R01 | Gi0/0 / Gi0/1 / Gi0/2 | TVI-HQ / HN / DN-EDGE01 | Gi0/0 | *-WAN-A |
 | TVI-ISPB-R01 | Gi0/0 / Gi0/1 / Gi0/2 | TVI-HQ / HN / DN-EDGE02 | Gi0/0 | *-WAN-B |
 | TVI-ISPA-R01 | Gi0/3 | TVI-ISPB-R01 | Gi0/3 | ISP-01 |
-| TVI-ISPA-R01 | **Gi0/4** (link-map ghi Gi1/0, xem N3_handoff.md) | TVI-INET-SRV01 | eth0 | ISP-02 |
+| TVI-ISPA-R01 | **Gi0/4** | TVI-INET-SRV01 | eth0 | ISP-02 |
 | TVI-<site>-EDGE01 | Gi0/3 | TVI-<site>-EDGE02 | Gi0/3 | <site>-L3-06 |
 
 Gi0/1–Gi0/2 của edge để trống trong module (chỗ nối DIST khi tích hợp).

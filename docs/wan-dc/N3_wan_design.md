@@ -35,7 +35,7 @@ flowchart LR
 | Tunnel | TUN-HQHN-A 10.255.1.0/30, -B .4/30, TUN-HQDN-A .8/30, -B .12/30; IPv6 2001:db8:ff:1..4::/64 |
 | Loopback0 edge | 10.S.0.3 (EDGE01), 10.S.0.4 (EDGE02); 2001:db8:S:ffff::3/::4 |
 | Edge nội bộ | Gi0/1 → DIST01, Gi0/2 → DIST02, Gi0/3 → edge còn lại (L3-02…06) |
-| Internet giả lập | ISP-A Gi0/4 (link-map ghi Gi1/0, xem N3_handoff.md §1) → TVI-INET-SRV01 203.0.113.20/28, 2001:db8:a:100::20 |
+| Internet giả lập | ISP-A Gi0/4 → TVI-INET-SRV01 203.0.113.20/28, 2001:db8:a:100::20 |
 
 ## 2. Chính sách định tuyến
 

@@ -7,7 +7,7 @@ Owner: Người 1. Cách dùng (từ thư mục gốc repo):
 Muốn đổi số host/VLAN/link: sửa phần CẤU HÌNH bên dưới rồi chạy lại, KHÔNG sửa tay CSV.
 Script tự kiểm tra overlap IPv4/IPv6 và dừng (exit 1) nếu phát hiện lỗi.
 
-QUAN TRỌNG: số host trong SITES là GIẢ ĐỊNH (chưa đối chiếu PDF đề). Các dòng dùng số giả
+QUAN TRỌNG: số host trong SITES là GIẢ ĐỊNH (đề chỉ cho tổng theo site, xem capacity-plan.csv). Các dòng dùng số giả
 định có status DRAFT_ASSUMED_HOSTS. Khi có số liệu thật, sửa và đổi HOSTS_VERIFIED = True.
 """
 import csv
@@ -21,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 # ============================ CẤU HÌNH ============================
 HOSTS_VERIFIED = False
 GROWTH = 0.30            # dự phòng tăng trưởng 30%
-INFRA_RESERVED = 10      # 10 usable đầu mỗi subnet: .1 VIP, .2 DIST01, .3 DIST02, .4-.10 static/dự trữ
+INFRA_RESERVED = 20      # 20 usable đầu mỗi subnet: .1 VIP, .2 DIST01, .3 DIST02, .4-.20 static/dự trữ
 
 VLAN_NAMES = {10: "EXEC_FINANCE", 20: "RND_ENGINEERING", 30: "LOGISTICS_OPS", 40: "GUEST",
               50: "IOT", 60: "VOICE", 70: "SERVERS", 99: "MANAGEMENT", 999: "BLACKHOLE"}
@@ -220,9 +220,9 @@ for site, cfg in SITES.items():
 # ---- ISP core + Internet giả lập ----
 p2p("ISP", "ISP-01", ISPA, "Gi0/3", ISPB, "Gi0/3", "203.0.113.0/30", "2001:db8:a:ff::/64",
     "L3 eBGP ISP-A(65100)–ISP-B(65200)", O3, "Inter-ISP")
-link("ISP-02", ISPA, "Gi1/0", INET, "eth0", "L3 Internet server giả lập", "", "203.0.113.16/28", "2001:db8:a:100::/64", O3)
+link("ISP-02", ISPA, "Gi0/4", INET, "eth0", "L3 Internet server giả lập", "", "203.0.113.16/28", "2001:db8:a:100::/64", O3)
 prow("ISP", "-", "Internet giả lập", "203.0.113.16/28", "2001:db8:a:100::/64", "203.0.113.17", "2001:db8:a:100::1",
-     ISPA, "Gi1/0", "203.0.113.17/28", "2001:db8:a:100::1/64", owner=O3)
+     ISPA, "Gi0/4", "203.0.113.17/28", "2001:db8:a:100::1/64", owner=O3)
 prow("ISP", "-", "Internet giả lập", "203.0.113.16/28", "2001:db8:a:100::/64", "203.0.113.17", "2001:db8:a:100::1",
      INET, "eth0", "203.0.113.20/28", "2001:db8:a:100::20/64", owner=O3)
 

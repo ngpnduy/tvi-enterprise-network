@@ -1,12 +1,14 @@
 # design-v1 — Chuẩn thiết kế dùng chung (Người 1)
 
 **Trạng thái:** DRAFT chờ review, chưa phải APPROVED. **Ngày:** 02/12/2026.
-**Giới hạn:** số host mỗi VLAN là **giả định** (dòng `DRAFT_ASSUMED_HOSTS` trong `ip-plan.csv`), chưa đối chiếu với PDF đề. Khi có số liệu thật, Người 1 sửa `design/tools/gen_design.py` rồi chạy lại. Subnet có thể đổi kích thước nhưng quy tắc trong tài liệu này giữ nguyên.
+**Giới hạn:** số host mỗi VLAN là **giả định** (dòng `DRAFT_ASSUMED_HOSTS` trong `ip-plan.csv`), xem [kiểm tra quy mô](../tests/evidence/routing/T01_campus.md) và [phần mở rộng](capacity-plan.csv). Khi có số liệu thật, Người 1 sửa `design/tools/gen_design.py` rồi chạy lại. Subnet có thể đổi kích thước nhưng quy tắc trong tài liệu này giữ nguyên.
 
 Nguồn dữ liệu duy nhất là `design/tools/gen_design.py`, dùng để sinh `ip-plan.csv` và `link-map.csv`. Sơ đồ `diagrams/logical-topology.drawio` được sinh từ `link-map.csv` bằng `gen_diagram.py`. **Không sửa tay CSV**, vì script còn kiểm tra overlap, trùng IP và trùng port.
 
 ```bash
 python3 design/tools/gen_design.py && python3 design/tools/gen_diagram.py
+python3 design/tools/gen_physical.py
+python3 design/tools/check_campus.py
 ```
 
 ## 1. Topology logic
@@ -23,7 +25,7 @@ python3 design/tools/gen_design.py && python3 design/tools/gen_diagram.py
 - **Port chuẩn:**
   - DIST: Gi0/0–0/1 = Po1 tới DIST còn lại; Gi0/2 = routed DIST–DIST; Gi0/3 → ACC01; Gi1/0 → ACC02; Gi1/1 → EDGE01; Gi1/2 → EDGE02; Gi1/3 (HQ) → LEAF.
   - EDGE: Gi0/0 → ISP; Gi0/1 → DIST01; Gi0/2 → DIST02; Gi0/3 → EDGE còn lại.
-  - ACC: Gi0/0 → DIST01; Gi0/1 → DIST02; Gi1/x là cổng endpoint; **mọi cổng còn lại thuộc VLAN 999 và shutdown**.
+  - ACC: Gi0/0 → DIST01; Gi0/1 → DIST02; Gi1/x là cổng endpoint; Gi2/x dành cho quản trị theo link-map, các cổng bỏ trống thuộc VLAN 999 và shutdown.
 - **Không cắm thêm link ngoài `link-map.csv`.** Cần thêm link thì báo Người 1 để thêm vào script.
 
 ## 2. Quy tắc địa chỉ
@@ -37,22 +39,22 @@ python3 design/tools/gen_design.py && python3 design/tools/gen_diagram.py
 | VLAN user/voice | VLSM trong `10.S.4.0`–`10.S.63.255`, cấp khối lớn trước | `2001:db8:S:<VLAN>::/64`, ví dụ VLAN 150 → `2001:db8:20:150::/64` |
 | IoT | Pool riêng `10.S.64.0/18`, mỗi zone một /21 (≤1.000 thiết bị/broadcast domain) | như trên |
 | Data Center (chỉ HQ) | `10.10.200.0/21`: Lo0 `.200.0/27`, VTEP Lo1 `.200.32/27`, fabric /31 `.201.0/28`, boundary `.201.16/30` & `.201.20/30`, tenant `.204.0/22` | `2001:db8:10:d0ff::/64` (lo), `d001/d002` (boundary), `d110/d120` (tenant); underlay chỉ IPv4 |
-| Dự trữ | `10.S.128.0/17` cho tăng trưởng/site mới | — |
+| Dự trữ | `10.S.128.0/17` (loại trừ `10.10.200.0/21` tại HQ) cho tăng trưởng/site mới | — |
 | Tunnel overlay | `10.255.1.0/30`, `.4`, `.8`, `.12` | `2001:db8:ff:1..4::/64` |
 | Edge–ISP | ISP-A `192.0.2.0/30·4·8`, ISP-B `198.51.100.0/30·4·8`; ISP luôn là .1, edge .2 | `2001:db8:a:N::/64`, `2001:db8:b:N::/64` |
 | Inter-ISP / Internet giả lập | `203.0.113.0/30` / `203.0.113.16/28` (server .20) | `2001:db8:a:ff::/64` / `2001:db8:a:100::/64` |
 
 S = 10 (HQ), 20 (HN), 30 (DN).
 
-**Trong mỗi subnet VLAN** (`.N` nghĩa là địa chỉ mạng + N; ví dụ VLAN 70 HQ `10.10.23.128/26` thì VIP là `.129`, SRV01 là `.139`):
-- `.1` là VIP HSRP, `.2` là DIST01, `.3` là DIST02. Các địa chỉ `.4–.10` để dành cho static.
-- DHCP cấp từ `.11` tới usable cuối. VLAN 70 (SERVERS) và 99 (MANAGEMENT) chỉ dùng static, không có DHCP.
+**Trong mỗi subnet VLAN** (`.N` nghĩa là địa chỉ mạng + N; ví dụ VLAN 70 HQ `10.10.2.0/25` thì VIP là `.1`, SRV01 là `.11`):
+- `.1` là VIP HSRP, `.2` là DIST01, `.3` là DIST02. Các địa chỉ `.4–.20` để dành cho static.
+- DHCP cấp từ `.21` tới usable cuối. VLAN 70 (SERVERS) và 99 (MANAGEMENT) chỉ dùng static, không có DHCP.
 - **Static trong VLAN 99:** ACC01 .11, ACC02 .12; tại HQ thêm SPINE01–LEAF02 .13–.16 (Management1) và AUTO01 .20.
 - **Static trong VLAN 70 (HQ):** SRV01 .11, SRV02 .12.
 - **IPv6:** gateway là VIP link-local `fe80::1` (HSRPv2/VRRPv3). DIST01 dùng `::2`, DIST02 dùng `::3`. Client dùng SLAAC; DNS qua stateless DHCPv6/RDNSS do Người 4 chốt.
-- **Cỡ subnet:** lấy `ceil(host × 1,3) + 10` (30% tăng trưởng cộng 10 địa chỉ hạ tầng), làm tròn lên lũy thừa 2.
+- **Cỡ subnet:** lấy `ceil(host × 1,3) + 20` (30% tăng trưởng cộng 20 địa chỉ hạ tầng), làm tròn lên lũy thừa 2.
 
-**Ánh xạ IoT:** VLAN 50 = `IOT` (zone 1), các zone tiếp theo là VLAN 150 = `IOT_Z2`, 151 = `IOT_Z3`, 152 = `IOT_Z4`. Phân bổ theo giả định: HQ 2 zone, HN 4 zone, DN 4 zone, tổng 10.000 thiết bị. Người 5 cần thêm 150–152 vào `vlans.yaml` theo site.
+**Ánh xạ IoT:** VLAN 50 = `IOT` (zone 1), các zone tiếp theo là VLAN 150 = `IOT_Z2`, 151 = `IOT_Z3`, 152 = `IOT_Z4`. Phân bổ theo giả định: HQ 2 zone, HN 4 zone, DN 4 zone, tổng 10.000 thiết bị. VLAN 153 dự kiến bổ sung cho từng site khi mở rộng.
 
 ## 3. Quản trị (management)
 

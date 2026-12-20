@@ -36,12 +36,12 @@ Chạy trên lab riêng `lab/modules/wan` hoặc `lab/modules/dc`, không phải
 | ID | Khả năng | Thao tác tối thiểu | Điều kiện đạt | Kết quả | Evidence |
 |---|---|---|---|---|---|
 | F1 | IOSv boot, đủ interface | Tạo 1 IOSv adapters=6, `show version`, `show ip interface brief` | Boot < 5 phút; thấy Gi0/0–Gi0/5 | NOT_RUN | |
-| F2 | eBGP IPv4 + IPv6 edge–ISP | Nạp TVI-HQ-EDGE01 + TVI-ISPA-R01 (chỉ phần interface + BGP); `show bgp ipv4 unicast summary`, `show bgp ipv6 unicast summary` | Cả hai session Established, nhận đúng 1 prefix default mỗi họ | NOT_RUN | |
-| F3 | IKEv2 + GRE/IPsec | Thêm HN-EDGE01, dán khối crypto + Tunnel1 (rendered); `show crypto ikev2 sa`, `show crypto ipsec sa peer 192.0.2.6` | IKEv2 READY; `#pkts encaps/decaps` tăng khi ping 10.255.1.2 | NOT_RUN | |
-| F4 | IPv6 qua tunnel | `ping 2001:DB8:FF:1::2 source Tunnel1`; BGP IPv6 qua tunnel | Ping thành công; session IPv6 qua tunnel Established | NOT_RUN | |
-| F5 | MTU tunnel | `ping 10.255.1.2 size 1400 df-bit` (đạt) và `size 1401 df-bit` (phải lỗi/ fragmentation needed) | Hành vi đúng như mô tả | NOT_RUN | |
+| F2 | eBGP IPv4 + IPv6 edge–ISP | Nạp TVI-HQ-EDGE01 + TVI-ISPA-R01 (chỉ phần interface + BGP); `show bgp ipv4 unicast summary`, `show bgp ipv6 unicast summary` | Cả hai session Established, nhận đúng 1 prefix default mỗi họ | PASS tích hợp | [B11](../../tests/evidence/wan/T06_T07_HQ_HN_2026-12-20.md) |
+| F3 | IKEv2 + GRE/IPsec | Thêm HN-EDGE01, dán khối crypto + Tunnel1 (rendered); `show crypto ikev2 sa`, `show crypto ipsec sa peer 192.0.2.6` | IKEv2 READY; `#pkts encaps/decaps` tăng khi ping 10.255.1.2 | PASS tích hợp | [B11](../../tests/evidence/wan/T06_T07_HQ_HN_2026-12-20.md) |
+| F4 | IPv6 qua tunnel | `ping 2001:DB8:FF:1::2 source Tunnel1`; BGP IPv6 qua tunnel | Ping thành công; session IPv6 qua tunnel Established | PASS tích hợp | [B11](../../tests/evidence/wan/T06_T07_HQ_HN_2026-12-20.md) |
+| F5 | MTU tunnel | `ping 10.255.1.2 size 1400 df-bit` (đạt) và `size 1401 df-bit` (phải lỗi/ fragmentation needed) | Hành vi đúng như mô tả | PASS tích hợp | [B11](../../tests/evidence/wan/T06_T07_HQ_HN_2026-12-20.md) |
 | F6 | Gắn QoS lên WAN (cho Người 4) | Policy thử `policy-map TEST-SHAPE / class class-default / shape average 2000000` gắn `service-policy output` lên Gi0/0; rồi thử trên Tunnel1 | IOSv chấp nhận ở vị trí nào; `show policy-map interface` có counters | NOT_RUN | |
-| F7 | vEOS boot | 1 vEOS: `zerotouch cancel` (lần đầu), `show version`, `show interfaces status` | Boot ổn định 2 lần liên tiếp; đủ Ethernet1–5 | NOT_RUN | |
+| F7 | vEOS boot | 1 vEOS: `zerotouch cancel` (lần đầu), `show version`, `show interfaces status` | Boot ổn định 2 lần liên tiếp; đủ Ethernet1–5 | BLOCKED RAM | [Giới hạn host](../../tests/evidence/host/dc-2leaf-host-readiness-2026-12-10.json) |
 | F8 | EVPN PoC 2 node | Nạp `lab/modules/dc/poc-2node/*`, `write memory`, `reload` (do lệnh multi-agent); TVI-HQ-DCHOST01/02 (VPCS) 10.10.204.11/.12 cùng VLAN 110 | `show bgp evpn summary` Established; `show bgp evpn route-type mac-ip` thấy MAC host bên kia; `show vxlan address-table` có entry remote; DCHOST01 ping DCHOST02 | NOT_RUN | |
 | F9 | Tài nguyên thực | Đo như §2 | Ghi RAM/CPU thực của 1 IOSv, 1 vEOS, cả module | NOT_RUN | |
 | F10 | VXLAN với frame lớn | Từ DCHOST01 ping DCHOST02 kích thước 1400 rồi 1472 | Biết ngưỡng MTU thực của link GNS3 để chọn MTU host | NOT_RUN | |
@@ -62,7 +62,7 @@ Chạy trên lab riêng `lab/modules/wan` hoặc `lab/modules/dc`, không phải
 | R10 | Session BGP qua tunnel không lên do TTL | Idle/Active, log TTL | Gỡ `ttl-security hops 1` trên neighbor tunnel đó và ghi lại |
 | R11 | OSPF không chạy trên SVI `ip address virtual` | Prefix DC không ra campus | Đã dùng `redistribute connected route-map` trong `router ospf 210 vrf TENANT1` thay cho `network` |
 | R12 | Default có điều kiện không rút khi mất ISP | Lưu lượng vẫn dồn về edge mất ISP | Xác nhận iBGP không mang default (`show bgp ipv4 unicast neighbors <peer> advertised-routes`); test ở T07 |
-| R13 | Port ISP-A trong link-map ghi Gi1/0 | IOSv không có Gi1/0 | Cấu hình dùng Gi0/4; Người 1 sửa link-map (generator in CẢNH BÁO tới khi sửa) |
+| R13 | Kiểm tra cổng thứ 5 ISP-A | IOSv dùng Gi0/4 | Đã đồng bộ bảng cổng và generator |
 
 ## 5. Cây quyết định EVPN (chốt trước cuối 03/12)
 

@@ -7,7 +7,7 @@ Người 3 không tự sửa file chuẩn của người khác (`design/*`, `aut
 | Mục checklist | Kết quả review của Người 3 | Cần Người 1 làm |
 |---|---|---|
 | Địa chỉ ISP/tunnel | Dùng nguyên design-v1, không đổi | — |
-| Port EDGE/ISP | EDGE Gi0/0–0/3 đúng. **ISP-A `Gi1/0` sai với IOSv**: router IOSv đặt tên mọi cổng là `GigabitEthernet0/N`, cổng thứ 5 là `Gi0/4` (`Gi1/0` chỉ có trên IOSvL2) | Sửa `ISP-02` port_a và dòng ip-plan ISP-A thành `Gi0/4` trong `gen_design.py`, chạy lại. Generator của Người 3 tạm ánh xạ Gi1/0→Gi0/4 và in CẢNH BÁO tới khi sửa |
+| Port EDGE/ISP | ISP-A Gi0/4 → INET-SRV01 eth0 | Đã đồng bộ ISP-02 ngày 20/12 |
 | DC addressing / port vEOS | Đúng; Ethernet1–2 fabric, Ethernet3 biên, Ethernet4 host | Đề nghị thêm `DC-ACC-03`: TVI-HQ-LEAF02 Ethernet5 ↔ TVI-HQ-DCHOST03 eth0, VLAN 120, 10.10.205.11/24 – để thử định tuyến khác VNI trong DC (T11) |
 | MTU tunnel | IPv4 1400 / MSS 1360, IPv6 1380 / MSS 1340 | Ghi vào design-v1 nếu muốn |
 

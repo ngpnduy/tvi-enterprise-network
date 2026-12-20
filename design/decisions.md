@@ -13,7 +13,7 @@ Nguồn chuẩn: [task_assignment.md](../task_assignment.md), phần 2–3. Ngư
 | D07 | Client–server trang 5 là nội dung Assignment 1 | Ngoài phạm vi; người dùng xác nhận |
 | D08 | Địa chỉ: 10.S.0.0/22 hạ tầng (Lo0, P2P /30), VLSM user 10.S.4.0–63.255, IoT pool 10.S.64.0/18 (zone /21), DC 10.10.200.0/21, dự trữ 10.S.128.0/17; IPv6 2001:db8:S:<VLAN>::/64 | DRAFT design-v1; số host giả định |
 | D09 | IoT chia zone: VLAN 50 (IOT), 150 IOT_Z2, 151 IOT_Z3, 152 IOT_Z4; ≤1.000 thiết bị/zone | DRAFT; Người 5 cập nhật vlans.yaml |
-| D10 | Subnet = ceil(host×1,3)+10; .1 VIP, .2 DIST01, .3 DIST02, .4–.10 static, DHCP từ .11; VLAN 70/99 chỉ static | DRAFT |
+| D10 | Subnet = ceil(host×1,3)+20; .1 VIP, .2 DIST01, .3 DIST02, .4–.20 static, DHCP từ .21; VLAN 70/99 chỉ static | DRAFT |
 | D11 | IPv6 gateway VIP link-local fe80::1; client SLAAC, DNS qua stateless DHCPv6/RDNSS (Người 4 chốt) | DRAFT; giữ VRRPv3. IOSvL2 chạy VRRPv3 nhưng MASTER không định tuyến gói tới MAC ảo, ghi nhận là giới hạn lab ([T03](../tests/evidence/lan/T03_FHRP_2026-12-15.md)) |
 | D12 | Management: switch qua SVI VLAN 99; router dùng Loopback0; DC qua Management1 vào HQ-ACC02 VLAN 99; AUTO01 = VLAN 99 HQ .20 | DRAFT; Người 5 review |
 | D13 | OSPF: process riêng mỗi site, area 0, passive mặc định, P2P link point-to-point; không OSPF qua tunnel/ISP | DRAFT |
@@ -22,6 +22,15 @@ Nguồn chuẩn: [task_assignment.md](../task_assignment.md), phần 2–3. Ngư
 | D16 | Trunk: native VLAN 999 không nằm trong allowed list; cổng thừa VLAN 999 shutdown | DRAFT; Người 2 review |
 | D18 | Ghim VLAN 99 = 10.S.1.0/25, VLAN 70 (HQ) = 10.10.2.0/25; SRV01 10.10.2.11, SRV02 10.10.2.12 — không đổi khi cập nhật số host | Chốt 03/12 cho Người 4/Người 5 |
 | D17 | Nguồn dữ liệu IP/link duy nhất: design/tools/gen_design.py; không sửa tay CSV | Đã áp dụng |
+
+## Đề xuất N1/N3 ngày 20/12/2026
+
+| ID | Phạm vi | Trạng thái |
+|---|---|---|
+| D19 | Aggregate phụ thuộc Loopback0 DIST học qua OSPF. Null0 AD 254 chặn rò lưu lượng nội bộ khi mất tuyến. Loopback250 chỉ dùng ở WAN độc lập. | Thiết kế, chờ T07 |
+| D20 | OSPF HQ/HN/DN 10/20/30, DC underlay 200, biên VRF 210 area 1 NSSA no-summary | Phần DC chờ T11 |
+| D21 | ISP-A Gi0/4 nối INET-SRV01 eth0 theo IOSv | Đồng bộ generator và bảng cổng |
+| D22 | VLAN 98 quản trị AP có tag, 10.S.3.0/24, 2001:db8:S:98::/64. Mở rộng theo capacity-plan.csv | Đề xuất, chờ nhóm duyệt |
 
 ## Nhật ký thay đổi
 
