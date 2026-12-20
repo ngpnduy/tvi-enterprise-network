@@ -1,0 +1,57 @@
+TVI-Final-Integrated · 20/12/2026 · Trích đoạn console IOS, lược bỏ các dòng giữa các đoạn.
+
+[B11.9c Stop · HQ-DIST01 → HN-DIST01]
+Success rate is 70 percent (401/572), round-trip min/avg/max = 9/55/372 ms
+
+[B11.9c Stop · HN-DIST01 → HQ-DIST01]
+Success rate is 76 percent (696/911), round-trip min/avg/max = 8/32/325 ms
+
+[B11.9c Start · HQ-DIST01 → HN-DIST01]
+Success rate is 99 percent (2092/2093), round-trip min/avg/max = 9/54/541 ms
+
+[B11.9c Start · HN-DIST01 → HQ-DIST01]
+Success rate is 99 percent (1745/1746), round-trip min/avg/max = 10/62/639 ms
+
+[HN-EDGE02 · timers]
+TVI-HN-EDGE02#show ip bgp neighbors 10.20.0.3 | include hold time|keepalive
+  Last read 00:00:14, last write 00:00:34, hold time is 180, keepalive interval is 60 seconds
+
+[HN-EDGE02 · sự kiện OSPF/BGP]
+TVI-HN-EDGE02#show logging | include ADJCHANGE|ADJCHG
+*Dec 20 08:24:29.466: %OSPFv3-5-ADJCHG: Process 20, Nbr 10.20.0.3 on GigabitEthernet0/3 from FULL to DOWN, Neighbor Down: Dead timer expired
+*Dec 20 08:24:31.577: %OSPF-5-ADJCHG: Process 20, Nbr 10.20.0.3 on GigabitEthernet0/3 from FULL to DOWN, Neighbor Down: Dead timer expired
+*Dec 20 08:26:52.719: %BGP-5-ADJCHANGE: neighbor 10.20.0.3 Down BGP Notification sent
+*Dec 20 08:26:52.721: %BGP-5-ADJCHANGE: neighbor 2001:DB8:20:FFFF::3 Down BGP Notification sent
+*Dec 20 08:35:32.243: %OSPFv3-5-ADJCHG: Process 20, Nbr 10.20.0.3 on GigabitEthernet0/3 from LOADING to FULL, Loading Done
+*Dec 20 08:35:36.642: %OSPF-5-ADJCHG: Process 20, Nbr 10.20.0.3 on GigabitEthernet0/3 from LOADING to FULL, Loading Done
+*Dec 20 08:35:39.061: %BGP-5-ADJCHANGE: neighbor 2001:DB8:20:FFFF::3 Up
+*Dec 20 08:35:45.769: %BGP-5-ADJCHANGE: neighbor 10.20.0.3 Up
+
+[HN-EDGE01 · sau Start]
+TVI-HN-EDGE01#show crypto ipsec sa peer 192.0.2.2
+
+interface: Tunnel1
+    Crypto map tag: Tunnel1-head-0, local addr 192.0.2.6
+
+    #pkts encaps: 95, #pkts encrypt: 95, #pkts digest: 95
+    #pkts decaps: 96, #pkts decrypt: 96, #pkts verify: 96
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+[HQ-DIST01 · sau Start]
+TVI-HQ-DIST01#show ip route 10.20.0.0 255.255.0.0
+Routing entry for 10.20.0.0/16
+  Known via "ospf 10", distance 110, metric 10
+  Tag 65020, type extern 2, forward metric 1
+  Last update from 10.10.0.38 on GigabitEthernet1/1, 00:02:14 ago
+
+TVI-HQ-DIST01#show ipv6 route 2001:DB8:20::/48
+Routing entry for 2001:DB8:20::/48
+  Known via "ospf 10", distance 110, metric 10, type extern 2
+  Route count is 1/1, share count 0
+  Routing paths:
+    FE80::E11:1BFF:FE70:1, GigabitEthernet1/1
+      From FE80::E11:1BFF:FE70:1
+      Last updated 00:02:04 ago

@@ -124,3 +124,7 @@ Lần đầu 153/160. Bảy timeout đầu các lượt HQ → DN chưa xác đ�
 | DN Tunnel1 | 2745 → 3030 (+285) | 2739 → 3029 (+290) | 0/0 |
 
 IKEv2 READY giữa 192.0.2.2 và 192.0.2.10, ESP ACTIVE. Bộ đếm gồm cả lưu lượng nền. T06 toàn mạng còn chờ xác minh đồng thời HQ–HN và HQ–DN, lọc prefix ISP/tunnel hai họ và chuyển tiếp đủ các site.
+
+## B11 · HQ–HN · 20/12/2026
+
+[Lượt HQ–HN](T06_T07_HQ_HN_2026-12-20.md) xác nhận hai đường GRE/IPsec, ping loopback dual-stack 320/320 và SVI 396/400, thử lại riêng ba lượt có timeout đạt 150/150. HQ–DN và HQ–HN được kiểm tra riêng. T06 vẫn BLOCKED.
