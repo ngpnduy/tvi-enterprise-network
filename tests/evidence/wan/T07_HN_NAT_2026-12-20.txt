@@ -1,0 +1,376 @@
+TVI-Final-Integrated | T07 HN | ISP-A | 2026-12-20
+Selected console excerpts supplied by operator, before client tests.
+Scope: HN-EDGE01, HN-DIST01, HN-ACC01, HN-PC10, ISPA-R01, INET-SRV01.
+Pending: client traffic, translation and ACL deltas. No HQ tunnel acceptance.
+
+TVI-HN-EDGE01#show ip route 0.0.0.0
+Routing entry for 0.0.0.0/0, supernet
+  Known via "bgp 65020", distance 20, metric 0, candidate default path
+  Tag 65100, type external
+  Redistributing via ospf 20
+  Last update from 192.0.2.5 00:06:19 ago
+TVI-HN-EDGE01#show ipv6 route ::/0
+Routing entry for ::/0
+  Known via "bgp 65020", distance 20, metric 0, type external
+  Route count is 1/1, share count 0
+  Routing paths:
+    FE80::E60:32FF:FE89:1, GigabitEthernet0/0
+      MPLS label: nolabel
+      From 2001:DB8:A:2::1
+TVI-HN-EDGE01#show ip nat statistics
+Total active translations: 0 (0 static, 0 dynamic; 0 extended)
+Peak translations: 0
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces:
+  GigabitEthernet0/1, GigabitEthernet0/2, GigabitEthernet0/3
+Hits: 0  Misses: 0
+TVI-HN-EDGE01#show ip access-lists TVI-NAT-INSIDE
+Extended IP access list TVI-NAT-INSIDE
+    10 deny ip 10.20.0.0 0.0.255.255 10.0.0.0 0.255.255.255
+    20 permit ip 10.20.14.0 0.0.0.127 any
+    30 permit ip 10.20.8.0 0.0.1.255 any
+    40 permit ip 10.20.10.0 0.0.1.255 any
+    50 permit ip 10.20.12.0 0.0.1.255 any
+TVI-HN-EDGE01#ping 192.0.2.5 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 192.0.2.5, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms
+
+[HN-DIST01]
+Routing entry for 0.0.0.0/0, supernet
+  Known via "ospf 20", distance 110, metric 10, candidate default path
+  Tag 20, type extern 2, forward metric 1
+  Last update from 10.20.0.38 on GigabitEthernet1/1, 00:06:31 ago
+TVI-HN-DIST01#show ipv6 route ::/0
+Routing entry for ::/0
+  Known via "ospf 20", distance 110, metric 10
+  Tag 20, type extern 2
+  Route count is 1/1, share count 0
+  Routing paths:
+    FE80::E5E:73FF:FEB0:1, GigabitEthernet1/1
+      From FE80::E5E:73FF:FEB0:1
+      Last updated 00:06:32 ago
+
+[INET-SRV01]
+lab0             UP             203.0.113.20/28 2001:db8:a:100::20/64 fe80::5054:ff:fe71:eb83/64
+default via 203.0.113.17 dev lab0 proto static
+[systemctl is-active tvi-inet-http]
+active
+[ping -c 5 203.0.113.17]
+5 packets transmitted, 5 received, 0% packet loss, time 4007ms
+
+[HN-PC10]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+GLOBAL SCOPE      : 2001:db8:20:10:2050:79ff:fe66:6803/64
+
+[Run 1 | operator console excerpts | temporary static IPv4]
+TVI-HN-PC10> ip 10.20.14.11/25 10.20.14.1
+Checking for duplicate address...
+TVI-HN-PC10 : 10.20.14.11 255.255.255.128 gateway 10.20.14.1
+
+TVI-HN-PC10> ping 10.20.14.1 -c 5
+
+host (10.20.14.1) not reachable
+
+TVI-HN-PC10> trace 203.0.113.20 -P 1
+trace to 203.0.113.20, 8 hops max (ICMP), press Ctrl+C to stop
+host (10.20.14.1) not reachable
+
+TVI-HN-PC10> ping 203.0.113.20 -c 10
+
+host (10.20.14.1) not reachable
+
+TVI-HN-PC10> ping 203.0.113.20 -P 6 -p 80 -c 5
+
+host (10.20.14.1) not reachable
+
+TVI-HN-EDGE01#show ip nat translations
+TVI-HN-EDGE01#show ip nat statistics
+Total active translations: 0 (0 static, 0 dynamic; 0 extended)
+Peak translations: 0
+
+[IPv6 outbound | first and last of 10 timeouts]
+TVI-HN-PC10> ping 2001:db8:a:100::20 -c 10
+2001:db8:a:100::20 icmp6_seq=1 timeout
+[...]
+2001:db8:a:100::20 icmp6_seq=10 timeout
+
+[Before inbound probes]
+TVI-HN-EDGE01#show ip access-lists TVI-WAN-IN-V4 | include deny
+    120 deny ip any any
+TVI-HN-EDGE01#show ipv6 access-list TVI-WAN-IN-V6 | include deny
+    deny ipv6 any any (6 matches) sequence 120
+TVI-HN-EDGE01#show ipv6 access-list TVI-WAN-OUT-V6 | include match
+
+[INET-SRV01 | ICMPv4, TCP connect_ex to 192.0.2.6:22, ICMPv6]
+From 192.0.2.6 icmp_seq=1 Packet filtered
+From 192.0.2.6 icmp_seq=2 Packet filtered
+From 192.0.2.6 icmp_seq=3 Packet filtered
+
+--- 192.0.2.6 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2004ms
+
+113
+PING 2001:db8:20:10:2050:79ff:fe66:6803 (2001:db8:20:10:2050:79ff:fe66:6803) 56 data bytes
+From 2001:db8:a:2::2 icmp_seq=1 Destination unreachable: Administratively prohibited
+From 2001:db8:a:2::2 icmp_seq=2 Destination unreachable: Administratively prohibited
+From 2001:db8:a:2::2 icmp_seq=3 Destination unreachable: Administratively prohibited
+
+[After inbound probes]
+TVI-HN-EDGE01#show ip access-lists TVI-WAN-IN-V4 | include deny
+    120 deny ip any any (5 matches)
+TVI-HN-EDGE01#show ipv6 access-list TVI-WAN-IN-V6 | include deny
+    deny ipv6 any any (9 matches) sequence 120
+
+[Assessment] Inbound filtering observed (+5 IPv4, +3 IPv6, aggregate counters).
+Outbound PAT and IPv6 reachability unverified. T07 remains open.
+
+[Run 1 diagnosis | operator console excerpts | before any exception]
+TVI-HN-ACC01#show ip arp inspection statistics vlan 10
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10              4             15             15              0
+[show ip dhcp snooping binding]
+Total number of bindings: 0
+TVI-HN-ACC01#show running-config | section arp access-list
+arp access-list TVI-STATIC
+ permit ip host 10.20.8.4 mac host 0050.7966.6805
+[show port-security interface GigabitEthernet1/0]
+Last Source Address:Vlan   : 0050.7966.6803:10
+Security Violation Count   : 0
+
+TVI-HN-PC10> show arp
+arp table is empty
+TVI-HN-PC10> ping 10.20.14.2 -c 3
+host (10.20.14.2) not reachable
+TVI-HN-PC10> ping 2001:db8:20:10::2 -c 3
+2001:db8:20:10::2 icmp6_seq=1 ttl=64 time=2.815 ms
+2001:db8:20:10::2 icmp6_seq=2 ttl=64 time=3.584 ms
+2001:db8:20:10::2 icmp6_seq=3 ttl=64 time=5.083 ms
+
+TVI-HN-ACC01#show ip arp inspection statistics vlan 10
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10              4             18             18              0
+
+[Assessment] VLAN 10 DAI DHCP drops +3 with no binding or ARP ACL
+permit for temporary 10.20.14.11 / 0050.7966.6803. IPv6 to DIST01
+physical SVI passed 3/3. Routed IPv6 and IPv4 PAT remain open.
+
+[Run 2 | selected operator excerpts after temporary DAI exception | HN-DIST02 off]
+TVI-HN-PC10> ping 10.20.14.1 -c 3
+84 bytes from 10.20.14.1 icmp_seq=1 ttl=255 time=2.526 ms
+84 bytes from 10.20.14.1 icmp_seq=2 ttl=255 time=3.838 ms
+84 bytes from 10.20.14.1 icmp_seq=3 ttl=255 time=5.445 ms
+TVI-HN-PC10> show arp
+00:00:0c:9f:f0:0a  10.20.14.1 expires in 117 seconds
+TVI-HN-PC10> trace 203.0.113.20 -P 1
+trace to 203.0.113.20, 8 hops max (ICMP), press Ctrl+C to stop
+ 1   10.20.14.2   5.118 ms  2.423 ms  3.253 ms
+ 2   10.20.0.38   6.128 ms  3.021 ms  4.863 ms
+ 3   192.0.2.5   9.477 ms  5.957 ms  4.013 ms
+ 4   203.0.113.20   5.948 ms  4.549 ms  3.613 ms
+
+TVI-HN-PC10> ping 203.0.113.20 -c 10
+84 bytes from 203.0.113.20 icmp_seq=1 ttl=61 time=8.070 ms
+84 bytes from 203.0.113.20 icmp_seq=2 ttl=61 time=6.166 ms
+84 bytes from 203.0.113.20 icmp_seq=3 ttl=61 time=6.381 ms
+84 bytes from 203.0.113.20 icmp_seq=4 ttl=61 time=6.701 ms
+84 bytes from 203.0.113.20 icmp_seq=5 ttl=61 time=9.625 ms
+84 bytes from 203.0.113.20 icmp_seq=6 ttl=61 time=10.745 ms
+84 bytes from 203.0.113.20 icmp_seq=7 ttl=61 time=7.189 ms
+84 bytes from 203.0.113.20 icmp_seq=8 ttl=61 time=7.392 ms
+84 bytes from 203.0.113.20 icmp_seq=9 ttl=61 time=7.674 ms
+84 bytes from 203.0.113.20 icmp_seq=10 ttl=61 time=8.512 ms
+
+[TCP Connect lines only]
+TVI-HN-PC10> ping 203.0.113.20 -P 6 -p 80 -c 5
+Connect   80@203.0.113.20 seq=1 ttl=61 time=12.234 ms
+Connect   80@203.0.113.20 seq=2 ttl=61 time=7.566 ms
+Connect   80@203.0.113.20 seq=3 ttl=61 time=6.675 ms
+Connect   80@203.0.113.20 seq=4 ttl=61 time=6.052 ms
+Connect   80@203.0.113.20 seq=5 ttl=61 time=6.565 ms
+
+[Sample of 11 ICMP and 1 TCP translations]
+TVI-HN-EDGE01#show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp 192.0.2.6:23041   10.20.14.11:23041  203.0.113.20:23041 203.0.113.20:23041
+[...]
+tcp 192.0.2.6:29281    10.20.14.11:29281  203.0.113.20:80    203.0.113.20:80
+TVI-HN-EDGE01#show ip nat statistics
+Total active translations: 12 (0 static, 12 dynamic; 12 extended)
+[...]
+Hits: 77  Misses: 0
+[TVI-NAT-INSIDE]
+    20 permit ip 10.20.14.0 0.0.0.127 any (12 matches)
+[ACC01 VLAN 10 DAI summary: forwarded 6, dropped 18, DHCP drops 18, ACL permits 1]
+
+TVI-HN-PC10> ip auto
+GLOBAL SCOPE      : 2001:db8:20:10:2050:79ff:fe66:6803/64
+ROUTER LINK-LAYER : 00:00:5e:00:02:0a
+[PC10 results: 0/5 to 2001:db8:20:10::1, 0/10 to 2001:db8:a:100::20]
+TVI-HN-DIST01#ping ipv6 2001:DB8:A:100::20 source Vlan10 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:DB8:A:100::20, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:10::2
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 2/3/5 ms
+TVI-HN-EDGE01#show ipv6 access-list TVI-WAN-OUT-V6 | include match
+    permit icmp 2001:DB8:20:10::/64 any reflect TVI-RFLX-V6 timeout 300 (5 matches) sequence 50
+
+[Assessment] HN ISP-A IPv4 local breakout and PAT verified with static PC10.
+Client IPv6 pending retest with DIST02 (see ../lan/T03_FHRP_2026-12-15.md).
+Temporary ARP permit removal and intersite NAT exemption not yet verified.
+
+[Run 3 | HN-DIST02 on | selected operator console excerpts]
+[show vrrp brief]
+  Vl10                10 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
+[show etherchannel summary]
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)
+TVI-HN-DIST02#show ipv6 route ::/0
+Routing entry for ::/0
+  Known via "ospf 20", distance 110, metric 10
+  Tag 20, type extern 2
+  Route count is 1/1, share count 0
+  Routing paths:
+    FE80::E5E:73FF:FEB0:2, GigabitEthernet1/1
+      From FE80::E5E:73FF:FEB0:2
+      Last updated 00:00:54 ago
+
+[PC10 ip auto]
+GLOBAL SCOPE      : 2001:db8:20:10:2050:79ff:fe66:6803/64
+ROUTER LINK-LAYER : 00:00:5e:00:02:0a
+
+TVI-HN-PC10> ping 2001:db8:20:10::1 -c 5
+2001:db8:20:10::1 icmp6_seq=1 timeout
+2001:db8:20:10::1 icmp6_seq=2 timeout
+2001:db8:20:10::1 icmp6_seq=3 timeout
+2001:db8:20:10::1 icmp6_seq=4 timeout
+2001:db8:20:10::1 icmp6_seq=5 timeout
+
+TVI-HN-PC10> ping 2001:db8:a:100::20 -c 10
+2001:db8:a:100::20 icmp6_seq=1 ttl=61 time=17.602 ms
+2001:db8:a:100::20 icmp6_seq=2 ttl=61 time=13.160 ms
+2001:db8:a:100::20 icmp6_seq=3 ttl=61 time=8.784 ms
+2001:db8:a:100::20 icmp6_seq=4 ttl=61 time=8.950 ms
+2001:db8:a:100::20 icmp6_seq=5 ttl=61 time=8.426 ms
+2001:db8:a:100::20 icmp6_seq=6 ttl=61 time=21.006 ms
+2001:db8:a:100::20 icmp6_seq=7 ttl=61 time=35.515 ms
+2001:db8:a:100::20 icmp6_seq=8 ttl=61 time=9.749 ms
+2001:db8:a:100::20 icmp6_seq=9 ttl=61 time=10.446 ms
+2001:db8:a:100::20 icmp6_seq=10 ttl=61 time=9.467 ms
+
+TVI-HN-DIST02#show ipv6 access-list TVI-CORP-IN-V6 | include match
+    permit icmp any 2001:DB8:A:100::/64 echo-request (10 matches) sequence 540
+TVI-HN-EDGE01#show ipv6 access-list TVI-WAN-OUT-V6 | include match
+    permit icmp 2001:DB8:20:10::/64 any reflect TVI-RFLX-V6 timeout 300 (15 matches) sequence 50
+
+[Assessment] HN PC10 IPv6 Internet ICMP 10/10 with DIST02 up, WAN
+sequence 50 increased from 5 to 15. Direct VRRP VIP echo remains 0/5.
+Consistent with T03 forwarding observation. No new Po1 capture.
+T07 partial. Temporary ARP permit cleanup and HQ NAT exemption still pending.
+
+[Run 4 | N4 T07 step 4 | HN to HQ-SRV01 via ISP-A | selected console excerpts]
+[SRV01 Kea and named active, Kea PARTNER-DOWN]
+TVI-HN-ACC01#show running-config | section arp access-list
+arp access-list TVI-STATIC
+ permit ip host 10.20.8.4 mac host 0050.7966.6805
+[DHCP snooping before client requests]
+Total number of bindings: 0
+
+[HN-EDGE01 IKEv2]
+1         192.0.2.6/500         192.0.2.2/500         none/none            READY
+TVI-HN-EDGE01#show ip route 10.10.2.11
+Routing entry for 10.10.0.0/16
+  Known via "bgp 65020", distance 20, metric 0
+[...]
+  * 10.255.1.1, from 10.255.1.1, 00:01:22 ago
+[...]
+TVI-HN-EDGE01#show ip nat translations
+TVI-HN-EDGE01#show crypto ipsec sa | include encaps|decaps
+    #pkts encaps: 157, #pkts encrypt: 157, #pkts digest: 157
+    #pkts decaps: 149, #pkts decrypt: 149, #pkts verify: 149
+
+TVI-HN-PC10> ip dhcp
+DORA IP 10.20.14.21/25 GW 10.20.14.1
+TVI-HN-PC10> show ip
+NAME        : TVI-HN-PC10[1]
+IP/MASK     : 10.20.14.21/25
+GATEWAY     : 10.20.14.1
+DNS         : 10.10.2.11  10.10.2.12
+DHCP SERVER : 10.10.2.11
+DHCP LEASE  : 3598, 3600/1800/3150
+DOMAIN NAME : lab.tvi.test
+MAC         : 00:50:79:66:68:03
+
+TVI-HN-PC20> ip dhcp
+DORA IP 10.20.8.21/23 GW 10.20.8.1
+TVI-HN-PC20> show ip
+NAME        : TVI-HN-PC20[1]
+IP/MASK     : 10.20.8.21/23
+GATEWAY     : 10.20.8.1
+DNS         : 10.10.2.11  10.10.2.12
+DHCP SERVER : 10.10.2.11
+DHCP LEASE  : 3599, 3600/1800/3150
+DOMAIN NAME : lab.tvi.test
+MAC         : 00:50:79:66:68:04
+
+TVI-HN-PC10> ping 10.10.2.11 -c 10
+84 bytes from 10.10.2.11 icmp_seq=1 ttl=60 time=19.851 ms
+84 bytes from 10.10.2.11 icmp_seq=2 ttl=60 time=38.172 ms
+84 bytes from 10.10.2.11 icmp_seq=3 ttl=60 time=367.493 ms
+84 bytes from 10.10.2.11 icmp_seq=4 ttl=60 time=20.135 ms
+84 bytes from 10.10.2.11 icmp_seq=5 ttl=60 time=14.631 ms
+84 bytes from 10.10.2.11 icmp_seq=6 ttl=60 time=29.545 ms
+84 bytes from 10.10.2.11 icmp_seq=7 ttl=60 time=15.795 ms
+84 bytes from 10.10.2.11 icmp_seq=8 ttl=60 time=19.218 ms
+84 bytes from 10.10.2.11 icmp_seq=9 ttl=60 time=19.247 ms
+84 bytes from 10.10.2.11 icmp_seq=10 ttl=60 time=25.909 ms
+
+TVI-HN-PC10> trace 10.10.2.11 -P 1
+trace to 10.10.2.11, 8 hops max (ICMP), press Ctrl+C to stop
+ 1   10.20.14.2   6.418 ms  3.109 ms  3.504 ms
+ 2   10.20.0.38   6.745 ms  3.922 ms  5.097 ms
+ 3   10.255.1.1   13.167 ms  13.495 ms  15.365 ms
+ 4   10.10.0.37   18.145 ms  16.764 ms  18.679 ms
+ 5   10.10.2.11   25.266 ms  31.227 ms  32.705 ms
+
+TVI-HN-PC10> ping tvi-hq-srv01.lab.tvi.test -c 5
+tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
+84 bytes from 10.10.2.11 icmp_seq=1 ttl=60 time=24.795 ms
+84 bytes from 10.10.2.11 icmp_seq=2 ttl=60 time=24.354 ms
+84 bytes from 10.10.2.11 icmp_seq=3 ttl=60 time=49.595 ms
+84 bytes from 10.10.2.11 icmp_seq=4 ttl=60 time=50.947 ms
+84 bytes from 10.10.2.11 icmp_seq=5 ttl=60 time=19.165 ms
+
+TVI-HN-EDGE01#show ip nat translations
+TVI-HN-EDGE01#show ip nat statistics
+Total active translations: 0 (0 static, 0 dynamic; 0 extended)
+Peak translations: 0
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces:
+  GigabitEthernet0/1, GigabitEthernet0/2, GigabitEthernet0/3
+Hits: 0  Misses: 0
+CEF Translated packets: 0, CEF Punted packets: 0
+Expired translations: 0
+[...]
+TVI-HN-EDGE01#show crypto ipsec sa | include encaps|decaps
+    #pkts encaps: 283, #pkts encrypt: 283, #pkts digest: 283
+    #pkts decaps: 258, #pkts decrypt: 258, #pkts verify: 258
+
+TVI-HN-ACC01#show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+00:50:79:66:68:03   10.20.14.21      3524        dhcp-snooping   10    GigabitEthernet1/0
+00:50:79:66:68:04   10.20.8.21       3537        dhcp-snooping   20    GigabitEthernet1/1
+Total number of bindings: 2
+
+[DAI summary] VLAN 10 forwarded 9, DHCP permits 4, dropped 0.
+VLAN 20 forwarded 7, DHCP permits 3, dropped 0.
+[Assessment] Temporary PC10 exception absent. Both clients have DHCP leases.
+HN-PC10 reached HQ-SRV01 without NAT. IPsec deltas +126/+109 include
+other tunnel traffic. PC10 to PC20 forwarding requires a separate probe.

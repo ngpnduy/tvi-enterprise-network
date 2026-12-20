@@ -1,0 +1,56 @@
+TVI-Final-Integrated | manual IPv4 retest | selected operator console excerpts
+Follow-up to T08_HN_internal_2026-12-20.json (19/20). No full suite rerun.
+See ../wan/T07_HN_NAT_2026-12-20.txt run 4 for DORA and snooping.
+
+TVI-HN-PC10> ping 10.20.8.21 -c 10
+84 bytes from 10.20.8.21 icmp_seq=1 ttl=63 time=10.913 ms
+84 bytes from 10.20.8.21 icmp_seq=2 ttl=63 time=18.809 ms
+84 bytes from 10.20.8.21 icmp_seq=3 ttl=63 time=409.453 ms
+84 bytes from 10.20.8.21 icmp_seq=4 ttl=63 time=8.442 ms
+84 bytes from 10.20.8.21 icmp_seq=5 ttl=63 time=4.657 ms
+84 bytes from 10.20.8.21 icmp_seq=6 ttl=63 time=9.579 ms
+84 bytes from 10.20.8.21 icmp_seq=7 ttl=63 time=8.465 ms
+84 bytes from 10.20.8.21 icmp_seq=8 ttl=63 time=48.465 ms
+84 bytes from 10.20.8.21 icmp_seq=9 ttl=63 time=15.965 ms
+84 bytes from 10.20.8.21 icmp_seq=10 ttl=63 time=12.187 ms
+
+TVI-HN-PC20> ping 10.20.14.21 -c 10
+84 bytes from 10.20.14.21 icmp_seq=1 ttl=63 time=4.836 ms
+84 bytes from 10.20.14.21 icmp_seq=2 ttl=63 time=10.968 ms
+84 bytes from 10.20.14.21 icmp_seq=3 ttl=63 time=7.419 ms
+84 bytes from 10.20.14.21 icmp_seq=4 ttl=63 time=11.989 ms
+84 bytes from 10.20.14.21 icmp_seq=5 ttl=63 time=99.578 ms
+84 bytes from 10.20.14.21 icmp_seq=6 ttl=63 time=17.393 ms
+84 bytes from 10.20.14.21 icmp_seq=7 ttl=63 time=33.786 ms
+84 bytes from 10.20.14.21 icmp_seq=8 ttl=63 time=13.512 ms
+84 bytes from 10.20.14.21 icmp_seq=9 ttl=63 time=15.561 ms
+84 bytes from 10.20.14.21 icmp_seq=10 ttl=63 time=103.919 ms
+
+TVI-HN-PC20> ping 10.10.2.11 -c 5
+84 bytes from 10.10.2.11 icmp_seq=1 ttl=60 time=27.055 ms
+84 bytes from 10.10.2.11 icmp_seq=2 ttl=60 time=13.278 ms
+84 bytes from 10.10.2.11 icmp_seq=3 ttl=60 time=36.160 ms
+84 bytes from 10.10.2.11 icmp_seq=4 ttl=60 time=337.544 ms
+84 bytes from 10.10.2.11 icmp_seq=5 ttl=60 time=34.469 ms
+
+TVI-HN-PC20> ping tvi-hq-srv01.lab.tvi.test -c 5
+tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
+84 bytes from 10.10.2.11 icmp_seq=1 ttl=60 time=22.441 ms
+84 bytes from 10.10.2.11 icmp_seq=2 ttl=60 time=21.229 ms
+84 bytes from 10.10.2.11 icmp_seq=3 ttl=60 time=18.671 ms
+84 bytes from 10.10.2.11 icmp_seq=4 ttl=60 time=52.894 ms
+84 bytes from 10.10.2.11 icmp_seq=5 ttl=60 time=24.024 ms
+
+TVI-HN-DIST01#show ip access-lists TVI-CORP-IN-V4 | include match
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (8 matches)
+    70 permit udp any host 10.10.2.11 eq domain (2 matches)
+    190 permit icmp any host 10.10.2.11 echo (40 matches)
+    320 permit ip any 10.20.14.0 0.0.0.127 (20 matches)
+    330 permit ip any 10.20.8.0 0.0.1.255 (20 matches)
+
+[HQ-SRV01 /var/lib/kea/kea-leases4.csv]
+10.20.14.21,00:50:79:66:68:03,01:00:50:79:66:68:03,3600,1797789342,20010,0,0,tvi-hn-pc10,0,,0
+10.20.8.21,00:50:79:66:68:04,01:00:50:79:66:68:04,3600,1797789357,20020,0,0,tvi-hn-pc20,0,,0
+
+[Result] Both directions 10/10 with DHCP. PC20 to SRV01 5/5 by IP
+and 5/5 by name. Counters are cumulative. No automatic helper run claimed.
