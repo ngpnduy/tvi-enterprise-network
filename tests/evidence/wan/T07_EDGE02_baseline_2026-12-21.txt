@@ -1,0 +1,80 @@
+TVI-Final-Integrated | ISP-B | operator console summary before T07 changes
+ISP-B and one DIST01 per site. EDGE01 peers Idle/Active.
+All Gi0/0, Gi0/1, Gi0/2, Gi0/3 and listed tunnels up/up.
+All three consoles show con 0 only. No ip nat lines, TVI-NAT-INSIDE,
+access-group, traffic-filter or service-policy observed. Unattached WAN
+ACL definitions not checked. No deployment or PAT traffic claimed here.
+
+Site  WAN             IPv4 default   IPv6 default     Tunnel1      Tunnel2
+HQ    198.51.100.2    198.51.100.1   2001:DB8:B:1::1  10.255.1.5   10.255.1.13
+HN    198.51.100.6    198.51.100.5   2001:DB8:B:2::1  10.255.1.6   -
+DN    198.51.100.10   198.51.100.9   2001:DB8:B:3::1  10.255.1.14  -
+
+IKEv2 HQ to HN and DN READY on both ends. ISP AS65200 sends one
+prefix per family to each site. HQ receives one prefix per family
+from each branch. Each branch receives two per family from HQ.
+
+[After 2a | operator console summary | before WAN ACL]
+All three show ip nat statistics outputs: outside Gi0/0, inside Gi0/1,
+Gi0/2 and Gi0/3. TVI-NAT-INSIDE maps to Gi0/0, refcount 0.
+Active and peak translations 0, hits 0, misses 0 at every site.
+No TVI-WAN or reflexive-list lines in running configs.
+Observed ACL 10 excludes site /16 to 10/8. Entries 20-50 permit:
+HQ 10.10.20.0/23 10.10.4.0/22 10.10.22.0/24 10.10.16.0/22
+HN 10.20.14.0/25 10.20.8.0/23 10.20.10.0/23 10.20.12.0/23
+DN 10.30.15.0/25 10.30.14.0/24 10.30.4.0/22 10.30.12.0/23
+
+[Peer uptime IPv4 / IPv6 and received prefixes per family]
+HQ ISP-B 00:08:02 / 00:08:02 1
+HQ HN    00:07:59 / 00:07:55 1
+HQ DN    00:07:41 / 00:07:33 1
+HN ISP-B 00:08:01 / 00:08:07 1
+HN HQ    00:08:05 / 00:08:00 2
+DN ISP-B 00:07:55 / 00:08:07 1
+DN HQ    00:07:50 / 00:07:43 2
+
+[show crypto ikev2 sa | include READY excerpts, HQ then HN then DN]
+3         198.51.100.2/500      198.51.100.6/500      none/none            READY
+1         198.51.100.2/500      198.51.100.10/500     none/none            READY
+1         198.51.100.6/500      198.51.100.2/500      none/none            READY
+2         198.51.100.10/500     198.51.100.2/500      none/none            READY
+
+Running config observed only. Save and actual ISP-B translation pending.
+
+[After 2b | operator console excerpts and summary | ISP-B only]
+Each Gi0/0 showed these same bindings on HQ, HN and DN EDGE02:
+ ip access-group TVI-WAN-IN-V4 in
+ ip access-group TVI-WAN-OUT-V4 out
+ ip nat outside
+ ipv6 traffic-filter TVI-WAN-IN-V6 in
+ ipv6 traffic-filter TVI-WAN-OUT-V6 out
+The filtered running config listed all four ACLs but no explicit global
+reflexive-list timeout. Dynamic return traffic not checked in this phase.
+
+[Peer uptime IPv4 / IPv6 and received prefixes per family after pings]
+HQ ISP-B 00:15:09 / 00:15:09 1
+HQ HN    00:15:06 / 00:15:02 1
+HQ DN    00:14:48 / 00:14:40 1
+HN ISP-B 00:15:08 / 00:15:14 1
+HN HQ    00:15:11 / 00:15:07 2
+DN ISP-B 00:15:02 / 00:15:14 1
+DN HQ    00:14:57 / 00:14:50 2
+
+[HQ-DIST01 selected command and result lines]
+TVI-HQ-DIST01#ping 10.20.0.1 source Loopback0 repeat 5
+Success rate is 100 percent (5/5), round-trip min/avg/max = 11/14/18 ms
+TVI-HQ-DIST01#ping 10.30.0.1 source Loopback0 repeat 5
+Success rate is 100 percent (5/5), round-trip min/avg/max = 11/12/16 ms
+TVI-HQ-DIST01#ping ipv6 2001:DB8:20:FFFF::1 source Loopback0 repeat 5
+Success rate is 100 percent (5/5), round-trip min/avg/max = 9/13/15 ms
+TVI-HQ-DIST01#ping ipv6 2001:DB8:30:FFFF::1 source Loopback0 repeat 5
+Success rate is 100 percent (5/5), round-trip min/avg/max = 10/12/14 ms
+
+[EDGE02 cumulative permit counters by site/peer, all IKEv2 SAs READY]
+Site Peer  ISAKMP-in ESP-in ESP-out
+HQ   HN    28        122    10
+HQ   DN    28        118    10
+HN   HQ    34        141    10
+DN   HQ    32        138    10
+IPv6 WAN-IN BGP permit 6 and final deny 1 per site.
+IPv6 WAN-OUT had no reported matches. Save and PAT not yet confirmed.

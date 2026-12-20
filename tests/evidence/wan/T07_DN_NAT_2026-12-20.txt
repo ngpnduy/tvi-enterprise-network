@@ -1,0 +1,184 @@
+TVI-Final-Integrated | T07-E DN ISP-A | 2026-12-20
+Selected operator console excerpts. Temporary PC20 IPv4. HQ offline.
+[DN-EDGE01 default routes and baseline]
+  * 192.0.2.9, from 192.0.2.9, 00:01:07 ago
+      From 2001:DB8:A:3::1
+Total active translations: 0 (0 static, 0 dynamic; 0 extended)
+    10 deny ip 10.30.0.0 0.0.255.255 10.0.0.0 0.255.255.255 (12 matches)
+TVI-DN-EDGE01#show ip access-lists TVI-WAN-IN-V4 | include deny
+    120 deny ip any any
+TVI-DN-EDGE01#show ipv6 access-list TVI-WAN-IN-V6 | include deny
+    deny ipv6 any any (1 match) sequence 120
+
+TVI-DN-PC20> ip 10.30.14.11/24 10.30.14.1
+Checking for duplicate address...
+TVI-DN-PC20 : 10.30.14.11 255.255.255.0 gateway 10.30.14.1
+TVI-DN-PC20> ip auto
+GLOBAL SCOPE      : 2001:db8:30:20::11/64
+ROUTER LINK-LAYER : 00:00:5e:00:02:14
+
+TVI-DN-PC20> trace 203.0.113.20 -P 1
+trace to 203.0.113.20, 8 hops max (ICMP), press Ctrl+C to stop
+ 1   10.30.14.2   4.501 ms  1.931 ms  1.942 ms
+ 2   10.30.0.38   5.872 ms  6.611 ms  6.304 ms
+ 3   192.0.2.9   9.655 ms  13.633 ms  7.286 ms
+ 4   203.0.113.20   10.070 ms  8.750 ms  8.680 ms
+
+TVI-DN-PC20> ping 203.0.113.20 -c 10
+84 bytes from 203.0.113.20 icmp_seq=1 ttl=61 time=7.725 ms
+84 bytes from 203.0.113.20 icmp_seq=2 ttl=61 time=8.739 ms
+84 bytes from 203.0.113.20 icmp_seq=3 ttl=61 time=27.243 ms
+84 bytes from 203.0.113.20 icmp_seq=4 ttl=61 time=11.447 ms
+84 bytes from 203.0.113.20 icmp_seq=5 ttl=61 time=29.259 ms
+84 bytes from 203.0.113.20 icmp_seq=6 ttl=61 time=7.212 ms
+84 bytes from 203.0.113.20 icmp_seq=7 ttl=61 time=10.397 ms
+84 bytes from 203.0.113.20 icmp_seq=8 ttl=61 time=22.571 ms
+84 bytes from 203.0.113.20 icmp_seq=9 ttl=61 time=11.429 ms
+84 bytes from 203.0.113.20 icmp_seq=10 ttl=61 time=18.061 ms
+
+[Connect lines only]
+TVI-DN-PC20> ping 203.0.113.20 -P 6 -p 80 -c 5
+Connect   80@203.0.113.20 seq=1 ttl=61 time=13.450 ms
+Connect   80@203.0.113.20 seq=2 ttl=61 time=7.599 ms
+Connect   80@203.0.113.20 seq=3 ttl=61 time=9.982 ms
+Connect   80@203.0.113.20 seq=4 ttl=61 time=24.296 ms
+Connect   80@203.0.113.20 seq=5 ttl=61 time=26.909 ms
+
+[Sample translations]
+TVI-DN-EDGE01#show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp 192.0.2.10:30724  10.30.14.11:30724  203.0.113.20:30724 203.0.113.20:30724
+[...]
+tcp 192.0.2.10:51805   10.30.14.11:51805  203.0.113.20:80    203.0.113.20:80
+TVI-DN-EDGE01#show ip nat statistics
+Total active translations: 12 (0 static, 12 dynamic; 12 extended)
+[...]
+Hits: 77  Misses: 0
+[TVI-NAT-INSIDE]
+    10 deny ip 10.30.0.0 0.0.255.255 10.0.0.0 0.255.255.255 (24 matches)
+    30 permit ip 10.30.14.0 0.0.0.255 any (12 matches)
+TVI-DN-EDGE01#show ip access-lists TVI-WAN-OUT-V4 | include match
+    20 permit tcp host 192.0.2.10 any reflect TVI-RFLX-V4 (26 matches)
+    40 permit icmp host 192.0.2.10 any reflect TVI-RFLX-V4 (17 matches)
+    50 deny ip any any (12 matches)
+
+TVI-DN-PC20> ping 2001:db8:a:100::20 -c 10
+2001:db8:a:100::20 icmp6_seq=1 timeout
+2001:db8:a:100::20 icmp6_seq=2 ttl=61 time=8.197 ms
+2001:db8:a:100::20 icmp6_seq=3 ttl=61 time=8.506 ms
+2001:db8:a:100::20 icmp6_seq=4 ttl=61 time=8.888 ms
+2001:db8:a:100::20 icmp6_seq=5 ttl=61 time=44.603 ms
+2001:db8:a:100::20 icmp6_seq=6 ttl=61 time=11.436 ms
+2001:db8:a:100::20 icmp6_seq=7 ttl=61 time=7.455 ms
+2001:db8:a:100::20 icmp6_seq=8 ttl=61 time=6.954 ms
+2001:db8:a:100::20 icmp6_seq=9 ttl=61 time=7.452 ms
+2001:db8:a:100::20 icmp6_seq=10 ttl=61 time=9.642 ms
+
+[INET-SRV01 ping 192.0.2.10]
+From 192.0.2.10 icmp_seq=1 Packet filtered
+From 192.0.2.10 icmp_seq=2 Packet filtered
+From 192.0.2.10 icmp_seq=3 Packet filtered
+[connect_ex to 192.0.2.10 TCP/22]
+113
+
+TVI-DN-EDGE01#show ip access-lists TVI-WAN-IN-V4 | include deny
+    120 deny ip any any (5 matches)
+TVI-DN-EDGE01#show ipv6 access-list TVI-WAN-OUT-V6 | include match
+    permit icmp 2001:DB8:30:20::/64 any reflect TVI-RFLX-V6 timeout 300 (10 matches) sequence 80
+
+[Assessment] DN local breakout via ISP-A verified. IPv6 9/10, cause of first
+timeout unknown. IPv6 inbound and intersite exemption not demonstrated here.
+
+[Follow-up | unsolicited IPv6 from INET-SRV01 to DN-PC20]
+labadmin@tvi-inet-srv01:~$ ping -6 -c 3 -W 1 2001:db8:30:20::11
+PING 2001:db8:30:20::11 (2001:db8:30:20::11) 56 data bytes
+From 2001:db8:a:3::2 icmp_seq=1 Destination unreachable: Administratively prohibited
+From 2001:db8:a:3::2 icmp_seq=2 Destination unreachable: Administratively prohibited
+From 2001:db8:a:3::2 icmp_seq=3 Destination unreachable: Administratively prohibited
+
+--- 2001:db8:30:20::11 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2051ms
+
+TVI-DN-EDGE01#show ipv6 access-list TVI-WAN-IN-V6 | include deny
+    deny ipv6 any any (5 matches) sequence 120
+
+[Assessment] All three requests explicitly rejected by DN-EDGE01.
+Sequence 120 rose from 1 to 5 across the measurement interval.
+The aggregate delta includes one additional match of unknown origin.
+
+[DN-PC20 to HQ-DIST01 Loopback0 via ISP-A | selected operator excerpts]
+[HQ IKEv2 and route to PC20]
+1         192.0.2.2/500         192.0.2.10/500        none/none            READY
+TVI-HQ-EDGE01#show ip route 10.30.14.11
+Routing entry for 10.30.0.0/16
+  Known via "bgp 65010", distance 20, metric 0
+[...]
+  * 10.255.1.10, from 10.255.1.10, 00:01:57 ago
+[DN IKEv2 and route to HQ]
+1         192.0.2.10/500        192.0.2.2/500         none/none            READY
+TVI-DN-EDGE01#show ip route 10.10.0.1
+Routing entry for 10.10.0.0/16
+  Known via "bgp 65030", distance 20, metric 0
+[...]
+  * 10.255.1.9, from 10.255.1.9, 00:02:31 ago
+[Before probes: show ip nat translations empty on both EDGE01 routers]
+TVI-DN-EDGE01#show crypto ipsec sa | include encaps|decaps
+    #pkts encaps: 200, #pkts encrypt: 200, #pkts digest: 200
+    #pkts decaps: 182, #pkts decrypt: 182, #pkts verify: 182
+
+[TVI-DN-PC20 show ip]
+IP/MASK     : 10.30.14.11/24
+GATEWAY     : 10.30.14.1
+TVI-DN-PC20> ping 10.10.0.1 -c 10
+84 bytes from 10.10.0.1 icmp_seq=1 ttl=252 time=34.286 ms
+84 bytes from 10.10.0.1 icmp_seq=2 ttl=252 time=40.232 ms
+84 bytes from 10.10.0.1 icmp_seq=3 ttl=252 time=12.225 ms
+84 bytes from 10.10.0.1 icmp_seq=4 ttl=252 time=23.440 ms
+84 bytes from 10.10.0.1 icmp_seq=5 ttl=252 time=24.447 ms
+84 bytes from 10.10.0.1 icmp_seq=6 ttl=252 time=22.710 ms
+84 bytes from 10.10.0.1 icmp_seq=7 ttl=252 time=22.794 ms
+84 bytes from 10.10.0.1 icmp_seq=8 ttl=252 time=19.013 ms
+84 bytes from 10.10.0.1 icmp_seq=9 ttl=252 time=22.809 ms
+84 bytes from 10.10.0.1 icmp_seq=10 ttl=252 time=16.352 ms
+
+TVI-DN-PC20> trace 10.10.0.1 -P 1
+trace to 10.10.0.1, 8 hops max (ICMP), press Ctrl+C to stop
+ 1   10.30.14.2   3.753 ms  4.571 ms  5.485 ms
+ 2   10.30.0.38   7.526 ms  8.084 ms  9.102 ms
+ 3   10.255.1.9   20.380 ms  20.444 ms  16.275 ms
+ 4   10.10.0.1   15.885 ms  16.713 ms  19.279 ms
+
+TVI-DN-PC20> ping 2001:db8:10:ffff::1 -c 10
+2001:db8:10:ffff::1 icmp6_seq=1 timeout
+2001:db8:10:ffff::1 icmp6_seq=2 ttl=61 time=14.013 ms
+2001:db8:10:ffff::1 icmp6_seq=3 ttl=61 time=28.686 ms
+2001:db8:10:ffff::1 icmp6_seq=4 ttl=61 time=28.874 ms
+2001:db8:10:ffff::1 icmp6_seq=5 ttl=61 time=163.463 ms
+2001:db8:10:ffff::1 icmp6_seq=6 ttl=61 time=150.153 ms
+2001:db8:10:ffff::1 icmp6_seq=7 ttl=61 time=19.605 ms
+2001:db8:10:ffff::1 icmp6_seq=8 ttl=61 time=20.015 ms
+2001:db8:10:ffff::1 icmp6_seq=9 ttl=61 time=14.927 ms
+2001:db8:10:ffff::1 icmp6_seq=10 ttl=61 time=49.746 ms
+
+TVI-DN-EDGE01#show ip nat translations
+TVI-DN-EDGE01#show ip nat statistics
+Total active translations: 0 (0 static, 0 dynamic; 0 extended)
+[...]
+Hits: 77  Misses: 0
+CEF Translated packets: 74, CEF Punted packets: 3
+Expired translations: 12
+TVI-DN-EDGE01#show crypto ipsec sa | include encaps|decaps
+    #pkts encaps: 274, #pkts encrypt: 274, #pkts digest: 274
+    #pkts decaps: 246, #pkts decrypt: 246, #pkts verify: 246
+
+TVI-HQ-EDGE01#show ip nat translations
+TVI-HQ-EDGE01#show crypto ipsec sa | include encaps|decaps
+    #pkts encaps: 254, #pkts encrypt: 254, #pkts digest: 254
+    #pkts decaps: 278, #pkts decrypt: 278, #pkts verify: 278
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+
+[Assessment] No translation observed on DN to HQ loopback probes.
+DN IPsec deltas +74/+64 include any concurrent tunnel traffic.
+NAT ACL sequence 10 stayed at 84. No rule hit claimed for the probes.
+Separate N4 HN-PC10 to 10.10.2.11 test still required.

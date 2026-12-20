@@ -1,0 +1,104 @@
+TVI-Final-Integrated | ISP-B PAT | operator console excerpts
+EDGE01 nodes off. See T07_EDGE02_baseline_2026-12-21.txt for WAN ACLs.
+[ISP-B forward routes]
+TVI-ISPB-R01#show ip route 203.0.113.20
+Routing entry for 203.0.113.16/28
+  Known via "bgp 65200", distance 20, metric 0
+  Tag 65100, type external
+  Last update from 203.0.113.1 00:00:14 ago
+TVI-ISPB-R01#show ipv6 route 2001:DB8:A:100::20
+Routing entry for 2001:DB8:A::/48
+[...]
+      From 2001:DB8:A:FF::1
+
+[ISP-A return route samples]
+TVI-ISPA-R01#show ip route 198.51.100.6
+Routing entry for 198.51.100.0/24
+  Known via "bgp 65100", distance 20, metric 0
+  Tag 65200, type external
+  Last update from 203.0.113.2 00:00:23 ago
+TVI-ISPA-R01#show ipv6 route 2001:DB8:20:40::2
+Routing entry for 2001:DB8:20::/48
+[...]
+      From 2001:DB8:A:FF::2
+
+TVI-HQ-DIST01#ping 203.0.113.20 source Vlan40 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 203.0.113.20, timeout is 2 seconds:
+Packet sent with a source address of 10.10.16.2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 6/9/16 ms
+TVI-HQ-DIST01#ping ipv6 2001:DB8:A:100::20 source Vlan40 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 2001:DB8:A:100::20, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:40::2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 3/7/21 ms
+
+TVI-HQ-EDGE02#show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp 198.51.100.2:2    10.10.16.2:2       203.0.113.20:2     203.0.113.20:2
+TVI-HQ-EDGE02#show ip nat statistics
+Total active translations: 1 (0 static, 1 dynamic; 1 extended)
+[...]
+Hits: 20  Misses: 0
+CEF Translated packets: 20, CEF Punted packets: 0
+[TVI-WAN-OUT-V4]
+    50 permit icmp host 198.51.100.2 any reflect TVI-RFLX-V4 (11 matches)
+TVI-HQ-EDGE02#show ipv6 access-list TVI-WAN-OUT-V6 | include match
+    permit icmp 2001:DB8:10:40::/64 any reflect TVI-RFLX-V6 timeout 300 (10 matches) sequence 140
+
+TVI-HN-DIST01#ping 203.0.113.20 source Vlan40 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 203.0.113.20, timeout is 2 seconds:
+Packet sent with a source address of 10.20.12.2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 7/9/12 ms
+TVI-HN-DIST01#ping ipv6 2001:DB8:A:100::20 source Vlan40 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 2001:DB8:A:100::20, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:40::2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 5/7/10 ms
+
+TVI-HN-EDGE02#show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp 198.51.100.6:0    10.20.12.2:0       203.0.113.20:0     203.0.113.20:0
+TVI-HN-EDGE02#show ip nat statistics
+Total active translations: 1 (0 static, 1 dynamic; 1 extended)
+[...]
+Hits: 20  Misses: 0
+CEF Translated packets: 20, CEF Punted packets: 0
+[TVI-WAN-OUT-V4]
+    40 permit icmp host 198.51.100.6 any reflect TVI-RFLX-V4 (11 matches)
+TVI-HN-EDGE02#show ipv6 access-list TVI-WAN-OUT-V6 | include match
+    permit icmp 2001:DB8:20:40::/64 any reflect TVI-RFLX-V6 timeout 300 (10 matches) sequence 140
+
+TVI-DN-DIST01#ping 203.0.113.20 source Vlan40 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 203.0.113.20, timeout is 2 seconds:
+Packet sent with a source address of 10.30.12.2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 6/8/15 ms
+TVI-DN-DIST01#ping ipv6 2001:DB8:A:100::20 source Vlan40 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 2001:DB8:A:100::20, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:30:40::2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 5/7/13 ms
+
+TVI-DN-EDGE02#show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp 198.51.100.10:0   10.30.12.2:0       203.0.113.20:0     203.0.113.20:0
+TVI-DN-EDGE02#show ip nat statistics
+Total active translations: 1 (0 static, 1 dynamic; 1 extended)
+[...]
+Hits: 20  Misses: 0
+CEF Translated packets: 20, CEF Punted packets: 0
+[TVI-WAN-OUT-V4]
+    40 permit icmp host 198.51.100.10 any reflect TVI-RFLX-V4 (11 matches)
+TVI-DN-EDGE02#show ipv6 access-list TVI-WAN-OUT-V6 | include match
+    permit icmp 2001:DB8:30:40::/64 any reflect TVI-RFLX-V6 timeout 300 (10 matches) sequence 140
+
+[Scope] 60/60 ICMP replies across six SVI probes. No client ingress,
+TCP, live failover timing or startup-config persistence inferred.

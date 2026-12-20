@@ -1,0 +1,155 @@
+TVI-Final-Integrated | T07-F | 21 Dec Vietnam | selected operator console excerpts
+Time source: separate IOS clocks, UTC 20 Dec, marked *. No cross-device
+convergence time inferred. HQ and DN, both ISPs, HN offline.
+
+[Before | HQ-DIST01]
+Routing entry for 10.30.0.0/16
+  Known via "ospf 10", distance 110, metric 10
+  Tag 65030, type extern 2, forward metric 1
+  Last update from 10.10.0.38 on GigabitEthernet1/1, 00:00:22 ago
+TVI-HQ-DIST01#ping 10.30.0.1 source Loopback0 repeat 5
+Success rate is 100 percent (5/5), round-trip min/avg/max = 15/68/255 ms
+TVI-HQ-DIST01#ping ipv6 2001:DB8:30:FFFF::1 source Loopback0 repeat 5
+Success rate is 100 percent (5/5), round-trip min/avg/max = 12/13/16 ms
+TVI-DN-DIST01#ping 203.0.113.20 source Vlan40 repeat 5
+Success rate is 100 percent (5/5), round-trip min/avg/max = 7/9/14 ms
+
+[Both DN Tunnel1 initially up/up, IKEv2 READY]
+TVI-DN-EDGE01(config-if)# shutdown
+TVI-DN-EDGE01(config-if)#end
+TVI-DN-EDGE01#show clock
+*17:33:22.760 UTC Sun Dec 20 2026
+TVI-DN-EDGE01#show ip interface brief | include Tunnel
+Tunnel1                    10.255.1.10     YES NVRAM  administratively down down
+TVI-DN-EDGE02(config-if)# shutdown
+TVI-DN-EDGE02(config-if)#end
+TVI-DN-EDGE02#show clock
+*17:32:12.632 UTC Sun Dec 20 2026
+TVI-DN-EDGE02#show ip interface brief | include Tunnel
+Tunnel1                    10.255.1.14     YES NVRAM  administratively down down
+
+[Outage]
+TVI-HQ-DIST01#show ip route 10.30.0.1
+% Subnet not in table
+TVI-HQ-DIST01#show ipv6 route 2001:DB8:30:FFFF::1
+Routing entry for ::/0
+TVI-HQ-DIST01#ping 10.30.0.1 source Loopback0 repeat 5
+U.U.U
+Success rate is 0 percent (0/5)
+TVI-HQ-DIST01#ping 10.30.0.1 source Vlan40 repeat 5
+U.U.U
+Success rate is 0 percent (0/5)
+TVI-HQ-DIST01#ping ipv6 2001:DB8:30:FFFF::1 source Loopback0 repeat 5
+AAAAA
+Success rate is 0 percent (0/5)
+
+TVI-HQ-EDGE01#show ip route 10.30.0.1
+% Subnet not in table
+TVI-HQ-EDGE01#show ipv6 route 2001:DB8:30:FFFF::1
+Routing entry for ::/0
+  Known via "bgp 65010", distance 20, metric 0, type external
+  Backup from "ospf 10 [110]"
+  Route count is 1/1, share count 0
+  Routing paths:
+    FE80::E60:32FF:FE89:0, GigabitEthernet0/0
+      MPLS label: nolabel
+      From 2001:DB8:A:1::1
+TVI-HQ-EDGE01#show ip nat translations
+TVI-HQ-EDGE01#show ip access-lists TVI-NAT-INSIDE
+Extended IP access list TVI-NAT-INSIDE
+    10 deny ip 10.10.0.0 0.0.255.255 10.0.0.0 0.255.255.255 (16 matches)
+
+TVI-HQ-EDGE02#show ip route 10.30.0.1
+Routing entry for 10.0.0.0/8
+  Known via "static", distance 254, metric 0 (connected)
+  Routing Descriptor Blocks:
+  * directly connected, via Null0
+TVI-HQ-EDGE02#show ipv6 route 2001:DB8:30:FFFF::1
+Routing entry for 2001:DB8:30::/48
+  Known via "static", distance 254, metric 0
+  Route count is 1/1, share count 0
+  Routing paths:
+    directly connected via Null0
+TVI-HQ-EDGE02#show ip nat translations
+TVI-HQ-EDGE02#show ip access-lists TVI-NAT-INSIDE
+
+TVI-DN-DIST01#show ip route 10.10.0.1
+% Subnet not in table
+TVI-DN-DIST01#ping 203.0.113.20 source Vlan40 repeat 10
+Success rate is 100 percent (10/10), round-trip min/avg/max = 5/6/12 ms
+TVI-DN-DIST01#ping ipv6 2001:DB8:A:100::20 source Vlan40 repeat 10
+Success rate is 100 percent (10/10), round-trip min/avg/max = 5/8/11 ms
+TVI-DN-EDGE01#show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp 192.0.2.10:2      10.30.12.2:2       203.0.113.20:2     203.0.113.20:2
+
+[After no shutdown | local clocks after each change]
+TVI-DN-EDGE01#show clock
+*17:36:49.466 UTC Sun Dec 20 2026
+TVI-DN-EDGE02#show clock
+*17:35:26.743 UTC Sun Dec 20 2026
+TVI-DN-EDGE01#show ip interface brief | include Tunnel
+Tunnel1                    10.255.1.10     YES NVRAM  up                    up
+TVI-DN-EDGE01#show crypto ikev2 sa | include READY
+1         192.0.2.10/500        192.0.2.2/500         none/none            READY
+TVI-DN-EDGE02#show ip interface brief | include Tunnel
+Tunnel1                    10.255.1.14     YES NVRAM  up                    up
+TVI-DN-EDGE02#show crypto ikev2 sa | include READY
+1         198.51.100.10/500     198.51.100.2/500      none/none            READY
+TVI-HQ-DIST01#show ip route 10.30.0.1
+Routing entry for 10.30.0.0/16
+  Known via "ospf 10", distance 110, metric 10
+  Tag 65030, type extern 2, forward metric 1
+  Last update from 10.10.0.38 on GigabitEthernet1/1, 00:01:35 ago
+TVI-HQ-DIST01#ping 10.30.0.1 source Loopback0 repeat 5
+Success rate is 100 percent (5/5), round-trip min/avg/max = 16/63/220 ms
+TVI-HQ-DIST01#ping ipv6 2001:DB8:30:FFFF::1 source Loopback0 repeat 5
+Success rate is 100 percent (5/5), round-trip min/avg/max = 16/20/27 ms
+
+[Assessment] Functional F probes met expectations. HQ-EDGE01 did not
+show intended discard routes during isolation. IPv6 lookup selected ISP-A
+default. Neither packet escape nor full containment proven. Verify before closure.
+
+[Follow-up after recovery | HN offline | operator console excerpts]
+TVI-HQ-EDGE01#show running-config | include Null0
+TVI-HQ-EDGE01#show startup-config | include Null0
+TVI-HQ-EDGE01#show ip route 10.20.0.1
+% Subnet not in table
+TVI-HQ-EDGE01#show ipv6 route 2001:DB8:20:FFFF::1
+Routing entry for ::/0
+  Known via "bgp 65010", distance 20, metric 0, type external
+[...]
+      From 2001:DB8:A:1::1
+
+TVI-DN-EDGE01#show running-config | include Null0
+TVI-DN-EDGE01#show startup-config | include Null0
+TVI-DN-EDGE01#show ip route 10.20.0.1
+% Subnet not in table
+TVI-DN-EDGE01#show ipv6 route 2001:DB8:20:FFFF::1
+Routing entry for ::/0
+  Known via "bgp 65030", distance 20, metric 0, type external
+[...]
+      From 2001:DB8:A:3::1
+
+TVI-DN-EDGE02#show running-config | include Null0
+ip route 10.0.0.0 255.0.0.0 Null0 254 name FAIL-CLOSED-ENTERPRISE-V4
+ipv6 route 2001:DB8:10::/48 Null0 254
+ipv6 route 2001:DB8:20::/48 Null0 254
+TVI-DN-EDGE02#show startup-config | include Null0
+ip route 10.0.0.0 255.0.0.0 Null0 254 name FAIL-CLOSED-ENTERPRISE-V4
+ipv6 route 2001:DB8:10::/48 Null0 254
+ipv6 route 2001:DB8:20::/48 Null0 254
+
+[Assessment] Missing intended Null0 routes on HQ-EDGE01 and DN-EDGE01
+in both configurations. Fix and verification pending. HN edges unverified.
+
+[Post-fix | operator results summarized | both DN tunnels restored, HN offline]
+HQ-EDGE01 and DN-EDGE01 running configs now include 10/8 Null0 AD 254
+and both remote site /48 Null0 routes AD 254. Both lookups for 10.20.0.1
+and 2001:DB8:20:FFFF::1 select Null0 (10/8 and 2001:DB8:20::/48).
+HQ-EDGE01 to DN: 10.30.0.0/16 via 10.255.1.10, 2001:DB8:30::/48 via Tunnel2.
+DN-EDGE01 to HQ: 10.10.0.0/16 via 10.255.1.9, 2001:DB8:10::/48 via Tunnel1.
+Both active IPv6 routes show BGP AD 20 and static backup AD 254.
+HQ-DIST01 Loopback0 to DN Loopback0 v4 and v6: 5/5 each.
+DN-DIST01 Vlan40 to INET-SRV01 v4 and v6: 5/5 each.
+Startup verification pending. No second simultaneous DN outage in this sample.
