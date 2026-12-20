@@ -103,3 +103,68 @@ Sending 10, 1401-byte ICMP Echos to 10.255.1.2, timeout is 2 seconds:
 Packet sent with the DF bit set
 ..........
 Success rate is 0 percent (0/10)
+
+[B11.11b · HQ-EDGE02 · trích các dòng kết quả BGP]
+TVI-HQ-EDGE02#show ip bgp neighbors 198.51.100.1 advertised-routes
+
+Total number of prefixes 0
+TVI-HQ-EDGE02#show ip bgp neighbors 198.51.100.1 routes
+ *>   0.0.0.0          198.51.100.1                           0 65200 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#$v6 unicast neighbors 2001:DB8:B:1::1 advertised-routes
+ *>   2001:DB8:10::/48 ::                                 32768 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#show bgp ipv6 unicast neighbors 2001:DB8:B:1::1 routes
+ *>   ::/0             2001:DB8:B:1::1                        0 65200 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#show ip bgp neighbors 10.255.1.6 advertised-routes
+ *>   10.10.0.0/16     0.0.0.0                            32768 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#show ip bgp neighbors 10.255.1.6 routes
+ r    10.20.0.0/16     10.255.1.6               0    150      0 65020 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#$v6 unicast neighbors 2001:DB8:FF:2::2 advertised-routes
+ *>   2001:DB8:10::/48 ::                                 32768 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#show bgp ipv6 unicast neighbors 2001:DB8:FF:2::2 routes
+ r    2001:DB8:20::/48 2001:DB8:FF:2::2
+                                                0    150      0 65020 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#show running-config interface Tunnel1
+Building configuration...
+
+Current configuration : 369 bytes
+!
+interface Tunnel1
+ description TUN-HQHN-B GRE/IPsec to TVI-HN-EDGE02 via ISP-B
+ bandwidth 10000
+ ip address 10.255.1.5 255.255.255.252
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ipv6 address 2001:DB8:FF:2::1/64
+ ipv6 mtu 1380
+ ipv6 tcp adjust-mss 1340
+ tunnel source GigabitEthernet0/0
+ tunnel destination 198.51.100.6
+ tunnel protection ipsec profile TVI-IPSEC-PROF
+end
+
+TVI-HQ-EDGE02#ping 10.255.1.6 size 1400 df-bit repeat 10
+Type escape sequence to abort.
+Sending 10, 1400-byte ICMP Echos to 10.255.1.6, timeout is 2 seconds:
+Packet sent with the DF bit set
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 11/14/19 ms
+TVI-HQ-EDGE02#ping 10.255.1.6 size 1401 df-bit repeat 10
+Type escape sequence to abort.
+Sending 10, 1401-byte ICMP Echos to 10.255.1.6, timeout is 2 seconds:
+Packet sent with the DF bit set
+..........
+Success rate is 0 percent (0/10)
