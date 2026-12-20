@@ -1,0 +1,42 @@
+[PC20]
+DORA IP 10.10.4.21/22 GW 10.10.4.1
+GLOBAL SCOPE      : 2001:db8:10:20::11/64
+
+[PC10]
+DORA IP 10.10.20.21/23 GW 10.10.20.1
+GLOBAL SCOPE      : 2001:db8:10:10:2050:79ff:fe66:6801/64
+tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
+TVI-HQ-PC10> ping 10.10.1.2 -P 6 -p 22 -c 3
+*10.10.20.2 tcp_seq=1 ttl=255 time=3.257 ms (ICMP type:3, code:13, Communication administratively prohibited)
+*10.10.20.2 tcp_seq=3 ttl=255 time=4.353 ms (ICMP type:3, code:13, Communication administratively prohibited)
+TVI-HQ-PC10> ping 2001:DB8:10:99::2 -c 3
+*2001:db8:10:10::3 icmp6_seq=1 ttl=64 time=28.013 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)
+TVI-HQ-PC10> ping 2001:db8:10:20::11 -c 10
+2001:db8:10:20::11 icmp6_seq=1 timeout
+2001:db8:10:20::11 icmp6_seq=2 ttl=62 time=10.399 ms
+2001:db8:10:20::11 icmp6_seq=3 ttl=62 time=9.284 ms
+2001:db8:10:20::11 icmp6_seq=4 ttl=62 time=38.868 ms
+2001:db8:10:20::11 icmp6_seq=5 ttl=62 time=19.759 ms
+2001:db8:10:20::11 icmp6_seq=6 ttl=62 time=9.119 ms
+2001:db8:10:20::11 icmp6_seq=7 ttl=62 time=29.617 ms
+2001:db8:10:20::11 icmp6_seq=8 ttl=62 time=9.051 ms
+2001:db8:10:20::11 icmp6_seq=9 ttl=62 time=15.809 ms
+2001:db8:10:20::11 icmp6_seq=10 ttl=62 time=12.247 m
+
+[PC40]
+VPCS> ping 2001:db8:10:10:2050:79ff:fe66:6801 -c 3
+*2001:db8:10:40::3 icmp6_seq=1 ttl=64 time=9.621 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)
+
+[DIST01]
+Extended IP access list TVI-CORP-IN-V4
+    260 deny ip any 10.10.1.0 0.0.0.127 (2 matches)
+    290 permit ip any 10.10.20.0 0.0.1.255 (5 matches)
+    300 permit ip any 10.10.4.0 0.0.3.255 (5 matches)
+[DIST02]
+IPv6 access list TVI-CORP-IN-V6
+    deny ipv6 any 2001:DB8:10:99::/64 (3 matches) sequence 270
+    permit ipv6 any 2001:DB8:10:10::/64 (9 matches) sequence 300
+    permit ipv6 any 2001:DB8:10:20::/64 (10 matches) sequence 310
+    deny ipv6 any any (7 matches) sequence 440
+TVI-HQ-DIST02#show ipv6 access-list TVI-GUEST-IN-V6 | include deny
+    deny ipv6 any 2001:DB8:10::/48 (6 matches) sequence 180

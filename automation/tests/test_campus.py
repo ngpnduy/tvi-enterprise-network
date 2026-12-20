@@ -493,6 +493,10 @@ class WorkflowTests(TestCase):
         self.assertEqual(switches, load_inventory(BASE / "inventory.yaml"))
         self.assertEqual(select(["TVI-HQ-EDGE01"])[0]["host"], "10.10.0.3")
         self.assertEqual(select(["TVI-HQ-SPINE01"])[0]["device_type"], "arista_eos")
+        for suffix, octet in zip(("SPINE01", "SPINE02", "LEAF01", "LEAF02"), range(13, 17)):
+            endpoint = select(["TVI-HQ-" + suffix])[0]
+            self.assertEqual(endpoint["host"], f"10.10.1.{octet}")
+            self.assertEqual(endpoint["role"], suffix[:-2].lower())
         for names in [["UNKNOWN"], [self.name, self.name]]:
             with self.assertRaises(ValueError):
                 select(names)

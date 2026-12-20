@@ -1,0 +1,51 @@
+B12.3 · 20/12/2026 · Trích xuất từ 8 bảng advertised-routes do người thực hành cung cấp.
+Chuẩn hóa tên lệnh bị cắt, bỏ legend và căn lại cột. Mỗi dòng gồm cờ, mạng,
+next hop, metric, localpref, weight, path. Dấu - là ô trống trong IOS.
+
+TVI-HQ-EDGE01#show ip bgp neighbors 10.255.1.2 advertised-routes
+BGP table version is 25, local router ID is 10.10.0.3
+*> 10.10.0.0/16 0.0.0.0 - - 32768 i
+*> 10.30.0.0/16 10.255.1.10 0 200 0 65030 i
+Total number of prefixes 2
+
+TVI-HQ-EDGE01#show bgp ipv6 unicast neighbors 2001:DB8:FF:1::2 advertised-routes
+BGP table version is 22, local router ID is 10.10.0.3
+*> 2001:DB8:10::/48 :: - - 32768 i
+*> 2001:DB8:30::/48 2001:DB8:FF:3::2 0 200 0 65030 i
+Total number of prefixes 2
+
+TVI-HQ-EDGE01#show ip bgp neighbors 10.255.1.10 advertised-routes
+BGP table version is 25, local router ID is 10.10.0.3
+*> 10.10.0.0/16 0.0.0.0 - - 32768 i
+*> 10.20.0.0/16 10.255.1.2 0 200 0 65020 i
+Total number of prefixes 2
+
+TVI-HQ-EDGE01#show bgp ipv6 unicast neighbors 2001:DB8:FF:3::2 advertised-routes
+BGP table version is 22, local router ID is 10.10.0.3
+*> 2001:DB8:10::/48 :: - - 32768 i
+*> 2001:DB8:20::/48 2001:DB8:FF:1::2 0 200 0 65020 i
+Total number of prefixes 2
+
+TVI-HQ-EDGE02#show ip bgp neighbors 10.255.1.6 advertised-routes
+BGP table version is 20, local router ID is 10.10.0.4
+*> 10.10.0.0/16 0.0.0.0 - - 32768 i
+r>i 10.30.0.0/16 10.10.0.3 0 200 0 65030 i
+Total number of prefixes 2
+
+TVI-HQ-EDGE02#show bgp ipv6 unicast neighbors 2001:DB8:FF:2::2 advertised-routes
+BGP table version is 18, local router ID is 10.10.0.4
+*> 2001:DB8:10::/48 :: - - 32768 i
+r>i 2001:DB8:30::/48 2001:DB8:10:FFFF::3 0 200 0 65030 i
+Total number of prefixes 2
+
+TVI-HQ-EDGE02#show ip bgp neighbors 10.255.1.14 advertised-routes
+BGP table version is 20, local router ID is 10.10.0.4
+*> 10.10.0.0/16 0.0.0.0 - - 32768 i
+r>i 10.20.0.0/16 10.10.0.3 0 200 0 65020 i
+Total number of prefixes 2
+
+TVI-HQ-EDGE02#show bgp ipv6 unicast neighbors 2001:DB8:FF:4::2 advertised-routes
+BGP table version is 18, local router ID is 10.10.0.4
+*> 2001:DB8:10::/48 :: - - 32768 i
+r>i 2001:DB8:20::/48 2001:DB8:10:FFFF::3 0 200 0 65020 i
+Total number of prefixes 2

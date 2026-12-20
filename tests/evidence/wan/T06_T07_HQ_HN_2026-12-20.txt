@@ -1,0 +1,512 @@
+TVI-Final-Integrated · 20/12/2026 · Trích đoạn console IOS, lược bỏ các dòng giữa các đoạn.
+
+[B11.9c Stop · HQ-DIST01 → HN-DIST01]
+Success rate is 70 percent (401/572), round-trip min/avg/max = 9/55/372 ms
+
+[B11.9c Stop · HN-DIST01 → HQ-DIST01]
+Success rate is 76 percent (696/911), round-trip min/avg/max = 8/32/325 ms
+
+[B11.9c Start · HQ-DIST01 → HN-DIST01]
+Success rate is 99 percent (2092/2093), round-trip min/avg/max = 9/54/541 ms
+
+[B11.9c Start · HN-DIST01 → HQ-DIST01]
+Success rate is 99 percent (1745/1746), round-trip min/avg/max = 10/62/639 ms
+
+[HN-EDGE02 · timers]
+TVI-HN-EDGE02#show ip bgp neighbors 10.20.0.3 | include hold time|keepalive
+  Last read 00:00:14, last write 00:00:34, hold time is 180, keepalive interval is 60 seconds
+
+[HN-EDGE02 · sự kiện OSPF/BGP]
+TVI-HN-EDGE02#show logging | include ADJCHANGE|ADJCHG
+*Dec 20 08:24:29.466: %OSPFv3-5-ADJCHG: Process 20, Nbr 10.20.0.3 on GigabitEthernet0/3 from FULL to DOWN, Neighbor Down: Dead timer expired
+*Dec 20 08:24:31.577: %OSPF-5-ADJCHG: Process 20, Nbr 10.20.0.3 on GigabitEthernet0/3 from FULL to DOWN, Neighbor Down: Dead timer expired
+*Dec 20 08:26:52.719: %BGP-5-ADJCHANGE: neighbor 10.20.0.3 Down BGP Notification sent
+*Dec 20 08:26:52.721: %BGP-5-ADJCHANGE: neighbor 2001:DB8:20:FFFF::3 Down BGP Notification sent
+*Dec 20 08:35:32.243: %OSPFv3-5-ADJCHG: Process 20, Nbr 10.20.0.3 on GigabitEthernet0/3 from LOADING to FULL, Loading Done
+*Dec 20 08:35:36.642: %OSPF-5-ADJCHG: Process 20, Nbr 10.20.0.3 on GigabitEthernet0/3 from LOADING to FULL, Loading Done
+*Dec 20 08:35:39.061: %BGP-5-ADJCHANGE: neighbor 2001:DB8:20:FFFF::3 Up
+*Dec 20 08:35:45.769: %BGP-5-ADJCHANGE: neighbor 10.20.0.3 Up
+
+[HN-EDGE01 · sau Start]
+TVI-HN-EDGE01#show crypto ipsec sa peer 192.0.2.2
+
+interface: Tunnel1
+    Crypto map tag: Tunnel1-head-0, local addr 192.0.2.6
+
+    #pkts encaps: 95, #pkts encrypt: 95, #pkts digest: 95
+    #pkts decaps: 96, #pkts decrypt: 96, #pkts verify: 96
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+[HQ-DIST01 · sau Start]
+TVI-HQ-DIST01#show ip route 10.20.0.0 255.255.0.0
+Routing entry for 10.20.0.0/16
+  Known via "ospf 10", distance 110, metric 10
+  Tag 65020, type extern 2, forward metric 1
+  Last update from 10.10.0.38 on GigabitEthernet1/1, 00:02:14 ago
+
+TVI-HQ-DIST01#show ipv6 route 2001:DB8:20::/48
+Routing entry for 2001:DB8:20::/48
+  Known via "ospf 10", distance 110, metric 10, type extern 2
+  Route count is 1/1, share count 0
+  Routing paths:
+    FE80::E11:1BFF:FE70:1, GigabitEthernet1/1
+      From FE80::E11:1BFF:FE70:1
+      Last updated 00:02:04 ago
+
+[B11.11a · HQ-EDGE01 · trích các dòng kết quả, bỏ chú giải BGP]
+TVI-HQ-EDGE01#show ip bgp neighbors 192.0.2.1 advertised-routes
+
+Total number of prefixes 0
+TVI-HQ-EDGE01#show ip bgp neighbors 192.0.2.1 routes
+ *>   0.0.0.0          192.0.2.1                              0 65100 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE01#$v6 unicast neighbors 2001:DB8:A:1::1 advertised-routes
+ *>   2001:DB8:10::/48 ::                                 32768 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE01#show bgp ipv6 unicast neighbors 2001:DB8:A:1::1 routes
+ *>   ::/0             2001:DB8:A:1::1                        0 65100 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE01#show running-config interface Tunnel1
+Building configuration...
+
+Current configuration : 366 bytes
+!
+interface Tunnel1
+ description TUN-HQHN-A GRE/IPsec to TVI-HN-EDGE01 via ISP-A
+ bandwidth 10000
+ ip address 10.255.1.1 255.255.255.252
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ipv6 address 2001:DB8:FF:1::1/64
+ ipv6 mtu 1380
+ ipv6 tcp adjust-mss 1340
+ tunnel source GigabitEthernet0/0
+ tunnel destination 192.0.2.6
+ tunnel protection ipsec profile TVI-IPSEC-PROF
+end
+
+TVI-HQ-EDGE01#ping 10.255.1.2 size 1400 df-bit repeat 10
+Type escape sequence to abort.
+Sending 10, 1400-byte ICMP Echos to 10.255.1.2, timeout is 2 seconds:
+Packet sent with the DF bit set
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 7/14/23 ms
+TVI-HQ-EDGE01#ping 10.255.1.2 size 1401 df-bit repeat 10
+Type escape sequence to abort.
+Sending 10, 1401-byte ICMP Echos to 10.255.1.2, timeout is 2 seconds:
+Packet sent with the DF bit set
+..........
+Success rate is 0 percent (0/10)
+
+[B11.11b · HQ-EDGE02 · trích các dòng kết quả BGP]
+TVI-HQ-EDGE02#show ip bgp neighbors 198.51.100.1 advertised-routes
+
+Total number of prefixes 0
+TVI-HQ-EDGE02#show ip bgp neighbors 198.51.100.1 routes
+ *>   0.0.0.0          198.51.100.1                           0 65200 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#$v6 unicast neighbors 2001:DB8:B:1::1 advertised-routes
+ *>   2001:DB8:10::/48 ::                                 32768 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#show bgp ipv6 unicast neighbors 2001:DB8:B:1::1 routes
+ *>   ::/0             2001:DB8:B:1::1                        0 65200 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#show ip bgp neighbors 10.255.1.6 advertised-routes
+ *>   10.10.0.0/16     0.0.0.0                            32768 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#show ip bgp neighbors 10.255.1.6 routes
+ r    10.20.0.0/16     10.255.1.6               0    150      0 65020 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#$v6 unicast neighbors 2001:DB8:FF:2::2 advertised-routes
+ *>   2001:DB8:10::/48 ::                                 32768 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#show bgp ipv6 unicast neighbors 2001:DB8:FF:2::2 routes
+ r    2001:DB8:20::/48 2001:DB8:FF:2::2
+                                                0    150      0 65020 i
+
+Total number of prefixes 1
+TVI-HQ-EDGE02#show running-config interface Tunnel1
+Building configuration...
+
+Current configuration : 369 bytes
+!
+interface Tunnel1
+ description TUN-HQHN-B GRE/IPsec to TVI-HN-EDGE02 via ISP-B
+ bandwidth 10000
+ ip address 10.255.1.5 255.255.255.252
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ipv6 address 2001:DB8:FF:2::1/64
+ ipv6 mtu 1380
+ ipv6 tcp adjust-mss 1340
+ tunnel source GigabitEthernet0/0
+ tunnel destination 198.51.100.6
+ tunnel protection ipsec profile TVI-IPSEC-PROF
+end
+
+TVI-HQ-EDGE02#ping 10.255.1.6 size 1400 df-bit repeat 10
+Type escape sequence to abort.
+Sending 10, 1400-byte ICMP Echos to 10.255.1.6, timeout is 2 seconds:
+Packet sent with the DF bit set
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 11/14/19 ms
+TVI-HQ-EDGE02#ping 10.255.1.6 size 1401 df-bit repeat 10
+Type escape sequence to abort.
+Sending 10, 1401-byte ICMP Echos to 10.255.1.6, timeout is 2 seconds:
+Packet sent with the DF bit set
+..........
+Success rate is 0 percent (0/10)
+
+[B11.11c · HN-EDGE01 · trích dòng kết quả IOS]
+VI-HN-EDGE01#show ip bgp neighbors 192.0.2.5 advertised-routes
+Total number of prefixes 0
+TVI-HN-EDGE01#show ip bgp neighbors 192.0.2.5 routes
+ *>   0.0.0.0          192.0.2.5                              0 65100 i
+Total number of prefixes 1
+TVI-HN-EDGE01#$v6 unicast neighbors 2001:DB8:A:2::1 advertised-routes
+ *>   2001:DB8:20::/48 ::                                 32768 i
+Total number of prefixes 1
+TVI-HN-EDGE01#show bgp ipv6 unicast neighbors 2001:DB8:A:2::1 routes
+ *>   ::/0             2001:DB8:A:2::1                        0 65100 i
+Total number of prefixes 1
+TVI-HN-EDGE01#show ip bgp neighbors 10.255.1.1 advertised-routes
+ *>   10.20.0.0/16     0.0.0.0                            32768 i
+Total number of prefixes 1
+TVI-HN-EDGE01#show ip bgp neighbors 10.255.1.1 routes
+ *>   10.10.0.0/16     10.255.1.1               0    200      0 65010 i
+Total number of prefixes 1
+TVI-HN-EDGE01#$v6 unicast neighbors 2001:DB8:FF:1::1 advertised-routes
+ *>   2001:DB8:20::/48 ::                                 32768 i
+Total number of prefixes 1
+TVI-HN-EDGE01#show bgp ipv6 unicast neighbors 2001:DB8:FF:1::1 routes
+ *>   2001:DB8:10::/48 2001:DB8:FF:1::1
+                                                0    200      0 65010 i
+Total number of prefixes 1
+TVI-HN-EDGE01#show running-config interface Tunnel1
+interface Tunnel1
+ description TUN-HQHN-A GRE/IPsec to TVI-HQ-EDGE01 via ISP-A
+ bandwidth 10000
+ ip address 10.255.1.2 255.255.255.252
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ipv6 address 2001:DB8:FF:1::2/64
+ ipv6 mtu 1380
+ ipv6 tcp adjust-mss 1340
+ tunnel source GigabitEthernet0/0
+ tunnel destination 192.0.2.2
+ tunnel protection ipsec profile TVI-IPSEC-PROF
+end
+TVI-HN-EDGE01#ping 10.255.1.1 size 1400 df-bit repeat 10
+Packet sent with the DF bit set
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 9/13/19 ms
+TVI-HN-EDGE01#ping 10.255.1.1 size 1401 df-bit repeat 10
+Packet sent with the DF bit set
+..........
+Success rate is 0 percent (0/10)
+
+[B11.11d · HN-EDGE02 · trích dòng kết quả IOS]
+VI-HN-EDGE02#show ip bgp neighbors 198.51.100.5 advertised-routes
+Total number of prefixes 0
+TVI-HN-EDGE02#show ip bgp neighbors 198.51.100.5 routes
+ *>   0.0.0.0          198.51.100.5                           0 65200 i
+Total number of prefixes 1
+TVI-HN-EDGE02#$v6 unicast neighbors 2001:DB8:B:2::1 advertised-routes
+ *>   2001:DB8:20::/48 ::                                 32768 i
+Total number of prefixes 1
+TVI-HN-EDGE02#show bgp ipv6 unicast neighbors 2001:DB8:B:2::1 routes
+ *>   ::/0             2001:DB8:B:2::1                        0 65200 i
+Total number of prefixes 1
+TVI-HN-EDGE02#show ip bgp neighbors 10.255.1.5 advertised-routes
+ *>   10.20.0.0/16     0.0.0.0                            32768 i
+Total number of prefixes 1
+TVI-HN-EDGE02#show ip bgp neighbors 10.255.1.5 routes
+ r    10.10.0.0/16     10.255.1.5               0    150      0 65010 i
+Total number of prefixes 1
+TVI-HN-EDGE02#$v6 unicast neighbors 2001:DB8:FF:2::1 advertised-routes
+ *>   2001:DB8:20::/48 ::                                 32768 i
+Total number of prefixes 1
+TVI-HN-EDGE02#show bgp ipv6 unicast neighbors 2001:DB8:FF:2::1 routes
+ r    2001:DB8:10::/48 2001:DB8:FF:2::1
+                                                0    150      0 65010 i
+Total number of prefixes 1
+TVI-HN-EDGE02#show running-config interface Tunnel1
+interface Tunnel1
+ description TUN-HQHN-B GRE/IPsec to TVI-HQ-EDGE02 via ISP-B
+ bandwidth 10000
+ ip address 10.255.1.6 255.255.255.252
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ipv6 address 2001:DB8:FF:2::2/64
+ ipv6 mtu 1380
+ ipv6 tcp adjust-mss 1340
+ tunnel source GigabitEthernet0/0
+ tunnel destination 198.51.100.2
+ tunnel protection ipsec profile TVI-IPSEC-PROF
+end
+TVI-HN-EDGE02#ping 10.255.1.5 size 1400 df-bit repeat 10
+Packet sent with the DF bit set
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 11/15/31 ms
+TVI-HN-EDGE02#ping 10.255.1.5 size 1401 df-bit repeat 10
+Packet sent with the DF bit set
+..........
+Success rate is 0 percent (0/10)
+
+[B11.12 · Trích các dòng hiển thị MTU và ping IPv6 trên Tunnel1]
+
+TVI-HQ-EDGE01#show ipv6 interface Tunnel1
+Tunnel1 is up, line protocol is up
+  MTU is 1380 bytes
+  Input features: IPv6 TCP Adjust MSS
+  Output features: IPv6 TCP Adjust MSS
+TVI-HQ-EDGE01#ping ipv6 2001:DB8:FF:1::2 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:FF:1::2, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 8/15/36 ms
+TVI-HQ-EDGE01#ping ipv6 2001:DB8:FF:1::2 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:FF:1::2, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 11/30/80 ms
+
+TVI-HQ-EDGE02#show ipv6 interface Tunnel1
+Tunnel1 is up, line protocol is up
+  MTU is 1380 bytes
+  Input features: IPv6 TCP Adjust MSS
+  Output features: IPv6 TCP Adjust MSS
+TVI-HQ-EDGE02#ping ipv6 2001:DB8:FF:2::2 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:FF:2::2, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 11/14/19 ms
+TVI-HQ-EDGE02#ping ipv6 2001:DB8:FF:2::2 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:FF:2::2, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 14/23/47 ms
+
+TVI-HN-EDGE01#show ipv6 interface Tunnel1
+Tunnel1 is up, line protocol is up
+  MTU is 1380 bytes
+  Input features: IPv6 TCP Adjust MSS
+  Output features: IPv6 TCP Adjust MSS
+TVI-HN-EDGE01#ping ipv6 2001:DB8:FF:1::1 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:FF:1::1, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 9/13/20 ms
+TVI-HN-EDGE01#ping ipv6 2001:DB8:FF:1::1 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:FF:1::1, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 13/30/114 ms
+
+TVI-HN-EDGE02#show ipv6 interface Tunnel1
+Tunnel1 is up, line protocol is up
+  MTU is 1380 bytes
+  Input features: IPv6 TCP Adjust MSS
+  Output features: IPv6 TCP Adjust MSS
+TVI-HN-EDGE02#ping ipv6 2001:DB8:FF:2::1 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:FF:2::1, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 7/12/17 ms
+TVI-HN-EDGE02#ping ipv6 2001:DB8:FF:2::1 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:FF:2::1, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 18/22/27 ms
+
+[B11.13 · Trích đoạn IOS · ping giữa Loopback0 hai DIST01]
+TVI-HQ-DIST01#$001:DB8:20:FFFF::1 source Loopback0 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:20:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 10/43/133 ms
+TVI-HQ-DIST01#$001:DB8:20:FFFF::1 source Loopback0 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:20:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::1
+B.!!!!!!!!
+Success rate is 80 percent (8/10), round-trip min/avg/max = 13/35/102 ms
+TVI-HQ-DIST01#$001:DB8:20:FFFF::1 source Loopback0 size 1450 repeat 10
+Type escape sequence to abort.
+Sending 10, 1450-byte ICMP Echos to 2001:DB8:20:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 16/83/260 ms
+TVI-HQ-DIST01#$001:DB8:20:FFFF::1 source Loopback0 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:20:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 12/46/271 ms
+TVI-HN-DIST01#$001:DB8:10:FFFF::1 source Loopback0 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:10:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 11/21/48 ms
+TVI-HN-DIST01#$001:DB8:10:FFFF::1 source Loopback0 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:10:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 14/28/56 ms
+TVI-HN-DIST01#$001:DB8:10:FFFF::1 source Loopback0 size 1450 repeat 10
+Type escape sequence to abort.
+Sending 10, 1450-byte ICMP Echos to 2001:DB8:10:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 17/56/168 ms
+
+TVI-HQ-EDGE01#show ipv6 traffic
+IPv6 statistics:
+               40 fragments, 20 total reassembled
+               0 reassembly timeouts, 0 reassembly failures
+               20 fragmented into 40 fragments, 0 failed
+               0 encapsulation failed, 1 no route, 1 too big
+ICMP statistics:
+        Sent: 430 output, 0 rate-limited
+              33 hopcount expired, 0 reassembly timeout,1 too big
+
+TVI-HN-EDGE01#show ipv6 traffic
+IPv6 statistics:
+               40 fragments, 20 total reassembled
+               0 reassembly timeouts, 0 reassembly failures
+               20 fragmented into 40 fragments, 0 failed
+               3 encapsulation failed, 0 no route, 1 too big
+ICMP statistics:
+        Sent: 173 output, 0 rate-limited
+              6 hopcount expired, 0 reassembly timeout,1 too big
+
+[B11.14 · Trích các dòng bộ đếm, tuyến và kết quả ping theo thứ tự trên từng DIST02]
+
+TVI-HQ-DIST02#show ipv6 traffic
+IPv6 statistics:
+               0 fragments, 0 total reassembled
+               0 reassembly timeouts, 0 reassembly failures
+        Sent:  1799 generated, 205 forwarded
+               0 fragmented into 0 fragments, 0 failed
+               0 encapsulation failed, 0 no route, 0 too big
+ICMP statistics:
+        Rcvd: 442 input, 0 checksum errors, 0 too short
+              6 hopcount expired, 0 reassembly timeout,0 too big
+              0 bad embedded ipv6
+              80 echo request, 40 echo reply
+        Sent: 523 output, 0 rate-limited
+              40 echo request, 80 echo reply
+TVI-HQ-DIST02#show ipv6 route 2001:DB8:20:FFFF::2
+Routing entry for 2001:DB8:20::/48
+  Known via "ospf 10", distance 110, metric 10, type extern 2
+  Route count is 1/1, share count 0
+  Routing paths:
+    FE80::E11:1BFF:FE70:2, GigabitEthernet1/1
+TVI-HQ-DIST02#$001:DB8:20:FFFF::2 source Loopback0 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:20:FFFF::2, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 11/17/35 ms
+TVI-HQ-DIST02#$001:DB8:20:FFFF::2 source Loopback0 size 1450 repeat 10
+Type escape sequence to abort.
+Sending 10, 1450-byte ICMP Echos to 2001:DB8:20:FFFF::2, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::2
+B.!!!!!!!!
+Success rate is 80 percent (8/10), round-trip min/avg/max = 15/30/102 ms
+TVI-HQ-DIST02#$001:DB8:20:FFFF::2 source Loopback0 size 1450 repeat 10
+Type escape sequence to abort.
+Sending 10, 1450-byte ICMP Echos to 2001:DB8:20:FFFF::2, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 13/66/198 ms
+TVI-HQ-DIST02#$001:DB8:20:FFFF::2 source Loopback0 size 1450 repeat 10
+Type escape sequence to abort.
+Sending 10, 1450-byte ICMP Echos to 2001:DB8:20:FFFF::2, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:10:FFFF::2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 16/51/142 ms
+
+TVI-HQ-DIST02#show ipv6 traffic
+IPv6 statistics:
+               56 fragments, 28 total reassembled
+               0 reassembly timeouts, 0 reassembly failures
+        Sent:  1845 generated, 205 forwarded
+               29 fragmented into 58 fragments, 0 failed
+               0 encapsulation failed, 0 no route, 0 too big
+ICMP statistics:
+        Rcvd: 481 input, 0 checksum errors, 0 too short
+              6 hopcount expired, 0 reassembly timeout,1 too big
+              0 bad embedded ipv6
+              80 echo request, 78 echo reply
+        Sent: 563 output, 0 rate-limited
+              80 echo request, 80 echo reply
+
+TVI-HN-DIST02#show ipv6 traffic
+IPv6 statistics:
+               58 fragments, 29 total reassembled
+               0 reassembly timeouts, 0 reassembly failures
+        Sent:  2110 generated, 206 forwarded
+               28 fragmented into 56 fragments, 0 failed
+               0 encapsulation failed, 0 no route, 0 too big
+ICMP statistics:
+        Rcvd: 585 input, 0 checksum errors, 0 too short
+              0 hopcount expired, 0 reassembly timeout,1 too big
+              0 bad embedded ipv6
+              99 echo request, 110 echo reply
+        Sent: 571 output, 0 rate-limited
+              110 echo request, 99 echo reply
+TVI-HN-DIST02#show ipv6 route 2001:DB8:10:FFFF::2
+Routing entry for 2001:DB8:10::/48
+  Known via "ospf 20", distance 110, metric 10, type extern 2
+  Route count is 1/1, share count 0
+  Routing paths:
+    FE80::E5E:73FF:FEB0:2, GigabitEthernet1/1
+TVI-HN-DIST02#$001:DB8:10:FFFF::2 source Loopback0 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:10:FFFF::2, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:FFFF::2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 9/17/32 ms
+TVI-HN-DIST02#$001:DB8:10:FFFF::2 source Loopback0 size 1450 repeat 10
+Type escape sequence to abort.
+Sending 10, 1450-byte ICMP Echos to 2001:DB8:10:FFFF::2, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:FFFF::2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 21/52/179 ms
+TVI-HN-DIST02#$001:DB8:10:FFFF::2 source Loopback0 size 1450 repeat 10
+Type escape sequence to abort.
+Sending 10, 1450-byte ICMP Echos to 2001:DB8:10:FFFF::2, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:FFFF::2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 13/29/104 ms
+
+TVI-HN-DIST02#show ipv6 traffic
+IPv6 statistics:
+               98 fragments, 49 total reassembled
+               0 reassembly timeouts, 0 reassembly failures
+        Sent:  2143 generated, 206 forwarded
+               48 fragmented into 96 fragments, 0 failed
+               0 encapsulation failed, 0 no route, 0 too big
+ICMP statistics:
+        Rcvd: 615 input, 0 checksum errors, 0 too short
+              0 hopcount expired, 0 reassembly timeout,1 too big
+              0 bad embedded ipv6
+              99 echo request, 140 echo reply
+        Sent: 601 output, 0 rate-limited
+              140 echo request, 99 echo reply

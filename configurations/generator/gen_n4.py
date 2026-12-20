@@ -32,7 +32,7 @@ DOMAIN = "lab.tvi.test"
 INET4, INET6 = "203.0.113.16/28", "2001:db8:a:100::/64"
 DC4, DC6 = ["10.10.204.0/22"], ["2001:db8:10:d110::/64", "2001:db8:10:d120::/64"]
 # .11-.20 của mỗi subnet chừa cho máy thử đặt IP tĩnh (PC10 đang dùng .11).
-POOL_RESERVED = 10
+
 SHAPE_BPS = 2_000_000        # nút thắt nhân tạo của lab, không phải băng thông thuê thật
 VOICE_PCT, VIDEO_PCT, CONTROL_PCT = 20, 35, 5
 VOICE_PORTS, VIDEO_PORTS = (16384, 32767), (5004, 5005)
@@ -293,7 +293,7 @@ def kea(d, index):
             opts.append({"name": "ntp-servers", "data": ", ".join(d.srv4)})
         subnets.append({"id": SITES[site][1] * 1000 + v, "subnet": r["ipv4_subnet"],
                         "user-context": {"site": site, "vlan": v},
-                        "pools": [{"pool": f"{ipa.ip_address(r['dhcp_start']) + POOL_RESERVED} - {r['dhcp_end']}"}],
+                        "pools": [{"pool": f"{ipa.ip_address(r['dhcp_start'])} - {r['dhcp_end']}"}],
                         "option-data": opts})
     hooks = "/usr/lib/x86_64-linux-gnu/kea/hooks/"
     peer = [{"name": s.lower(), "url": f"http://{ip}:8000/", "role": role, "auto-failover": True,
@@ -545,6 +545,9 @@ def bundle(files, which):
         members = {"tvi_traffic.py": (ROOT / "lab/tools/tvi_traffic.py").read_text(encoding="utf-8")}
     else:
         members = {k.split("/", 1)[1]: v for k, v in files.items() if k.startswith(which + "/")}
+    if which == "srv02":
+        for script in ("prepare-srv02.sh", "import-srv02.sh"):
+            members[script] = (ROOT / "lab/modules/services" / script).read_text()
     raw = io.BytesIO()
     with tarfile.open(fileobj=raw, mode="w") as tar:
         for name, text in sorted(members.items()):

@@ -1,0 +1,119 @@
+B13.4–5 · 20/12/2026 · PoC hai Leaf · Trích đoạn console EOS
+F7 xem F7_LEAF01_2026-12-20.txt. OSPF FULL, EVPN Estab và IMET hai chiều.
+20/20 echo giữa hai Leaf (10 trên Ethernet1, 10 giữa VTEP).
+B13.5 đã kiểm tra kết nối giữa hai Leaf. Xem B13.6 bên dưới. Chưa thử fabric có spine.
+
+TVI-HQ-LEAF01#show ip ospf neighbor
+10.10.200.4     200      default  0   FULL                   00:00:37    10.10.201.15    Ethernet1
+TVI-HQ-LEAF01#show ip route 10.10.200.4
+ O        10.10.200.4/32 [110/20] via 10.10.201.15, Ethernet1
+TVI-HQ-LEAF01#show ip route 10.10.200.34
+ O        10.10.200.34/32 [110/20] via 10.10.201.15, Ethernet1
+TVI-HQ-LEAF01#ping 10.10.201.15
+5 packets transmitted, 5 received, 0% packet loss, time 38ms
+TVI-HQ-LEAF01#ping 10.10.200.34 source Loopback1
+5 packets transmitted, 5 received, 0% packet loss, time 31ms
+TVI-HQ-LEAF01#show bgp evpn summary
+Router identifier 10.10.200.3, local AS number 65040
+  10.10.200.4 4 65040             12        15    0    0 00:03:04 Estab   2      2
+TVI-HQ-LEAF01#show bgp evpn route-type imet
+ * >      RD: 10.10.200.3:10110 imet 10.10.200.33
+                                 -                     -       -       0       i
+ * >      RD: 10.10.200.4:10110 imet 10.10.200.34
+                                 10.10.200.34          -       100     0       i
+TVI-HQ-LEAF01#show interfaces Vxlan1
+Vxlan1 is up, line protocol is up (connected)
+  Source interface is Loopback1 and is active with 10.10.200.33
+  Listening on UDP port 4789
+  Static VLAN to VNI mapping is
+    [110, 10110]
+  Static VRF to VNI mapping is
+   [TENANT1, 50001]
+  Headend replication flood vtep list is:
+   110 10.10.200.34
+TVI-HQ-LEAF01#show vxlan vtep
+10.10.200.34       unicast, flood
+
+TVI-HQ-LEAF02#show version
+Software image version: 4.29.2F
+TVI-HQ-LEAF02#show ip interface brief
+Ethernet1       10.10.201.15/31     up         up               9214
+Loopback0       10.10.200.4/32      up         up              65535
+Loopback1       10.10.200.34/32     up         up              65535
+Vlan110         10.10.204.1/24      up         up               1500
+TVI-HQ-LEAF02#show ip ospf neighbor
+10.10.200.3     200      default  0   FULL                   00:00:37    10.10.201.14    Ethernet1
+TVI-HQ-LEAF02#show ip route 10.10.200.3
+ O        10.10.200.3/32 [110/20] via 10.10.201.14, Ethernet1
+TVI-HQ-LEAF02#show ip route 10.10.200.33
+ O        10.10.200.33/32 [110/20] via 10.10.201.14, Ethernet1
+TVI-HQ-LEAF02#ping 10.10.201.14
+5 packets transmitted, 5 received, 0% packet loss, time 37ms
+TVI-HQ-LEAF02#ping 10.10.200.33 source Loopback1
+5 packets transmitted, 5 received, 0% packet loss, time 22ms
+TVI-HQ-LEAF02#show bgp evpn summary
+Router identifier 10.10.200.4, local AS number 65040
+  10.10.200.3 4 65040             10        10    0    0 00:03:35 Estab   2      2
+TVI-HQ-LEAF02#show bgp evpn route-type imet
+ * >      RD: 10.10.200.3:10110 imet 10.10.200.33
+                                 10.10.200.33          -       100     0       i
+ * >      RD: 10.10.200.4:10110 imet 10.10.200.34
+                                 -                     -       -       0       i
+TVI-HQ-LEAF02#show interfaces Vxlan1
+Vxlan1 is up, line protocol is up (connected)
+  Source interface is Loopback1 and is active with 10.10.200.34
+  Listening on UDP port 4789
+  Static VLAN to VNI mapping is
+    [110, 10110]
+  Static VRF to VNI mapping is
+   [TENANT1, 50001]
+  Headend replication flood vtep list is:
+   110 10.10.200.33
+TVI-HQ-LEAF02#show vxlan vtep
+10.10.200.33       unicast, flood
+
+B13.6 · F8 PASS · Tổng hợp VPCS theo hai console, RTT từng icmp_seq tính bằng ms.
+Cả hai đã lưu startup.vpc. Gateway 10.10.204.1 có MAC 00:1c:73:00:dc:01 ở cả hai.
+
+DCHOST01 10.10.204.11/24 MAC 00:50:79:66:68:00
+ping 10.10.204.1 -c 5 | 5/5 | TB 8.544 ms | 2.827 10.142 11.000 8.329 10.422
+ping 10.10.204.12 -c 10 | 10/10 | TB 17.483 ms | 9.915 18.594 14.556 19.085 14.292 24.100 18.224 17.606 15.886 22.571
+ARP 10.10.204.12 -> 00:50:79:66:68:01
+
+DCHOST02 10.10.204.12/24 MAC 00:50:79:66:68:01
+ping 10.10.204.1 -c 5 | 5/5 | TB 13.939 ms | 2.344 10.029 9.180 15.150 32.990
+ping 10.10.204.11 -c 10 | 10/10 | TB 20.806 ms | 13.623 21.849 17.320 21.126 17.075 22.117 22.945 20.317 26.384 25.308
+ARP 10.10.204.11 -> 00:50:79:66:68:00
+
+Trích đoạn EOS · VLAN 110
+TVI-HQ-LEAF01#show bgp evpn route-type mac-ip
+ * >      RD: 10.10.200.4:10110 mac-ip 0050.7966.6801 10.10.204.12
+                                 10.10.200.34          -       100     0       i
+TVI-HQ-LEAF01#show vxlan address-table
+ 110  0050.7966.6801  EVPN      Vx1  10.10.200.34     1       0:03:24 ago
+TVI-HQ-LEAF01#show mac address-table vlan 110
+ 110    001c.7300.dc01    STATIC      Cpu
+ 110    0050.7966.6800    DYNAMIC     Et4        1       0:03:26 ago
+ 110    0050.7966.6801    DYNAMIC     Vx1        1       0:03:25 ago
+
+TVI-HQ-LEAF02#show bgp evpn route-type mac-ip
+ * >      RD: 10.10.200.3:10110 mac-ip 0050.7966.6800 10.10.204.11
+                                 10.10.200.33          -       100     0       i
+TVI-HQ-LEAF02#show vxlan address-table
+ 110  0050.7966.6800  EVPN      Vx1  10.10.200.33     1       0:03:30 ago
+TVI-HQ-LEAF02#show mac address-table vlan 110
+ 110    001c.7300.dc01    STATIC      Cpu
+ 110    0050.7966.6800    DYNAMIC     Vx1        1       0:03:30 ago
+ 110    0050.7966.6801    DYNAMIC     Et4        1       0:03:28 ago
+
+F8 đạt theo console. Đã đối chiếu PCAP bên dưới. T11 đầy đủ còn cần fabric có spine và biên HQ.
+
+B13.7 · 20/12/2026 · Capture Ethernet1 giữa hai Leaf
+File cục bộ lab/runtime/captures/b13.pcap · 146 frame · 5501 byte
+SHA256 b9b290a67ab1a2c4744c048603892bfbe704e82e34837db6727cd1311975c3aa
+Đọc lại bằng .venv/bin/python lab/scripts/fetch_b13.py --file lab/runtime/captures/b13.pcap
+B13_7_icmp_pairs.csv ghi số frame tính từ 1 và địa chỉ theo chiều request.
+Mỗi reply khớp ID và seq của request, đảo chiều cả VTEP và IP host.
+UDP đích 4789, VNI 10110, 40 frame ICMP phù hợp, 10 cặp mỗi chiều, seq 1–10.
+Đây là 20 lượt ping host đã ghi ở B13.6. Không cộng thêm vào số lượt ping.
+Capture giữa hai Leaf xác minh L2VNI 10110 trong PoC. Chưa đo đường Leaf–Spine hoặc định tuyến L3VNI.

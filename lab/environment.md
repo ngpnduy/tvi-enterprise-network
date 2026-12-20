@@ -25,7 +25,7 @@ Setup mặc định cap 4 GiB RAM/1 GiB swap. Phiên vận hành tăng **tạm**
 | **IOSv router** | `vios-adventerprisek9-m.spa.159-3.m6.qcow2`; **Cisco IOSv 15.9(3)M6 - 6 ports - 768 MiB** | 768 MiB, 1 vCPU, 6 e1000 Gi0/0–Gi0/5 | [Template/hash](../tests/evidence/host/iosv-template-check-2026-12-10.json), [boot 3 router WAN](../tests/evidence/host/wan-host-readiness-2026-12-10.json) |
 | IOSvL2 2020 | `vios_l2-adventerprisek9-m.ssa.high_iron_20200929.qcow2`; Cisco IOSvL2 2020 - 16 ports - 1 GiB | 1024 MiB, 1 vCPU, 16 e1000 | [Image](../tests/evidence/host/iosvl2-image-2026-12-04.json), [boot](../tests/evidence/host/lab-acc01-boot-2026-12-04.json) |
 | Linux | `ubuntu-noble-20261017.qcow2`, Ubuntu 24.04.5 LTS | 1024 MiB, 1 vCPU, 1 virtio NIC | [Console, dig/dhclient và cài gói offline](../tests/evidence/host/services-host-readiness-2026-12-10.json) |
-| vEOS/Aboot | Nhãn nguồn vEOS 4.29.2F; Aboot 8.0.1 xuất hiện trên console | 2048 MiB, 2 vCPU, 6 e1000, IDE | [Bị dừng do RAM](../tests/evidence/host/dc-2leaf-host-readiness-2026-12-10.json); chưa PASS cặp leaf/EVPN |
+| vEOS/Aboot | Nhãn nguồn vEOS 4.29.2F; Aboot 8.0.1 xuất hiện trên console | 2048 MiB, 2 vCPU, 6 e1000, IDE | [Bị dừng do RAM](../tests/evidence/host/dc-2leaf-host-readiness-2026-12-10.json); [F7 và F8 đạt với hai Leaf ngày 20/12](../tests/evidence/dc/F8_two_leaf_2026-12-20.txt), chưa chạy bốn vEOS |
 | VPCS | 0.8.3 | Nhẹ, không cấp RAM QEMU | [Tạo/save/export/reimport/ping](../tests/evidence/host/wsl-recovery-2026-12-04.json) |
 
 IOSv template ID `a5d0232e-2650-4be6-a1b8-faa07b2b40d6`. IOSv/IOSvL2 từ mirror cộng đồng khớp MD5/size registry; Ubuntu khớp SHA256 chính thức. vEOS/Aboot chỉ có hash/provenance riêng, chưa đối chiếu checksum vendor. [Recipe/metadata](templates/README.md) không chứa image.
@@ -37,9 +37,9 @@ IOSv template ID `a5d0232e-2650-4be6-a1b8-faa07b2b40d6`. IOSv/IOSvL2 từ mirror
 | OSPF: 2 IOSv | 1536 MiB | 880.9 MiB | Boot/console PASS |
 | WAN: 3 IOSv | 2304 MiB | 1145.7 MiB | Boot/console PASS |
 | Services: 2 Linux | 2048 MiB | 1615.9 MiB | Console/cài gói offline PASS |
-| DC: dự kiến 2 leaf | 4096 MiB + VPCS | Lượt đầu 2884.4 MiB mới có 1 leaf | BLOCKED CAP-RAM |
+| DC: 2 Leaf + 2 VPCS | 4096 MiB + VPCS | Chưa đo peak ngày 20/12 | [F8 PASS và 20 cặp ICMP qua VXLAN](../tests/evidence/dc/F8_two_leaf_2026-12-20.txt) |
 
-Số đo boot/idle hoặc cài gói, chưa phải tải traffic/protocol. Linux có ISO 131 gói Ubuntu Noble, không có NAT Internet riêng. Full service HA chưa triển khai. [Project/node/console và cài offline](../docs/host-modules-handoff-2026-12-10.md).
+Các số đo peak trên là khi boot/idle hoặc cài gói. Chưa đo peak khi truyền tải. Linux có ISO 131 gói Ubuntu Noble, không có NAT Internet riêng. Full service HA chưa triển khai. [Project/node/console và cài offline](../docs/host-modules-handoff-2026-12-10.md).
 
 ## Bàn giao và recovery
 

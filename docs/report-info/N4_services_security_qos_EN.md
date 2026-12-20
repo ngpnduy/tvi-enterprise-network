@@ -13,7 +13,7 @@ Two Ubuntu servers in VLAN 70 at headquarters provide DHCP, DNS, NTP and log col
 | NTP (chrony) | Stratum 10 lab clock | Follows SRV01 | SRV02 serves at stratum 11 |
 | Syslog | Collector | Collector | Devices send to both |
 
-The primary services were tested from VLAN 10 at all three sites: clients renewed their leases and resolved the server name (T04). The standby server has been tested only outside GNS3. In that trial, with the same Kea version, SRV02 took over 10 seconds after the primary stopped. Existing clients kept their addresses and no address was assigned twice. Lab failover result: **[pending T15]**.
+VLAN 10 clients at all three sites renewed leases and resolved the server name (T04). In the [HQ GNS3 failover test](../../tests/evidence/services/T15_HQ_2026-12-20.md), SRV02 entered PARTNER-DOWN about 14 seconds after Kea and BIND stopped on SRV01. SRV02 assigned PC20 a new lease and renewed PC10's existing address. PC20 resolved the secondary server's name with DNS explicitly set to 10.10.2.12. Both servers returned to HOT-STANDBY about 11 seconds after restart. SRV01 then served PC30. The latest leases for all three clients matched on both servers. The timings describe HA state changes. Client downtime was not measured.
 
 Both servers run on one physical host, so this design protects against a server failure and not against the loss of that host. If the two servers lose contact with each other while both still run, both will answer clients. A production deployment would use separate hosts and a more cautious failover threshold.
 

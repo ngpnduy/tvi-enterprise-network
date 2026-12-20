@@ -26,7 +26,9 @@ def select(names, root=BASE):
             site, role = match.groups()
             # ISP has no planned management loopback. Use HQ-facing lab IP only
             # when its owner confirms SSH on that endpoint.
-            if row["interface"] != ("Gi0/0" if role == "R" else "Loopback0"):
+            # EOS SSH is enabled in the MGMT VRF, not on the EVPN router ID.
+            interface = {"R": "Gi0/0", "SPINE": "Management1", "LEAF": "Management1"}.get(role, "Loopback0")
+            if row["interface"] != interface:
                 continue
             if name in devices:
                 raise ValueError("Ambiguous management address")

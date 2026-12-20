@@ -61,9 +61,7 @@ DC = dict(asn=65040, vrf="TENANT1", l3vni=50001, vmac="00:1c:73:00:dc:01", mgmt_
 SPINES = ["TVI-HQ-SPINE01", "TVI-HQ-SPINE02"]
 LEAVES = ["TVI-HQ-LEAF01", "TVI-HQ-LEAF02"]
 
-# IOSv (router) đặt tên mọi cổng là GigabitEthernet0/N; "Gi1/0" chỉ có trên IOSvL2.
-# link-map ghi ISP-A Gi1/0 -> trên IOSv thật là Gi0/4. Đã gửi Người 1 sửa (N3_handoff.md §1).
-IOSV_PORT_FIX = {("TVI-ISPA-R01", "Gi1/0"): "Gi0/4"}
+
 
 # --------------------------------------------------------------------------
 # 2. Đọc design-v1
@@ -109,10 +107,8 @@ def peer_of(dev: str, port: str) -> tuple[str, str]:
 
 
 def ios_name(dev: str, short: str) -> str:
-    fixed = IOSV_PORT_FIX.get((dev, short))
-    if fixed:
-        WARNINGS.append(f"{dev}: link-map ghi {short}, IOSv dùng {fixed} (chờ Người 1 sửa link-map)")
-        short = fixed
+    if dev == "TVI-ISPA-R01" and short == "Gi1/0":
+        raise ValueError("ISP-02 requires IOSv Gi0/4 in the design source")
     return short.replace("Gi", "GigabitEthernet") if short.startswith("Gi") else short
 
 
@@ -736,15 +732,26 @@ def main() -> int:
             print("  -", e)
         return 1
     print(f"OK: {len(devs)} thiết bị khớp design-v1 (IP theo ip-plan, BGP hai chiều, đích tunnel, VNI)")
-    if args.check:
-        return 0
-    for d in devs:
-        write(ROOT / "configurations" / d["folder"] / f"{d['hostname']}_intended.cfg", d["text"])
+    wan = ROOT / "lab/modules/wan"
+    outputs = {
+        ROOT / "configurations" / d["folder"] / f"{d['hostname']}_intended.cfg": d["text"]
+        for d in devs
+    }
     for d in poc:
-        write(ROOT / "lab" / "modules" / "dc" / "poc-2node" / f"{d['hostname']}_poc.cfg", d["text"])
-    write(ROOT / "lab" / "modules" / "wan" / "sim-lan-loopbacks.cfg", sim_lan_snippet())
-    write(ROOT / "lab" / "modules" / "wan" / "TVI-INET-SRV01_setup.sh", inet_snippet())
-    write(ROOT / "docs" / "wan-dc" / "N3_dist_side_snippets.cfg", dist_snippet())
+        outputs[ROOT / "lab/modules/dc/poc-2node" / f"{d['hostname']}_poc.cfg"] = d["text"]
+    outputs[wan / "sim-lan-loopbacks.cfg"] = sim_lan_snippet()
+    outputs[wan / "TVI-INET-SRV01_setup.sh"] = inet_snippet()
+    outputs[ROOT / "docs/wan-dc/N3_dist_side_snippets.cfg"] = dist_snippet()
+    if args.check:
+        stale = [p.relative_to(ROOT) for p, body in outputs.items()
+                 if not p.is_file() or p.read_text(encoding="utf-8") != ascii_fold(body)]
+        if stale:
+            print("Thiếu hoặc khác cấu hình sinh từ thiết kế:", *stale, sep="\n  ")
+            return 1
+        print(f"OK: {len(outputs)} file WAN/DC và PoC khớp với bộ sinh")
+        return 0
+    for path, body in outputs.items():
+        write(path, body)
     print("Đã ghi: configurations/{isp,hq,hanoi,danang,dc}/*_intended.cfg, lab/modules/{wan,dc}/, "
           "docs/wan-dc/N3_dist_side_snippets.cfg")
     return 0

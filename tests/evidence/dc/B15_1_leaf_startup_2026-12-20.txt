@@ -1,0 +1,36 @@
+B15.1 · 20/12/2026 · M4-DC-2leaf-ready
+Trích đoạn console của người thực hành. Hai Leaf đã ghi cấu hình và đọc lại
+các dòng dưới đây. Phạm vi chỉ gồm PoC, chưa xuất tệp startup đầy đủ.
+Các node trùng tên trong TVI-Final-Integrated cần xác minh riêng.
+
+TVI-HQ-LEAF01#write memory
+Copy completed successfully.
+TVI-HQ-LEAF01#show startup-config | include hostname
+hostname TVI-HQ-LEAF01
+TVI-HQ-LEAF01#show startup-config | include vxlan
+   vxlan source-interface Loopback1
+   vxlan udp-port 4789
+   vxlan vlan 110 vni 10110
+   vxlan vrf TENANT1 vni 50001
+TVI-HQ-LEAF01#show startup-config | include router
+ip virtual-router mac-address 00:1c:73:00:dc:01
+router bgp 65040
+   router-id 10.10.200.3
+router ospf 200
+   router-id 10.10.200.3
+
+TVI-HQ-LEAF02#write memory
+Copy completed successfully.
+TVI-HQ-LEAF02#show startup-config | include hostname
+hostname TVI-HQ-LEAF02
+TVI-HQ-LEAF02#show startup-config | include vxlan
+   vxlan source-interface Loopback1
+   vxlan udp-port 4789
+   vxlan vlan 110 vni 10110
+   vxlan vrf TENANT1 vni 50001
+TVI-HQ-LEAF02#show startup-config | include router
+ip virtual-router mac-address 00:1c:73:00:dc:01
+router bgp 65040
+   router-id 10.10.200.4
+router ospf 200
+   router-id 10.10.200.4

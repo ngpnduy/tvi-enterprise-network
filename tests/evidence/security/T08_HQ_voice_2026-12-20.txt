@@ -1,0 +1,18 @@
+[PHONE60]
+DORA IP 10.10.8.21/21 GW 10.10.8.1
+tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
+*10.10.8.2 icmp_seq=1 ttl=255 time=2.731 ms (ICMP type:3, code:13, Communication administratively prohibited)
+VPCS> ping 10.10.20.21 -c 3
+*10.10.8.2 icmp_seq=1 ttl=255 time=12.381 ms (ICMP type:3, code:13, Communication administratively prohibited)
+VPCS> ping 10.10.1.2 -c 3
+*10.10.8.2 icmp_seq=1 ttl=255 time=30.718 ms (ICMP type:3, code:13, Communication administratively prohibited)
+GLOBAL SCOPE      : 2001:db8:10:60:2050:79ff:fe66:6813/64
+VPCS> ping 2001:DB8:10:99::2 -c 3
+*2001:db8:10:60::3 icmp6_seq=1 ttl=64 time=34.353 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)
+
+TVI-HQ-DIST01#ping 10.10.8.21 source Vlan99 repeat 5
+Success rate is 100 percent (5/5), round-trip min/avg/max = 3/3/5 ms
+TVI-HQ-DIST01#show ip access-lists TVI-VOICE-IN-V4 | include match
+    200 deny ip any any (9 matches)
+TVI-HQ-DIST02#show ipv6 access-list TVI-VOICE-IN-V6 | include match
+    deny ipv6 any any (5 matches) sequence 230

@@ -1,0 +1,100 @@
+B12.4 · 20/12/2026 · T07-C · Trích đoạn console người thực hành
+Các đoạn được nhóm theo thiết bị. Không dùng đồng hồ giữa các node để tính thời gian hội tụ.
+
+TVI-HN-EDGE01#show clock
+*10:13:11.484 UTC Sun Dec 20 2026
+TVI-HN-EDGE01(config)#interface Tunnel1
+TVI-HN-EDGE01(config-if)# shutdown
+TVI-HN-EDGE01#show clock
+*10:13:12.280 UTC Sun Dec 20 2026
+TVI-HN-EDGE01#show ip interface brief
+GigabitEthernet0/0         192.0.2.6       YES NVRAM  up                    up
+Tunnel1                    10.255.1.2      YES NVRAM  administratively down down
+
+TVI-HQ-DIST01#show clock
+*10:00:24.524 UTC Sun Dec 20 2026
+Routing entry for 10.20.0.0/16
+  Known via "ospf 10", distance 110, metric 20
+  Last update from 10.10.0.46 on GigabitEthernet1/2, 00:00:55 ago
+Routing entry for 2001:DB8:20::/48
+  Known via "ospf 10", distance 110, metric 20, type extern 2
+    FE80::E8F:3CFF:FE29:1, GigabitEthernet1/2
+Routing entry for 10.30.0.0/16
+  Known via "ospf 10", distance 110, metric 10
+  Last update from 10.10.0.38 on GigabitEthernet1/1, 00:10:42 ago
+Routing entry for 2001:DB8:30::/48
+  Known via "ospf 10", distance 110, metric 10, type extern 2
+    FE80::E11:1BFF:FE70:1, GigabitEthernet1/1
+Routing entry for 0.0.0.0/0, supernet
+  Known via "ospf 10", distance 110, metric 10, candidate default path
+  Last update from 10.10.0.38 on GigabitEthernet1/1, 01:51:21 ago
+Routing entry for ::/0
+  Known via "ospf 10", distance 110, metric 10
+    FE80::E11:1BFF:FE70:1, GigabitEthernet1/1
+TVI-HQ-DIST01#traceroute 10.20.0.1
+  1 10.10.0.46 3 msec 6 msec 19 msec
+  2 10.255.1.6 185 msec 14 msec 13 msec
+  3 10.20.0.45 13 msec *  230 msec
+TVI-HQ-DIST01#traceroute 10.30.0.1
+  1 10.10.0.38 3 msec 5 msec 5 msec
+  2 10.255.1.10 28 msec 18 msec 25 msec
+  3 10.30.0.37 13 msec *  15 msec
+
+TVI-HN-DIST01#show ip route 10.10.0.0 255.255.0.0
+  Known via "ospf 20", distance 110, metric 20
+  Last update from 10.20.0.46 on GigabitEthernet1/2, 00:01:24 ago
+TVI-HN-DIST01#show ipv6 route 2001:DB8:10::/48
+  Known via "ospf 20", distance 110, metric 20, type extern 2
+    FE80::EC8:EFF:FEE7:1, GigabitEthernet1/2
+TVI-HN-DIST01#ping 10.10.0.1 source Loopback0 repeat 10
+Success rate is 100 percent (10/10), round-trip min/avg/max = 13/53/128 ms
+TVI-HN-DIST01#ping 2001:DB8:10:FFFF::1 source Loopback0 repeat 10
+Success rate is 100 percent (10/10), round-trip min/avg/max = 10/49/237 ms
+TVI-HN-DIST01#traceroute 10.10.0.1
+  2 10.255.1.5 16 msec 42 msec 97 msec
+TVI-HN-DIST01#traceroute ipv6 2001:DB8:10:FFFF::1
+  2 2001:DB8:FF:2::1 15 msec 21 msec 15 msec
+
+TVI-DN-DIST01#show clock
+*10:19:47.831 UTC Sun Dec 20 2026
+TVI-DN-DIST01#ping 10.10.0.1 source Loopback0 repeat 3000 timeout 2
+Success rate is 100 percent (3000/3000), round-trip min/avg/max = 8/29/416 ms
+TVI-DN-DIST01#show ip route 10.10.0.0 255.255.0.0
+  Known via "ospf 30", distance 110, metric 10
+  Last update from 10.30.0.38 on GigabitEthernet1/1, 00:13:16 ago
+TVI-DN-DIST01#show ipv6 route 2001:DB8:10::/48
+  Known via "ospf 30", distance 110, metric 10, type extern 2
+    FE80::E2F:ABFF:FEC3:1, GigabitEthernet1/1
+TVI-DN-DIST01#ping 2001:DB8:10:FFFF::1 source Loopback0 repeat 10
+Success rate is 100 percent (10/10), round-trip min/avg/max = 10/14/28 ms
+TVI-DN-DIST01#traceroute 10.10.0.1
+  2 10.255.1.9 14 msec 13 msec 14 msec
+TVI-DN-DIST01#traceroute ipv6 2001:DB8:10:FFFF::1
+  2 2001:DB8:FF:3::1 16 msec 14 msec 18 msec
+
+TVI-HN-EDGE01#show clock
+*10:15:42.267 UTC Sun Dec 20 2026
+TVI-HN-EDGE01(config-if)# no shutdown
+TVI-HN-EDGE01#show clock
+*10:15:42.375 UTC Sun Dec 20 2026
+Tunnel1                    10.255.1.2      YES NVRAM  up                    up
+TVI-HN-EDGE01#show ip bgp summary
+10.255.1.1      4        65010      20      19       19    0    0 00:01:13        2
+TVI-HN-EDGE01#show bgp ipv6 unicast summary
+2001:DB8:FF:1::1
+                4        65010      19      20       19    0    0 00:01:10        2
+TVI-HN-EDGE01#show crypto ikev2 sa
+1         192.0.2.6/500         192.0.2.2/500         none/none            READY
+
+TVI-HQ-DIST01#show ip route 10.20.0.0 255.255.0.0
+  Known via "ospf 10", distance 110, metric 10
+  Last update from 10.10.0.38 on GigabitEthernet1/1, 00:01:32 ago
+TVI-HQ-DIST01#show ipv6 route 2001:DB8:20::/48
+  Known via "ospf 10", distance 110, metric 10, type extern 2
+    FE80::E11:1BFF:FE70:1, GigabitEthernet1/1
+TVI-HQ-DIST01#show ip route 10.30.0.0 255.255.0.0
+  Known via "ospf 10", distance 110, metric 10
+  Last update from 10.10.0.38 on GigabitEthernet1/1, 00:13:36 ago
+TVI-HQ-DIST01#show ipv6 route 2001:DB8:30::/48
+  Known via "ospf 10", distance 110, metric 10, type extern 2
+    FE80::E11:1BFF:FE70:1, GigabitEthernet1/1

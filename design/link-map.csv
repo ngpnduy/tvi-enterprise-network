@@ -67,7 +67,7 @@ DN-ACC-06,TVI-DN-ACC02,Gi1/2,TVI-DN-PHONE60,eth0,Access port,60,,,Người 2,DRA
 DN-WAN-A,TVI-ISPA-R01,Gi0/2,TVI-DN-EDGE01,Gi0/0,"L3 eBGP edge-ISP (underlay IPsec, NAT outside)",,192.0.2.8/30,2001:db8:a:3::/64,Người 3,DRAFT
 DN-WAN-B,TVI-ISPB-R01,Gi0/2,TVI-DN-EDGE02,Gi0/0,"L3 eBGP edge-ISP (underlay IPsec, NAT outside)",,198.51.100.8/30,2001:db8:b:3::/64,Người 3,DRAFT
 ISP-01,TVI-ISPA-R01,Gi0/3,TVI-ISPB-R01,Gi0/3,L3 eBGP ISP-A(65100)–ISP-B(65200),,203.0.113.0/30,2001:db8:a:ff::/64,Người 3,DRAFT
-ISP-02,TVI-ISPA-R01,Gi1/0,TVI-INET-SRV01,eth0,L3 Internet server giả lập,,203.0.113.16/28,2001:db8:a:100::/64,Người 3,DRAFT
+ISP-02,TVI-ISPA-R01,Gi0/4,TVI-INET-SRV01,eth0,L3 Internet server giả lập,,203.0.113.16/28,2001:db8:a:100::/64,Người 3,DRAFT
 TUN-HQHN-A,TVI-HQ-EDGE01,Tunnel1,TVI-HN-EDGE01,Tunnel1,"Overlay IPsec (logical) qua ISP-A, primary; eBGP over tunnel",,10.255.1.0/30,2001:db8:ff:1::/64,Người 3,DRAFT
 TUN-HQHN-B,TVI-HQ-EDGE02,Tunnel1,TVI-HN-EDGE02,Tunnel1,"Overlay IPsec (logical) qua ISP-B, backup; eBGP over tunnel",,10.255.1.4/30,2001:db8:ff:2::/64,Người 3,DRAFT
 TUN-HQDN-A,TVI-HQ-EDGE01,Tunnel2,TVI-DN-EDGE01,Tunnel1,"Overlay IPsec (logical) qua ISP-A, primary; eBGP over tunnel",,10.255.1.8/30,2001:db8:ff:3::/64,Người 3,DRAFT

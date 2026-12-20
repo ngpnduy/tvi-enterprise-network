@@ -1,0 +1,77 @@
+B13.2 · F7 · Boot 1/2 · TVI-HQ-LEAF01 theo console GNS3 do người thực hành chọn.
+Trích đoạn EOS bỏ serial, MAC và build ID. Chưa có hostname riêng trên EOS.
+
+localhost#show version
+Arista vEOS-lab
+Software image version: 4.29.2F
+Architecture: x86_64
+Uptime: 1 minute
+Total memory: 2005240 kB
+Free memory: 1002100 kB
+
+localhost#show interfaces status
+Port       Name   Status       Vlan     Duplex Speed  Type            Flags Encapsulation
+Et1               connected    1        full   1G     EbraTestPhyPort
+Et2               connected    1        full   1G     EbraTestPhyPort
+Et3               connected    1        full   1G     EbraTestPhyPort
+Et4               connected    1        full   1G     EbraTestPhyPort
+Et5               connected    1        full   1G     EbraTestPhyPort
+Ma1               notconnect   routed   auto   auto   10/100/1000
+localhost#show ip interface brief
+Management1      unassigned      down         down              1500
+localhost#show running-config | include hostname
+localhost#show running-config | section router bgp
+
+RAM nêu trên thuộc VM. Chờ kiểm tra sau reload và F8 hai Leaf.
+
+B13.3 · F7 · Boot 2/2 sau reload · Trích đoạn do người thực hành cung cấp.
+TVI-HQ-LEAF01#show version
+Arista vEOS-lab
+Software image version: 4.29.2F
+Uptime: 1 minute
+Total memory: 2005240 kB
+Free memory: 818504 kB
+
+TVI-HQ-LEAF01#show interfaces status
+Et1        POC-TO-LEAF02   connected    routed   full   1G     EbraTestPhyPort
+Et2                        connected    1        full   1G     EbraTestPhyPort
+Et3                        connected    1        full   1G     EbraTestPhyPort
+Et4        TVI-HQ-DCHOST01 connected    110      full   1G     EbraTestPhyPort
+Et5                        connected    1        full   1G     EbraTestPhyPort
+Ma1        OOB VLAN 99     notconnect   routed   auto   auto   10/100/1000
+
+TVI-HQ-LEAF01#show ip interface brief
+Ethernet1       10.10.201.14/31     up         up               9214
+Loopback0       10.10.200.3/32      up         up              65535
+Loopback1       10.10.200.33/32     up         up              65535
+Management1     10.10.1.15/25       down       down             1500
+Vlan110         10.10.204.1/24      up         up               1500
+
+TVI-HQ-LEAF01#show interfaces Vxlan1
+Vxlan1 is up, line protocol is up (connected)
+  Source interface is Loopback1 and is active with 10.10.200.33
+  Listening on UDP port 4789
+  Replication/Flood Mode is headend with Flood List Source: EVPN
+  Remote MAC learning via EVPN
+  VNI mapping to VLANs
+  Static VLAN to VNI mapping is
+    [110, 10110]
+  Dynamic VLAN to VNI mapping for 'evpn' is
+    [4094, 50001]
+
+TVI-HQ-LEAF01#show running-config | section router ospf
+router ospf 200
+   router-id 10.10.200.3
+   passive-interface default
+   no passive-interface Ethernet1
+   network 10.10.200.3/32 area 0.0.0.0
+   network 10.10.200.33/32 area 0.0.0.0
+   network 10.10.201.14/31 area 0.0.0.0
+   max-lsa 12000
+TVI-HQ-LEAF01#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.10.200.3, local AS number 65040
+  10.10.200.4 4 65040              0         0    0    0 00:00:17 Active
+
+F7 PASS. Hai lần boot có đủ Et1–5. Sau reload giữ cấu hình PoC.
+Peer Active chưa Established. F8 chờ hai Leaf và kiểm tra MAC cùng ping VPCS.
