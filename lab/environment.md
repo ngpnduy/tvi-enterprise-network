@@ -37,9 +37,9 @@ IOSv template ID `a5d0232e-2650-4be6-a1b8-faa07b2b40d6`. IOSv/IOSvL2 từ mirror
 | OSPF: 2 IOSv | 1536 MiB | 880.9 MiB | Boot/console PASS |
 | WAN: 3 IOSv | 2304 MiB | 1145.7 MiB | Boot/console PASS |
 | Services: 2 Linux | 2048 MiB | 1615.9 MiB | Console/cài gói offline PASS |
-| DC: dự kiến 2 leaf | 4096 MiB + VPCS | Lượt đầu 2884.4 MiB mới có 1 leaf | BLOCKED CAP-RAM |
+| DC: 2 Leaf + 2 VPCS | 4096 MiB + VPCS | Chưa đo peak ngày 20/12 | [F8 PASS và 20 cặp ICMP qua VXLAN](../tests/evidence/dc/F8_two_leaf_2026-12-20.txt) |
 
-Số đo boot/idle hoặc cài gói, chưa phải tải traffic/protocol. Linux có ISO 131 gói Ubuntu Noble, không có NAT Internet riêng. Full service HA chưa triển khai. [Project/node/console và cài offline](../docs/host-modules-handoff-2026-12-10.md).
+Các số đo peak trên là khi boot/idle hoặc cài gói. Chưa đo peak khi truyền tải. Linux có ISO 131 gói Ubuntu Noble, không có NAT Internet riêng. Full service HA chưa triển khai. [Project/node/console và cài offline](../docs/host-modules-handoff-2026-12-10.md).
 
 ## Bàn giao và recovery
 

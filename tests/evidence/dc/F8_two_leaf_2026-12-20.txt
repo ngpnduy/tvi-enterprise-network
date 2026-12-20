@@ -106,4 +106,14 @@ TVI-HQ-LEAF02#show mac address-table vlan 110
  110    0050.7966.6800    DYNAMIC     Vx1        1       0:03:30 ago
  110    0050.7966.6801    DYNAMIC     Et4        1       0:03:28 ago
 
-F8 đạt theo console. Chưa phân tích b13.pcap. T11 đầy đủ còn cần fabric có spine và biên HQ.
+F8 đạt theo console. Đã đối chiếu PCAP bên dưới. T11 đầy đủ còn cần fabric có spine và biên HQ.
+
+B13.7 · 20/12/2026 · Capture Ethernet1 giữa hai Leaf
+File cục bộ lab/runtime/captures/b13.pcap · 146 frame · 5501 byte
+SHA256 b9b290a67ab1a2c4744c048603892bfbe704e82e34837db6727cd1311975c3aa
+Đọc lại bằng .venv/bin/python lab/scripts/fetch_b13.py --file lab/runtime/captures/b13.pcap
+B13_7_icmp_pairs.csv ghi số frame tính từ 1 và địa chỉ theo chiều request.
+Mỗi reply khớp ID và seq của request, đảo chiều cả VTEP và IP host.
+UDP đích 4789, VNI 10110, 40 frame ICMP phù hợp, 10 cặp mỗi chiều, seq 1–10.
+Đây là 20 lượt ping host đã ghi ở B13.6. Không cộng thêm vào số lượt ping.
+Capture giữa hai Leaf xác minh L2VNI 10110 trong PoC. Chưa đo đường Leaf–Spine hoặc định tuyến L3VNI.
