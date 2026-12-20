@@ -130,3 +130,14 @@ IKEv2 READY giữa 192.0.2.2 và 192.0.2.10, ESP ACTIVE. Bộ đếm gồm cả 
 [Lượt HQ–HN](T06_T07_HQ_HN_2026-12-20.md) xác nhận hai đường GRE/IPsec, ping loopback dual-stack 320/320 và SVI 396/400, thử lại riêng ba lượt có timeout đạt 150/150. HQ–DN và HQ–HN được kiểm tra riêng. T06 vẫn BLOCKED.
 
 B11.11–14 bổ sung kiểm tra lọc BGP tại bốn EDGE của HQ và HN, biên IPv4 DF hai chiều trên A/B và MTU IPv6 1380 trên bốn đầu tunnel. Trên đường A, HQ-DIST02 nhận thêm một ICMPv6 Packet Too Big và cả hai DIST02 ghi nhận phân mảnh tại nguồn. Chưa thử đồng thời ba site hoặc xác minh luồng client theo T06 bước 9.
+
+## B12.2 · Ba site đồng thời · 20/12/2026
+
+[Trích đoạn IOS](B12_three_sites_2026-12-20.txt). Cả hai HQ-EDGE có bốn peer Established mỗi họ (ISP, iBGP, HN, DN) và hai IKEv2 SA READY mỗi router. HQ-EDGE01 chọn hai nhánh LP 200. HQ-EDGE02 chọn iBGP LP 200 trong BGP, có cờ RIB-failure và đường B LP 150. Cả hai DIST01 chi nhánh học mạng chi nhánh còn lại qua Gi1/1, OSPF E2 metric 10. Bốn traceroute đi qua HQ-EDGE01.
+
+| Chiều Loopback0 | IPv4 · nhận/gửi, RTT TB | IPv6 · nhận/gửi, RTT TB |
+|---|---|---|
+| HN → DN | 10/10, 502 ms | 10/10, 449 ms |
+| DN → HN | 10/10, 635 ms | 10/10, 596 ms |
+
+Đạt kiểm tra liên thông ba site (40/40). RTT cao, chưa có số đo tải cùng thời điểm để quy nguyên nhân. T06 còn cần xác minh client, dịch vụ và tập prefix quảng bá khi đủ ba site. T07 cần đo DN khi HN mất tunnel, Internet/NAT và E–G. Kết quả này không thay T10.

@@ -1,0 +1,88 @@
+B12.2 · TVI-Final-Integrated · 20/12/2026
+Trích dòng console IOS do người vận hành cung cấp. Lược bỏ tiêu đề và các dòng không liên quan.
+
+TVI-HQ-EDGE01#show crypto ikev2 sa
+1         192.0.2.2/500         192.0.2.6/500         none/none            READY
+3         192.0.2.2/500         192.0.2.10/500        none/none            READY
+TVI-HQ-EDGE01#show ip bgp
+ *>   0.0.0.0          192.0.2.1                              0 65100 i
+ *>   10.20.0.0/16     10.255.1.2               0    200      0 65020 i
+ *>   10.30.0.0/16     10.255.1.10              0    200      0 65030 i
+TVI-HQ-EDGE01#show bgp ipv6 unicast
+ *>   ::/0             2001:DB8:A:1::1                        0 65100 i
+ *>   2001:DB8:20::/48 2001:DB8:FF:1::2
+                                                0    200      0 65020 i
+ *>   2001:DB8:30::/48 2001:DB8:FF:3::2
+                                                0    200      0 65030 i
+
+TVI-HQ-EDGE02#show crypto ikev2 sa
+1         198.51.100.2/500      198.51.100.10/500     none/none            READY
+2         198.51.100.2/500      198.51.100.6/500      none/none            READY
+TVI-HQ-EDGE02#show ip bgp
+ *>   0.0.0.0          198.51.100.1                           0 65200 i
+ r>i  10.20.0.0/16     10.10.0.3                0    200      0 65020 i
+ r                     10.255.1.6               0    150      0 65020 i
+ r    10.30.0.0/16     10.255.1.14              0    150      0 65030 i
+ r>i                   10.10.0.3                0    200      0 65030 i
+TVI-HQ-EDGE02#show bgp ipv6 unicast
+ *>   ::/0             2001:DB8:B:1::1                        0 65200 i
+ r>i  2001:DB8:20::/48 2001:DB8:10:FFFF::3
+                                                0    200      0 65020 i
+ r                     2001:DB8:FF:2::2
+                                                0    150      0 65020 i
+ r>i  2001:DB8:30::/48 2001:DB8:10:FFFF::3
+                                                0    200      0 65030 i
+ r                     2001:DB8:FF:4::2
+                                                0    150      0 65030 i
+
+VI-HN-DIST01#show ip route 10.30.0.0 255.255.0.0
+Routing entry for 10.30.0.0/16
+  Known via "ospf 20", distance 110, metric 10
+  Tag 65010, type extern 2, forward metric 1
+  Last update from 10.20.0.38 on GigabitEthernet1/1, 00:00:22 ago
+TVI-HN-DIST01#show ipv6 route 2001:DB8:30::/48
+Routing entry for 2001:DB8:30::/48
+  Known via "ospf 20", distance 110, metric 10, type extern 2
+  Route count is 1/1, share count 0
+  Routing paths:
+    FE80::E5E:73FF:FEB0:1, GigabitEthernet1/1
+TVI-HN-DIST01#ping 10.30.0.1 source Loopback0 repeat 10
+Success rate is 100 percent (10/10), round-trip min/avg/max = 269/502/812 ms
+TVI-HN-DIST01#ping 2001:DB8:30:FFFF::1 source Loopback0 repeat 10
+Success rate is 100 percent (10/10), round-trip min/avg/max = 315/449/717 ms
+TVI-HN-DIST01#traceroute 10.30.0.1
+  1 10.20.0.38 6 msec 2 msec 3 msec
+  2 10.255.1.1 39 msec 97 msec 70 msec
+  3 10.255.1.10 173 msec 135 msec 112 msec
+  4 10.30.0.37 629 msec 493 msec 334 msec
+TVI-HN-DIST01#traceroute ipv6 2001:DB8:30:FFFF::1
+  1 2001:DB8:20:F002::2 28 msec 46 msec 13 msec
+  2 2001:DB8:FF:1::1 388 msec 119 msec 10 msec
+  3 2001:DB8:FF:3::2 209 msec 217 msec 107 msec
+  4 2001:DB8:30:F002::1 449 msec 381 msec 396 msec
+
+VI-DN-DIST01#show ip route 10.20.0.0 255.255.0.0
+Routing entry for 10.20.0.0/16
+  Known via "ospf 30", distance 110, metric 10
+  Tag 65010, type extern 2, forward metric 1
+  Last update from 10.30.0.38 on GigabitEthernet1/1, 00:01:08 ago
+TVI-DN-DIST01#show ipv6 route 2001:DB8:20::/48
+Routing entry for 2001:DB8:20::/48
+  Known via "ospf 30", distance 110, metric 10, type extern 2
+  Route count is 1/1, share count 0
+  Routing paths:
+    FE80::E2F:ABFF:FEC3:1, GigabitEthernet1/1
+TVI-DN-DIST01#ping 10.20.0.1 source Loopback0 repeat 10
+Success rate is 100 percent (10/10), round-trip min/avg/max = 447/635/864 ms
+TVI-DN-DIST01#ping 2001:DB8:20:FFFF::1 source Loopback0 repeat 10
+Success rate is 100 percent (10/10), round-trip min/avg/max = 420/596/831 ms
+TVI-DN-DIST01#traceroute 10.20.0.1
+  1 10.30.0.38 75 msec 209 msec 333 msec
+  2 10.255.1.9 781 msec 248 msec 311 msec
+  3 10.255.1.2 681 msec 586 msec 789 msec
+  4 10.20.0.37 695 msec 565 msec 512 msec
+TVI-DN-DIST01#traceroute ipv6 2001:DB8:20:FFFF::1
+  1 2001:DB8:30:F002::2 616 msec 396 msec 59 msec
+  2 2001:DB8:FF:3::1 772 msec 402 msec 426 msec
+  3 2001:DB8:FF:1::2 673 msec 426 msec 625 msec
+  4 2001:DB8:20:F002::1 707 msec 634 msec 384 msec
