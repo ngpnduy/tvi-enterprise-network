@@ -1,0 +1,80 @@
+TVI-Final-Integrated · 20/12/2026
+Trích dòng từ console do người vận hành cung cấp. Các nhóm cách nhau bằng dòng trống.
+Dòng trong ngoặc vuông là chú thích. Đã bỏ các phần không liên quan.
+
+[T06 · HQ-EDGE01 Tunnel2 trước và sau lượt SVI]
+    #pkts encaps: 2723, #pkts encrypt: 2723, #pkts digest: 2723
+    #pkts decaps: 2728, #pkts decrypt: 2728, #pkts verify: 2728
+
+    #pkts encaps: 3018, #pkts encrypt: 3018, #pkts digest: 3018
+    #pkts decaps: 3019, #pkts decrypt: 3019, #pkts verify: 3019
+    #send errors 0, #recv errors 0
+
+[T06 · DN-EDGE01 Tunnel1 trước và sau lượt SVI]
+    #pkts encaps: 2745, #pkts encrypt: 2745, #pkts digest: 2745
+    #pkts decaps: 2739, #pkts decrypt: 2739, #pkts verify: 2739
+
+    #pkts encaps: 3030, #pkts encrypt: 3030, #pkts digest: 3030
+    #pkts decaps: 3029, #pkts decrypt: 3029, #pkts verify: 3029
+    #send errors 0, #recv errors 0
+
+[T07-A · HQ-DIST01]
+TVI-HQ-DIST01#traceroute 10.30.0.1
+Type escape sequence to abort.
+Tracing the route to 10.30.0.1
+VRF info: (vrf in name/id, vrf out name/id)
+  1 10.10.0.46 12 msec 4 msec 3 msec
+  2 10.255.1.14 13 msec 13 msec 12 msec
+  3 10.30.0.45 36 msec *  17 msec
+
+[T07-B · HQ-DIST01 và DN-DIST01]
+Success rate is 100 percent (1477/1477), round-trip min/avg/max = 8/55/605 ms
+Success rate is 100 percent (3000/3000), round-trip min/avg/max = 7/33/551 ms
+
+[T07-C · DN-DIST01 sau sửa, Tunnel1 đang tắt]
+TVI-DN-DIST01#show ip route 0.0.0.0
+Routing entry for 0.0.0.0/0, supernet
+  Known via "ospf 30", distance 110, metric 10, candidate default path
+  Tag 30, type extern 2, forward metric 1
+  Last update from 10.30.0.38 on GigabitEthernet1/1, 00:03:18 ago
+
+TVI-DN-DIST01#show ip route 10.10.0.0 255.255.0.0
+Routing entry for 10.10.0.0/16
+  Known via "ospf 30", distance 110, metric 20
+  Tag 65010, type extern 2, forward metric 1
+  Last update from 10.30.0.46 on GigabitEthernet1/2, 00:01:19 ago
+
+[T07-D · HQ-DIST01 và DN-DIST01 khi Stop]
+Success rate is 67 percent (312/465), round-trip min/avg/max = 9/45/268 ms
+Success rate is 86 percent (1178/1365), round-trip min/avg/max = 8/21/295 ms
+
+[T07-D · HQ-EDGE02]
+TVI-HQ-EDGE02#show ip bgp 10.30.0.0
+BGP routing table entry for 10.30.0.0/16, version 20
+Paths: (1 available, best #1, table default)
+  Advertised to update-groups:
+     3
+  Refresh Epoch 1
+  65030, (aggregated by 65030 10.30.0.4)
+    10.255.1.14 from 10.255.1.14 (10.30.0.4)
+      Origin IGP, metric 0, localpref 150, valid, external, atomic-aggregate, best
+
+[T07-D · DN-EDGE02]
+  Last read 00:00:36, last write 00:00:27, hold time is 180, keepalive interval is 60 seconds
+*Dec 20 06:18:27.160: %OSPF-5-ADJCHG: Process 30, Nbr 10.30.0.3 on GigabitEthernet0/3 from FULL to DOWN, Neighbor Down: Dead timer expired
+*Dec 20 06:18:31.221: %OSPFv3-5-ADJCHG: Process 30, Nbr 10.30.0.3 on GigabitEthernet0/3 from FULL to DOWN, Neighbor Down: Dead timer expired
+*Dec 20 06:20:18.706: %BGP-5-ADJCHANGE: neighbor 2001:DB8:30:FFFF::3 Down BGP Notification sent
+*Dec 20 06:20:32.022: %BGP-5-ADJCHANGE: neighbor 10.30.0.3 Down BGP Notification sent
+*Dec 20 06:24:26.485: %OSPFv3-5-ADJCHG: Process 30, Nbr 10.30.0.3 on GigabitEthernet0/3 from LOADING to FULL, Loading Done
+*Dec 20 06:24:32.132: %OSPF-5-ADJCHG: Process 30, Nbr 10.30.0.3 on GigabitEthernet0/3 from LOADING to FULL, Loading Done
+*Dec 20 06:24:42.228: %BGP-5-ADJCHANGE: neighbor 2001:DB8:30:FFFF::3 Up
+*Dec 20 06:24:44.034: %BGP-5-ADJCHANGE: neighbor 10.30.0.3 Up
+
+[T07-D · Sau Start]
+TVI-DN-DIST01#traceroute 10.10.0.1
+Type escape sequence to abort.
+Tracing the route to 10.10.0.1
+VRF info: (vrf in name/id, vrf out name/id)
+  1 10.30.0.38 3 msec 4 msec 3 msec
+  2 10.255.1.9 11 msec 11 msec 10 msec
+  3 10.10.0.37 12 msec *  24 msec
