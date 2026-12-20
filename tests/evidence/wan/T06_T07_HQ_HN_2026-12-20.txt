@@ -264,3 +264,69 @@ TVI-HN-EDGE02#ping 10.255.1.5 size 1401 df-bit repeat 10
 Packet sent with the DF bit set
 ..........
 Success rate is 0 percent (0/10)
+
+[B11.12 · Trích các dòng hiển thị MTU và ping IPv6 trên Tunnel1]
+
+TVI-HQ-EDGE01#show ipv6 interface Tunnel1
+Tunnel1 is up, line protocol is up
+  MTU is 1380 bytes
+  Input features: IPv6 TCP Adjust MSS
+  Output features: IPv6 TCP Adjust MSS
+TVI-HQ-EDGE01#ping ipv6 2001:DB8:FF:1::2 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:FF:1::2, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 8/15/36 ms
+TVI-HQ-EDGE01#ping ipv6 2001:DB8:FF:1::2 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:FF:1::2, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 11/30/80 ms
+
+TVI-HQ-EDGE02#show ipv6 interface Tunnel1
+Tunnel1 is up, line protocol is up
+  MTU is 1380 bytes
+  Input features: IPv6 TCP Adjust MSS
+  Output features: IPv6 TCP Adjust MSS
+TVI-HQ-EDGE02#ping ipv6 2001:DB8:FF:2::2 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:FF:2::2, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 11/14/19 ms
+TVI-HQ-EDGE02#ping ipv6 2001:DB8:FF:2::2 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:FF:2::2, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 14/23/47 ms
+
+TVI-HN-EDGE01#show ipv6 interface Tunnel1
+Tunnel1 is up, line protocol is up
+  MTU is 1380 bytes
+  Input features: IPv6 TCP Adjust MSS
+  Output features: IPv6 TCP Adjust MSS
+TVI-HN-EDGE01#ping ipv6 2001:DB8:FF:1::1 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:FF:1::1, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 9/13/20 ms
+TVI-HN-EDGE01#ping ipv6 2001:DB8:FF:1::1 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:FF:1::1, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 13/30/114 ms
+
+TVI-HN-EDGE02#show ipv6 interface Tunnel1
+Tunnel1 is up, line protocol is up
+  MTU is 1380 bytes
+  Input features: IPv6 TCP Adjust MSS
+  Output features: IPv6 TCP Adjust MSS
+TVI-HN-EDGE02#ping ipv6 2001:DB8:FF:2::1 size 1380 repeat 10
+Type escape sequence to abort.
+Sending 10, 1380-byte ICMP Echos to 2001:DB8:FF:2::1, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 7/12/17 ms
+TVI-HN-EDGE02#ping ipv6 2001:DB8:FF:2::1 size 1381 repeat 10
+Type escape sequence to abort.
+Sending 10, 1381-byte ICMP Echos to 2001:DB8:FF:2::1, timeout is 2 seconds:
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 18/22/27 ms
