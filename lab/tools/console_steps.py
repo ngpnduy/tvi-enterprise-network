@@ -57,6 +57,45 @@ def n4(device, stage):
     return "\n".join(["configure terminal", *lines, "end"])
 
 
+def t08_hq(stage):
+    """Print identical console commands for both HQ switches, after B16.4."""
+    devices = ("TVI-HQ-DIST01", "TVI-HQ-DIST02")
+    zones = {40: "GUEST", 50: "IOT"}
+    definitions, bindings, checks = [], [], []
+    for vlan, zone in zones.items():
+        for family, kind in ((4, "ip access-list extended"), (6, "ipv6 access-list")):
+            name = f"TVI-{zone}-IN-V{family}"
+            header = f"{kind} {name}"
+            blocks = []
+            for device in devices:
+                prep = n4(device, "prepare")
+                matches = re.findall(rf"^{header}\n((?: (?:remark|permit|deny) [^\n]+\n)+)", prep, re.M)
+                if len(matches) != 1:
+                    raise ValueError(f"Kiểm tra lại {device} {name}")
+                rules = [r for r in matches[0].splitlines() if not r.startswith(" remark ")]
+                last = " deny ip any any" if family == 4 else " deny ipv6 any any"
+                if not rules or rules[-1] != last:
+                    raise ValueError(f"Thiếu deny cuối {name}")
+                blocks.append([header, *rules, "exit"])
+            if blocks[0] != blocks[1]:
+                raise ValueError(f"Hai DIST khác nhau ở {name}")
+            definitions.extend(blocks[0])
+            show = "show ip access-lists" if family == 4 else "show ipv6 access-list"
+            checks.append(f"{show} {name}")
+        pair = [n4(device, f"Vlan{vlan}").splitlines()[1:-1] for device in devices]
+        expected = [f"interface Vlan{vlan}", f" ip access-group TVI-{zone}-IN-V4 in",
+                    f" ipv6 traffic-filter TVI-{zone}-IN-V6 in"]
+        if any(block != expected for block in pair):
+            raise ValueError(f"Kiểm tra lại lệnh gắn ACL VLAN {vlan}")
+        bindings.extend([*expected, "exit"])
+    if stage == "check":
+        return "\n".join(["terminal length 0", "show standby brief", "show vrrp brief",
+                          "show running-config | include access-group|traffic-filter", *checks])
+    actions = {"prepare": definitions, "apply": bindings,
+               "detach": [" no" + line if line.startswith(" ") else line for line in bindings]}
+    return "\n".join(["configure terminal", *actions[stage], "end"])
+
+
 def wan(device):
     if device not in ("HQ-EDGE01", "HQ-EDGE02"):
         raise ValueError("Dùng HQ-EDGE01 hoặc HQ-EDGE02")
@@ -77,8 +116,9 @@ if __name__ == "__main__":
             p.add_argument("action", choices=["config", "check"])
         if name == "n4":
             p.add_argument("stage")
+    sub.add_parser("t08-hq").add_argument("stage", choices=["prepare", "apply", "detach", "check"])
     args = vars(parser.parse_args())
-    fn = {"dc": dc, "wan": wan, "n4": n4}[args.pop("module")]
+    fn = {"dc": dc, "wan": wan, "n4": n4, "t08-hq": t08_hq}[args.pop("module")]
     try:
         print(fn(**args))
     except (ValueError, OSError) as exc:

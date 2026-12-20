@@ -42,3 +42,22 @@ class ConsoleTest(unittest.TestCase):
                 for device, action in [(edge,"vty"), (edge,"Vlan40"), (dist,"Vlan99"), (dist,"nat")]:
                     with self.assertRaises(ValueError):
                         n4(device, action)
+
+    def test_hq_t08_preserves_relay_and_management(self):
+        from lab.tools.console_steps import t08_hq
+        prepare, apply, detach, check = map(t08_hq, ("prepare", "apply", "detach", "check"))
+        self.assertNotIn("interface ", prepare)
+        self.assertNotIn("no ", prepare)
+        self.assertEqual(apply.count("interface Vlan"), 2)
+        self.assertEqual(detach.count(" no "), 4)
+        self.assertEqual(detach.replace(" no ", " "), apply)
+        for name in ("GUEST", "IOT"):
+            for family in (4, 6):
+                acl = f"TVI-{name}-IN-V{family}"
+                for block in (prepare, apply, detach, check):
+                    self.assertEqual(block.count(acl), 1)
+        for token in ("helper-address", "Vlan99", "line vty", "write memory", "reload"):
+            self.assertNotIn(token, prepare + apply + detach)
+        self.assertEqual(prepare.count("eq 1985"), 3)
+        self.assertEqual(prepare.count("host FF02::12"), 4)
+        self.assertEqual(prepare.count("host 10.10.2.12 eq bootps"), 2)
