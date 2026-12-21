@@ -74,4 +74,6 @@ Chỉ nạp trên project nghiệm thu khi Người 5 cho phép, làm qua consol
 3. Thử SSH vào switch đó vẫn được, rồi `write memory`.
 4. Export lại startup và thay bản trong `configurations/`, không sửa tay file export.
 
+Ngày 21/12 đã nạp xong trên `TVI-Final-Integrated` cho cả 12 switch (bằng chứng: `tests/evidence/lan/Final_HN-HQ_2026-12-21.md`, `Final_DN-HQ_2026-12-21.md`). Bản export Final có thêm phần của Người 4 và Người 5 (ip helper, ACL, DHCPv6) chưa có trong Git, nên chưa thay cả file theo bước 4. Thay vào đó, 12 file trong `configurations/` chỉ bỏ đúng dòng `ip http server`, giữ `ip http secure-server`. Khi nhóm export lại toàn bộ thì bản export sẽ thay các file này.
+
 Module này không đổi cấu hình EDGE/ISP. Router WAN thuộc phần Người 3.
