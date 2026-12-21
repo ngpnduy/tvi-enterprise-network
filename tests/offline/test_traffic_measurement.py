@@ -1,11 +1,19 @@
 import socket
 import struct
 import unittest
+import argparse
 
-from lab.tools.tvi_traffic import dscp_values, enable_tos, report
+from lab.tools.tvi_traffic import dscp_values, enable_tos, report, rate_scale
 
 
 class Measurement(unittest.TestCase):
+    def test_rate_scale_rejects_unbounded_or_nonfinite_load(self):
+        self.assertEqual(rate_scale("0.1"), 0.1)
+        self.assertEqual(rate_scale("1"), 1)
+        for value in ("nan", "inf", "0", "-1", "1.1", "0.001"):
+            with self.assertRaises(argparse.ArgumentTypeError):
+                rate_scale(value)
+
     def test_loss_window_throughput_and_dscp(self):
         flow = {"total": 100, "seen": set(range(80)), "delay": [1000000, 2000000],
                 "jitter": 500000, "rx_bytes": 80000, "first_rx_ns": 1000000000,

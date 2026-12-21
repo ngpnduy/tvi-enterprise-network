@@ -35,6 +35,7 @@ DC4, DC6 = ["10.10.204.0/22"], ["2001:db8:10:d110::/64", "2001:db8:10:d120::/64"
 
 SHAPE_BPS = 2_000_000        # nút thắt nhân tạo của lab, không phải băng thông thuê thật
 VOICE_PCT, VIDEO_PCT, CONTROL_PCT = 20, 35, 5
+VOICE_BURST_BYTES = 50_000   # 1 s at the 400 kbps LLQ allowance; tolerate VM scheduling batches
 VOICE_PORTS, VIDEO_PORTS = (16384, 32767), (5004, 5005)
 
 
@@ -268,7 +269,7 @@ def edge_files(d, site, no):
              "  set dscp default", "!"]
     for name, dscp in (("VOICE", "ef"), ("VIDEO", "af31"), ("CONTROL", "cs6")):
         prep += [f"class-map match-all TVI-WAN-{name}", f" match dscp {dscp}", "!"]
-    prep += ["policy-map TVI-WAN-LLQ", " class TVI-WAN-VOICE", f"  priority percent {VOICE_PCT}",
+    prep += ["policy-map TVI-WAN-LLQ", " class TVI-WAN-VOICE", f"  priority percent {VOICE_PCT} {VOICE_BURST_BYTES}",
              " class TVI-WAN-VIDEO", f"  bandwidth percent {VIDEO_PCT}",
              " class TVI-WAN-CONTROL", f"  bandwidth percent {CONTROL_PCT}",
              " class class-default", "  fair-queue", "!",
@@ -402,16 +403,18 @@ def server_files(d, index):
         f["etc/bind/db.10.10.2"] = soa + "".join(
             f"{a.rsplit('.', 1)[1]} IN PTR {s.lower()}.{DOMAIN}.\n" for s, a in zip(SERVERS, d.srv4))
     ntp = d.mgmt() + d.loopbacks() + d.nets(CORP + IOT + VOICE)
+    ntp6 = d.mgmt(6) + d.loopbacks(6) + d.nets(CORP + IOT + VOICE, 6)
     f["etc/chrony/conf.d/chrony-lab.conf"] = (
         "# Lab co lap: dong bo noi bo, khong chung minh gio UTC chinh xac.\n"
         + (f"server {peer4} iburst\n" if index else "") + f"local stratum {10 + index}\n"
         + f"bindaddress {ip4}\nbindaddress {ip6}\nallow {ip4.rsplit('.', 1)[0]}.0/25\n"
-        + "".join(f"allow {n}\n" for n in ntp + d.mgmt(6) + d.nets(CORP + IOT + VOICE, 6)))
+        + "".join(f"allow {n}\n" for n in ntp + ntp6))
     f["etc/rsyslog.d/40-tvi-lab.conf"] = f"""module(load="imudp")
 ruleset(name="tviCampus") {{
     action(type="omfile" file="/var/log/tvi-campus.log")
 }}
 input(type="imudp" address="{ip4}" port="514" ruleset="tviCampus")
+input(type="imudp" address="{ip6}" port="514" ruleset="tviCampus")
 """
     f["etc/logrotate.d/tvi-campus"] = """/var/log/tvi-campus.log {
     daily
@@ -441,7 +444,7 @@ table inet tvi_n4 {{
     set relays4 {{ type ipv4_addr; flags interval; elements = {s(relays)}; }}
     set clients4 {{ type ipv4_addr; flags interval; elements = {s(clients)}; }}
     set ntp4 {{ type ipv4_addr; flags interval; elements = {s(ntp)}; }}
-    set ntp6 {{ type ipv6_addr; flags interval; elements = {s(d.mgmt(6) + d.loopbacks(6) + d.nets(CORP + IOT + VOICE, 6))}; }}
+    set ntp6 {{ type ipv6_addr; flags interval; elements = {s(ntp6)}; }}
     chain input {{
         type filter hook input priority filter; policy drop;
         ct state established,related accept

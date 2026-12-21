@@ -1,0 +1,7 @@
+( python3 /home/labadmin/tvi_traffic.py send 10.10.8.5 --seconds 30 --rate-scale 0.1 --drain-seconds 20 --no-bulk ); printf "\nTVIDONE829256637901:%s\n" "$?"
+{"run": 1797870701, "requested_seconds": 30, "rate_scale": 0.1, "drain_seconds": 20, "sender_flows": {"16385": {"packets": 150, "udp_payload_bytes": 24000, "send_window_s": 29.803551, "payload_mbps": 0.006442}, "16386": {"packets": 150, "udp_payload_bytes": 24000, "send_window_s": 29.803769, "payload_mbps": 0.006442}, "16384": {"packets": 150, "udp_payload_bytes": 24000, "send_window_s": 29.805331, "payload_mbps": 0.006442}, "5004": {"packets": 186, "udp_payload_bytes": 223200, "send_window_s": 29.840923, "payload_mbps": 0.059837}}}
+Đã gửi xong lượt 1797870701; xem kết quả ở máy nhận.
+
+TVIDONE829256637901:0
+labadmin@tvi-hn-qos01:~$
+labadmin@tvi-hn-qos01:~$

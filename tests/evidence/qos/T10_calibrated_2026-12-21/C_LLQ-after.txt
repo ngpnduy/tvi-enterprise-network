@@ -1,0 +1,87 @@
+show policy-map interface GigabitEthernet0/0 | include Service-policy|Class-map|packets,|Priority|bandwidth|depth|target
+  Service-policy output: TVI-T10-1M
+    Class-map: class-default (match-any)
+      1671 packets, 1624154 bytes
+      (queue depth/total drops/no-buffer drops) 0/569/0
+      target shape rate 1000000
+      Service-policy : TVI-WAN-LLQ
+          (queue depth/total drops/no-buffer drops) 0/0/0
+        Class-map: TVI-WAN-VOICE (match-all)
+          465 packets, 128970 bytes
+          Priority: 20% (200 kbps), burst bytes 25000, b/w exceed drops: 0
+        Class-map: TVI-WAN-VIDEO (match-all)
+          191 packets, 246582 bytes
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          bandwidth 35% (350 kbps)
+        Class-map: TVI-WAN-CONTROL (match-all)
+          64 packets, 9016 bytes
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          bandwidth 5% (50 kbps)
+        Class-map: class-default (match-any)
+          951 packets, 1239586 bytes
+          (queue depth/total drops/no-buffer drops/flowdrops) 0/569/0/569
+TVI-HN-EDGE01#
+show policy-map interface GigabitEthernet0/1 | include Service-policy|Class-map|packets,|dscp|Packets marked
+  Service-policy input: TVI-LAN-MARK
+    Class-map: TVI-VOICE-IN (match-any)
+      8344 packets, 1666588 bytes
+        8344 packets, 1666588 bytes
+        0 packets, 0 bytes
+        dscp ef
+          Packets marked 8344
+    Class-map: TVI-VIDEO-IN (match-any)
+      3296 packets, 4040532 bytes
+        3296 packets, 4040532 bytes
+        0 packets, 0 bytes
+        dscp af31
+          Packets marked 3296
+    Class-map: TVI-GUEST-IN (match-any)
+      0 packets, 0 bytes
+        0 packets, 0 bytes
+        0 packets, 0 bytes
+        dscp cs1
+          Packets marked 0
+    Class-map: class-default (match-any)
+      6603 packets, 7743264 bytes
+        dscp default
+          Packets marked 6603
+TVI-HN-EDGE01#
+show policy-map interface GigabitEthernet0/2 | include Service-policy|Class-map|packets,|dscp|Packets marked
+  Service-policy input: TVI-LAN-MARK
+    Class-map: TVI-VOICE-IN (match-any)
+      0 packets, 0 bytes
+        0 packets, 0 bytes
+        0 packets, 0 bytes
+        dscp ef
+          Packets marked 0
+    Class-map: TVI-VIDEO-IN (match-any)
+      0 packets, 0 bytes
+        0 packets, 0 bytes
+        0 packets, 0 bytes
+        dscp af31
+          Packets marked 0
+    Class-map: TVI-GUEST-IN (match-any)
+      0 packets, 0 bytes
+        0 packets, 0 bytes
+        0 packets, 0 bytes
+        dscp cs1
+          Packets marked 0
+    Class-map: class-default (match-any)
+      0 packets, 0 bytes
+        dscp default
+          Packets marked 0
+TVI-HN-EDGE01#
+show crypto ipsec sa | include #pkts|replay|errors
+    #pkts encaps: 13492, #pkts encrypt: 13492, #pkts digest: 13492
+    #pkts decaps: 1194, #pkts decrypt: 1194, #pkts verify: 1194
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+        replay detection support: Y
+        replay detection support: Y
+TVI-HN-EDGE01#
+show ip bgp summary | include Neighbor|10.255.1.1
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.255.1.1      4        65010      25      23       16    0    0 00:01:38        1
+TVI-HN-EDGE01#

@@ -1,0 +1,38 @@
+show ntp associations detail
+10.10.2.11 configured, ipv4, insane, invalid, stratum 10
+ref ID 127.127.1.1    , time EED3DF40.2DA6C2CC (17:24:16.178 UTC Mon Dec 21 2026)
+our mode client, peer mode server, our poll intvl 64, peer poll intvl 64
+root delay 0.00 msec, root disp 0.00, reach 377, sync dist 119091.65
+delay 257.72 msec, offset 954447.7922 msec, dispersion 1.01, jitter 118961.62 msec
+precision 2**23, version 4
+assoc id 41489, assoc name 10.10.2.11
+assoc in packets 21, assoc out packets 23, assoc error packets 0
+org time 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1900)
+rec time EED3DF57.B05FD700 (17:24:39.688 UTC Mon Dec 21 2026)
+xmt time EED3DF57.B05FD700 (17:24:39.688 UTC Mon Dec 21 2026)
+filtdelay =   257.72   61.68  103.75  377.03   46.11  394.53 1059.39  253.29
+filtoffset = 954447. 930751. 899478. 876718. 850670. 819529. 793729. 768342.
+filterror =     0.06    1.03    2.04    3.05    4.03    5.01    6.01    7.00
+minpoll = 6, maxpoll = 10
+
+10.10.2.12 configured, ipv4, insane, invalid, unsynced, stratum 16
+ref ID .INIT., time 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1900)
+our mode client, peer mode unspec, our poll intvl 1024, peer poll intvl 1024
+root delay 0.00 msec, root disp 0.00, reach 0, sync dist 15938.47
+delay 0.00 msec, offset 0.0000 msec, dispersion 15937.50, jitter 0.00 msec
+precision 2**14, version 4
+assoc id 41490, assoc name 10.10.2.12
+assoc in packets 0, assoc out packets 15, assoc error packets 0
+org time EED3DB66.1B646BDB (17:07:50.107 UTC Mon Dec 21 2026)
+rec time 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1900)
+xmt time 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1900)
+filtdelay =     0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+filtoffset =    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+filterror =  16000.0 16000.0 16000.0 16000.0 16000.0 16000.0 16000.0 16000.0
+minpoll = 6, maxpoll = 10
+
+TVI-HN-EDGE01#
+show clock detail
+*17:09:01.174 UTC Mon Dec 21 2026
+Time source is NTP
+TVI-HN-EDGE01#

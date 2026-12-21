@@ -1,0 +1,53 @@
+
+TVI-HN-ACC01
+show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+00:50:79:66:68:07   10.20.12.23      3415        dhcp-snooping   40    GigabitEthernet1/2
+00:50:79:66:68:02   10.20.14.22      3403        dhcp-snooping   10    GigabitEthernet1/0
+00:50:79:66:68:01   10.20.8.22       3409        dhcp-snooping   20    GigabitEthernet1/1
+Total number of bindings: 3
+
+TVI-HN-ACC01#
+show ip arp inspection statistics
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10             22              0              0              0
+   20             10              0              0              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   10              6              0              0                     0
+   20              1              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   10                   0                        0                       0
+   20                   0                        0                       0
+TVI-HN-ACC01#
+TVI-HN-ACC02
+show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+00:50:79:66:68:0E   10.20.64.22      3398        dhcp-snooping   50    GigabitEthernet1/1
+Total number of bindings: 1
+
+TVI-HN-ACC02#
+show ip arp inspection statistics
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10             20              0              0              0
+   20             10              0              0              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   10              0              0              0                     0
+   20              0              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   10                   0                        0                       0
+   20                   0                        0                       0
+TVI-HN-ACC02#

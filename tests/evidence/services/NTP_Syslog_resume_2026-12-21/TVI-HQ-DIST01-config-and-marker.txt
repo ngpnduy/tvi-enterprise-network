@@ -1,0 +1,44 @@
+show running-config | include ntp|^logging
+
+*Dec 21 17:15:58.810: %SYS-5-CONFIG_I: Configured from console by console
+*Dec 21 17:15:59.560: %SYS-6-USERLOG_INFO: Message from tty0(user id: ): M4_RESUME_TVI_HQ_DIST01_1797874233 permit udp any host 10.10.2.11 eq ntp
+ permit udp any host 10.10.2.12 eq ntp
+ permit udp any host 10.10.2.11 eq ntp
+ permit udp any host 10.10.2.12 eq ntp
+ permit udp any host 10.10.2.11 eq ntp
+ permit udp any host 10.10.2.12 eq ntp
+logging source-interface Vlan99
+logging host 10.10.2.11
+logging host 10.10.2.12
+ permit udp any host 2001:DB8:10:70::11 eq ntp
+ permit udp any host 2001:DB8:10:70::12 eq ntp
+ permit udp any host 2001:DB8:10:70::11 eq ntp
+ permit udp any host 2001:DB8:10:70::12 eq ntp
+ permit udp any host 2001:DB8:10:70::11 eq ntp
+ permit udp any host 2001:DB8:10:70::12 eq ntp
+ntp source Vlan99
+ntp server 10.10.2.11
+ntp server 10.10.2.12
+TVI-HQ-DIST01#
+TVI-HQ-DIST01#
+send log 6 M4_RESUME_TVI_HQ_DIST01_1797874233
+TVI-HQ-DIST01#
+show ntp status
+Clock is unsynchronized, stratum 16, no reference clock
+nominal freq is 1000.0003 Hz, actual freq is 1000.0003 Hz, precision is 2**14
+ntp uptime is 180200 (1/100 of seconds), resolution is 1000
+reference time is 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1900)
+clock offset is 0.0000 msec, root delay is 0.00 msec
+root dispersion is 0.93 msec, peer dispersion is 0.00 msec
+loopfilter state is 'CTRL' (Normal Controlled Loop), drift is 0.000000000 s/s
+system poll interval is 64, never updated.
+TVI-HQ-DIST01#
+write memory
+Building configuration...
+Compressed configuration from 21033 bytes to 8370 bytes[OK]
+*Dec 21 17:16:34.229: %GRUB-5-CONFIG_WRITING: GRUB configuration is being updated on disk. Please wait...
+*Dec 21 17:16:37.018: %GRUB-5-CONFIG_WRITTEN: GRUB configuration was written to disk successfully.
+TVI-HQ-DIST01#
+TVI-HQ-DIST01#
+TVI-HQ-DIST01#
+TVI-HQ-DIST01#

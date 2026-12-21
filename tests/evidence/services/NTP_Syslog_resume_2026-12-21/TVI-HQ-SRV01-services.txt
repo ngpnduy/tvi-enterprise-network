@@ -1,0 +1,38 @@
+( sudo -n systemctl is-active chrony rsyslog; sudo -n ss -ulnp; sudo -n chronyc tracking; sudo -n chronyc sources; sudo -n chronyc clients ); printf "\nTVIDONE001318667622:%s\n" "$?"
+
+active
+active
+State    Recv-Q   Send-Q            Local Address:Port      Peer Address:Port   Process
+UNCONN   0        0                     127.0.0.1:323            0.0.0.0:*       users:(("chronyd",pid=1094,fd=5))
+UNCONN   0        0                    10.10.2.11:514            0.0.0.0:*       users:(("rsyslogd",pid=1102,fd=6))
+UNCONN   0        0                    10.10.2.11:53             0.0.0.0:*       users:(("named",pid=647,fd=21))
+UNCONN   0        0                     127.0.0.1:53             0.0.0.0:*       users:(("named",pid=647,fd=18))
+UNCONN   0        0                    127.0.0.54:53             0.0.0.0:*       users:(("systemd-resolve",pid=455,fd=16))
+UNCONN   0        0                 127.0.0.53%lo:53             0.0.0.0:*       users:(("systemd-resolve",pid=455,fd=14))
+UNCONN   0        0                    10.10.2.11:67             0.0.0.0:*       users:(("kea-dhcp4",pid=828,fd=13))
+UNCONN   0        0                    10.10.2.11:123            0.0.0.0:*       users:(("chronyd",pid=1094,fd=7))
+UNCONN   0        0                         [::1]:323               [::]:*       users:(("chronyd",pid=1094,fd=6))
+UNCONN   0        0          [2001:db8:10:70::11]:514               [::]:*       users:(("rsyslogd",pid=1102,fd=7))
+UNCONN   0        0                         [::1]:53                [::]:*       users:(("named",pid=647,fd=23))
+UNCONN   0        0          [2001:db8:10:70::11]:53                [::]:*       users:(("named",pid=647,fd=25))
+UNCONN   0        0          [2001:db8:10:70::11]:123               [::]:*       users:(("chronyd",pid=1094,fd=8))
+Reference ID    : 7F7F0101 ()
+Stratum         : 10
+Ref time (UTC)  : Mon Dec 21 16:53:23 2026
+System time     : 0.000000000 seconds fast of NTP time
+Last offset     : +0.000000000 seconds
+RMS offset      : 0.000000000 seconds
+Frequency       : 0.000 ppm slow
+Residual freq   : +0.000 ppm
+Skew            : 0.000 ppm
+Root delay      : 0.000000000 seconds
+Root dispersion : 0.000000000 seconds
+Update interval : 0.0 seconds
+Leap status     : Normal
+MS Name/IP address         Stratum Poll Reach LastRx Last sample
+===============================================================================
+Hostname                      NTP   Drop Int IntL Last     Cmd   Drop Int  Last
+===============================================================================
+
+TVIDONE001318667622:0
+labadmin@tvi-hq-srv01:~$

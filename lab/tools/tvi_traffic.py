@@ -11,6 +11,7 @@ của luồng đó; không cần hai máy đồng bộ giờ.
 """
 import argparse
 import json
+import math
 import select
 import socket
 import struct
@@ -21,6 +22,13 @@ HEAD = struct.Struct("!4sIIQ")   # magic, run id, số thứ tự, thời điể
 PORTS = {16384: "voice", 16385: "voice", 16386: "voice", 5004: "video", 5201: "bulk"}
 PLAN = {16384: (50, 160), 16385: (50, 160), 16386: (50, 160), 5004: (62, 1200), 5201: (312, 1200)}
 TOTAL = 0xFFFFFFFF               # gói kết thúc: trường thời gian mang tổng số gói đã gửi
+
+
+def rate_scale(value):
+    scale = float(value)
+    if not math.isfinite(scale) or not 0.01 <= scale <= 1:
+        raise argparse.ArgumentTypeError("rate-scale must be finite and between 0.01 and 1")
+    return scale
 
 
 def family(host):
@@ -34,8 +42,9 @@ def send(args):
 
     def flow(port):
         rate, size = PLAN[port]
+        rate *= args.rate_scale
         sock = socket.socket(family(args.host), socket.SOCK_DGRAM)
-        pad, count = b"x" * (size - HEAD.size), args.seconds * rate
+        pad, count = b"x" * (size - HEAD.size), max(1, round(args.seconds * rate))
         first = None
         for seq in range(count):
             time.sleep(max(0, start + seq / rate - time.monotonic()))
@@ -47,7 +56,7 @@ def send(args):
             measurements[port] = {"packets": count, "udp_payload_bytes": count * size,
                                   "send_window_s": round(elapsed, 6),
                                   "payload_mbps": round(count * size * 8 / elapsed / 1e6, 6)}
-        time.sleep(2)
+        time.sleep(args.drain_seconds)
         for _ in range(5):
             sock.sendto(HEAD.pack(b"TVI1", run, TOTAL, count), (args.host, port))
             time.sleep(0.2)
@@ -57,7 +66,9 @@ def send(args):
         t.start()
     for t in threads:
         t.join()
-    print(json.dumps({"run": run, "requested_seconds": args.seconds, "sender_flows": measurements}))
+    print(json.dumps({"run": run, "requested_seconds": args.seconds,
+                      "rate_scale": args.rate_scale, "drain_seconds": args.drain_seconds,
+                      "sender_flows": measurements}))
     print(f"Đã gửi xong lượt {run}; xem kết quả ở máy nhận.")
 
 
@@ -150,6 +161,10 @@ if __name__ == "__main__":
     p.add_argument("host")
     p.add_argument("--seconds", type=int, default=30)
     p.add_argument("--no-bulk", action="store_true")
+    p.add_argument("--rate-scale", type=rate_scale, default=1.0,
+                   help="Scale packet rates for limited lab hosts; 0.1 uses 5 pps/voice flow, not a G.711 call")
+    p.add_argument("--drain-seconds", type=int, choices=range(2,61), default=2,
+                   metavar="2..60", help="Wait after data before sending end markers; excludes this wait from send rate")
     a = ap.parse_args()
     try:
         {"send": send, "recv": recv}[a.cmd](a)

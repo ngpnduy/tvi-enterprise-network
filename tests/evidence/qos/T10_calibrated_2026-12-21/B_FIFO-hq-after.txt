@@ -1,0 +1,16 @@
+show crypto ipsec sa | include #pkts|replay|errors
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+    #pkts encaps: 1185, #pkts encrypt: 1185, #pkts digest: 1185
+    #pkts decaps: 8011, #pkts decrypt: 8011, #pkts verify: 8011
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 438
+        replay detection support: Y
+        replay detection support: Y
+TVI-HQ-EDGE01#

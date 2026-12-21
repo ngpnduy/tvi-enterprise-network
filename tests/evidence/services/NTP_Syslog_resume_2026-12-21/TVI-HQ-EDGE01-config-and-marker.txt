@@ -1,0 +1,38 @@
+
+*Dec 21 17:05:51.279: %SYS-5-CONFIG_I: Configured from console by consoleshow running-config | include ntp|^logging
+
+*Dec 21 17:05:51.841: %SYS-6-USERLOG_INFO: Message from tty0(user id: ): M4_RESUME_TVI_HQ_EDGE01_1797873448logging source-interface Loopback0
+logging host 10.10.2.11
+logging host 10.10.2.12
+ntp source Loopback0
+ntp server 10.10.2.11
+ntp server 10.10.2.12
+TVI-HQ-EDGE01#
+TVI-HQ-EDGE01#
+TVI-HQ-EDGE01#
+send log 6 M4_RESUME_TVI_HQ_EDGE01_1797873448
+TVI-HQ-EDGE01#
+show ntp status
+Clock is unsynchronized, stratum 16, no reference clock
+nominal freq is 1000.0003 Hz, actual freq is 1000.0003 Hz, precision is 2**14
+ntp uptime is 117700 (1/100 of seconds), resolution is 1000
+reference time is 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1900)
+clock offset is 0.0000 msec, root delay is 0.00 msec
+root dispersion is 0.90 msec, peer dispersion is 0.00 msec
+loopfilter state is 'CTRL' (Normal Controlled Loop), drift is 0.000000000 s/s
+system poll interval is 64, never updated.
+TVI-HQ-EDGE01#
+show ntp associations
+
+  address         ref clock       st   when   poll reach  delay  offset   disp
+ ~10.10.2.11      127.127.1.1     10     62     64   377 65.744 679157.  1.228
+ ~10.10.2.12      .STEP.          16      -   1024     0  0.000   0.000 15937.
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+TVI-HQ-EDGE01#
+write memory
+Building configuration...
+[OK]
+*Dec 21 17:06:27.270: %GRUB-5-CONFIG_WRITING: GRUB configuration is being updated on disk. Please wait...
+TVI-HQ-EDGE01#
+TVI-HQ-EDGE01#
+TVI-HQ-EDGE01#

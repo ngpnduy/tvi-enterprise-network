@@ -1,0 +1,168 @@
+show ip access-lists TVI-GUEST-IN-V4
+Extended IP access list TVI-GUEST-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.20.12.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.20.12.3 eq bootps
+    30 permit udp host 10.10.2.12 eq bootps host 10.20.12.2 eq bootps
+    40 permit udp host 10.10.2.12 eq bootps host 10.20.12.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps 10.20.12.0 0.0.1.255 eq bootpc
+    60 permit udp host 10.10.2.12 eq bootps 10.20.12.0 0.0.1.255 eq bootpc
+    70 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    80 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    90 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    100 permit icmp any any unreachable
+    110 permit icmp any any time-exceeded
+    120 permit icmp any any parameter-problem
+    130 permit udp any host 10.10.2.11 eq domain
+    140 permit udp any host 10.10.2.12 eq domain
+    150 permit tcp any host 10.10.2.11 eq domain
+    160 permit tcp any host 10.10.2.12 eq domain
+    170 permit udp 10.20.12.2 0.0.0.1 host 224.0.0.102 eq 1985 (210 matches)
+    180 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    190 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    200 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    210 deny ip any 10.0.0.0 0.255.255.255
+    220 permit tcp any 203.0.113.16 0.0.0.15 eq www
+    230 permit tcp any 203.0.113.16 0.0.0.15 eq 443
+    240 permit udp any 203.0.113.16 0.0.0.15 eq 443
+    250 permit icmp any 203.0.113.16 0.0.0.15 echo
+    260 deny ip any any
+TVI-HN-DIST01#
+show ip access-lists TVI-IOT-IN-V4
+Extended IP access list TVI-IOT-IN-V4
+    1000 permit udp host 10.10.2.11 eq bootps host 10.20.64.2 eq bootps
+    1010 permit udp host 10.10.2.11 eq bootps host 10.20.64.3 eq bootps
+    1020 permit udp host 10.10.2.11 eq bootps host 10.20.72.2 eq bootps
+    1030 permit udp host 10.10.2.11 eq bootps host 10.20.72.3 eq bootps
+    1040 permit udp host 10.10.2.11 eq bootps host 10.20.80.2 eq bootps
+    1050 permit udp host 10.10.2.11 eq bootps host 10.20.80.3 eq bootps
+    1060 permit udp host 10.10.2.11 eq bootps host 10.20.88.2 eq bootps
+    1070 permit udp host 10.10.2.11 eq bootps host 10.20.88.3 eq bootps
+    1080 permit udp host 10.10.2.12 eq bootps host 10.20.64.2 eq bootps
+    1090 permit udp host 10.10.2.12 eq bootps host 10.20.64.3 eq bootps
+    1100 permit udp host 10.10.2.12 eq bootps host 10.20.72.2 eq bootps
+    1110 permit udp host 10.10.2.12 eq bootps host 10.20.72.3 eq bootps
+    1120 permit udp host 10.10.2.12 eq bootps host 10.20.80.2 eq bootps
+    1130 permit udp host 10.10.2.12 eq bootps host 10.20.80.3 eq bootps
+    1140 permit udp host 10.10.2.12 eq bootps host 10.20.88.2 eq bootps
+    1150 permit udp host 10.10.2.12 eq bootps host 10.20.88.3 eq bootps
+    1160 permit udp host 10.10.2.11 eq bootps 10.20.64.0 0.0.7.255 eq bootpc
+    1170 permit udp host 10.10.2.11 eq bootps 10.20.72.0 0.0.7.255 eq bootpc
+    1180 permit udp host 10.10.2.11 eq bootps 10.20.80.0 0.0.7.255 eq bootpc
+    1190 permit udp host 10.10.2.11 eq bootps 10.20.88.0 0.0.7.255 eq bootpc
+    1200 permit udp host 10.10.2.12 eq bootps 10.20.64.0 0.0.7.255 eq bootpc
+    1210 permit udp host 10.10.2.12 eq bootps 10.20.72.0 0.0.7.255 eq bootpc
+    1220 permit udp host 10.10.2.12 eq bootps 10.20.80.0 0.0.7.255 eq bootpc
+    1230 permit udp host 10.10.2.12 eq bootps 10.20.88.0 0.0.7.255 eq bootpc
+    1240 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    1250 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    1260 permit udp any eq bootpc h
+*Dec 21 17:02:12.341: %SYS-5-CONFIG_I: Configured from console by consoleost 10.10.2.12 eq bootps
+    1270 permit icmp any any unreachable
+    1280 permit icmp any any time-exceeded
+    1290 permit icmp any any parameter-problem
+    1300 permit udp any host 10.10.2.11 eq domain
+    1310 permit udp any host 10.10.2.12 eq domain
+    1320 permit tcp any host 10.10.2.11 eq domain
+    1330 permit tcp any host 10.10.2.12 eq domain
+    1340 permit udp any host 10.10.2.11 eq ntp
+    1350 permit udp any host 10.10.2.12 eq ntp
+    1360 permit udp 10.20.64.2 0.0.0.1 host 224.0.0.102 eq 1985 (226 matches)
+    1370 permit udp 10.20.72.2 0.0.0.1 host 224.0.0.102 eq 1985 (220 matches)
+    1380 permit udp 10.20.80.2 0.0.0.1 host 224.0.0.102 eq 1985 (223 matches)
+    1390 permit udp 10.20.88.2 0.0.0.1 host 224.0.0.102 eq 1985 (224 matches)
+    1400 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    1410 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    1420 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    1430 deny ip any any
+TVI-HN-DIST01#
+show ip access-lists TVI-VOICE-IN-V4
+Extended IP access list TVI-VOICE-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.20.4.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.20.4.3 eq bootps
+    30 permit udp host 10.10.2.12 eq bootps host 10.20.4.2 eq bootps
+    40 permit udp host 10.10.2.12 eq bootps host 10.20.4.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps 10.20.4.0 0.0.3.255 eq bootpc
+    60 permit udp host 10.10.2.12 eq bootps 10.20.4.0 0.0.3.255 eq bootpc
+    70 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    80 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    90 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    100 permit icmp any any unreachable
+    110 permit icmp any any time-exceeded
+    120 permit icmp any any parameter-problem
+    130 permit udp any host 10.10.2.11 eq ntp
+    140 permit udp any host 10.10.2.12 eq ntp
+    150 permit udp 10.20.4.2 0.0.0.1 host 224.0.0.102 eq 1985 (225 matches)
+    160 permit udp any host 10.10.2.11 eq domain
+    170 permit udp any host 10.10.2.12 eq domain
+    180 permit tcp any host 10.10.2.11 eq domain
+    190 permit tcp any host 10.10.2.12 eq domain
+    200 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    210 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    220 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    230 permit ip any 10.10.8.0 0.0.7.255
+    240 permit ip any 10.20.4.0 0.0.3.255
+    250 permit ip any 10.30.8.0 0.0.3.255
+    260 deny ip any any
+TVI-HN-DIST01#
+show ip access-lists TVI-CORP-IN-V4
+Extended IP access list TVI-CORP-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.20.14.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.20.14.3 eq bootps
+    30 permit udp host 10.10.2.11 eq bootps host 10.20.8.2 eq bootps
+    40 permit udp host 10.10.2.11 eq bootps host 10.20.8.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps host 10.20.10.2 eq bootps
+    60 permit udp host 10.10.2.11 eq bootps host 10.20.10.3 eq bootps
+    70 permit udp host 10.10.2.12 eq bootps host 10.20.14.2 eq bootps
+    80 permit udp host 10.10.2.12 eq bootps host 10.20.14.3 eq bootps
+    90 permit udp host 10.10.2.12 eq bootps host 10.20.8.2 eq bootps
+    100 permit udp host 10.10.2.12 eq bootps host 10.20.8.3 eq bootps
+    110 permit udp host 10.10.2.12 eq bootps host 10.20.10.2 eq bootps
+    120 permit udp host 10.10.2.12 eq bootps host 10.20.10.3 eq bootps
+    130 permit udp host 10.10.2.11 eq bootps 10.20.14.0 0.0.0.127 eq bootpc
+    140 permit udp host 10.10.2.11 eq bootps 10.20.8.0 0.0.1.255 eq bootpc
+    150 permit udp host 10.10.2.11 eq bootps 10.20.10.0 0.0.1.255 eq bootpc
+    160 permit udp host 10.10.2.12 eq bootps 10.20.14.0 0.0.0.127 eq bootpc
+    170 permit udp host 10.10.2.12 eq bootps 10.20.8.0 0.0.1.255 eq bootpc
+    180 permit udp host 10.10.2.12 eq bootps 10.20.10.0 0.0.1.255 eq bootpc
+    190 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    200 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    210 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    220 permit icmp any any unreachable
+    230 permit icmp any any time-exceeded
+    240 permit icmp any any parameter-problem
+    250 permit udp any host 10.10.2.11 eq domain
+    260 permit udp any host 10.10.2.12 eq domain
+    270 permit tcp any host 10.10.2.11 eq domain
+    280 permit tcp any host 10.10.2.12 eq domain
+    290 permit udp any host 10.10.2.11 eq ntp
+    300 permit udp any host 10.10.2.12 eq ntp
+    310 permit udp 10.20.14.2 0.0.0.1 host 224.0.0.102 eq 1985 (231 matches)
+    320 permit udp 10.20.8.2 0.0.0.1 host 224.0.0.102 eq 1985 (230 matches)
+    330 permit udp 10.20.10.2 0.0.0.1 host 224.0.0.102 eq 1985 (230 matches)
+    340 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    350 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    360 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    370 permit icmp any host 10.10.2.11 echo
+    380 permit icmp any host 10.10.2.12 echo
+    390 permit icmp any 10.10.0.0 0.0.0.31 echo
+    400 permit icmp any 10.20.0.0 0.0.0.31 echo
+    410 permit icmp any 10.30.0.0 0.0.0.31 echo
+    420 permit tcp any 203.0.113.16 0.0.0.15 eq www
+    430 permit tcp any 203.0.113.16 0.0.0.15 eq 443
+    440 deny ip any 10.10.1.0 0.0.0.127
+    450 deny ip any 10.20.1.0 0.0.0.127
+    460 deny ip any 10.30.1.0 0.0.0.127
+    470 permit ip any 10.10.20.0 0.0.1.255
+    480 permit ip any 10.10.4.0 0.0.3.255
+    490 permit ip any 10.10.22.0 0.0.0.255
+    500 permit ip any 10.20.14.0 0.0.0.127
+    510 permit ip any 10.20.8.0 0.0.1.255
+    520 permit ip any 10.20.10.0 0.0.1.255
+    530 permit ip any 10.30.15.0 0.0.0.127
+    540 permit ip any 10.30.14.0 0.0.0.255
+    550 permit ip any 10.30.4.0 0.0.3.255
+    560 permit icmp any 203.0.113.16 0.0.0.15 echo
+    570 permit icmp any 10.10.204.0 0.0.3.255 echo
+    580 permit tcp any 10.10.204.0 0.0.3.255 eq 443
+    590 deny ip any any
+TVI-HN-DIST01#

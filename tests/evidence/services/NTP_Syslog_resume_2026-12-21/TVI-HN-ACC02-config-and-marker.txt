@@ -1,0 +1,38 @@
+show running-config | include ntp|^logging
+
+*Dec 21 17:08:25.803: %SYS-5-CONFIG_I: Configured from console by console
+*Dec 21 17:08:27.034: %SYS-6-USERLOG_INFO: Message from tty0(user id: ): M4_RESUME_TVI_HN_ACC02_1797873608logging source-interface Vlan99
+logging host 10.10.2.11
+logging host 10.10.2.12
+ntp source Vlan99
+ntp server 10.10.2.11
+ntp server 10.10.2.12
+TVI-HN-ACC02#
+TVI-HN-ACC02#
+send log 6 M4_RESUME_TVI_HN_ACC02_1797873608
+TVI-HN-ACC02#
+show ntp status
+Clock is unsynchronized, stratum 16, no reference clock
+nominal freq is 1000.0003 Hz, actual freq is 1000.0003 Hz, precision is 2**14
+ntp uptime is 117100 (1/100 of seconds), resolution is 1000
+reference time is 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1900)
+clock offset is 0.0000 msec, root delay is 0.00 msec
+root dispersion is 0.67 msec, peer dispersion is 0.00 msec
+loopfilter state is 'CTRL' (Normal Controlled Loop), drift is 0.000000000 s/s
+system poll interval is 64, never updated.
+TVI-HN-ACC02#
+show ntp associations
+
+  address         ref clock       st   when   poll reach  delay  offset   disp
+ ~10.10.2.11      127.127.1.1     10     47     64   377 34.862 684914.  1.037
+ ~10.10.2.12      .STEP.          16      -   1024     0  0.000   0.000 15937.
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+TVI-HN-ACC02#
+write memory
+Building configuration...
+Compressed configuration from 6310 bytes to 3266 bytes[OK]
+*Dec 21 17:08:50.526: %GRUB-5-CONFIG_WRITING: GRUB configuration is being updated on disk. Please wait...
+*Dec 21 17:08:51.938: %GRUB-5-CONFIG_WRITTEN: GRUB configuration was written to disk successfully.
+TVI-HN-ACC02#
+TVI-HN-ACC02#
+TVI-HN-ACC02#

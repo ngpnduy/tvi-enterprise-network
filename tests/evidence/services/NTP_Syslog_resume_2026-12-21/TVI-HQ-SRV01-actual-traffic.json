@@ -1,0 +1,24 @@
+[
+  {
+    "server": "10.10.2.11",
+    "family": 4,
+    "syslog_marker": "M4_HOST_TRAFFIC_01_1797873084",
+    "client_source": "10.10.1.20",
+    "ntp_response": "PASS",
+    "stratum": 10,
+    "roundtrip_ms": 328.048,
+    "source_reference": "7f7f0101",
+    "syslog_datagram_sent": true,
+    "syslog_received": true
+  },
+  {
+    "server": "2001:db8:10:70::11",
+    "family": 6,
+    "syslog_marker": "M4_HOST_TRAFFIC_01_1797873084",
+    "client_source": "2001:db8:10:99:6e31:2799:b369:7225",
+    "ntp_response": "BLOCKED",
+    "error": "timed out",
+    "syslog_datagram_sent": true,
+    "syslog_received": false
+  }
+]
