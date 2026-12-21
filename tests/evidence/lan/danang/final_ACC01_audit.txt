@@ -1,0 +1,20 @@
+enable
+TVI-DN-ACC01#terminal length 0
+TVI-DN-ACC01#show running-config | include ^snmp|^ip http|transport input|^li$g-config | include ^snmp|^ip http|transport input|^lin         e vty|^se include ^snmp|^ip http|transport input|^line vty|^ser         vice passsnmp|^ip http|transport input|^line vty|^service passw         ord|^enabttp|transport input|^line vty|^service password|^enabl         e secret|ort input|^line vty|^service password|^enable secret|^         ip ssh ve^line vty|^service password|^enable secret|^ip ssh ver         sion
+ip http secure-server
+ip ssh version 2
+line vty 0 4
+ transport input ssh
+TVI-DN-ACC01#show interfaces status | include 999
+Gi0/2                        disabled     999          auto   auto RJ45
+Gi0/3                        disabled     999          auto   auto RJ45
+Gi1/3                        disabled     999          auto   auto RJ45
+Gi2/0                        disabled     999          auto   auto RJ45
+Gi2/1                        disabled     999          auto   auto RJ45
+Gi2/2                        disabled     999          auto   auto RJ45
+Gi2/3                        disabled     999          auto   auto RJ45
+Gi3/0                        disabled     999          auto   auto RJ45
+Gi3/1                        disabled     999          auto   auto RJ45
+Gi3/2                        disabled     999          auto   auto RJ45
+Gi3/3                        disabled     999          auto   auto RJ45
+TVI-DN-ACC01#

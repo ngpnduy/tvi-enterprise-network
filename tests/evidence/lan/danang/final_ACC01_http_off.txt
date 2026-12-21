@@ -1,0 +1,24 @@
+enable
+TVI-DN-ACC01#terminal length 0
+TVI-DN-ACC01#show running-config | include ^hostname|^ip http
+hostname TVI-DN-ACC01
+ip http server
+ip http secure-server
+TVI-DN-ACC01#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-DN-ACC01(config)#no ip http server
+TVI-DN-ACC01(config)#end
+TVI-DN-ACC01#
+*Dec 21 05:56:57.981: %SYS-5-CONFIG_I: Configured from console by consoleshow running-config | include ^ip http
+ip http secure-server
+TVI-DN-ACC01#show ip ssh | include SSH
+SSH Enabled - version 2.0
+TVI-DN-ACC01#show ip http server status | include HTTP server status|HTTP sec$p server status | include HTTP server status|HTTP secu         re servertatus | include HTTP server status|HTTP secure server          status
+HTTP server status: Disabled
+HTTP secure server status: Enabled
+TVI-DN-ACC01#write memory
+Building configuration...
+Compressed configuration from 6042 bytes to 3086 bytes[OK]
+*Dec 21 05:57:46.302: %GRUB-5-CONFIG_WRITING: GRUB configuration is being updated on disk. Please wait...
+*Dec 21 05:57:46.975: %GRUB-5-CONFIG_WRITTEN: GRUB configuration was written to disk successfully.
+TVI-DN-ACC01#

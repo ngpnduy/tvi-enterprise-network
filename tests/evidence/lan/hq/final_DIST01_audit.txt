@@ -1,0 +1,17 @@
+enable
+TVI-HQ-DIST01#terminal length 0
+TVI-HQ-DIST01#show running-config | include ^snmp|^ip http|transport input|^l$g-config | include ^snmp|^ip http|transport input|^li         ne vty|^s include ^snmp|^ip http|transport input|^line vty|^se         rvice passnmp|^ip http|transport input|^line vty|^service pass         word|^enattp|transport input|^line vty|^service password|^enab         le secretort input|^line vty|^service password|^enable secret|         ^ip ssh v^line vty|^service password|^enable secret|^ip ssh ve         rsion
+ip http secure-server
+ip ssh version 2
+line vty 0 4
+ transport input ssh
+TVI-HQ-DIST01#show interfaces status | include 999
+Gi2/0                        disabled     999          auto   auto RJ45
+Gi2/1                        disabled     999          auto   auto RJ45
+Gi2/2                        disabled     999          auto   auto RJ45
+Gi2/3                        disabled     999          auto   auto RJ45
+Gi3/0                        disabled     999          auto   auto RJ45
+Gi3/1                        disabled     999          auto   auto RJ45
+Gi3/2                        disabled     999          auto   auto RJ45
+Gi3/3                        disabled     999          auto   auto RJ45
+TVI-HQ-DIST01#
