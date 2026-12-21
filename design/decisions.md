@@ -14,7 +14,7 @@ Nguồn chuẩn: [task_assignment.md](../task_assignment.md), phần 2–3. Ngư
 | D08 | Địa chỉ: 10.S.0.0/22 hạ tầng (Lo0, P2P /30), VLSM user 10.S.4.0–63.255, IoT pool 10.S.64.0/18 (zone /21), DC 10.10.200.0/21, dự trữ 10.S.128.0/17; IPv6 2001:db8:S:<VLAN>::/64 | DRAFT design-v1; số host giả định |
 | D09 | IoT chia zone: VLAN 50 (IOT), 150 IOT_Z2, 151 IOT_Z3, 152 IOT_Z4; ≤1.000 thiết bị/zone | DRAFT; Người 5 cập nhật vlans.yaml |
 | D10 | Subnet = ceil(host×1,3)+20; .1 VIP, .2 DIST01, .3 DIST02, .4–.20 static, DHCP từ .21; VLAN 70/99 chỉ static | DRAFT |
-| D11 | IPv6 gateway VIP link-local fe80::1; client SLAAC, DNS qua stateless DHCPv6/RDNSS (Người 4 chốt) | DRAFT; giữ VRRPv3. IOSvL2 chạy VRRPv3 nhưng MASTER không định tuyến gói tới MAC ảo, ghi nhận là giới hạn lab ([T03](../tests/evidence/lan/T03_FHRP_2026-12-15.md)) |
+| D11 | IPv6 gateway VIP link-local fe80::1; client SLAAC, DNS qua stateless DHCPv6/RDNSS (Người 4 chốt) | Chốt 21/12/2026. Giữ VRRPv3 và HSRP IPv4, không chuyển sang standby use-bia. T03 IPv6 FAIL ở cả ba site. IOSvL2 chạy VRRPv3 nhưng MASTER không định tuyến gói tới MAC ảo, ghi nhận là giới hạn lab ([T03](../tests/evidence/lan/T03_FHRP_2026-12-15.md)) |
 | D12 | Management: switch qua SVI VLAN 99; router dùng Loopback0; DC qua Management1 vào HQ-ACC02 VLAN 99; AUTO01 = VLAN 99 HQ .20 | DRAFT; Người 5 review |
 | D13 | OSPF: process riêng mỗi site, area 0, passive mặc định, P2P link point-to-point; không OSPF qua tunnel/ISP | DRAFT |
 | D14 | WAN: EDGE01→ISP-A, EDGE02→ISP-B; IPsec hub–spoke HQ↔HN, HQ↔DN mỗi cặp tunnel A/B; eBGP qua tunnel; iBGP EDGE01–02; chỉ trao đổi aggregate /16 & /48 theo prefix list | DRAFT; Người 3 review |
@@ -34,6 +34,8 @@ Nguồn chuẩn: [task_assignment.md](../task_assignment.md), phần 2–3. Ngư
 | D23 | Backbone 10/40 Gbps, lab giữ cost mặc định. Xem backbone-availability.md | Thiết kế |
 | D24 | Underlay DC trên IOSv (N1-U01/02) tách khỏi PoC EVPN hai Leaf vEOS | Chờ đo với spine |
 | D25 | capacity-2030.md là phương án tính riêng của N1 với VLAN 11/21/31/41/61/98 và 10 IP dự trữ. Lab dùng 20 IP dự trữ và phương án capacity-plan.csv theo D22. Không ghép hai phương án hoặc cấp VLAN 98 hai lần. | Chưa triển khai |
+| D26 | SNMPv3 chỉ đọc authPriv, NMS TVI-HQ-AUTO01 10.10.1.20/32 VLAN 99. N2 phụ trách 12 switch, N3 phụ trách 6 EDGE. Không bao gồm ISP. | Chốt thiết kế 21/12, chưa triển khai |
+| D27 | Gỡ ngoại lệ ARP 10.20.8.4 / 0050.7966.6805 trên HN-ACC01/02. PC20 dùng DHCP snooping với MAC 0050.7966.6804. Giữ DAI và DHCP snooping. | Chờ N2 áp dụng và xuất thay đổi |
 
 ## Nhật ký thay đổi
 

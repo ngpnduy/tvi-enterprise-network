@@ -76,13 +76,11 @@ Chỉ nạp trên project nghiệm thu khi Người 5 cho phép, làm qua consol
 
 Ngày 21/12 đã nạp xong trên `TVI-Final-Integrated` cho cả 12 switch (bằng chứng: `tests/evidence/lan/Final_HN-HQ_2026-12-21.md`, `Final_DN-HQ_2026-12-21.md`). Bản export Final có thêm phần của Người 4 và Người 5 (ip helper, ACL, DHCPv6) chưa có trong Git, nên chưa thay cả file theo bước 4. Thay vào đó, 12 file trong `configurations/` chỉ bỏ đúng dòng `ip http server`, giữ `ip http secure-server`. Khi nhóm export lại toàn bộ thì bản export sẽ thay các file này.
 
-## SNMPv3 (chờ Người 5 chốt, chưa nạp)
+## SNMPv3 và DAI sau quyết định ngày 21/12
 
-Rà hardening ngày 21/12 cho thấy mục duy nhất còn thiếu theo trang 23 là SNMPv3. Switch hiện không có dòng `snmp-server` nào, nên cũng không có SNMPv1/v2c.
+D26 chốt triển khai SNMPv3 chỉ đọc. N2 phụ trách 12 switch campus theo từng site, N3 phụ trách 6 EDGE. ISP ngoài phạm vi. Đây là kế hoạch, chưa có kết quả triển khai.
 
-- `snmpv3.cfg`: SNMPv3 chỉ đọc, mức authPriv (SHA + AES-128), chỉ cho một máy NMS hỏi qua ACL `TVI-SNMP-NMS`. Có 5 chỗ trống `<...>` cần điền: IP máy NMS, tên user, hai mật khẩu và tên site.
-- `snmpv3-rollback.cfg`: gỡ toàn bộ phần trên.
-
-Mật khẩu gõ trực tiếp trên console, không lưu vào Git. Nếu nhóm chọn không làm SNMPv3 thì xóa hai file này và ghi vào phần giới hạn của báo cáo. Router EDGE cũng cần cấu hình giống vậy để thống nhất, phần đó thuộc Người 3.
-
-Module này không đổi cấu hình EDGE/ISP. Router WAN thuộc phần Người 3.
+- NMS TVI-HQ-AUTO01 dùng địa chỉ nguồn 10.10.1.20 trên VLAN 99. Chỉ cho phép IP này qua TVI-SNMP-NMS. Nếu máy chạy công cụ dùng IP khác, dừng để xử lý đường quản trị.
+- User tvi-nms, group TVI-NMS, view TVI-RO, authPriv SHA và AES-128 theo mẫu IOS. Không cấp quyền ghi. Giữ SNMPv1/v2c tắt.
+- Với snmpv3.cfg, thay SITE và hai mật khẩu khác nhau ngay tại console riêng, tắt ghi log phiên. Không ghi bí mật vào Git, chat, ảnh hay bằng chứng. Chạy thử trên một switch HQ trước khi nhân rộng. Chỉ lưu khi đọc được sysName.0 từ NMS và nguồn khác bị từ chối. snmpv3-rollback.cfg dành cho trạng thái ban đầu chưa có SNMP.
+- D27 áp dụng riêng cho HN-ACC01 và HN-ACC02. Nếu TVI-STATIC chỉ chứa ngoại lệ cũ, gỡ liên kết filter VLAN 10,20 rồi xóa ARP ACL rỗng. Nếu có thêm ngoại lệ, chỉ xóa dòng cũ. Giữ DAI và DHCP snooping trên các VLAN. Không ghim lease động của PC20.
