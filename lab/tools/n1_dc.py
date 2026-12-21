@@ -4,6 +4,8 @@
     python3 lab/tools/n1_dc.py build     # tạo project N1-DC-underlay: 4 IOSv + 1 IOSvL2, nối dây theo link-map
     python3 lab/tools/n1_dc.py run       # bật, nạp cấu hình, kiểm thử, ghi evidence
     python3 lab/tools/n1_dc.py stop      # tắt mọi node của project
+    python3 lab/tools/n1_dc.py projects  # project nào đang mở, giữ bao nhiêu cổng console
+    python3 lab/tools/n1_dc.py close "TÊN"   # đóng một project mà mọi node đều đã tắt
 
 Không đụng N2-dev. Cần khoảng 4 GiB RAM trên host: tắt các project khác trước.
 Mật khẩu GNS3 hỏi lúc chạy, không lưu.
@@ -27,8 +29,9 @@ ROUTERS = ["TVI-HQ-SPINE01", "TVI-HQ-SPINE02", "TVI-HQ-LEAF01", "TVI-HQ-LEAF02"]
 STUB = "TVI-HQ-DIST01-STUB"
 POS = {"TVI-HQ-SPINE01": (-150, -150), "TVI-HQ-SPINE02": (150, -150), "TVI-HQ-LEAF01": (-150, 50),
        "TVI-HQ-LEAF02": (150, 50), STUB: (-150, 250)}
-# "% Warning: use /31 mask..." là cảnh báo, không phải lỗi.
-CLI_ERROR = re.compile(r"^(%(?! ?Warning)(?! ?\w+-\d-).*|Hardware failure.*|.*Invalid input detected.*)$", re.M)
+# Cảnh báo/thông báo của IOS, không phải lỗi: "% Warning: use /31 mask...",
+# "% OSPF: Reference bandwidth is changed...", "% Interface ... removed due to enabling VRF".
+CLI_ERROR = re.compile(r"^(%(?! ?Warning)(?! ?\w+-\d-)(?! ?OSPF: Reference bandwidth)(?!.*removed due to enabling VRF).*|Hardware failure.*|.*Invalid input detected.*)$", re.M)
 RID = {"TVI-HQ-SPINE01": "10.10.200.1", "TVI-HQ-SPINE02": "10.10.200.2",
        "TVI-HQ-LEAF01": "10.10.200.3", "TVI-HQ-LEAF02": "10.10.200.4"}
 PEERS = {"TVI-HQ-SPINE01": ("TVI-HQ-LEAF01", "TVI-HQ-LEAF02"), "TVI-HQ-SPINE02": ("TVI-HQ-LEAF01", "TVI-HQ-LEAF02"),
@@ -232,11 +235,12 @@ def run(g):
     leaf.sock.sendall(b"\x1e")                     # Ctrl+Shift+6: dừng ping của IOS
     raw = leaf.read(30)
     leaf.run("")
-    marks = "".join(re.findall(r"[!.]+", raw.split("Sending", 1)[-1].split("Success rate", 1)[0]))
-    lost = marks.count(".")
-    longest = max((len(x) for x in re.findall(r"\.+", marks)), default=0)
-    check(f"Mất SPINE01 lúc {t0:%H:%M:%S}: mất {lost}/{len(marks)} gói, dài nhất {longest} gói liên tiếp (~{longest} s)",
-          len(marks) > 100 and longest <= 5)
+    # Lấy số của chính IOS; đếm dấu chấm dễ lẫn với "..." trong log hệ thống.
+    m = re.search(r"Success rate is \d+ percent \((\d+)/(\d+)\)", raw)
+    got, sent = (int(m[1]), int(m[2])) if m else (0, 0)
+    lost = sent - got
+    check(f"Mất SPINE01 lúc {t0:%H:%M:%S}: mất {lost}/{sent} gói (~{lost} s với timeout 1 s)",
+          sent > 100 and lost <= 5)
     time.sleep(5)
     out = leaf.run("show ip route 10.10.200.34")
     check("Sau khi bật lại SPINE01: ECMP trở lại", "10.10.201.0" in out and "10.10.201.4" in out)
@@ -267,6 +271,56 @@ def finish(con, results, log, path):
     print("Gửi file evidence để ghi kết quả. Tắt node: python3 lab/tools/n1_dc.py stop")
 
 
+def projects(g):
+    """Liệt kê project đang mở và số cổng console chúng giữ (dải 5000–5099)."""
+    used = 0
+    for p in g.call("/projects"):
+        if p.get("status") != "opened":
+            continue
+        nodes = g.call(f"/projects/{p['project_id']}/nodes")
+        ports = sum(1 for n in nodes if n.get("console"))
+        used += ports
+        started = sum(n["status"] == "started" for n in nodes)
+        print(f"{p['name']:28} {len(nodes):3} node, {started:3} đang chạy, giữ {ports:3} cổng console")
+    print(f"Tổng {used} cổng đang bị giữ; project mới cần 5.")
+
+
+def close(g, name):
+    found = [p for p in g.call("/projects") if p["name"] == name and p.get("status") == "opened"]
+    if not found:
+        sys.exit(f"Không có project đang mở tên {name}.")
+    nodes = g.call(f"/projects/{found[0]['project_id']}/nodes")
+    # cloud/nat/switch ảo của GNS3 luôn "started" nhưng không phải máy đang chạy
+    started = [n["name"] for n in nodes if n["status"] == "started"
+               and n["node_type"] not in ("cloud", "nat", "ethernet_switch", "ethernet_hub")]
+    if started:
+        sys.exit(f"{name} còn node đang chạy ({', '.join(started[:5])}...). Không đóng; hỏi người đang dùng.")
+    lab.confirm(f"Đóng {name} ({len(nodes)} node, đều đang tắt). Không xóa gì; mở lại trong GNS3 là dùng tiếp.")
+    g.call(f"/projects/{found[0]['project_id']}/close", {})
+    print("đã đóng", name)
+
+
+def inspect(g, project):
+    """Chỉ đọc: image và dây của các node DC/DIST trong một project khác (vd bản tích hợp)."""
+    found = [p for p in g.call("/projects") if p["name"] == project]
+    if not found:
+        sys.exit(f"Không có project {project}.")
+    path = f"/projects/{found[0]['project_id']}"
+    nodes = {n["node_id"]: n for n in g.call(path + "/nodes")}
+    want = re.compile(r"SPINE|LEAF|DCHOST|HQ-DIST0")
+    for n in sorted(nodes.values(), key=lambda x: x["name"]):
+        if want.search(n["name"]):
+            pr = n.get("properties") or {}
+            image = pr.get("hda_disk_image") or pr.get("image") or n.get("node_type")
+            print(f"{n['name']:18} {n['status']:8} {n['node_type']:6} RAM {pr.get('ram', '-')!s:>5}  {image}")
+    print("--- dây")
+    for link in g.call(path + "/links"):
+        ends = [(nodes[e["node_id"]]["name"], e.get("label", {}).get("text") or f"a{e['adapter_number']}/p{e['port_number']}")
+                for e in link["nodes"] if e["node_id"] in nodes]
+        if any(want.search(x) for x, _ in ends):
+            print("  " + " — ".join(f"{x} {y}" for x, y in ends))
+
+
 def stop(g):
     for n in g.nodes.values():
         if n["status"] == "started":
@@ -276,11 +330,19 @@ def stop(g):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("build", "run", "stop"))
+    ap.add_argument("cmd", choices=("build", "run", "stop", "projects", "close", "inspect"))
+    ap.add_argument("name", nargs="?", help="tên project cho lệnh close")
     a = ap.parse_args()
+    if a.cmd == "close" and not a.name:
+        sys.exit('Cần tên project, ví dụ: close "N2-T14-restore-20261219"')
     try:
         g = Gns3(create=a.cmd == "build")
-        {"build": build, "run": run, "stop": stop}[a.cmd](g)
+        if a.cmd == "close":
+            close(g, a.name)
+        elif a.cmd == "inspect":
+            inspect(g, a.name or "TVI-Final-Integrated")
+        else:
+            {"build": build, "run": run, "stop": stop, "projects": projects}[a.cmd](g)
     except lab.HTTPError as e:
         sys.exit("Sai tài khoản GNS3." if e.code == 401 else f"GNS3 trả lỗi {e.code}: {e.read().decode(errors='replace')[:300]}")
     except (lab.URLError, OSError, RuntimeError) as e:
