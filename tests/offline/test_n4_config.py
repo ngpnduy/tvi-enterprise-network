@@ -69,6 +69,24 @@ WEB, WEB6 = "203.0.113.20", "2001:db8:a:100::20"
 
 class SviPolicy(unittest.TestCase):
     """(zone, proto, đích, cổng hoặc loại icmp, kết quả mong đợi) lấy từ yêu cầu T08."""
+    def test_dhcp_reply_via_peer_dist(self):
+        d = gen_n4.Design(gen_n4.load()[0])
+        for site in gen_n4.SITES:
+            for zone, vlans in gen_n4.ZONES.items():
+                acl = parse(f"TVI-{site}-DIST01", f"TVI-{zone}-IN-V4")
+                reply_rules = [ace for ace in acl if len(ace) > 6 and ace[1:3] == ["udp", "host"]
+                               and ace[3] in (S1, S2) and ace[4:6] == ["eq", "bootps"]]
+                for vlan in d.vlans(site, vlans):
+                    net = ipa.ip_network(d.vlan[(site, vlan)]["ipv4_subnet"])
+                    for server in (S1, S2):
+                        for number in (2, 3):
+                            self.assertEqual(verdict(acl, "udp", server, str(net[number]), 67, 67), "permit")
+                        self.assertEqual(verdict(acl, "udp", server, str(net[21]), 67, 68), "permit")
+                    self.assertEqual(verdict(reply_rules, "udp", str(net[21]), str(net[2]), 67, 67), "deny")
+                    self.assertEqual(verdict(reply_rules, "udp", S1, str(net[21]), 66, 68), "deny")
+                    if zone in ("GUEST", "IOT"):
+                        self.assertEqual(verdict(acl, "udp", str(net[21]), str(net[2]), 67, 67), "deny")
+
     V4 = [
         ("GUEST", "udp", S1, 53, "permit"), ("GUEST", "tcp", S2, 53, "permit"),
         ("GUEST", "udp", S1, 123, "deny"), ("GUEST", "tcp", S1, 22, "deny"), ("GUEST", "icmp", S1, "echo", "deny"),

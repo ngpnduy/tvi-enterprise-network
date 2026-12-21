@@ -1,0 +1,62 @@
+
+TVI-HN-EDGE01#show policy-map interface GigabitEthernet0/0
+ GigabitEthernet0/0
+
+  Service-policy output: TVI-WAN-SHAPE
+
+    Class-map: class-default (match-any)
+      1170 packets, 1131514 bytes
+      5 minute offered rate 30000 bps, drop rate 0000 bps
+      Match: any
+      Queueing
+      queue limit 64 packets
+      (queue depth/total drops/no-buffer drops) 11/191/0
+      (pkts output/bytes output) 902/803232
+      shape (average) cir 2000000, bc 8000, be 8000
+      target shape rate 2000000
+
+      Service-policy : TVI-WAN-LLQ
+
+        queue stats for all priority classes:
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 348/98136
+
+        Class-map: TVI-WAN-VOICE (match-all)
+          373 packets, 105186 bytes
+          5 minute offered rate 3000 bps, drop rate 0000 bps
+          Match:  dscp ef (46)
+          Priority: 20% (400 kbps), burst bytes 10000, b/w exceed drops: 0
+
+
+        Class-map: TVI-WAN-VIDEO (match-all)
+          138 packets, 182436 bytes
+          5 minute offered rate 5000 bps, drop rate 0000 bps
+          Match:  dscp af31 (26)
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 129/170538
+          bandwidth 35% (700 kbps)
+
+        Class-map: TVI-WAN-CONTROL (match-all)
+          21 packets, 2980 bytes
+          5 minute offered rate 1000 bps, drop rate 0000 bps
+          Match:  dscp cs6 (48)
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 21/2994
+          bandwidth 5% (100 kbps)
+
+        Class-map: class-default (match-any)
+          638 packets, 840912 bytes
+          5 minute offered rate 21000 bps, drop rate 7000 bps
+          Match: any
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops/flowdrops) 10/191/0/191
+          (pkts output/bytes output) 404/531564
+          Fair-queue: per-flow queue limit 16 packets
+TVI-HN-EDGE01#

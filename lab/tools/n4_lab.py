@@ -307,7 +307,11 @@ def t08(g, site, wan):
     octet = {"HQ": 10, "HN": 20, "DN": 30}[site]
     results = []
 
-    def check(title, out, want):
+    def check(title, out, want, source_ready=True):
+        if not source_ready:
+            results.append((title + " [thiếu địa chỉ nguồn hợp lệ]", True, False))
+            print("BLOCKED " + title + ": thiếu địa chỉ nguồn hợp lệ", flush=True)
+            return
         got = reachable(out)
         results.append((title, want, got))
         print(("ĐẠT " if got == want else "SAI ") + f"{title}: {'thông' if got else 'không thông'}", flush=True)
@@ -352,15 +356,15 @@ def t08(g, site, wan):
         resolved = "10.10.2.11" in out
         results.append((f"{n} phân giải DNS", True, resolved))
         print(f"{n} phân giải {DNS_NAME}: {'được' if resolved else 'KHÔNG'}")
-        check(f"{n} ping SRV01", out, False)
+        check(f"{n} ping SRV01", out, False, bool(ip4.get(n)))
         if ip4.get("PC10"):
-            check(f"{n} ping PC10", ping(n, ip4["PC10"]), False)
-        check(f"{n} SSH {mgmt4}", ping(n, mgmt4, "-P 6 -p 22"), False)
+            check(f"{n} ping PC10", ping(n, ip4["PC10"]), False, bool(ip4.get(n)))
+        check(f"{n} SSH {mgmt4}", ping(n, mgmt4, "-P 6 -p 22"), False, bool(ip4.get(n)))
         if ip6.get("PC10"):
             check(f"{n} ping IPv6 PC10", ping(n, ip6["PC10"]), False)
         check(f"{n} ping IPv6 quản trị", ping(n, mgmt6), False)
         if wan:
-            check(f"{n} web Internet", ping(n, "203.0.113.20", "-P 6 -p 80"), n == "PC40")
+            check(f"{n} web Internet", ping(n, "203.0.113.20", "-P 6 -p 80"), n == "PC40", bool(ip4.get(n)))
     if "PC10" in pcs:
         if ip4.get("PC20"):
             check("PC10 ping PC20", ping("PC10", ip4["PC20"]), True)

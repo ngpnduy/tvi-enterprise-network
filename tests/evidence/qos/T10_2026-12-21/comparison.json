@@ -1,0 +1,107 @@
+{
+  "A": {
+    "run": 1797813149,
+    "voice": {
+      "sent": 4500,
+      "received": 2187,
+      "loss_pct": 51.4,
+      "mean_flow_extra_delay_avg_ms": 18968.6,
+      "mean_flow_extra_delay_p95_ms": 25251.533,
+      "mean_flow_jitter_ms": 46.727,
+      "sum_flow_payload_mbps": 0.049878,
+      "dscp_seen": [
+        46
+      ]
+    },
+    "video": {
+      "sent": 1860,
+      "received": 907,
+      "loss_pct": 51.237,
+      "mean_flow_extra_delay_avg_ms": 19195.4,
+      "mean_flow_extra_delay_p95_ms": 25298.9,
+      "mean_flow_jitter_ms": 39.21,
+      "sum_flow_payload_mbps": 0.154463,
+      "dscp_seen": [
+        26
+      ]
+    }
+  },
+  "B_FIFO": {
+    "run": 1797813245,
+    "voice": {
+      "sent": 4500,
+      "received": 986,
+      "loss_pct": 78.089,
+      "mean_flow_extra_delay_avg_ms": 13052.333,
+      "mean_flow_extra_delay_p95_ms": 22836.467,
+      "mean_flow_jitter_ms": 124.353,
+      "sum_flow_payload_mbps": 0.023969,
+      "dscp_seen": [
+        46
+      ]
+    },
+    "video": {
+      "sent": 1860,
+      "received": 387,
+      "loss_pct": 79.194,
+      "mean_flow_extra_delay_avg_ms": 12870.9,
+      "mean_flow_extra_delay_p95_ms": 23411.0,
+      "mean_flow_jitter_ms": 116.44,
+      "sum_flow_payload_mbps": 0.070934,
+      "dscp_seen": [
+        26
+      ]
+    },
+    "bulk": {
+      "sent": 9360,
+      "received": 1834,
+      "loss_pct": 80.406,
+      "mean_flow_extra_delay_avg_ms": 14274.1,
+      "mean_flow_extra_delay_p95_ms": 24443.5,
+      "mean_flow_jitter_ms": 19.98,
+      "sum_flow_payload_mbps": 0.333779,
+      "dscp_seen": [
+        0
+      ]
+    }
+  },
+  "C_LLQ": {
+    "run": 1797813322,
+    "voice": {
+      "sent": 4500,
+      "received": 1302,
+      "loss_pct": 71.067,
+      "mean_flow_extra_delay_avg_ms": 14906.2,
+      "mean_flow_extra_delay_p95_ms": 24705.467,
+      "mean_flow_jitter_ms": 114.057,
+      "sum_flow_payload_mbps": 0.031921,
+      "dscp_seen": [
+        46
+      ]
+    },
+    "video": {
+      "sent": 1860,
+      "received": 468,
+      "loss_pct": 74.839,
+      "mean_flow_extra_delay_avg_ms": 15383.9,
+      "mean_flow_extra_delay_p95_ms": 24786.0,
+      "mean_flow_jitter_ms": 98.08,
+      "sum_flow_payload_mbps": 0.086052,
+      "dscp_seen": [
+        26
+      ]
+    },
+    "bulk": {
+      "sent": 9360,
+      "received": 1507,
+      "loss_pct": 83.9,
+      "mean_flow_extra_delay_avg_ms": 16026.6,
+      "mean_flow_extra_delay_p95_ms": 24925.0,
+      "mean_flow_jitter_ms": 20.69,
+      "sum_flow_payload_mbps": 0.27671,
+      "dscp_seen": [
+        0
+      ]
+    }
+  }
+}

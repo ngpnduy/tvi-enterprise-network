@@ -1,0 +1,37 @@
+
+TVI-HQ-EDGE01#show ip route 10.20.64.3
+Routing entry for 10.20.0.0/16
+  Known via "bgp 65010", distance 20, metric 0
+  Tag 65020, type external
+  Redistributing via ospf 10
+  Advertised by ospf 10 metric 10 subnets route-map RM-BGP-TO-OSPF-V4
+  Last update from 10.255.1.2 00:15:25 ago
+  Routing Descriptor Blocks:
+  * 10.255.1.2, from 10.255.1.2, 00:15:25 ago
+      Route metric is 0, traffic share count is 1
+      AS Hops 1
+      Route tag 65020
+      MPLS label: none
+TVI-HQ-EDGE01#
+
+TVI-HQ-EDGE01#show ip route 10.20.14.22
+Routing entry for 10.20.0.0/16
+  Known via "bgp 65010", distance 20, metric 0
+  Tag 65020, type external
+  Redistributing via ospf 10
+  Advertised by ospf 10 metric 10 subnets route-map RM-BGP-TO-OSPF-V4
+  Last update from 10.255.1.2 00:15:25 ago
+  Routing Descriptor Blocks:
+  * 10.255.1.2, from 10.255.1.2, 00:15:25 ago
+      Route metric is 0, traffic share count is 1
+      AS Hops 1
+      Route tag 65020
+      MPLS label: none
+TVI-HQ-EDGE01#
+
+TVI-HQ-EDGE01#show ip cef 10.20.64.3 detail
+10.20.0.0/16, epoch 0, flags [rib only nolabel, rib defined all labels]
+  recursive via 10.255.1.2
+    recursive via 10.255.1.0/30
+      attached to Tunnel1
+TVI-HQ-EDGE01#

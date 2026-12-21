@@ -60,7 +60,7 @@ class ConsoleTest(unittest.TestCase):
             self.assertNotIn(token, prepare + apply + detach)
         self.assertEqual(prepare.count("eq 1985"), 3)
         self.assertEqual(prepare.count("host FF02::12"), 4)
-        self.assertEqual(prepare.count("host 10.10.2.12 eq bootps"), 2)
+        self.assertEqual(prepare.count("permit udp any eq bootpc host 10.10.2.12 eq bootps"), 2)
 
     def test_corp_separate_from_guest_and_vty(self):
         from lab.tools.console_steps import t08_hq

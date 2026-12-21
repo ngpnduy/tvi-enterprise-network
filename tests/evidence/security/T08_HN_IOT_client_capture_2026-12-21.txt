@@ -1,0 +1,25 @@
+reading from file /var/lib/tvi-gns3/projects/e4f3df65-a9d2-4bb0-b2e0-e39278559062/project-files/captures/m4-hn-iot-dhcp.pcap, link-type EN10MB (Ethernet), snapshot length 65535
+08:53:45.484008 IP (tos 0x10, ttl 16, id 0, offset 0, flags [none], proto UDP (17), length 392)
+    0.0.0.0.68 > 255.255.255.255.67: [udp sum ok] BOOTP/DHCP, Request from 00:50:79:66:68:0e, length 364, xid 0x43fca406, Flags [none] (0x0000)
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    Hostname (12), length 12: "TVI-HN-IOT50"
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+08:53:46.483991 IP (tos 0x10, ttl 16, id 0, offset 0, flags [none], proto UDP (17), length 392)
+    0.0.0.0.68 > 255.255.255.255.67: [udp sum ok] BOOTP/DHCP, Request from 00:50:79:66:68:0e, length 364, xid 0x43fca406, Flags [none] (0x0000)
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    Hostname (12), length 12: "TVI-HN-IOT50"
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+08:53:49.484217 IP (tos 0x10, ttl 16, id 0, offset 0, flags [none], proto UDP (17), length 392)
+    0.0.0.0.68 > 255.255.255.255.67: [udp sum ok] BOOTP/DHCP, Request from 00:50:79:66:68:0e, length 364, xid 0x43fca406, Flags [none] (0x0000)
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    Hostname (12), length 12: "TVI-HN-IOT50"
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e

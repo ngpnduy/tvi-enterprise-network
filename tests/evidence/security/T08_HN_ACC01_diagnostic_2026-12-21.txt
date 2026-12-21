@@ -1,0 +1,47 @@
+
+TVI-HN-ACC01#show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+00:50:79:66:68:0F   10.20.12.21      3244        dhcp-snooping   40    GigabitEthernet1/2
+00:50:79:66:68:03   10.20.14.21      3231        dhcp-snooping   10    GigabitEthernet1/0
+00:50:79:66:68:04   10.20.8.22       3238        dhcp-snooping   20    GigabitEthernet1/1
+Total number of bindings: 3
+
+TVI-HN-ACC01#
+
+TVI-HN-ACC01#show ip arp inspection statistics
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10              1             12             12              0
+   20              3              3              3              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   10              0              0              0                     0
+   20              0              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   10                   0                        0                       0
+   20                   0                        0                       0
+TVI-HN-ACC01#
+
+TVI-HN-ACC01#show ip dhcp snooping statistics
+ Packets Forwarded                                     = 35
+ Packets Dropped                                       = 0
+ Packets Dropped From untrusted ports                  = 0
+TVI-HN-ACC01#
+
+TVI-HN-ACC01#show ip ssh
+SSH Disabled - version 2.0
+%Please create RSA keys to enable SSH (and of atleast 768 bits for SSH v2).
+Authentication methods:publickey,keyboard-interactive,password
+Authentication Publickey Algorithms:x509v3-ssh-rsa,ssh-rsa
+Hostkey Algorithms:x509v3-ssh-rsa,ssh-rsa
+Encryption Algorithms:aes128-ctr,aes192-ctr,aes256-ctr
+MAC Algorithms:hmac-sha1,hmac-sha1-96
+Authentication timeout: 120 secs; Authentication retries: 3
+Minimum expected Diffie Hellman key size : 1024 bits
+IOS Keys in SECSH format(ssh-rsa, base64 encoded): NONE
+TVI-HN-ACC01#

@@ -1,0 +1,26 @@
+show running-config | include ntp|^logging
+ permit udp any host 10.10.2.11 eq ntp
+ permit udp any host 10.10.2.12 eq ntp
+ permit udp any host 10.10.2.11 eq ntp
+ permit udp any host 10.10.2.12 eq ntp
+ permit udp any host 10.10.2.11 eq ntp
+ permit udp any host 10.10.2.12 eq ntp
+logging source-interface Vlan99
+logging host 10.10.2.11
+logging host 10.10.2.12
+ permit udp any host 2001:DB8:10:70::11 eq ntp
+ permit udp any host 2001:DB8:10:70::12 eq ntp
+ permit udp any host 2001:DB8:10:70::11 eq ntp
+ permit udp any host 2001:DB8:10:70::12 eq ntp
+ permit udp any host 2001:DB8:10:70::11 eq ntp
+ permit udp any host 2001:DB8:10:70::12 eq ntp
+ntp source Vlan99
+ntp server 10.10.2.11
+ntp server 10.10.2.12
+TVI-HN-DIST02#
+send log 6 M4_REAL_TVI_HN_DIST02_1797814239
+TVI-HN-DIST02#
+write memory
+Building configuration...
+Compressed configuration from 26642 bytes to 10912 bytes[OK]
+TVI-HN-DIST02#

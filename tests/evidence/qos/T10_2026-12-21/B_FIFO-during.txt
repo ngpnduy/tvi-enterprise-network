@@ -1,0 +1,17 @@
+
+TVI-HN-EDGE01#show policy-map interface GigabitEthernet0/0
+ GigabitEthernet0/0
+
+  Service-policy output: TVI-WAN-SHAPE-FIFO
+
+    Class-map: class-default (match-any)
+      1239 packets, 1218878 bytes
+      5 minute offered rate 1000 bps, drop rate 0000 bps
+      Match: any
+      Queueing
+      queue limit 64 packets
+      (queue depth/total drops/no-buffer drops) 58/81/0
+      (pkts output/bytes output) 1034/1008216
+      shape (average) cir 2000000, bc 8000, be 8000
+      target shape rate 2000000
+TVI-HN-EDGE01#

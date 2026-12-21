@@ -1,0 +1,71 @@
+
+TVI-HN-EDGE01#show policy-map interface GigabitEthernet0
+*Dec 21 00:28:19.092: %BGP-5-NBR_RESET: Neighbor 10.255.1.1 reset (Peer closed the session)
+*Dec 21 00:28:19.102: %BGP-5-ADJCHANGE: neighbor 10.255.1.1 Down Peer closed the session
+*Dec 21 00:28:19.103: %BGP_SESSION-5-ADJCHANGE: neighbor 10.255.1.1 IPv4 Unicast topology base removed from session  Peer closed the session/0
+ GigabitEthernet0/0
+
+  Service-policy output: TVI-WAN-SHAPE
+
+    Class-map: class-default (match-any)
+      3304 packets, 1508903 bytes
+      5 minute offered rate 12000 bps, drop rate 0000 bps
+      Match: any
+      Queueing
+      queue limit 64 packets
+      (queue depth/total drops/no-buffer drops) 7/15/0
+      (pkts output/bytes output) 3289/1505387
+      shape (average) cir 2000000, bc 8000, be 8000
+      target shape rate 2000000
+
+      Service-policy : TVI-WAN-LLQ
+
+        queue stats for all priority classes:
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 1640/462480
+
+        Class-map: TVI-WAN-VOICE (match-all)
+          1655 packets, 466710 bytes
+          5 minute offered rate 4000 bps, drop rate 0000 bps
+          Match:  dscp ef (46)
+          Priority: 20% (400 kbps), burst bytes 10000, b/w exceed drops: 15
+
+
+        Class-map: TVI-WAN-VIDEO (match-all)
+          684 packets, 904248 bytes
+          5 minute offered rate 7000 bps, drop rate 0000 bps
+          Match:  dscp af31 (26)
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 6/0/0
+          (pkts output/bytes output) 684/904248
+          bandwidth 35% (700 kbps)
+
+        Class-map: TVI-WAN-CONTROL (match-all)
+          765 packets, 107348 bytes
+          5 minute offered rate 0000 bps, drop rate 0000 bps
+          Match:  dscp cs6 (48)
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 765/1078
+*Dec 21 00:28:21.101: %BGP-5-ADJCHANGE: neighbor 10.255.1.1 Up
+*Dec 21 00:28:22.066: %BGP-3-NOTIFICATION: sent to neighbor 2001:DB8:FF:1::1 passive 6/7 (Connection Collision Resolution) 0 bytes
+*Dec 21 00:28:24.321: %BGP-3-NOTIFICATION: sent to neighbor 2001:DB8:FF:1::1 4/0 (hold time expired) 0 bytes
+*Dec 21 00:28:24.332: %BGP-5-NBR_RESET: Neighbor 2001:DB8:FF:1::1 reset (BGP Notification sent)
+*Dec 21 00:28:24.333: %BGP-5-ADJCHANGE: neighbor 2001:DB8:FF:1::1 Down BGP Notification sent
+*Dec 21 00:28:24.333: %BGP_SESSION-5-ADJCHANGE: neighbor 2001:DB8:FF:1::1 IPv6 Unicast topology base removed from session  BGP Notification sent10
+          bandwidth 5% (100 kbps)
+
+        Class-map: class-default (match-any)
+          200 packets, 30597 bytes
+          5 minute offered rate 0000 bps, drop rate 0000 bps
+          Match: any
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0
+          (pkts output/bytes output) 200/30849
+          Fair-queue: per-flow queue limit 16 packets
+TVI-HN-EDGE01#

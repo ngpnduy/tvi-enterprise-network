@@ -1,0 +1,20 @@
+{
+  "project": "TVI-Final-Integrated",
+  "project_id": "e4f3df65-a9d2-4bb0-b2e0-e39278559062",
+  "utc_date": "2026-12-21",
+  "measurement_seconds_per_run": 30,
+  "direction": "HN to HQ IPv4 over ISP-A IPsec",
+  "shaper_bps": 2000000,
+  "configured_probe_ram_mib": 512,
+  "probe_tool_sha256": "a87028052fd96b691553e3aad51e6b1abaec3d7a30e32271fc15774745f08f8f",
+  "cpu_quota_percent_first_ABC": 600,
+  "gns3_memory_max_bytes": 6442450944,
+  "memory_current_sample_bytes": 5586472960,
+  "prechange_checkpoint": {
+    "bytes": 231179841,
+    "sha256": "1009ed2701d27caa9fdc68e4dbc837c16c779579ff3974de3069d21e6cec0f7a",
+    "archive_in_git": false
+  },
+  "acceptance": "FAIL: baseline loss and delay already excessive; C does not meet comparison acceptance",
+  "final_output_policy": "TVI-WAN-SHAPE restored; not FIFO"
+}

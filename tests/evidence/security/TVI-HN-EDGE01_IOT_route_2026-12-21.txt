@@ -1,0 +1,30 @@
+
+TVI-HN-EDGE01#show ip route 10.20.64.3
+Routing entry for 10.20.64.0/21
+  Known via "ospf 20", distance 110, metric 2, type intra area
+  Redistributing via bgp 65020
+  Last update from 10.20.0.41 on GigabitEthernet0/2, 00:08:52 ago
+  Routing Descriptor Blocks:
+    10.20.0.41, from 10.20.0.2, 00:08:52 ago, via GigabitEthernet0/2
+      Route metric is 2, traffic share count is 1
+  * 10.20.0.37, from 10.20.0.1, 00:27:05 ago, via GigabitEthernet0/1
+      Route metric is 2, traffic share count is 1
+TVI-HN-EDGE01#
+
+TVI-HN-EDGE01#show ip route 10.20.14.22
+Routing entry for 10.20.14.0/25
+  Known via "ospf 20", distance 110, metric 2, type intra area
+  Redistributing via bgp 65020
+  Last update from 10.20.0.41 on GigabitEthernet0/2, 00:08:53 ago
+  Routing Descriptor Blocks:
+    10.20.0.41, from 10.20.0.2, 00:08:53 ago, via GigabitEthernet0/2
+      Route metric is 2, traffic share count is 1
+  * 10.20.0.37, from 10.20.0.1, 00:27:06 ago, via GigabitEthernet0/1
+      Route metric is 2, traffic share count is 1
+TVI-HN-EDGE01#
+
+TVI-HN-EDGE01#show ip cef 10.20.64.3 detail
+10.20.64.0/21, epoch 0, per-destination sharing
+  nexthop 10.20.0.37 GigabitEthernet0/1
+  nexthop 10.20.0.41 GigabitEthernet0/2
+TVI-HN-EDGE01#

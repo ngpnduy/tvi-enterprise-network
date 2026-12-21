@@ -1,0 +1,32 @@
+
+TVI-HQ-DIST01#show running-config | include ntp|^logging
+
+*Dec 21 00:34:43.099: %SYS-5-CONFIG_I: Configured from console by console
+*Dec 21 00:34:43.825: %SYS-6-USERLOG_INFO: Message from tty0(user id: ): M4_REAL_TVI_HQ_DIST01_1797813781 permit udp any host 10.10.2.11 eq ntp
+ permit udp any host 10.10.2.12 eq ntp
+ permit udp any host 10.10.2.11 eq ntp
+ permit udp any host 10.10.2.12 eq ntp
+ permit udp any host 10.10.2.11 eq ntp
+ permit udp any host 10.10.2.12 eq ntp
+logging source-interface Vlan99
+logging host 10.10.2.11
+logging host 10.10.2.12
+ permit udp any host 2001:DB8:10:70::11 eq ntp
+ permit udp any host 2001:DB8:10:70::12 eq ntp
+ permit udp any host 2001:DB8:10:70::11 eq ntp
+ permit udp any host 2001:DB8:10:70::12 eq ntp
+ permit udp any host 2001:DB8:10:70::11 eq ntp
+ permit udp any host 2001:DB8:10:70::12 eq ntp
+ntp source Vlan99
+ntp server 10.10.2.11
+ntp server 10.10.2.12
+TVI-HQ-DIST01#
+
+TVI-HQ-DIST01#send log 6 M4_REAL_TVI_HQ_DIST01_1797813781
+TVI-HQ-DIST01#
+
+TVI-HQ-DIST01#write memory
+Building configuration...
+Compressed configuration from 21030 bytes to 8325 bytes[OK]
+*Dec 21 00:35:07.424: %GRUB-5-CONFIG_WRITING: GRUB configuration is being updated on disk. Please wait...
+TVI-HQ-DIST01#

@@ -1,0 +1,29 @@
+show ip
+
+NAME        : TVI-HN-IOT50[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         :
+MAC         : 00:50:79:66:68:0e
+LPORT       : 20590
+RHOST:PORT  : 127.0.0.1:20591
+MTU         : 1500
+
+TVI-HN-IOT50>
+ip dhcp
+DDD
+Can't find dhcp server
+
+TVI-HN-IOT50>
+show ip
+
+NAME        : TVI-HN-IOT50[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         :
+MAC         : 00:50:79:66:68:0e
+LPORT       : 20590
+RHOST:PORT  : 127.0.0.1:20591
+MTU         : 1500
+
+TVI-HN-IOT50>

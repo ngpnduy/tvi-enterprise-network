@@ -36,9 +36,12 @@ def compare(lines):
             received = sum(r["received"] for r in rows)
             metrics = {"sent": sent, "received": received,
                        "loss_pct": round(100 * (sent - received) / sent, 3)}
-            for key in ("extra_delay_avg_ms", "jitter_ms"):
+            for key in ("extra_delay_avg_ms", "extra_delay_p95_ms", "jitter_ms"):
                 metrics["mean_flow_" + key] = (round(mean(r[key] for r in rows), 3)
-                                                if all(r["received"] for r in rows) else None)
+                                                if all(r["received"] and r.get(key) is not None for r in rows) else None)
+            metrics["sum_flow_payload_mbps"] = (round(sum(r["payload_mbps"] for r in rows), 6)
+                                                   if all(r.get("payload_mbps") is not None for r in rows) else None)
+            metrics["dscp_seen"] = sorted({v for r in rows for v in r.get("dscp_seen", [])})
             summary[name] = metrics
         result[stage] = summary
     return result

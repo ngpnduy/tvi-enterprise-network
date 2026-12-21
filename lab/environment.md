@@ -1,5 +1,7 @@
 # Môi trường lab — Người 4 quản lý host
 
+**Cập nhật 21/12:** xem [chốt phiên Member4](../docs/member4-session-2026-12-21.md). Hai probe QoS đã nối, đo A/B/C thật nhưng T10 FAIL do baseline loss; NTP/Syslog đã có traffic trên SRV01, NTP chưa đồng bộ. Host dùng override runtime max6 GiB/high5.5 GiB/swap1 GiB/CPU800%; chưa chạy DC cùng module HN/services. Sửa ACL DHCP peer-DIST đang dở và chưa lưu, cần đọc lại running-config trước retest.
+
 **Snapshot 19/12:** bản post-T12 **`N2-T14-post-T12-20261219-1627`** đã có evidence Mac SSH/Netmiko 12/12 và host startup-config 12/12. Đã export/import thêm **`N2-T14-post-T12-T09-20261219-2002`**, UUID `f6f3a0ac-9ec1-4555-8372-2c86280f5703`, chứa T09 mới; khớp 32 node/47 link và startup 19 Cisco (12 campus). Bản mới để đóng, chưa runtime test; sáu ACC thay đổi cần kiểm tra lại. [Biên bản, checksum và backup riêng](../docs/t14-export-import-evidence-2026-12-19.md).
 
 ## Bàn giao ngày 10/12/2026

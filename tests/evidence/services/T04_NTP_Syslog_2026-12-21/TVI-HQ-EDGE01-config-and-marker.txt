@@ -1,0 +1,21 @@
+
+TVI-HQ-EDGE01#show running-config | include ntp|^logging
+
+*Dec 21 00:38:27.732: %SYS-5-CONFIG_I: Configured from console by console
+*Dec 21 00:38:27.740: %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.10.2.11 port 514 started - CLI initiated
+*Dec 21 00:38:27.741: %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.10.2.12 port 514 started - CLI initiated
+*Dec 21 00:38:28.462: %SYS-6-USERLOG_INFO: Message from tty0(user id: ): M4_REAL_TVI_HQ_EDGE01_1797814057logging source-interface Loopback0
+logging host 10.10.2.11
+logging host 10.10.2.12
+ntp source Loopback0
+ntp server 10.10.2.11
+ntp server 10.10.2.12
+TVI-HQ-EDGE01#
+
+TVI-HQ-EDGE01#send log 6 M4_REAL_TVI_HQ_EDGE01_1797814057
+TVI-HQ-EDGE01#
+
+TVI-HQ-EDGE01#write memory
+Building configuration...
+[OK]
+TVI-HQ-EDGE01#

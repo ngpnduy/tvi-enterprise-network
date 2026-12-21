@@ -1,0 +1,14 @@
+show running-config | include ntp|^logging
+logging source-interface Vlan99
+logging host 10.10.2.11
+logging host 10.10.2.12
+ntp source Vlan99
+ntp server 10.10.2.11
+ntp server 10.10.2.12
+TVI-HN-ACC02#
+send log 6 M4_REAL_TVI_HN_ACC02_1797814338
+TVI-HN-ACC02#
+write memory
+Building configuration...
+Compressed configuration from 6314 bytes to 3262 bytes[OK]
+TVI-HN-ACC02#

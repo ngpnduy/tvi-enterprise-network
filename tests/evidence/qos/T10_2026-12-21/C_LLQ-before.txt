@@ -1,0 +1,198 @@
+
+TVI-HN-EDGE01#show policy-map interface GigabitEthernet0/0
+ GigabitEthernet0/0
+
+  Service-policy output: TVI-WAN-SHAPE
+
+    Class-map: class-default (match-any)
+      1 packets, 154 bytes
+      5 minute offered rate 0000 bps, drop rate 0000 bps
+      Match: any
+      Queueing
+      queue limit 64 packets
+      (queue depth/total drops/no-buffer drops) 0/0/0
+      (pkts output/bytes output) 1/154
+      shape (average) cir 2000000, bc 8000, be 8000
+      target shape rate 2000000
+
+      Service-policy : TVI-WAN-LLQ
+
+        queue stats for all priority classes:
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 0/0
+
+        Class-map: TVI-WAN-VOICE (match-all)
+          0 packets, 0 bytes
+          5 minute offered rate 0000 bps, drop rate 0000 bps
+          Match:  dscp ef (46)
+          Priority: 20% (400 kbps), burst bytes 10000, b/w exceed drops: 0
+
+
+        Class-map: TVI-WAN-VIDEO (match-all)
+          0 packets, 0 bytes
+          5 minute offered rate 0000 bps, drop rate 0000 bps
+          Match:  dscp af31 (26)
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 0/0
+          bandwidth 35% (700 kbps)
+
+        Class-map: TVI-WAN-CONTROL (match-all)
+          1 packets, 154 bytes
+          5 minute offered rate 0000 bps, drop rate 0000 bps
+          Match:  dscp cs6 (48)
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 1/154
+          bandwidth 5% (100 kbps)
+
+        Class-map: class-default (match-any)
+          0 packets, 0 bytes
+          5 minute offered rate 0000 bps, drop rate 0000 bps
+          Match: any
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0
+          (pk
+*Dec 21 00:29:23.874: %SYS-5-CONFIG_I: Configured from console by consolets output/bytes output) 0/0
+          Fair-queue: per-flow queue limit 16 packets
+TVI-HN-EDGE01#
+
+TVI-HN-EDGE01#show policy-map interface GigabitEthernet0/1
+ GigabitEthernet0/1
+
+  Service-policy input: TVI-LAN-MARK
+
+    Class-map: TVI-VOICE-IN (match-any)
+      5471 packets, 1100942 bytes
+      5 minute offered rate 27000 bps, drop rate 0000 bps
+      Match: access-group name TVI-QOS-VOICE-V4
+        5471 packets, 1100942 bytes
+        5 minute rate 27000 bps
+      Match: access-group name TVI-QOS-VOICE-V6
+        0 packets, 0 bytes
+        5 minute rate 0 bps
+      QoS Set
+        dscp ef
+          Packets marked 5471
+
+    Class-map: TVI-VIDEO-IN (match-any)
+      2247 packets, 2778974 bytes
+      5 minute offered rate 64000 bps, drop rate 0000 bps
+      Match: access-group name TVI-QOS-VIDEO-V4
+        2247 packets, 2778974 bytes
+        5 minute rate 64000 bps
+      Match: access-group name TVI-QOS-VIDEO-V6
+        0 packets, 0 bytes
+        5 minute rate 0 bps
+      QoS Set
+        dscp af31
+          Packets marked 2247
+
+    Class-map: TVI-GUEST-IN (match-any)
+      0 packets, 0 bytes
+      5 minute offered rate 0000 bps, drop rate 0000 bps
+      Match: access-group name TVI-QOS-GUEST-V4
+        0 packets, 0 bytes
+        5 minute rate 0 bps
+      Match: access-group name TVI-QOS-GUEST-V6
+        0 packets, 0 bytes
+        5 minute rate 0 bps
+      QoS Set
+        dscp cs1
+          Packets marked 0
+
+    Class-map: class-default (match-any)
+      3140 packets, 3591164 bytes
+      5 minute offered rate 93000 bps, drop rate 0000 bps
+      Match: any
+      QoS Set
+        dscp default
+          Packets marked 3140
+TVI-HN-EDGE01#
+
+TVI-HN-EDGE01#show policy-map interface GigabitEthernet0/2
+ GigabitEthernet0/2
+
+  Service-policy input: TVI-LAN-MARK
+
+    Class-map: TVI-VOICE-IN (match-any)
+      0 packets, 0 bytes
+      5 minute offered rate 0000 bps, drop rate 0000 bps
+      Match: access-group name TVI-QOS-VOICE-V4
+        0 packets, 0 bytes
+        5 minute rate 0 bps
+      Match: access-group name TVI-QOS-VOICE-V6
+        0 packets, 0 bytes
+        5 minute rate 0 bps
+      QoS Set
+        dscp ef
+          Packets marked 0
+
+    Class-map: TVI-VIDEO-IN (match-any)
+      0 packets, 0 bytes
+      5 minute offered rate 0000 bps, drop rate 0000 bps
+      Match: access-group name TVI-QOS-VIDEO-V4
+        0 packets, 0 bytes
+        5 minute rate 0 bps
+      Match: access-group name TVI-QOS-VIDEO-V6
+        0 packets, 0 bytes
+        5 minute rate 0 bps
+      QoS Set
+        dscp af31
+          Packets marked 0
+
+    Class-map: TVI-GUEST-IN (match-any)
+      0 packets, 0 bytes
+      5 minute offered rate 0000 bps, drop rate 0000 bps
+      Match: access-group name TVI-QOS-GUEST-V4
+        0 packets, 0 bytes
+        5 minute rate 0 bps
+      Match: access-group name TVI-QOS-GUEST-V6
+        0 packets, 0 bytes
+        5 minute rate 0 bps
+      QoS Set
+        dscp cs1
+          Packets marked 0
+
+    Class-map: class-default (match-any)
+      0 packets, 0 bytes
+      5 minute offered rate 0000 bps, drop rate 0000 bps
+      Match: any
+      QoS Set
+        dscp default
+          Packets marked 0
+TVI-HN-EDGE01#
+
+TVI-HN-EDGE01#show crypto ipsec sa | include #pkts|replay|errors
+    #pkts encaps: 8612, #pkts encrypt: 8612, #pkts digest: 8612
+    #pkts decaps: 671, #pkts decrypt: 671, #pkts verify: 671
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+        replay detection support: Y
+        replay detection support: Y
+TVI-HN-EDGE01#
+
+TVI-HN-EDGE01#show ip bgp summary
+BGP router identifier 10.20.0.3, local AS number 65020
+BGP table version is 8, main routing table version 8
+4 network entries using 576 bytes of memory
+4 path entries using 336 bytes of memory
+5/4 BGP path/bestpath attribute entries using 800 bytes of memory
+2 BGP AS-PATH entries using 48 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 1760 total bytes of memory
+BGP activity 8/0 prefixes, 11/3 paths, scan interval 60 secs
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.20.0.4       4        65020       0       0        1    0    0 never    Idle
+10.255.1.1      4        65010      20      19        8    0    0 00:01:12        1
+192.0.2.5       4        65100      18      17        8    0    0 00:13:11        1
+TVI-HN-EDGE01#

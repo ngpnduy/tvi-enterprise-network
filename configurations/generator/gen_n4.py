@@ -94,6 +94,8 @@ def svi_acl(d, policy, zone, site, family):
     """ACL inbound tại SVI client: các dòng policy có nguồn là zone này."""
     groups = {zone, "ALL_LAB_ZONES", "DHCP_CLIENTS", "LAB_TRAFFIC_PATH", "SAME_LINK_CLIENTS",
               "SAME_LINK_ENDPOINTS", "LOCAL_FHRP_PEERS"}
+    if family == 4:
+        groups.add("HQ_DHCP_SERVERS")
     if zone in NTP_ZONES:
         groups.add("NTP_CLIENTS")
     servers = [f"{x}/{32 if family == 4 else 128}" for x in (d.srv4 if family == 4 else d.srv6)]
@@ -114,7 +116,22 @@ def svi_acl(d, policy, zone, site, family):
             continue
         act = "permit" if r["action"] == "ALLOW" else "deny"
         lines = []
-        if r["source_zone"] == "LOCAL_FHRP_PEERS":
+        if r["source_zone"] == "HQ_DHCP_SERVERS":
+            # ECMP can deliver the server reply through the other DIST. It
+            # then enters this client SVI before reaching the local relay or
+            # client; it is not always an unfiltered router-originated packet.
+            if r["destination_zone"] == "SITE_DHCP_RELAYS":
+                targets = [str(ipa.ip_network(d.vlan[(site, v)]["ipv4_subnet"])[n]) + "/32"
+                           for v in d.vlans(site, ZONES[zone]) for n in (2, 3)]
+                port = "bootps"
+            elif r["destination_zone"] == "DHCP_CLIENTS":
+                targets = d.nets(ZONES[zone], 4, {site: 1})
+                port = "bootpc"
+            else:
+                raise ValueError("Unsupported DHCP server reply destination")
+            lines = [f"{act} udp host {server} eq bootps {spec(target, 4)} eq {port}"
+                     for server in d.srv4 for target in targets]
+        elif r["source_zone"] == "LOCAL_FHRP_PEERS":
             if family == 6:
                 lines = [f"permit 112 host FE80::{n} host FF02::12" for n in (2, 3)]
             else:   # .2 và .3 cùng nằm trong một cặp /31

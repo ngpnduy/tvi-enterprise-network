@@ -2,9 +2,9 @@ policy_id,source_zone,destination_zone,ip_family,protocol,destination_port,actio
 M4-001,DHCP_CLIENTS,LOCAL_DHCP_RELAY,4,udp,67,ALLOW,Initial DHCP discovery/request including local broadcast,DIST01/02 client SVI in,Người 4,DRAFT
 M4-002,LOCAL_DHCP_RELAY,DHCP_CLIENTS,4,udp,68,ALLOW,Local relay offer/ack to client,DIST relay (router-originated; not filtered),Người 4,DRAFT
 M4-003,SITE_DHCP_RELAYS,HQ_DHCP_SERVERS,4,udp,67,ALLOW,Relay requests to both approved HQ DHCP servers,SRV01/02 nftables,Người 4,DRAFT
-M4-004,HQ_DHCP_SERVERS,SITE_DHCP_RELAYS,4,udp,67,ALLOW,Server replies to relay UDP 67,SRV01/02 to DIST relay (not filtered),Người 4,DRAFT
+M4-004,HQ_DHCP_SERVERS,SITE_DHCP_RELAYS,4,udp,67,ALLOW,Approved server UDP67 replies to exact local relay addresses including ECMP via peer DIST,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
 M4-005,DHCP_CLIENTS,HQ_DHCP_SERVERS,4,udp,67,ALLOW,Unicast DHCP renewal including Guest exception,DIST01/02 client SVI in + SRV01/02 nftables,Người 4,DRAFT
-M4-006,HQ_DHCP_SERVERS,DHCP_CLIENTS,4,udp,68,ALLOW,Unicast DHCP renewal reply to client UDP 68,Routed return path (not filtered),Người 4,DRAFT
+M4-006,HQ_DHCP_SERVERS,DHCP_CLIENTS,4,udp,68,ALLOW,Approved server UDP67 renewal replies to UDP68 in the local client zone including peer DIST path,DIST01/02 client SVI in,Người 4,DRAFT
 M4-007,LOCAL_IPV6_GATEWAYS,SAME_LINK_CLIENTS,6,icmpv6,type:134,ALLOW,Router advertisement only from legitimate same-link gateways,Link-local only; RA guard unsupported on IOSvL2,Người 4,DRAFT
 M4-008,SAME_LINK_CLIENTS,LOCAL_IPV6_GATEWAYS,6,icmpv6,type:133,ALLOW,Router solicitation on the local link,DIST01/02 client SVI in,Người 4,DRAFT
 M4-009,SAME_LINK_ENDPOINTS,SAME_LINK_ENDPOINTS,6,icmpv6,type:135;136,ALLOW,Neighbour discovery with required link-local and solicited-node multicast handling,DIST01/02 client SVI in,Người 4,DRAFT

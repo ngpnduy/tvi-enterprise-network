@@ -1,0 +1,190 @@
+SERVER CAPTURE
+( sudo -n timeout 25 tcpdump -ni lab0 -vv "udp port 67" ); printf "\nTVIDONE316310949595:%s\n" "$?"
+
+tcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+00:51:58.403742 IP (tos 0x0, ttl 252, id 36, offset 0, flags [none], proto UDP (17), length 392)
+    10.20.64.3.67 > 10.10.2.11.67: [udp sum ok] BOOTP/DHCP, Request from 00:50:79:66:68:0e, length 364, hops 1, xid 0xf9b3525a, Flags [none] (0x0000)
+	  Gateway-IP 10.20.64.3
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    Hostname (12), length 12: "TVI-HN-IOT50"
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+00:51:58.444993 IP (tos 0x0, ttl 64, id 3041, offset 0, flags [DF], proto UDP (17), length 355)
+    10.10.2.11.67 > 10.20.64.3.67: [udp sum ok] BOOTP/DHCP, Reply, length 327, hops 1, xid 0xf9b3525a, Flags [none] (0x0000)
+	  Your-IP 10.20.64.33
+	  Gateway-IP 10.20.64.3
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Subnet-Mask (1), length 4: 255.255.248.0
+	    Default-Gateway (3), length 4: 10.20.64.1
+	    Domain-Name-Server (6), length 8: 10.10.2.11,10.10.2.12
+	    Hostname (12), length 12: "tvi-hn-iot50"
+	    Domain-Name (15), length 12: "lab.tvi.test"
+	    Lease-Time (51), length 4: 3600
+	    Server-ID (54), length 4: 10.10.2.11
+	    RN (58), length 4: 1800
+	    RB (59), length 4: 3150
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+00:51:58.765387 IP (tos 0x0, ttl 252, id 41, offset 0, flags [none], proto UDP (17), length 392)
+    10.20.64.2.67 > 10.10.2.11.67: [udp sum ok] BOOTP/DHCP, Request from 00:50:79:66:68:0e, length 364, hops 1, xid 0xf9b3525a, Flags [none] (0x0000)
+	  Gateway-IP 10.20.64.2
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    Hostname (12), length 12: "TVI-HN-IOT50"
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+00:51:58.888326 IP (tos 0x0, ttl 252, id 38, offset 0, flags [none], proto UDP (17), length 392)
+    10.20.64.3.67 > 10.10.2.11.67: [udp sum ok] BOOTP/DHCP, Request from 00:50:79:66:68:0e, length 364, hops 1, xid 0xf9b3525a, Flags [none] (0x0000)
+	  Gateway-IP 10.20.64.3
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    Hostname (12), length 12: "TVI-HN-IOT50"
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+00:51:58.895461 IP (tos 0x0, ttl 64, id 57796, offset 0, flags [DF], proto UDP (17), length 355)
+    10.10.2.11.67 > 10.20.64.2.67: [udp sum ok] BOOTP/DHCP, Reply, length 327, hops 1, xid 0xf9b3525a, Flags [none] (0x0000)
+	  Your-IP 10.20.64.34
+	  Gateway-IP 10.20.64.2
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Subnet-Mask (1), length 4: 255.255.248.0
+	    Default-Gateway (3), length 4: 10.20.64.1
+	    Domain-Name-Server (6), length 8: 10.10.2.11,10.10.2.12
+	    Hostname (12), length 12: "tvi-hn-iot50"
+	    Domain-Name (15), length 12: "lab.tvi.test"
+	    Lease-Time (51), length 4: 3600
+	    Server-ID (54), length 4: 10.10.2.11
+	    RN (58), length 4: 1800
+	    RB (59), length 4: 3150
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+00:51:58.908632 IP (tos 0x0, ttl 64, id 3054, offset 0, flags [DF], proto UDP (17), length 355)
+    10.10.2.11.67 > 10.20.64.3.67: [udp sum ok] BOOTP/DHCP, Reply, length 327, hops 1, xid 0xf9b3525a, Flags [none] (0x0000)
+	  Your-IP 10.20.64.35
+	  Gateway-IP 10.20.64.3
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Subnet-Mask (1), length 4: 255.255.248.0
+	    Default-Gateway (3), length 4: 10.20.64.1
+	    Domain-Name-Server (6), length 8: 10.10.2.11,10.10.2.12
+	    Hostname (12), length 12: "tvi-hn-iot50"
+	    Domain-Name (15), length 12: "lab.tvi.test"
+	    Lease-Time (51), length 4: 3600
+	    Server-ID (54), length 4: 10.10.2.11
+	    RN (58), length 4: 1800
+	    RB (59), length 4: 3150
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+00:51:58.948877 IP (tos 0x0, ttl 252, id 43, offset 0, flags [none], proto UDP (17), length 392)
+    10.20.64.2.67 > 10.10.2.11.67: [udp sum ok] BOOTP/DHCP, Request from 00:50:79:66:68:0e, length 364, hops 1, xid 0xf9b3525a, Flags [none] (0x0000)
+	  Gateway-IP 10.20.64.2
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    Hostname (12), length 12: "TVI-HN-IOT50"
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+00:51:58.965131 IP (tos 0x0, ttl 64, id 57859, offset 0, flags [DF], proto UDP (17), length 355)
+    10.10.2.11.67 > 10.20.64.2.67: [udp sum ok] BOOTP/DHCP, Reply, length 327, hops 1, xid 0xf9b3525a, Flags [none] (0x0000)
+	  Your-IP 10.20.64.36
+	  Gateway-IP 10.20.64.2
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Subnet-Mask (1), length 4: 255.255.248.0
+	    Default-Gateway (3), length 4: 10.20.64.1
+	    Domain-Name-Server (6), length 8: 10.10.2.11,10.10.2.12
+	    Hostname (12), length 12: "tvi-hn-iot50"
+	    Domain-Name (15), length 12: "lab.tvi.test"
+	    Lease-Time (51), length 4: 3600
+	    Server-ID (54), length 4: 10.10.2.11
+	    RN (58), length 4: 1800
+	    RB (59), length 4: 3150
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+00:52:01.832803 IP (tos 0x0, ttl 252, id 40, offset 0, flags [none], proto UDP (17), length 392)
+    10.20.64.3.67 > 10.10.2.11.67: [udp sum ok] BOOTP/DHCP, Request from 00:50:79:66:68:0e, length 364, hops 1, xid 0xf9b3525a, Flags [none] (0x0000)
+	  Gateway-IP 10.20.64.3
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    Hostname (12), length 12: "TVI-HN-IOT50"
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+00:52:01.837924 IP (tos 0x0, ttl 64, id 3063, offset 0, flags [DF], proto UDP (17), length 355)
+    10.10.2.11.67 > 10.20.64.3.67: [udp sum ok] BOOTP/DHCP, Reply, length 327, hops 1, xid 0xf9b3525a, Flags [none] (0x0000)
+	  Your-IP 10.20.64.37
+	  Gateway-IP 10.20.64.3
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Subnet-Mask (1), length 4: 255.255.248.0
+	    Default-Gateway (3), length 4: 10.20.64.1
+	    Domain-Name-Server (6), length 8: 10.10.2.11,10.10.2.12
+	    Hostname (12), length 12: "tvi-hn-iot50"
+	    Domain-Name (15), length 12: "lab.tvi.test"
+	    Lease-Time (51), length 4: 3600
+	    Server-ID (54), length 4: 10.10.2.11
+	    RN (58), length 4: 1800
+	    RB (59), length 4: 3150
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+00:52:02.019734 IP (tos 0x0, ttl 252, id 45, offset 0, flags [none], proto UDP (17), length 392)
+    10.20.64.2.67 > 10.10.2.11.67: [udp sum ok] BOOTP/DHCP, Request from 00:50:79:66:68:0e, length 364, hops 1, xid 0xf9b3525a, Flags [none] (0x0000)
+	  Gateway-IP 10.20.64.2
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    Hostname (12), length 12: "TVI-HN-IOT50"
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+00:52:02.043198 IP (tos 0x0, ttl 64, id 60039, offset 0, flags [DF], proto UDP (17), length 355)
+    10.10.2.11.67 > 10.20.64.2.67: [udp sum ok] BOOTP/DHCP, Reply, length 327, hops 1, xid 0xf9b3525a, Flags [none] (0x0000)
+	  Your-IP 10.20.64.38
+	  Gateway-IP 10.20.64.2
+	  Client-Ethernet-Address 00:50:79:66:68:0e
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Subnet-Mask (1), length 4: 255.255.248.0
+	    Default-Gateway (3), length 4: 10.20.64.1
+	    Domain-Name-Server (6), length 8: 10.10.2.11,10.10.2.12
+	    Hostname (12), length 12: "tvi-hn-iot50"
+	    Domain-Name (15), length 12: "lab.tvi.test"
+	    Lease-Time (51), length 4: 3600
+	    Server-ID (54), length 4: 10.10.2.11
+	    RN (58), length 4: 1800
+	    RB (59), length 4: 3150
+	    Client-ID (61), length 7: ether 00:50:79:66:68:0e
+
+12 packets captured
+12 packets received by filter
+0 packets dropped by kernel
+
+TVIDONE316310949595:124
+labadmin@tvi-hq-srv01:~$
+CLIENT
+ip dhcp
+DDD
+Can't find dhcp server
+
+TVI-HN-IOT50> show ip
+
+NAME        : TVI-HN-IOT50[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         :
+MAC         : 00:50:79:66:68:0e
+LPORT       : 20590
+RHOST:PORT  : 127.0.0.1:20591
+MTU         : 1500
+
+TVI-HN-IOT50>

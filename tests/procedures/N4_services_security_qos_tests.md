@@ -64,7 +64,7 @@ Nếu tunnel rớt sau khối 2b: gỡ `ip access-group TVI-WAN-IN-V4 in` trư�
 
 ## T10 — QoS khi nghẽn
 
-Cần hai node Linux ở VLAN 60, một tại HN-ACC02 Gi1/2, một tại HQ-ACC02 Gi1/2 (thay tạm PHONE60), lấy IP bằng `sudo dhclient -4 lab0`. Chép công cụ: `python3 configurations/generator/gen_n4.py --bundle traffic | pbcopy`.
+Cần hai node Linux ở VLAN 60: HQ-QOS01 tại HQ-ACC02 Gi3/0, địa chỉ 10.10.8.5/21; HN-QOS01 tại HN-ACC02 Gi2/1, địa chỉ 10.20.4.5/22. Gateway là địa chỉ .1 của từng subnet. Dùng cổng riêng, giữ PHONE60 và bốn kết nối quản trị DC ở HQ Gi2/0–Gi2/3. Xem [module QoS](../../lab/modules/qos/README.md). Chép công cụ: `python3 configurations/generator/gen_n4.py --bundle traffic | pbcopy`.
 
 Nút thắt là shaper 2 Mbps trên HN-EDGE01 Gi0/0. Đây là mức chọn cho lab, không phải băng thông thật. Tải phát ra khoảng 3,8 Mbps: 3 cuộc gọi voice, 1 luồng video, 1 luồng bulk.
 
@@ -74,7 +74,7 @@ Nút thắt là shaper 2 Mbps trên HN-EDGE01 Gi0/0. Đây là mức chọn cho 
 | B. Nghẽn, chưa ưu tiên | gỡ `TVI-WAN-SHAPE`, gắn `service-policy output TVI-WAN-SHAPE-FIFO` | `python3 tvi_traffic.py send <IP HQ>` |
 | C. Nghẽn, có LLQ | gắn lại `TVI-WAN-SHAPE` | như B |
 
-Máy nhận (HQ) chạy `python3 tvi_traffic.py recv` suốt ba lượt. Mỗi lượt: `clear counters Gi0/0` trước; `show policy-map interface Gi0/0` trong và sau.
+Máy nhận (HQ) chạy `python3 tvi_traffic.py recv` suốt ba lượt. Lưu `show policy-map interface Gi0/0` trước, trong và sau từng lượt; dùng chênh lệch counter thay vì xóa counter đang dùng chung. Công cụ nhận ghi DSCP thực tế từ ancillary data của socket Linux, throughput UDP payload theo cửa sổ nhận, jitter RFC3550 và độ trễ tăng thêm của từng luồng. Đây không phải throughput ở lớp đường truyền hay độ trễ một chiều tuyệt đối.
 
 PASS khi: lượt C lớp EF và AF31 có packets tăng; bulk bị drop; mất gói và độ trễ của voice ở C thấp hơn B rõ rệt và gần A. `show policy-map interface Gi0/1 input` phải cho thấy EF/AF31 được đánh dấu.
 
