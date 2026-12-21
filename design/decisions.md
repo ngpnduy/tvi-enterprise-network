@@ -31,6 +31,9 @@ Nguồn chuẩn: [task_assignment.md](../task_assignment.md), phần 2–3. Ngư
 | D20 | OSPF HQ/HN/DN 10/20/30, DC underlay 200, biên VRF 210 area 1 NSSA no-summary | Phần DC chờ T11 |
 | D21 | ISP-A Gi0/4 nối INET-SRV01 eth0 theo IOSv | Đồng bộ generator và bảng cổng |
 | D22 | VLAN 98 quản trị AP có tag, 10.S.3.0/24, 2001:db8:S:98::/64. Mở rộng theo capacity-plan.csv | Đề xuất, chờ nhóm duyệt |
+| D23 | Backbone 10/40 Gbps, lab giữ cost mặc định. Xem backbone-availability.md | Thiết kế |
+| D24 | Underlay DC trên IOSv (N1-U01/02) tách khỏi PoC EVPN hai Leaf vEOS | Chờ đo với spine |
+| D25 | capacity-2030.md là phương án tính riêng của N1 với VLAN 11/21/31/41/61/98 và 10 IP dự trữ. Lab dùng 20 IP dự trữ và phương án capacity-plan.csv theo D22. Không ghép hai phương án hoặc cấp VLAN 98 hai lần. | Chưa triển khai |
 
 ## Nhật ký thay đổi
 
@@ -40,4 +43,5 @@ Nguồn chuẩn: [task_assignment.md](../task_assignment.md), phần 2–3. Ngư
 | 02/12/2026 | Giao cài đặt/vận hành host, snapshot/export và bàn giao truy cập cho Người 4; Người 2 giữ LAN/SSH; Người 5 làm automation trên macOS | Người 4 + Người 5 | task_assignment.md, README.md, lab/, automation/README.md, tests/test-matrix.csv |
 | 02/12/2026 | Phát hành design-v1 DRAFT: ip-plan, link-map, sơ đồ logic, requirement matrix, D08–D17. Số host giả định, chờ đối chiếu PDF và review Người 2–5 | Người 1 | ip-plan.csv, link-map.csv, diagrams/, requirements.md, design-v1.md; T01, T05 |
 | 03/12/2026 | D18: ghim subnet SERVERS/MANAGEMENT để IP server và quản trị không đổi khi cập nhật số host | Người 1 | ip-plan.csv, design-v1.md; Người 4 (policy/NTP/Syslog), Người 5 (inventory) |
+| 21/12/2026 | D23–D25: N1.4, phương án địa chỉ 2030, backbone/availability, underlay DC trên IOSv | Người 1 | capacity-2030.md, backbone-availability.md, configurations/dc-underlay-iosv; T01, T11, N1-U01/U02 |
 | 16/12/2026 | D11: giữ VRRPv3 cho IPv6. Trên IOSvL2, MASTER không định tuyến gói IPv6 tới MAC ảo nên IPv6 phụ thuộc DIST02; nhóm ghi nhận giới hạn lab, không đổi sang RA ưu tiên | Người 2 + Người 5 | design/decisions.md, tests/evidence/lan/T03_FHRP_2026-12-15.md; T03 |

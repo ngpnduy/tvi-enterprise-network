@@ -7,7 +7,7 @@ Trạng thái triển khai: `IMPLEMENT` = làm trong lab, cần test PASS; `DESI
 | ID | Yêu cầu | Mục PDF | Đáp ứng trong thiết kế | Phạm vi | Owner | Test | File liên quan |
 |---|---|---|---|---|---|---|---|
 | R01 | Ba site HQ/Hanoi/Da Nang, kiến trúc phân lớp có dự phòng | tr. 1–3, 23 | Collapsed core: 2 DIST + 2 ACC + 2 EDGE mỗi site | IMPLEMENT | N1 | T01, T05 | design-v1 §1, link-map |
-| R02 | IP plan IPv4 VLSM, không overlap, đủ capacity + tăng trưởng | tr. 1, 3, 23 | VLSM tự động, +30% tăng trưởng, script kiểm tra overlap | IMPLEMENT | N1 | T01 | ip-plan, gen_design.py |
+| R02 | IP plan IPv4 VLSM, không overlap, đủ capacity + tăng trưởng | tr. 1, 3, 23 | VLSM tự động, +30% tăng trưởng, script kiểm tra overlap; nhu cầu 4.000/10.000 và mở rộng 2030 | IMPLEMENT | N1 | T01 | ip-plan, gen_design.py, capacity-2030.md |
 | R03 | Dual-stack IPv6 | tr. 2–3, 23 | /48 mỗi site, /64 mỗi VLAN, OSPFv3, IPv6 qua tunnel | IMPLEMENT | N1, N3 | T01, T05, T06 | design-v1 §2 |
 | R04 | Phân đoạn VLAN theo phòng ban (Exec/Finance, R&D, Logistics, Guest, IoT, Voice, Servers, Mgmt) | tr. 2–3, 23 | VLAN 10–99 + 999 blackhole; IoT chia zone 50/150–152 | IMPLEMENT | N2 (N1 IP) | T02 | ip-plan, vlans.yaml |
 | R05 | ~10.000 thiết bị IoT không chung một broadcast domain | tr. 1–2, 6–7 | Pool /18 mỗi site, zone /21 ≤1.000 thiết bị | IMPLEMENT (zone đại diện) | N1, N2 | T01, T02 | design-v1 §2 |
@@ -29,5 +29,6 @@ Trạng thái triển khai: `IMPLEMENT` = làm trong lab, cần test PASS; `DESI
 | R21 | Micro-segmentation | tr. 2, 7, 23 | Segmentation theo VLAN/ACL (không theo workload) | IMPLEMENT (giới hạn) | N2, N4 | T08 | decisions D06 |
 | R22 | Failover demo < 3 phút, có đo packet loss/thời gian | tr. 5, 8, 25 | Đo trước/trong/sau cho FHRP, LACP, WAN | IMPLEMENT | N2, N3 | T03, T07 | tests/evidence |
 | R23 | Sơ đồ topology logic/vật lý, báo cáo tiếng Anh | tr. 3, 5–8, 24 | drawio sinh từ link-map; report N1 điều phối | IMPLEMENT | N1 + tất cả | — | design/diagrams |
+| R24 | Backbone 10/40 Gbps, sẵn sàng 99,99% | tr. 2 | Băng thông theo lớp, tính MTBF/MTTR, thời gian hội tụ đo được | DESIGN_ONLY (lab đo hội tụ) | N1 | T02, T03, N1-U01 | backbone-availability.md |
 
 **Giới hạn phải ghi trong report:** endpoint một NIC vẫn có điểm lỗi ở access link; không dùng một lần ping để chứng minh uptime 99,99% hay băng thông 10/40 Gbps; các mục DESIGN_ONLY không tính là test PASS.

@@ -1,0 +1,9 @@
+sudo ./install.sh apply
+Sao luu: /root/tvi-n4-backup.oYMuuu
+active
+active
+active
+active
+XONG. Rollback: cp -a /root/tvi-n4-backup.oYMuuu/etc/. /etc/ ; nft delete table inet tvi_n4 ; systemctl restart kea-dhcp4-server named chrony rsyslog
+labadmin@tvi-hq-srv01:~/tvi-n4/srv01$ sudo -k
+labadmin@tvi-hq-srv01:~/tvi-n4/srv01$ 
