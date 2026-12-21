@@ -1,0 +1,242 @@
+% Member 2 (Kieu Gia Bao): campus switching, gateway redundancy, Layer 2 security.
+% DRAFT 21/12/2026. Numbers come from tests/evidence/lan/ and configurations/.
+% Items marked TODO wait for the session on TVI-Final-Integrated:
+%   HN-PC20 MAC fix, HN-ACC01 RSA key, T03 IPv6 at Da Nang, HTTP disable on 12 switches.
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\section{Campus Switching, Gateway Redundancy and Layer 2 Security}
+\label{sec:lan}
+
+The brief asks for a campus with no single point of failure at Layer 2 or
+Layer 3 (p.~1), dual-stack addressing with port security, DHCP snooping and
+dynamic ARP inspection (p.~2), and first-hop redundancy with LACP (p.~3).
+This section describes how the three campuses meet those requirements and
+what the lab tests showed, including the parts that did not work.
+
+\subsection{Site layout}
+
+HQ, Hanoi and Da Nang use the same block: two distribution switches (DIST01,
+DIST02) and two access switches (ACC01, ACC02). Each access switch has one
+uplink to each distribution switch. The two distribution switches are joined
+by a two-member LACP bundle (Port-channel1 on Gi0/0 and Gi0/1) that carries
+all campus VLANs, and by a separate routed link on Gi0/2 for OSPF. All
+switches run the IOSvL2 15.2 image in GNS3 with 1~GB of RAM each.
+
+% TODO: Figure (physical campus block, one site) from design/diagrams/,
+% with port IDs Gi0/0-0/3, Gi1/0 and the Po1 bundle.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Roles of the campus switches (same at every site)}
+\label{tab:lan-roles}
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Switch & Role \\
+\midrule
+DIST01 & STP root for all VLANs (priority 24576); HSRP active and VRRPv3 master (priority 110); address \texttt{.2} in every VLAN \\
+DIST02 & STP secondary root (28672); HSRP standby and VRRPv3 backup (default priority 100); address \texttt{.3} \\
+ACC01, ACC02 & Access ports, one VLAN per port. Gi0/0 to DIST01 forwards, Gi0/1 to DIST02 is the STP alternate port \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+HQ carries nine VLANs (10--60, 70, 99, 150) and each branch carries ten.
+Trunks list their VLANs explicitly and use VLAN 999 as the native VLAN, which
+is not in the allowed list (decision D16). All 111 unused access ports (31 at
+HQ, 40 at each branch) are placed in VLAN 999 and shut down.
+
+\subsection{Design choices}
+
+Table~\ref{tab:lan-choices} gives the reason for each mechanism and the
+alternative we considered.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Layer 2 and gateway design choices}
+\label{tab:lan-choices}
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{3.1cm}YY@{}}
+\toprule
+Need & Choice & Why & Trade-off or alternative \\
+\midrule
+Loop-free redundant uplinks &
+Rapid PVST+, DIST01 root &
+Converges in seconds instead of the 30--50~s of classic STP. Putting the root
+on the gateway switch keeps the normal path to the gateway one hop long. &
+One access uplink stays blocked, so only half of the uplink capacity is used.
+A multi-chassis bundle (vPC/StackWise) would use both, but IOSvL2 does not
+support it. \\
+\addlinespace
+Redundant DIST to DIST link &
+LACP Port-channel1, mode \texttt{active} on both sides &
+Two cables act as one STP link, so losing one cable does not trigger an STP
+change. LACP detects a member that stops responding. &
+A static bundle (\texttt{mode on}) has no negotiation and can forward into a
+dead member. \\
+\addlinespace
+IPv4 gateway redundancy &
+HSRPv2, group = VLAN ID, priority 110, \texttt{preempt delay minimum 60} &
+Hosts keep one gateway (\texttt{.1}). The preempt delay gives DIST01 time to
+rebuild OSPF and STP state before it takes the role back. &
+VRRP would also work. HSRPv2 was kept for IPv4 because the team plan fixed it
+from the start (\texttt{task\_assignment.md}). \\
+\addlinespace
+IPv6 gateway redundancy &
+VRRPv3, virtual link-local \texttt{fe80::1} (D11) &
+VRRPv3 (RFC~5798) supports IPv6 and ran on the image in the first check
+(04/12). Hosts use SLAAC and learn \texttt{fe80::1} as their router. &
+Does not fail over correctly on IOSvL2 (Section~\ref{sec:lan-limits}). Router
+preference in RAs was considered and not adopted, to avoid changing D11. \\
+\addlinespace
+Rogue DHCP and address spoofing &
+DHCP snooping, DAI, port security on access switches &
+Snooping builds the IP to MAC binding table that DAI checks ARP against.
+Port security limits each port to two MAC addresses. &
+DAI drops every host that has no binding, so it was enabled only on VLANs
+with real DHCP leases or approved static hosts. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Layer 2 security configuration}
+
+All six access switches run DHCP snooping on the user VLANs (HQ: 10, 20, 30,
+40, 50, 60, 150; branches also 151 and 152), with option 82 disabled. Uplinks
+Gi0/0 and Gi0/1 are trusted for both snooping and ARP inspection. User ports
+accept at most 15 DHCP packets per second, have \texttt{portfast edge}, and
+allow two MAC addresses with \texttt{violation restrict}, so a violation
+drops the frame and logs it but keeps the port up.
+
+Dynamic ARP inspection is on VLAN 10 at all sites. Hanoi also has it on
+VLAN 20, where one static host is approved through the ARP ACL
+\texttt{TVI-STATIC} (\texttt{10.20.8.4} with its MAC). The ACL has no
+\texttt{static} keyword, so ARP that does not match falls through to the
+DHCP binding table. DAI was first enabled on nine VLANs in Hanoi and then
+removed from seven of them, because those VLANs had no DHCP lease and no
+approved static host yet and DAI would have blocked every host there.
+
+% TODO after Final session: HN-PC20 MAC in TVI-STATIC updated to the value
+% read on TVI-Final-Integrated, positive test 5/5.
+
+IPv6 first-hop security is limited. RA guard policies could be created on
+IOSvL2, but attaching them failed on every method we tried (per port:
+\texttt{\% Invalid input}; per VLAN: \texttt{Hardware failure}). A Catalyst
+switch with SISF would apply \texttt{device-role host} on user ports and
+\texttt{device-role router} on uplinks.
+
+Management uses SSH version 2 only (\texttt{transport input ssh}) with local
+login, on the VLAN 99 address of each switch. No SNMP community is
+configured.
+% TODO after Final session: "Plain HTTP is disabled on all 12 switches;
+% only ip http secure-server remains" (lab/modules/lan/http-off.cfg).
+The saved configurations still contain \texttt{ip http server}; the command
+to remove it is prepared in \texttt{lab/modules/lan/http-off.cfg}.
+
+\subsection{Verification}
+
+Table~\ref{tab:lan-tests} summarises the tests. Raw output is in
+\texttt{tests/evidence/lan/}. Unless stated otherwise the tests ran on the
+development project \texttt{N2-dev}, one site at a time to stay within host
+memory.
+
+\begin{table}[H]
+\centering
+\small
+\caption{LAN test results}
+\label{tab:lan-tests}
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}Yl@{}}
+\toprule
+Test & Result & Status \\
+\midrule
+T02 LACP, cable cut &
+Each Po1 cable disconnected for about 2 minutes at every site (both ends
+down). All VLANs stayed reachable between the DIST switches. A continuous ping
+lost 2 to 21 packets out of more than 21{,}000, mostly while the cable was
+reconnected; the longest gap was 16 packets (about 16~s) at HQ. Captures
+showed all traffic on the remaining cable. &
+PASS \\
+\addlinespace
+T02 one end shut &
+Shutting Gi0/1 on DIST02 only: VLAN 99 lost 10/10 probes at every site.
+See Section~\ref{sec:lan-limits}. &
+FAIL \\
+\addlinespace
+T03 IPv4 &
+HQ, SVIs for VLAN 10 and 20 shut on DIST01 during a 160-packet ping from PC10
+to PC20. Two runs: 2 packets lost at takeover, 2 when DIST01 took the role
+back about 60~s after recovery (156/160 both runs). &
+PASS \\
+\addlinespace
+T03 IPv6 &
+With DIST02 SVIs shut, IPv6 between VLANs failed: HQ 0/15 and 0/10, Hanoi
+0/10. IPv4 at HQ still 10/10. Da Nang not retested.
+% TODO: Da Nang result from t03_ipv6_dist02_down.py on Final.
+&
+FAIL \\
+\addlinespace
+T09 L2 security &
+On ACC01 VLAN 10 at all three sites: PC10 got a DHCP lease and a correct
+binding; a spoofed static address was dropped by DAI (6 drops); an unknown
+MAC was blocked by port security (3 violations). Hanoi VLAN 20: approved
+static host 5/5, unapproved address in the static range dropped. &
+PASS \\
+\addlinespace
+T14 reload (LAN part) &
+All 12 switches reloaded from NVRAM. Running matched startup and the
+repository file (except the omitted user secret). Po1, HSRP, VRRPv3, STP roles
+and access security came back as designed. DHCP after reload tested at HQ
+only, because branch DHCP needs the WAN. &
+Partial \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% TODO: screenshots with hostname and timestamp:
+%  - show etherchannel summary during the cable cut (T02)
+%  - continuous ping with the lost sequence numbers (T03 IPv4)
+%  - show ip arp inspection statistics vlan 10 after the spoof test (T09)
+
+\subsection{Limitations found in testing}
+\label{sec:lan-limits}
+
+\paragraph{One-sided shutdown of a bundle member.}
+When only one end of a Po1 member is shut, the other switch keeps its end
+up. LACP moves that port to \emph{suspended} after about 90 seconds, but
+captures in Hanoi showed IOSvL2 still hashing part of the traffic into it,
+so flows that hash to that member are lost. A real cable cut (both ends
+down) works. For maintenance in this lab, both ends of a member must be shut.
+
+\paragraph{IPv6 gateway failover.}
+Captures at HQ showed that DIST01, while VRRPv3 master, does not route IPv6
+packets addressed to the virtual MAC \texttt{0000.5e00.020a}. It bridges them
+over Po1 (hop limit still 64) and DIST02 routes them (hop limit 63). The IPv6
+forwarded counter stayed at 0 on DIST01 and rose by 48 on DIST02 for 20
+pings; Hanoi gave the same counts. IPv6 therefore depends on DIST02, the
+backup. HSRPv2 for IPv6 behaved the same way. \texttt{standby use-bia} let
+DIST01 route IPv6, but a DIST01 failure then cost 26 IPv4 and 27 IPv6
+packets instead of 2, because hosts had to relearn the gateway MAC. The team
+kept VRRPv3 and recorded this as a limitation of the lab image (decision
+D11, 16/12). We expect hardware Catalyst switches not to show this
+behaviour, but we could not test that.
+
+\paragraph{Periodic IPv6 loss.}
+IPv6 pings lost one or two packets about every 39 seconds. Neighbor
+discovery debugging showed the cause: VPCS hosts do not answer unicast
+neighbor solicitations, so the switch deletes their entry after each probe
+cycle (30~s reachable, 5~s delay, 3 probes). A Linux server answered the
+same probe in 6~ms and kept its entry.
+
+\paragraph{Scope of DHCP and DAI.}
+Only VLAN 10 had a DHCP relay at the time of the tests, so DAI is limited to
+VLAN 10 (and VLAN 20 in Hanoi). Member~4 has since added relays at HQ
+(\texttt{B16-HQ-relay-add.cfg}). DAI should be extended to a VLAN only after
+it has a real lease or an approved static host. Snooping bindings are lost
+on reload, so hosts must renew after an access switch restarts.
+
+\paragraph{Test hosts.}
+VPCS can change its MAC address between project runs. An approved static
+host must be checked with \texttt{show ip} after each start, and the ARP ACL
+updated on both access switches if the MAC changed.
