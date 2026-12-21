@@ -1,0 +1,23 @@
+
+===== 2026-12-21 10:06:01 100.119.42.5:5027 =====
+show startup-config | include ^ip http|^ip ssh rsa|permit ip ho$p-config | include ^ip http|^ip ssh rsa|permit ip hos         t
+ip http secure-server
+ip ssh rsa keypair-name TVI-HN-DIST01.tvi.lab
+TVI-HN-DIST01#
+===== 2026-12-21 10:06:03 100.119.42.5:5029 =====
+show startup-config | include ^ip http|^ip ssh rsa|permit ip ho$p-config | include ^ip http|^ip ssh rsa|permit ip hos         t
+ip http secure-server
+ip ssh rsa keypair-name TVI-HN-DIST02.tvi.lab
+TVI-HN-DIST02#
+===== 2026-12-21 10:06:05 100.119.42.5:5031 =====
+show startup-config | include ^ip http|^ip ssh rsa|permit ip hos$p-config | include ^ip http|^ip ssh rsa|permit ip host         
+ip http secure-server
+ip ssh rsa keypair-name TVI-HN-ACC01.tvi.lab
+ permit ip host 10.20.8.4 mac host 0050.7966.6805 
+TVI-HN-ACC01#
+===== 2026-12-21 10:06:07 100.119.42.5:5033 =====
+show startup-config | include ^ip http|^ip ssh rsa|permit ip hos$p-config | include ^ip http|^ip ssh rsa|permit ip host         
+ip http secure-server
+ip ssh rsa keypair-name TVI-HN-ACC02.tvi.lab
+ permit ip host 10.20.8.4 mac host 0050.7966.6805 
+TVI-HN-ACC02#

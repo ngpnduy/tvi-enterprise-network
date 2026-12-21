@@ -1,0 +1,17 @@
+
+===== 2026-12-21 10:01:46 100.119.42.5:5037 =====
+ping 10.20.8.1 -c 5
+
+84 bytes from 10.20.8.1 icmp_seq=1 ttl=255 time=17.739 ms
+84 bytes from 10.20.8.1 icmp_seq=2 ttl=255 time=213.599 ms
+84 bytes from 10.20.8.1 icmp_seq=3 ttl=255 time=7.097 ms
+84 bytes from 10.20.8.1 icmp_seq=4 ttl=255 time=8.793 ms
+84 bytes from 10.20.8.1 icmp_seq=5 ttl=255 time=6.773 ms
+
+TVI-HN-PC20> ping 10.10.2.11 -c 3
+
+84 bytes from 10.10.2.11 icmp_seq=1 ttl=60 time=35.701 ms
+84 bytes from 10.10.2.11 icmp_seq=2 ttl=60 time=28.657 ms
+84 bytes from 10.10.2.11 icmp_seq=3 ttl=60 time=34.235 ms
+
+TVI-HN-PC20> 

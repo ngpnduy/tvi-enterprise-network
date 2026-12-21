@@ -1,0 +1,28 @@
+[10:01:30] PC20: show ip
+show ip
+
+NAME        : TVI-HN-PC20[1]
+IP/MASK     : 10.20.8.24/23
+GATEWAY     : 10.20.8.1
+DNS         : 10.10.2.11  10.10.2.12
+DHCP SERVER : 10.10.2.11
+DHCP LEASE  : 2623, 3600/1800/3150
+DOMAIN NAME : lab.tvi.test
+MAC         : 00:50:79:66:68:04
+LPORT       : 20468
+RHOST:PORT  : 127.0.0.1:20469
+MTU         : 1500
+
+TVI-HN-PC20>
+== MAC PC20 doc duoc: 0050.7966.6804; can: 0050.7966.6806; IP 10.20.8.4 co tren PC20: False
+[10:01:34] ACC01: show running-config | section arp access-list
+show running-config | section arp access-list
+arp access-list TVI-STATIC
+ permit ip host 10.20.8.4 mac host 0050.7966.6805
+TVI-HN-ACC01#
+[10:01:38] ACC02: show running-config | section arp access-list
+show running-config | section arp access-list
+arp access-list TVI-STATIC
+ permit ip host 10.20.8.4 mac host 0050.7966.6805
+TVI-HN-ACC02#
+== DUNG: MAC hoac IP PC20 khong khop, khong sua ACL

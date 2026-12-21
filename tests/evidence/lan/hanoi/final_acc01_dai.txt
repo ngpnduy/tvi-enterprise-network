@@ -1,0 +1,52 @@
+
+===== 2026-12-21 10:01:55 100.119.42.5:5031 =====
+terminal length 0
+TVI-HN-ACC01#show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+00:50:79:66:68:0F   10.20.12.23      2730        dhcp-snooping   40    GigabitEthernet1/2
+00:50:79:66:68:03   10.20.14.21      3254        dhcp-snooping   10    GigabitEthernet1/0
+00:50:79:66:68:04   10.20.8.24       2721        dhcp-snooping   20    GigabitEthernet1/1
+Total number of bindings: 3
+
+TVI-HN-ACC01#show ip arp inspection statistics vlan 20
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   20             56             28             28              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   20              1              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   20                   0                        0                       0
+TVI-HN-ACC01#show ip arp inspection vlan 20
+
+Source Mac Validation      : Disabled
+Destination Mac Validation : Disabled
+IP Address Validation      : Disabled
+
+ Vlan     Configuration    Operation   ACL Match          Static ACL
+ ----     -------------    ---------   ---------          ----------
+   20     Enabled          Active      TVI-STATIC         No 
+
+ Vlan     ACL Logging      DHCP Logging      Probe Logging
+ ----     -----------      ------------      -------------
+   20     Deny             Deny              Off          
+TVI-HN-ACC01#show port-security interface Gi1/1
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 2
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0050.7966.6804:20
+Security Violation Count   : 0
+
+TVI-HN-ACC01#
