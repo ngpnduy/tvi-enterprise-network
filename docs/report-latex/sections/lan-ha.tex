@@ -1,7 +1,7 @@
 % Member 2 (Kieu Gia Bao): campus switching, gateway redundancy, Layer 2 security.
 % DRAFT 21/12/2026. Numbers come from tests/evidence/lan/ and configurations/.
-% Items marked TODO wait for the session on TVI-Final-Integrated:
-%   HN-PC20 MAC fix, HN-ACC01 RSA key, T03 IPv6 at Da Nang, HTTP disable on 12 switches.
+% Final-project results of 21/12 are filled in. Remaining TODO: campus
+% figure, screenshots, and the SNMPv3 sentence once Member 5 decides.
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -118,8 +118,12 @@ DHCP binding table. DAI was first enabled on nine VLANs in Hanoi and then
 removed from seven of them, because those VLANs had no DHCP lease and no
 approved static host yet and DAI would have blocked every host there.
 
-% TODO after Final session: HN-PC20 MAC in TVI-STATIC updated to the value
-% read on TVI-Final-Integrated, positive test 5/5.
+On the final integrated project, Hanoi PC20 no longer uses the static
+address. It takes a DHCP lease (\texttt{10.20.8.24}) from SRV01, its binding
+appears on Gi1/1 in VLAN 20, and it reached its gateway 5/5 and SRV01 3/3
+with DAI active. It therefore passes DAI through the binding table and does
+not need the static exception. The \texttt{10.20.8.4} entry is kept for a
+future static host until the team decides whether to remove it.
 
 IPv6 first-hop security is limited. RA guard policies could be created on
 IOSvL2, but attaching them failed on every method we tried (per port:
@@ -128,12 +132,17 @@ switch with SISF would apply \texttt{device-role host} on user ports and
 \texttt{device-role router} on uplinks.
 
 Management uses SSH version 2 only (\texttt{transport input ssh}) with local
-login, on the VLAN 99 address of each switch. No SNMP community is
-configured.
-% TODO after Final session: "Plain HTTP is disabled on all 12 switches;
-% only ip http secure-server remains" (lab/modules/lan/http-off.cfg).
-The saved configurations still contain \texttt{ip http server}; the command
-to remove it is prepared in \texttt{lab/modules/lan/http-off.cfg}.
+login, on the VLAN 99 address of each switch. Plain HTTP is disabled on all
+12 switches and only \texttt{ip http secure-server} (HTTPS) remains. After
+the change SSH still answered on every switch, port 80 was refused, and the
+configuration was saved. There is no SNMP community, so SNMPv1 and v2c are
+off. SNMPv3 is not configured yet; a read-only authPriv configuration is
+prepared in \texttt{lab/modules/lan/snmpv3.cfg}.
+% TODO: update the SNMPv3 sentence after Member 5 decides.
+
+After the restore test, Hanoi ACC01 had lost the RSA key that its SSH
+configuration points to, so SSH was disabled. The 2048-bit key was
+generated again on the final project and SSH version 2 came back.
 
 \subsection{Verification}
 
@@ -172,9 +181,8 @@ PASS \\
 \addlinespace
 T03 IPv6 &
 With DIST02 SVIs shut, IPv6 between VLANs failed: HQ 0/15 and 0/10, Hanoi
-0/10. IPv4 at HQ still 10/10. Da Nang not retested.
-% TODO: Da Nang result from t03_ipv6_dist02_down.py on Final.
-&
+0/10. IPv4 at HQ still 10/10. Da Nang, retested on the final project:
+10/10 with both DIST switches, 0/10 with DIST02 SVIs shut. &
 FAIL \\
 \addlinespace
 T09 L2 security &
@@ -214,8 +222,10 @@ Captures at HQ showed that DIST01, while VRRPv3 master, does not route IPv6
 packets addressed to the virtual MAC \texttt{0000.5e00.020a}. It bridges them
 over Po1 (hop limit still 64) and DIST02 routes them (hop limit 63). The IPv6
 forwarded counter stayed at 0 on DIST01 and rose by 48 on DIST02 for 20
-pings; Hanoi gave the same counts. IPv6 therefore depends on DIST02, the
-backup. HSRPv2 for IPv6 behaved the same way. \texttt{standby use-bia} let
+pings; Hanoi gave the same counts. In Da Nang the ACL on DIST01 Vlan10
+counted no new matches while DIST02 was down, so the packets never reached
+routing and the ACL was not the cause. IPv6 therefore depends on DIST02, the
+backup, at all three sites. HSRPv2 for IPv6 behaved the same way. \texttt{standby use-bia} let
 DIST01 route IPv6, but a DIST01 failure then cost 26 IPv4 and 27 IPv6
 packets instead of 2, because hosts had to relearn the gateway MAC. The team
 kept VRRPv3 and recorded this as a limitation of the lab image (decision
