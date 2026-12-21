@@ -1,0 +1,30 @@
+
+===== 2026-12-21 10:02:10 100.119.42.5:5031 =====
+terminal length 0
+TVI-HN-ACC01#show ip ssh
+SSH Disabled - version 2.0
+%Please create RSA keys to enable SSH (and of atleast 768 bits for SSH v2).
+Authentication methods:publickey,keyboard-interactive,password
+Authentication Publickey Algorithms:x509v3-ssh-rsa,ssh-rsa
+Hostkey Algorithms:x509v3-ssh-rsa,ssh-rsa
+Encryption Algorithms:aes128-ctr,aes192-ctr,aes256-ctr
+MAC Algorithms:hmac-sha1,hmac-sha1-96
+Authentication timeout: 120 secs; Authentication retries: 3
+Minimum expected Diffie Hellman key size : 1024 bits
+IOS Keys in SECSH format(ssh-rsa, base64 encoded): NONE
+TVI-HN-ACC01#show crypto key mypubkey rsa | include Key name|Usage|generated
+% Key pair was generated at: 15:26:54 UTC Dec 20 2026
+Key name: TP-self-signed-4294967295
+ Usage: General Purpose Key
+TVI-HN-ACC01#show running-config | include ^ip ssh|^ip domain|^hostname|^ip h$g-config | include ^ip ssh|^ip domain|^hostname|^ip ht         tp
+hostname TVI-HN-ACC01
+ip domain-name tvi.lab
+ip http server
+ip http secure-server
+ip ssh rsa keypair-name TVI-HN-ACC01.tvi.lab
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+TVI-HN-ACC01#show ip interface brief | include Vlan99
+Vlan99                 10.20.1.11      YES NVRAM  up                    up      
+TVI-HN-ACC01#

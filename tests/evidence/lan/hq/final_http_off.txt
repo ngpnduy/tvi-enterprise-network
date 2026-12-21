@@ -1,0 +1,50 @@
+[10:07:00] TVI-HQ-DIST01: show running-config | include ^ip http
+show running-config | include ^ip http
+ip http server
+ip http secure-server
+TVI-HQ-DIST01#
+[10:07:01] TVI-HQ-DIST01: configure terminal
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST01(config)#
+[10:07:01] TVI-HQ-DIST01: no ip http server
+no ip http server
+TVI-HQ-DIST01(config)#
+[10:07:02] TVI-HQ-DIST01: end
+end
+TVI-HQ-DIST01#
+[10:07:05] TVI-HQ-DIST01: show running-config | include ^ip http
+show running-config | include ^ip http
+
+*Dec 21 02:51:27.532: %SYS-5-CONFIG_I: Configured from console by consoleip http secure-server
+TVI-HQ-DIST01#
+[10:07:06] TVI-HQ-DIST01: show ip interface brief | include Vlan99
+show ip interface brief | include Vlan99
+Vlan99                 10.10.1.2       YES NVRAM  up                    up      
+TVI-HQ-DIST01#
+== TVI-HQ-DIST01 port 5013: http-off OK
+[10:07:12] TVI-HQ-ACC01: show running-config | include ^ip http
+show running-config | include ^ip http
+ip http server
+ip http secure-server
+TVI-HQ-ACC01#
+[10:07:12] TVI-HQ-ACC01: configure terminal
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-ACC01(config)#
+[10:07:13] TVI-HQ-ACC01: no ip http server
+no ip http server
+TVI-HQ-ACC01(config)#
+[10:07:13] TVI-HQ-ACC01: end
+end
+TVI-HQ-ACC01#
+[10:07:15] TVI-HQ-ACC01: show running-config | include ^ip http
+show running-config | include ^ip http
+
+*Dec 21 02:48:02.772: %SYS-5-CONFIG_I: Configured from console by consoleip http secure-server
+TVI-HQ-ACC01#
+[10:07:16] TVI-HQ-ACC01: show ip interface brief | include Vlan99
+show ip interface brief | include Vlan99
+Vlan99                 10.10.1.11      YES NVRAM  up                    up      
+TVI-HQ-ACC01#
+== TVI-HQ-ACC01 port 5017: http-off OK
