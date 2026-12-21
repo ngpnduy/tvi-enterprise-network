@@ -1,0 +1,874 @@
+
+===== 2026-12-20 00:46:50 TVI-HQ-DIST01 =====
+
+TVI-HQ-DIST01#end
+Translating "end"
+
+Translating "end"
+
+Translating "end"
+% Unknown command or computer name, or unable to find computer address
+TVI-HQ-DIST01#terminal length 0
+TVI-HQ-DIST01#show running-config
+Building configuration...
+
+Current configuration : 10360 bytes
+!
+! Last configuration change at 17:44:17 UTC Sat Dec 19 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+service compress-config
+!
+hostname TVI-HQ-DIST01
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+username duy privilege 15 secret <da bo>
+no aaa new-model
+fhrp version vrrp v3
+!
+!
+!
+!
+!
+vtp mode transparent
+!
+!
+!
+no ip domain-lookup
+ip domain-name tvi.lab
+ip cef
+ipv6 unicast-routing
+ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 10,20,30,40,50,60,70,99,150 priority 24576
+!
+!
+vlan 10
+ name EXEC_FINANCE
+!
+vlan 20
+ name RND_ENGINEERING
+!
+vlan 30
+ name LOGISTICS_OPS
+!
+vlan 40
+ name GUEST
+!
+vlan 50
+ name IOT
+!
+vlan 60
+ name VOICE
+!
+vlan 70
+ name SERVERS
+!
+vlan 99
+ name MANAGEMENT
+!
+vlan 150
+ name IOT_Z2
+!
+vlan 999
+ name BLACKHOLE
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 10.10.0.1 255.255.255.255
+ ip ospf 10 area 0
+ ipv6 address 2001:DB8:10:FFFF::1/128
+ ipv6 ospf 10 area 0
+!
+interface Port-channel1
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99,150
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet0/0
+ description LACP-PO1-TO-PEER-DIST
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99,150
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+ channel-group 1 mode active
+!
+interface GigabitEthernet0/1
+ description LACP-PO1-TO-PEER-DIST
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99,150
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+ channel-group 1 mode active
+!
+interface GigabitEthernet0/2
+ description L3-TO-TVI-HQ-DIST02-Gi0/2
+ no switchport
+ ip address 10.10.0.33 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf 10 area 0
+ negotiation auto
+ ipv6 address 2001:DB8:10:F001::1/64
+ ipv6 ospf 10 area 0
+ ipv6 ospf network point-to-point
+!
+interface GigabitEthernet0/3
+ description TRUNK-TO-TVI-HQ-ACC01
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99,150
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+!
+interface GigabitEthernet1/0
+ description TRUNK-TO-TVI-HQ-ACC02
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99,150
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ negotiation auto
+!
+interface GigabitEthernet1/1
+ description L3-TO-TVI-HQ-EDGE01-Gi0/1
+ no switchport
+ ip address 10.10.0.37 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf 10 area 0
+ negotiation auto
+ ipv6 address 2001:DB8:10:F002::1/64
+ ipv6 ospf 10 area 0
+ ipv6 ospf network point-to-point
+!
+interface GigabitEthernet1/2
+ description TVI-HQ-EDGE02 (Nguoi 1, chua dung)
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet1/3
+ description TVI-HQ-LEAF01 (Nguoi 1, chua dung)
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet2/0
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet2/1
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet2/2
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet2/3
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet3/0
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet3/1
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet3/2
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet3/3
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface Vlan10
+ ip address 10.10.20.2 255.255.254.0
+ ip helper-address 10.10.2.11 
+ standby version 2
+ standby 10 ip 10.10.20.1
+ standby 10 priority 110
+ standby 10 preempt delay minimum 60
+ ip ospf 10 area 0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:10:10::2/64
+ ipv6 ospf 10 area 0
+ vrrp 10 address-family ipv6
+  priority 110
+  preempt delay minimum 60
+  address FE80::1 primary
+  address 2001:DB8:10:10::1/64
+  exit-vrrp
+!
+interface Vlan20
+ ip address 10.10.4.2 255.255.252.0
+ standby version 2
+ standby 20 ip 10.10.4.1
+ standby 20 priority 110
+ standby 20 preempt delay minimum 60
+ ip ospf 10 area 0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:10:20::2/64
+ ipv6 ospf 10 area 0
+ vrrp 20 address-family ipv6
+  priority 110
+  preempt delay minimum 60
+  address FE80::1 primary
+  address 2001:DB8:10:20::1/64
+  exit-vrrp
+!
+interface Vlan30
+ ip address 10.10.22.2 255.255.255.0
+ standby version 2
+ standby 30 ip 10.10.22.1
+ standby 30 priority 110
+ standby 30 preempt delay minimum 60
+ ip ospf 10 area 0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:10:30::2/64
+ ipv6 ospf 10 area 0
+ vrrp 30 address-family ipv6
+  priority 110
+  preempt delay minimum 60
+  address FE80::1 primary
+  address 2001:DB8:10:30::1/64
+  exit-vrrp
+!
+interface Vlan40
+ ip address 10.10.16.2 255.255.252.0
+ standby version 2
+ standby 40 ip 10.10.16.1
+ standby 40 priority 110
+ standby 40 preempt delay minimum 60
+ ip ospf 10 area 0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:10:40::2/64
+ ipv6 ospf 10 area 0
+ vrrp 40 address-family ipv6
+  priority 110
+  preempt delay minimum 60
+  address FE80::1 primary
+  address 2001:DB8:10:40::1/64
+  exit-vrrp
+!
+interface Vlan50
+ ip address 10.10.64.2 255.255.248.0
+ standby version 2
+ standby 50 ip 10.10.64.1
+ standby 50 priority 110
+ standby 50 preempt delay minimum 60
+ ip ospf 10 area 0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:10:50::2/64
+ ipv6 ospf 10 area 0
+ vrrp 50 address-family ipv6
+  priority 110
+  preempt delay minimum 60
+  address FE80::1 primary
+  address 2001:DB8:10:50::1/64
+  exit-vrrp
+!
+interface Vlan60
+ ip address 10.10.8.2 255.255.248.0
+ standby version 2
+ standby 60 ip 10.10.8.1
+ standby 60 priority 110
+ standby 60 preempt delay minimum 60
+ ip ospf 10 area 0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:10:60::2/64
+ ipv6 ospf 10 area 0
+ vrrp 60 address-family ipv6
+  priority 110
+  preempt delay minimum 60
+  address FE80::1 primary
+  address 2001:DB8:10:60::1/64
+  exit-vrrp
+!
+interface Vlan70
+ ip address 10.10.2.2 255.255.255.128
+ standby version 2
+ standby 70 ip 10.10.2.1
+ standby 70 priority 110
+ standby 70 preempt delay minimum 60
+ ip ospf 10 area 0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:10:70::2/64
+ ipv6 ospf 10 area 0
+ vrrp 70 address-family ipv6
+  priority 110
+  preempt delay minimum 60
+  address FE80::1 primary
+  address 2001:DB8:10:70::1/64
+  exit-vrrp
+!
+interface Vlan99
+ ip address 10.10.1.2 255.255.255.128
+ standby version 2
+ standby 99 ip 10.10.1.1
+ standby 99 priority 110
+ standby 99 preempt delay minimum 60
+ ip ospf 10 area 0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:10:99::2/64
+ ipv6 ospf 10 area 0
+ vrrp 99 address-family ipv6
+  priority 110
+  preempt delay minimum 60
+  address FE80::1 primary
+  address 2001:DB8:10:99::1/64
+  exit-vrrp
+!
+interface Vlan150
+ ip address 10.10.72.2 255.255.248.0
+ standby version 2
+ standby 150 ip 10.10.72.1
+ standby 150 priority 110
+ standby 150 preempt delay minimum 60
+ ip ospf 10 area 0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:10:150::2/64
+ ipv6 ospf 10 area 0
+ vrrp 150 address-family ipv6
+  priority 110
+  preempt delay minimum 60
+  address FE80::1 primary
+  address 2001:DB8:10:150::1/64
+  exit-vrrp
+!
+router ospf 10
+ router-id 10.10.0.1
+ passive-interface default
+ no passive-interface GigabitEthernet0/2
+ no passive-interface GigabitEthernet1/1
+!
+ip forward-protocol nd
+!
+ip http server
+ip http secure-server
+!
+ip ssh rsa keypair-name TVI-HQ-DIST01.tvi.lab
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+!
+logging source-interface Vlan99
+logging host 10.10.2.11
+logging host 10.10.2.12
+ipv6 router ospf 10
+ router-id 10.10.0.1
+ passive-interface default
+ no passive-interface GigabitEthernet0/2
+ no passive-interface GigabitEthernet1/1
+!
+!
+!
+!
+!
+control-plane
+!
+banner exec ^C
+IOSv - Cisco Systems Confidential -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+^C
+banner incoming ^C
+IOSv - Cisco Systems Confidential -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+^C
+banner login ^C
+IOSv - Cisco Systems Confidential -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+^C
+banner motd ^CAuthorized TVI lab access only.^C
+!
+line con 0
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+ntp source Vlan99
+ntp server 10.10.2.11
+ntp server 10.10.2.12
+!
+end
+
+TVI-HQ-DIST01#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-DIST01(config)#ipv6 dhcp pool TVI-V6-DNS
+TVI-HQ-DIST01(config-dhcpv6)# dns-server 2001:DB8:10:70::11
+TVI-HQ-DIST01(config-dhcpv6)# dns-server 2001:DB8:10:70::12
+TVI-HQ-DIST01(config-dhcpv6)# domain-name lab.tvi.test
+TVI-HQ-DIST01(config-dhcpv6)#no ip access-list extended TVI-GUEST-IN-V4
+TVI-HQ-DIST01(config)#ip access-list extended TVI-GUEST-IN-V4
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-001 DHCP_CLIENTS to LOCAL_DHCP_RELA$001 DHCP_CLIENTS to LOCAL_DHCP_RELAY         
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any eq bootpc host 255.255.255.255$ any eq bootpc host 255.255.255.255          eq bootps
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-005 DHCP_CLIENTS to HQ_DHCP_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any eq bootpc host 10.10.2.11 eq b$ any eq bootpc host 10.10.2.11 eq bo         otps
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any eq bootpc host 10.10.2.12 eq b$ any eq bootpc host 10.10.2.12 eq bo         otps
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-011 LAB_TRAFFIC_PATH to LAB_ENDPOIN$011 LAB_TRAFFIC_PATH to LAB_ENDPOINT         S
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any any unreachable
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any any time-exceeded
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any any parameter-problem
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-016 GUEST to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.11 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.12 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-017 GUEST to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit tcp any host 10.10.2.11 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# permit tcp any host 10.10.2.12 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-057 LOCAL_FHRP_PEERS to LOCAL_FHRP_$057 LOCAL_FHRP_PEERS to LOCAL_FHRP_G         ROUP
+TVI-HQ-DIST01(config-ext-nacl)# permit udp 10.10.16.2 0.0.0.1 host 224.0.0.10$ 10.10.16.2 0.0.0.1 host 224.0.0.102          eq 1985
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-064 DHCP_CLIENTS to MANAGEMENT
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.10.1.0 0.0.0.127 echo-repl$p any 10.10.1.0 0.0.0.127 echo-reply         
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.20.1.0 0.0.0.127 echo-repl$p any 10.20.1.0 0.0.0.127 echo-reply         
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.30.1.0 0.0.0.127 echo-repl$p any 10.30.1.0 0.0.0.127 echo-reply         
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-043 GUEST to ENTERPRISE_INTERNAL
+TVI-HQ-DIST01(config-ext-nacl)# deny ip any 10.0.0.0 0.255.255.255
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-045 GUEST to INTERNET_SIMULATION
+TVI-HQ-DIST01(config-ext-nacl)# permit tcp any 203.0.113.16 0.0.0.15 eq 80
+TVI-HQ-DIST01(config-ext-nacl)# permit tcp any 203.0.113.16 0.0.0.15 eq 443
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-047 GUEST to INTERNET_SIMULATION
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any 203.0.113.16 0.0.0.15 eq 443
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-075 GUEST to INTERNET_SIMULATION
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 203.0.113.16 0.0.0.15 echo
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-055 ALL_LAB_ZONES to ALL_DESTINATIO$055 ALL_LAB_ZONES to ALL_DESTINATION         S
+TVI-HQ-DIST01(config-ext-nacl)# deny ip any any
+TVI-HQ-DIST01(config-ext-nacl)#no ipv6 access-list TVI-GUEST-IN-V6
+% Access list not found
+TVI-HQ-DIST01(config)#ipv6 access-list TVI-GUEST-IN-V6
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-008 SAME_LINK_CLIENTS to LOCAL_IPV6$008 SAME_LINK_CLIENTS to LOCAL_IPV6_         GATEWAYS
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any router-solicitation
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-009 SAME_LINK_ENDPOINTS to SAME_LIN$009 SAME_LINK_ENDPOINTS to SAME_LINK         _ENDPOINTINK_ENDPOINTS to SAME_LINK_ENDPOINTS         
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any nd-ns
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any nd-na
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-010 LAB_TRAFFIC_PATH to LAB_ENDPOIN$010 LAB_TRAFFIC_PATH to LAB_ENDPOINT         S
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any unreachable
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any packet-too-big
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any time-exceeded
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any parameter-problem
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-018 GUEST to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::11 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::12 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-019 GUEST to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any host 2001:DB8:10:70::11 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any host 2001:DB8:10:70::12 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-058 LOCAL_FHRP_PEERS to LOCAL_FHRP_$058 LOCAL_FHRP_PEERS to LOCAL_FHRP_G         ROUP
+TVI-HQ-DIST01(config-ipv6-acl)# permit 112 host FE80::2 host FF02::12
+TVI-HQ-DIST01(config-ipv6-acl)# permit 112 host FE80::3 host FF02::12
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-059 DHCP_CLIENTS to LOCAL_DHCPV6_SE$059 DHCP_CLIENTS to LOCAL_DHCPV6_SER         VER
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any eq 546 host FF02::1:2 eq 547
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-065 DHCP_CLIENTS to MANAGEMENT
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:10:99::/64 echo-repl$p any 2001:DB8:10:99::/64 echo-reply         
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:20:99::/64 echo-repl$p any 2001:DB8:20:99::/64 echo-reply         
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:30:99::/64 echo-repl$p any 2001:DB8:30:99::/64 echo-reply         
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-044 GUEST to ENTERPRISE_INTERNAL
+TVI-HQ-DIST01(config-ipv6-acl)# deny ipv6 any 2001:DB8:10::/48
+TVI-HQ-DIST01(config-ipv6-acl)# deny ipv6 any 2001:DB8:20::/48
+TVI-HQ-DIST01(config-ipv6-acl)# deny ipv6 any 2001:DB8:30::/48
+TVI-HQ-DIST01(config-ipv6-acl)# deny ipv6 any 2001:DB8:FF::/48
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-046 GUEST to INTERNET_SIMULATION
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any 2001:DB8:A:100::/64 eq 80
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any 2001:DB8:A:100::/64 eq 443
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-048 GUEST to INTERNET_SIMULATION
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any 2001:DB8:A:100::/64 eq 443
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-079 GUEST to INTERNET_SIMULATION
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:A:100::/64 echo-requ$p any 2001:DB8:A:100::/64 echo-reque         st
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-056 ALL_LAB_ZONES to ALL_DESTINATIO$056 ALL_LAB_ZONES to ALL_DESTINATION         S
+TVI-HQ-DIST01(config-ipv6-acl)# deny ipv6 any any
+TVI-HQ-DIST01(config-ipv6-acl)#interface Vlan40
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.11
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.12
+TVI-HQ-DIST01(config-if)# ipv6 nd other-config-flag
+TVI-HQ-DIST01(config-if)# ipv6 dhcp server TVI-V6-DNS
+TVI-HQ-DIST01(config-if)#no ip access-list extended TVI-IOT-IN-V4
+TVI-HQ-DIST01(config)#ip access-list extended TVI-IOT-IN-V4
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-001 DHCP_CLIENTS to LOCAL_DHCP_RELA$001 DHCP_CLIENTS to LOCAL_DHCP_RELAY         
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any eq bootpc host 255.255.255.255$ any eq bootpc host 255.255.255.255          eq bootps
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-005 DHCP_CLIENTS to HQ_DHCP_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any eq bootpc host 10.10.2.11 eq b$ any eq bootpc host 10.10.2.11 eq bo         otps
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any eq bootpc host 10.10.2.12 eq b$ any eq bootpc host 10.10.2.12 eq bo         otps
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-011 LAB_TRAFFIC_PATH to LAB_ENDPOIN$011 LAB_TRAFFIC_PATH to LAB_ENDPOINT         S
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any any unreachable
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any any time-exceeded
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any any parameter-problem
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-020 IOT to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.11 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.12 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-021 IOT to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit tcp any host 10.10.2.11 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# permit tcp any host 10.10.2.12 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-028 NTP_CLIENTS to HQ_NTP_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.11 eq 123
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.12 eq 123
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-057 LOCAL_FHRP_PEERS to LOCAL_FHRP_$057 LOCAL_FHRP_PEERS to LOCAL_FHRP_G         ROUP
+TVI-HQ-DIST01(config-ext-nacl)# permit udp 10.10.64.2 0.0.0.1 host 224.0.0.10$ 10.10.64.2 0.0.0.1 host 224.0.0.102          eq 1985
+TVI-HQ-DIST01(config-ext-nacl)# permit udp 10.10.72.2 0.0.0.1 host 224.0.0.10$ 10.10.72.2 0.0.0.1 host 224.0.0.102          eq 1985
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-064 DHCP_CLIENTS to MANAGEMENT
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.10.1.0 0.0.0.127 echo-repl$p any 10.10.1.0 0.0.0.127 echo-reply         
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.20.1.0 0.0.0.127 echo-repl$p any 10.20.1.0 0.0.0.127 echo-reply         
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.30.1.0 0.0.0.127 echo-repl$p any 10.30.1.0 0.0.0.127 echo-reply         
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-053 IOT to ALL_DESTINATIONS
+TVI-HQ-DIST01(config-ext-nacl)# deny ip any any
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-055 ALL_LAB_ZONES to ALL_DESTINATIO$055 ALL_LAB_ZONES to ALL_DESTINATION         S
+TVI-HQ-DIST01(config-ext-nacl)# deny ip any any
+TVI-HQ-DIST01(config-ext-nacl)#no ipv6 access-list TVI-IOT-IN-V6
+% Access list not found
+TVI-HQ-DIST01(config)#ipv6 access-list TVI-IOT-IN-V6
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-008 SAME_LINK_CLIENTS to LOCAL_IPV6$008 SAME_LINK_CLIENTS to LOCAL_IPV6_         GATEWAYS
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any router-solicitation
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-009 SAME_LINK_ENDPOINTS to SAME_LIN$009 SAME_LINK_ENDPOINTS to SAME_LINK         _ENDPOINTINK_ENDPOINTS to SAME_LINK_ENDPOINTS         
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any nd-ns
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any nd-na
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-010 LAB_TRAFFIC_PATH to LAB_ENDPOIN$010 LAB_TRAFFIC_PATH to LAB_ENDPOINT         S
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any unreachable
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any packet-too-big
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any time-exceeded
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any parameter-problem
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-022 IOT to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::11 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::12 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-023 IOT to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any host 2001:DB8:10:70::11 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any host 2001:DB8:10:70::12 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-029 NTP_CLIENTS to HQ_NTP_SERVERS
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::11 eq 123
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::12 eq 123
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-058 LOCAL_FHRP_PEERS to LOCAL_FHRP_$058 LOCAL_FHRP_PEERS to LOCAL_FHRP_G         ROUP
+TVI-HQ-DIST01(config-ipv6-acl)# permit 112 host FE80::2 host FF02::12
+TVI-HQ-DIST01(config-ipv6-acl)# permit 112 host FE80::3 host FF02::12
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-059 DHCP_CLIENTS to LOCAL_DHCPV6_SE$059 DHCP_CLIENTS to LOCAL_DHCPV6_SER         VER
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any eq 546 host FF02::1:2 eq 547
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-065 DHCP_CLIENTS to MANAGEMENT
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:10:99::/64 echo-repl$p any 2001:DB8:10:99::/64 echo-reply         
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:20:99::/64 echo-repl$p any 2001:DB8:20:99::/64 echo-reply         
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:30:99::/64 echo-repl$p any 2001:DB8:30:99::/64 echo-reply         
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-054 IOT to ALL_DESTINATIONS
+TVI-HQ-DIST01(config-ipv6-acl)# deny ipv6 any any
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-056 ALL_LAB_ZONES to ALL_DESTINATIO$056 ALL_LAB_ZONES to ALL_DESTINATION         S
+TVI-HQ-DIST01(config-ipv6-acl)# deny ipv6 any any
+TVI-HQ-DIST01(config-ipv6-acl)#interface Vlan50
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.11
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.12
+TVI-HQ-DIST01(config-if)# ipv6 nd other-config-flag
+TVI-HQ-DIST01(config-if)# ipv6 dhcp server TVI-V6-DNS
+TVI-HQ-DIST01(config-if)#interface Vlan150
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.11
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.12
+TVI-HQ-DIST01(config-if)# ipv6 nd other-config-flag
+TVI-HQ-DIST01(config-if)# ipv6 dhcp server TVI-V6-DNS
+TVI-HQ-DIST01(config-if)#no ip access-list extended TVI-VOICE-IN-V4
+TVI-HQ-DIST01(config)#ip access-list extended TVI-VOICE-IN-V4
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-001 DHCP_CLIENTS to LOCAL_DHCP_RELA$001 DHCP_CLIENTS to LOCAL_DHCP_RELAY         
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any eq bootpc host 255.255.255.255$ any eq bootpc host 255.255.255.255          eq bootps
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-005 DHCP_CLIENTS to HQ_DHCP_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any eq bootpc host 10.10.2.11 eq b$ any eq bootpc host 10.10.2.11 eq bo         otps
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any eq bootpc host 10.10.2.12 eq b$ any eq bootpc host 10.10.2.12 eq bo         otps
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-011 LAB_TRAFFIC_PATH to LAB_ENDPOIN$011 LAB_TRAFFIC_PATH to LAB_ENDPOINT         S
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any any unreachable
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any any time-exceeded
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any any parameter-problem
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-028 NTP_CLIENTS to HQ_NTP_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.11 eq 123
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.12 eq 123
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-057 LOCAL_FHRP_PEERS to LOCAL_FHRP_$057 LOCAL_FHRP_PEERS to LOCAL_FHRP_G         ROUP
+TVI-HQ-DIST01(config-ext-nacl)# permit udp 10.10.8.2 0.0.0.1 host 224.0.0.102$ 10.10.8.2 0.0.0.1 host 224.0.0.102          eq 1985
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-060 VOICE to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.11 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.12 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-061 VOICE to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit tcp any host 10.10.2.11 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# permit tcp any host 10.10.2.12 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-064 DHCP_CLIENTS to MANAGEMENT
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.10.1.0 0.0.0.127 echo-repl$p any 10.10.1.0 0.0.0.127 echo-reply         
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.20.1.0 0.0.0.127 echo-repl$p any 10.20.1.0 0.0.0.127 echo-reply         
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.30.1.0 0.0.0.127 echo-repl$p any 10.30.1.0 0.0.0.127 echo-reply         
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-072 VOICE to VOICE
+TVI-HQ-DIST01(config-ext-nacl)# permit ip any 10.10.8.0 0.0.7.255
+TVI-HQ-DIST01(config-ext-nacl)# permit ip any 10.20.4.0 0.0.3.255
+TVI-HQ-DIST01(config-ext-nacl)# permit ip any 10.30.8.0 0.0.3.255
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-055 ALL_LAB_ZONES to ALL_DESTINATIO$055 ALL_LAB_ZONES to ALL_DESTINATION         S
+TVI-HQ-DIST01(config-ext-nacl)# deny ip any any
+TVI-HQ-DIST01(config-ext-nacl)#no ipv6 access-list TVI-VOICE-IN-V6
+% Access list not found
+TVI-HQ-DIST01(config)#ipv6 access-list TVI-VOICE-IN-V6
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-008 SAME_LINK_CLIENTS to LOCAL_IPV6$008 SAME_LINK_CLIENTS to LOCAL_IPV6_         GATEWAYS
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any router-solicitation
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-009 SAME_LINK_ENDPOINTS to SAME_LIN$009 SAME_LINK_ENDPOINTS to SAME_LINK         _ENDPOINTINK_ENDPOINTS to SAME_LINK_ENDPOINTS         
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any nd-ns
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any nd-na
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-010 LAB_TRAFFIC_PATH to LAB_ENDPOIN$010 LAB_TRAFFIC_PATH to LAB_ENDPOINT         S
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any unreachable
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any packet-too-big
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any time-exceeded
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any parameter-problem
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-029 NTP_CLIENTS to HQ_NTP_SERVERS
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::11 eq 123
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::12 eq 123
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-058 LOCAL_FHRP_PEERS to LOCAL_FHRP_$058 LOCAL_FHRP_PEERS to LOCAL_FHRP_G         ROUP
+TVI-HQ-DIST01(config-ipv6-acl)# permit 112 host FE80::2 host FF02::12
+TVI-HQ-DIST01(config-ipv6-acl)# permit 112 host FE80::3 host FF02::12
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-059 DHCP_CLIENTS to LOCAL_DHCPV6_SE$059 DHCP_CLIENTS to LOCAL_DHCPV6_SER         VER
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any eq 546 host FF02::1:2 eq 547
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-062 VOICE to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::11 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::12 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-063 VOICE to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any host 2001:DB8:10:70::11 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any host 2001:DB8:10:70::12 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-065 DHCP_CLIENTS to MANAGEMENT
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:10:99::/64 echo-repl$p any 2001:DB8:10:99::/64 echo-reply         
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:20:99::/64 echo-repl$p any 2001:DB8:20:99::/64 echo-reply         
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:30:99::/64 echo-repl$p any 2001:DB8:30:99::/64 echo-reply         
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-073 VOICE to VOICE
+TVI-HQ-DIST01(config-ipv6-acl)# permit ipv6 any 2001:DB8:10:60::/64
+TVI-HQ-DIST01(config-ipv6-acl)# permit ipv6 any 2001:DB8:20:60::/64
+TVI-HQ-DIST01(config-ipv6-acl)# permit ipv6 any 2001:DB8:30:60::/64
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-056 ALL_LAB_ZONES to ALL_DESTINATIO$056 ALL_LAB_ZONES to ALL_DESTINATION         S
+TVI-HQ-DIST01(config-ipv6-acl)# deny ipv6 any any
+TVI-HQ-DIST01(config-ipv6-acl)#interface Vlan60
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.11
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.12
+TVI-HQ-DIST01(config-if)# ipv6 nd other-config-flag
+TVI-HQ-DIST01(config-if)# ipv6 dhcp server TVI-V6-DNS
+TVI-HQ-DIST01(config-if)#no ip access-list extended TVI-CORP-IN-V4
+TVI-HQ-DIST01(config)#ip access-list extended TVI-CORP-IN-V4
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-001 DHCP_CLIENTS to LOCAL_DHCP_RELA$001 DHCP_CLIENTS to LOCAL_DHCP_RELAY         
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any eq bootpc host 255.255.255.255$ any eq bootpc host 255.255.255.255          eq bootps
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-005 DHCP_CLIENTS to HQ_DHCP_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any eq bootpc host 10.10.2.11 eq b$ any eq bootpc host 10.10.2.11 eq bo         otps
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any eq bootpc host 10.10.2.12 eq b$ any eq bootpc host 10.10.2.12 eq bo         otps
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-011 LAB_TRAFFIC_PATH to LAB_ENDPOIN$011 LAB_TRAFFIC_PATH to LAB_ENDPOINT         S
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any any unreachable
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any any time-exceeded
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any any parameter-problem
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-012 CORP to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.11 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.12 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-013 CORP to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit tcp any host 10.10.2.11 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# permit tcp any host 10.10.2.12 eq 53
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-028 NTP_CLIENTS to HQ_NTP_SERVERS
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.11 eq 123
+TVI-HQ-DIST01(config-ext-nacl)# permit udp any host 10.10.2.12 eq 123
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-057 LOCAL_FHRP_PEERS to LOCAL_FHRP_$057 LOCAL_FHRP_PEERS to LOCAL_FHRP_G         ROUP
+TVI-HQ-DIST01(config-ext-nacl)# permit udp 10.10.20.2 0.0.0.1 host 224.0.0.10$ 10.10.20.2 0.0.0.1 host 224.0.0.102          eq 1985
+TVI-HQ-DIST01(config-ext-nacl)# permit udp 10.10.4.2 0.0.0.1 host 224.0.0.102$ 10.10.4.2 0.0.0.1 host 224.0.0.102          eq 1985
+TVI-HQ-DIST01(config-ext-nacl)# permit udp 10.10.22.2 0.0.0.1 host 224.0.0.10$ 10.10.22.2 0.0.0.1 host 224.0.0.102          eq 1985
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-064 DHCP_CLIENTS to MANAGEMENT
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.10.1.0 0.0.0.127 echo-repl$p any 10.10.1.0 0.0.0.127 echo-reply         
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.20.1.0 0.0.0.127 echo-repl$p any 10.20.1.0 0.0.0.127 echo-reply         
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.30.1.0 0.0.0.127 echo-repl$p any 10.30.1.0 0.0.0.127 echo-reply         
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-066 CORP to HQ_SERVICE_NODES
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any host 10.10.2.11 echo
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any host 10.10.2.12 echo
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-068 CORP to NETWORK_LOOPBACKS
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.10.0.0 0.0.0.31 echo
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.20.0.0 0.0.0.31 echo
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.30.0.0 0.0.0.31 echo
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-049 CORP to INTERNET_SIMULATION
+TVI-HQ-DIST01(config-ext-nacl)# permit tcp any 203.0.113.16 0.0.0.15 eq 80
+TVI-HQ-DIST01(config-ext-nacl)# permit tcp any 203.0.113.16 0.0.0.15 eq 443
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-051 CORP to MANAGEMENT
+TVI-HQ-DIST01(config-ext-nacl)# deny ip any 10.10.1.0 0.0.0.127
+TVI-HQ-DIST01(config-ext-nacl)# deny ip any 10.20.1.0 0.0.0.127
+TVI-HQ-DIST01(config-ext-nacl)# deny ip any 10.30.1.0 0.0.0.127
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-070 CORP to CORP
+TVI-HQ-DIST01(config-ext-nacl)# permit ip any 10.10.20.0 0.0.1.255
+TVI-HQ-DIST01(config-ext-nacl)# permit ip any 10.10.4.0 0.0.3.255
+TVI-HQ-DIST01(config-ext-nacl)# permit ip any 10.10.22.0 0.0.0.255
+TVI-HQ-DIST01(config-ext-nacl)# permit ip any 10.20.14.0 0.0.0.127
+TVI-HQ-DIST01(config-ext-nacl)# permit ip any 10.20.8.0 0.0.1.255
+TVI-HQ-DIST01(config-ext-nacl)# permit ip any 10.20.10.0 0.0.1.255
+TVI-HQ-DIST01(config-ext-nacl)# permit ip any 10.30.15.0 0.0.0.127
+TVI-HQ-DIST01(config-ext-nacl)# permit ip any 10.30.14.0 0.0.0.255
+TVI-HQ-DIST01(config-ext-nacl)# permit ip any 10.30.4.0 0.0.3.255
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-074 CORP to INTERNET_SIMULATION
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 203.0.113.16 0.0.0.15 echo
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-076 CORP to DC_TENANT
+TVI-HQ-DIST01(config-ext-nacl)# permit icmp any 10.10.204.0 0.0.3.255 echo
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-077 CORP to DC_TENANT
+TVI-HQ-DIST01(config-ext-nacl)# permit tcp any 10.10.204.0 0.0.3.255 eq 443
+TVI-HQ-DIST01(config-ext-nacl)# remark M4-055 ALL_LAB_ZONES to ALL_DESTINATIO$055 ALL_LAB_ZONES to ALL_DESTINATION         S
+TVI-HQ-DIST01(config-ext-nacl)# deny ip any any
+TVI-HQ-DIST01(config-ext-nacl)#no ipv6 access-list TVI-CORP-IN-V6
+% Access list not found
+TVI-HQ-DIST01(config)#ipv6 access-list TVI-CORP-IN-V6
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-008 SAME_LINK_CLIENTS to LOCAL_IPV6$008 SAME_LINK_CLIENTS to LOCAL_IPV6_         GATEWAYS
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any router-solicitation
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-009 SAME_LINK_ENDPOINTS to SAME_LIN$009 SAME_LINK_ENDPOINTS to SAME_LINK         _ENDPOINTINK_ENDPOINTS to SAME_LINK_ENDPOINTS         
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any nd-ns
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any nd-na
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-010 LAB_TRAFFIC_PATH to LAB_ENDPOIN$010 LAB_TRAFFIC_PATH to LAB_ENDPOINT         S
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any unreachable
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any packet-too-big
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any time-exceeded
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any any parameter-problem
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-014 CORP to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::11 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::12 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-015 CORP to HQ_DNS_SERVERS
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any host 2001:DB8:10:70::11 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any host 2001:DB8:10:70::12 eq 53
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-029 NTP_CLIENTS to HQ_NTP_SERVERS
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::11 eq 123
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any host 2001:DB8:10:70::12 eq 123
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-058 LOCAL_FHRP_PEERS to LOCAL_FHRP_$058 LOCAL_FHRP_PEERS to LOCAL_FHRP_G         ROUP
+TVI-HQ-DIST01(config-ipv6-acl)# permit 112 host FE80::2 host FF02::12
+TVI-HQ-DIST01(config-ipv6-acl)# permit 112 host FE80::3 host FF02::12
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-059 DHCP_CLIENTS to LOCAL_DHCPV6_SE$059 DHCP_CLIENTS to LOCAL_DHCPV6_SER         VER
+TVI-HQ-DIST01(config-ipv6-acl)# permit udp any eq 546 host FF02::1:2 eq 547
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-065 DHCP_CLIENTS to MANAGEMENT
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:10:99::/64 echo-repl$p any 2001:DB8:10:99::/64 echo-reply         
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:20:99::/64 echo-repl$p any 2001:DB8:20:99::/64 echo-reply         
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:30:99::/64 echo-repl$p any 2001:DB8:30:99::/64 echo-reply         
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-067 CORP to HQ_SERVICE_NODES
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any host 2001:DB8:10:70::11 echo-$p any host 2001:DB8:10:70::11 echo-r         equest
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any host 2001:DB8:10:70::12 echo-$p any host 2001:DB8:10:70::12 echo-r         equest
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-069 CORP to NETWORK_LOOPBACKS
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:10:FFFF::/64 echo-re$p any 2001:DB8:10:FFFF::/64 echo-req         uest
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:20:FFFF::/64 echo-re$p any 2001:DB8:20:FFFF::/64 echo-req         uest
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:30:FFFF::/64 echo-re$p any 2001:DB8:30:FFFF::/64 echo-req         uest
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-050 CORP to INTERNET_SIMULATION
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any 2001:DB8:A:100::/64 eq 80
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any 2001:DB8:A:100::/64 eq 443
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-052 CORP to MANAGEMENT
+TVI-HQ-DIST01(config-ipv6-acl)# deny ipv6 any 2001:DB8:10:99::/64
+TVI-HQ-DIST01(config-ipv6-acl)# deny ipv6 any 2001:DB8:20:99::/64
+TVI-HQ-DIST01(config-ipv6-acl)# deny ipv6 any 2001:DB8:30:99::/64
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-071 CORP to CORP
+TVI-HQ-DIST01(config-ipv6-acl)# permit ipv6 any 2001:DB8:10:10::/64
+TVI-HQ-DIST01(config-ipv6-acl)# permit ipv6 any 2001:DB8:10:20::/64
+TVI-HQ-DIST01(config-ipv6-acl)# permit ipv6 any 2001:DB8:10:30::/64
+TVI-HQ-DIST01(config-ipv6-acl)# permit ipv6 any 2001:DB8:20:10::/64
+TVI-HQ-DIST01(config-ipv6-acl)# permit ipv6 any 2001:DB8:20:20::/64
+TVI-HQ-DIST01(config-ipv6-acl)# permit ipv6 any 2001:DB8:20:30::/64
+TVI-HQ-DIST01(config-ipv6-acl)# permit ipv6 any 2001:DB8:30:10::/64
+TVI-HQ-DIST01(config-ipv6-acl)# permit ipv6 any 2001:DB8:30:20::/64
+TVI-HQ-DIST01(config-ipv6-acl)# permit ipv6 any 2001:DB8:30:30::/64
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-078 CORP to INTERNET_SIMULATION
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:A:100::/64 echo-requ$p any 2001:DB8:A:100::/64 echo-reque         st
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-080 CORP to DC_TENANT
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:10:D110::/64 echo-re$p any 2001:DB8:10:D110::/64 echo-req         uest
+TVI-HQ-DIST01(config-ipv6-acl)# permit icmp any 2001:DB8:10:D120::/64 echo-re$p any 2001:DB8:10:D120::/64 echo-req         uest
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-081 CORP to DC_TENANT
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any 2001:DB8:10:D110::/64 eq 443
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp any 2001:DB8:10:D120::/64 eq 443
+TVI-HQ-DIST01(config-ipv6-acl)# remark M4-056 ALL_LAB_ZONES to ALL_DESTINATIO$056 ALL_LAB_ZONES to ALL_DESTINATION         S
+TVI-HQ-DIST01(config-ipv6-acl)# deny ipv6 any any
+TVI-HQ-DIST01(config-ipv6-acl)#interface Vlan10
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.11
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.12
+TVI-HQ-DIST01(config-if)# ipv6 nd other-config-flag
+TVI-HQ-DIST01(config-if)# ipv6 dhcp server TVI-V6-DNS
+TVI-HQ-DIST01(config-if)#interface Vlan20
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.11
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.12
+TVI-HQ-DIST01(config-if)# ipv6 nd other-config-flag
+TVI-HQ-DIST01(config-if)# ipv6 dhcp server TVI-V6-DNS
+TVI-HQ-DIST01(config-if)#interface Vlan30
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.11
+TVI-HQ-DIST01(config-if)# ip helper-address 10.10.2.12
+TVI-HQ-DIST01(config-if)# ipv6 nd other-config-flag
+TVI-HQ-DIST01(config-if)# ipv6 dhcp server TVI-V6-DNS
+TVI-HQ-DIST01(config-if)#no ip access-list standard TVI-VTY-V4
+TVI-HQ-DIST01(config)#ip access-list standard TVI-VTY-V4
+TVI-HQ-DIST01(config-std-nacl)# permit 10.10.1.0 0.0.0.127
+TVI-HQ-DIST01(config-std-nacl)# permit 10.20.1.0 0.0.0.127
+TVI-HQ-DIST01(config-std-nacl)# permit 10.30.1.0 0.0.0.127
+TVI-HQ-DIST01(config-std-nacl)# deny any log
+TVI-HQ-DIST01(config-std-nacl)#no ipv6 access-list TVI-VTY-V6
+% Access list not found
+TVI-HQ-DIST01(config)#ipv6 access-list TVI-VTY-V6
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp 2001:DB8:10:99::/64 any eq 22
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp 2001:DB8:20:99::/64 any eq 22
+TVI-HQ-DIST01(config-ipv6-acl)# permit tcp 2001:DB8:30:99::/64 any eq 22
+TVI-HQ-DIST01(config-ipv6-acl)# deny ipv6 any any log
+TVI-HQ-DIST01(config-ipv6-acl)#end
+TVI-HQ-DIST01#show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   110 P Active  local           10.10.20.3      10.10.20.1
+Vl20        20   110 P Active  local           10.10.4.3       10.10.4.1
+Vl30        30   110 P Active  local           10.10.22.3      10.10.22.1
+Vl40        40   110 P Active  local           10.10.16.3      10.10.16.1
+Vl50        50   110 P Active  local           10.10.64.3      10.10.64.1
+Vl60        60   110 P Active  local           10.10.8.3       10.10.8.1
+Vl70        70   110 P Active  local           10.10.2.3       10.10.2.1
+Vl99        99   110 P Active  local           10.10.1.3       10.10.1.1
+Vl150       150  110 P Active  local           10.10.72.3      10.10.72.1
+TVI-HQ-DIST01#
+Dec 19 17:50:03.341: %SYS-5-CONFIG_I: Configured from console by consoleshow vrrp brief
+  Interface          Grp  A-F Pri  Time Own Pre State   Master addr/Group addr
+  Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl20                20 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl30                30 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl40                40 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl50                50 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl60                60 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl70                70 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl99                99 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl150              150 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+TVI-HQ-DIST01#
