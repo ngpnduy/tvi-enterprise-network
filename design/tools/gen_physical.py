@@ -40,9 +40,9 @@ for page in ('WAN','HQ','HN','DN','DC'):
     elif page == 'DC':
         for j,role in enumerate(('SPINE','LEAF','DCHOST')):
             for i in (1,2):
-                loc[f'TVI-HQ-{role}0{i}'] = (280+(i-1)*380,180+300*j)
-        loc['TVI-HQ-ACC02'] = (470,335)
-        loc.update({'TVI-HQ-DIST01':(92,480),'TVI-HQ-DIST02':(848,480)})
+                loc[f'TVI-HQ-{role}0{i}'] = (280+(i-1)*380,305+230*j)
+        loc['TVI-HQ-ACC02'] = (470,165)
+        loc.update({'TVI-HQ-DIST01':(92,535),'TVI-HQ-DIST02':(848,535)})
     else:
         for j,role in enumerate(('EDGE','DIST','ACC')):
             for i in (1,2):
@@ -50,12 +50,19 @@ for page in ('WAN','HQ','HN','DN','DC'):
         for i in (1,2):
             hosts = [r['device_b'] for r in selected if r['device_a'].endswith(f'ACC0{i}')]
             for k,node in enumerate(hosts):
-                loc[node] = (255+(i-1)*440+148*((k%3)-1),760+115*(k//3))
+                if page == 'HQ':
+                    loc[node] = (69 + 100*k + (510 if i == 2 else 0), 793)
+                else:
+                    loc[node] = (255+(i-1)*440+148*(k-1),760)
     for name,(x,y) in loc.items():
         role = name.split('-')[-1]
         color = '#144269' if role.startswith(('EDGE','SPINE','R01')) else '#087B79' if role.startswith(('DIST','LEAF','ACC')) else '#53657C'
         label = name.removeprefix('TVI-') if page in ('WAN','DC') else role
-        box(label,x-67,y-24,134,48,f'rounded=1;strokeColor=none;fillColor={color};fontColor=#FFFFFF;fontSize=15;fontStyle=1',name)
+        width = 92 if page == 'HQ' and y == 793 else 134
+        box(label,x-width//2,y-24,width,48,f'rounded=1;strokeColor=none;fillColor={color};fontColor=#FFFFFF;fontSize=15;fontStyle=1',name)
+    if page == 'DC':
+        box('Dashed amber links carry out-of-band management traffic.',40,850,860,32,
+            'text;align=left;fontSize=15;fontColor=#995514')
     table = 'strokeColor=none;align=left;spacingLeft=8;fontSize=13;'
     for i,row in enumerate([None]+selected):
         if row:
@@ -65,9 +72,23 @@ for page in ('WAN','HQ','HN','DN','DC'):
             if a.endswith('DIST01') and b.endswith('DIST02'):
                 offset = {'Gi0/0':0.25,'Gi0/1':0.5,'Gi0/2':0.75}[row['port_a']]
                 style += f'exitX=1;entryX=0;exitY={offset};entryY={offset};'
+            if '-OOB-' in row['link_id']:
+                style = 'endArrow=none;strokeWidth=2;strokeColor=#B46A13;dashed=1;rounded=1;'
             cell = SubElement(root,'mxCell',id=row['link_id'],edge='1',source=a,target=b,
                               parent='1',style=style)
             geo = SubElement(cell,'mxGeometry',relative='1',**{'as':'geometry'})
+            if '-OOB-' in row['link_id']:
+                points = SubElement(geo,'Array',**{'as':'points'})
+                if 'SPINE' in b:
+                    route = [(loc[b][0], 165)]
+                else:
+                    x = 157 if b.endswith('01') else 783
+                    # Reach the outer top corner, clear of the vertical fabric link.
+                    entry = 0.15 if b.endswith('01') else 0.85
+                    cell.set('style', style + f'entryX={entry};entryY=0;')
+                    route = [(x, 217), (x, 441), (loc[b][0] + round(134*(entry-0.5)), 441)]
+                for x,y in route:
+                    SubElement(points,'mxPoint',x=str(x),y=str(y))
             if page == 'WAN' and a.startswith('TVI-ISP') and b.endswith(('EDGE01','EDGE02')):
                 x = loc[a][0] + (-1 if b.endswith('01') else 1)*(110+int(row['port_a'][-1])*50)
                 points = SubElement(geo,'Array',**{'as':'points'})
