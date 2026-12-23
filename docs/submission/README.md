@@ -7,7 +7,7 @@ Class CC04. Members: Nguyen Xuan An 2452023, Kieu Gia Bao 2410236, Nguyen Duc Tr
 
 | Folder | Content |
 |---|---|
-| `Report/` | `TVI_Technical_Explanation_Report.pdf` |
+| `Report/` | `TVI_Technical_Explanation_Report.pdf`; Draw.io drawings of the logical and physical topology |
 | `Configurations/HQ_Startup_Configs/`, `Hanoi_Startup_Configs/`, `DaNang_Startup_Configs/` | Exported startup configurations of the campus switches and edge routers |
 | `Configurations/ISP/`, `DataCentre/`, `DataCentre_Underlay_IOSv/` | Provider simulation, EVPN-VXLAN fabric, IOSv version of the underlay |
 | `Configurations/Intended/` | Edge and ISP configurations as designed, with comments |
@@ -46,7 +46,7 @@ Offline mode compares the policy with the exported configurations of the 12 swit
 ## 2. Build the lab
 
 1. Install GNS3 2.2.61 with KVM. Import Cisco IOSv 15.9(3)M6, IOSvL2 15.2, Arista vEOS 4.29.2F and Ubuntu 24.04. Images are not included because of their licences.
-2. Create the nodes and cables from `Configurations/link-map.csv` and the topology figures in the report.
+2. Create the nodes and cables from `Configurations/link-map.csv` and `Report/physical-topology.drawio`.
 3. On each switch, open the console, enter `configure terminal`, paste the startup file, create a local user with privilege 15, run `crypto key generate rsa modulus 2048`, then `write memory`.
 4. Load the ISP routers, then the edge routers. Use the same IKEv2 key on both ends of a tunnel.
 5. Copy `Configurations/Servers/srv01` and `srv02` to the two Ubuntu servers and run `install.sh`.
@@ -76,4 +76,4 @@ The first command only prints the plan and a `RUN_ID`. The second applies the pl
 | BGP | `show ip bgp` on HQ-EDGE01 | 10.20.0.0/16 and 10.30.0.0/16 with local preference 200 |
 | DHCP | `ip dhcp` on a PC | Lease from 10.10.2.11 |
 
-Items that are not finished are listed in section 14 of the report. Raw test logs, Draw.io sources and design tables are in the private project repository: https://github.com/ngpnduy/tvi-enterprise-network
+Items that are not finished are listed in section 14 of the report. Raw test logs and design tables are in the private project repository: https://github.com/ngpnduy/tvi-enterprise-network

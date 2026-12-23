@@ -16,7 +16,9 @@ TREES = {"configurations/dc": "Configurations/DataCentre",
          "configurations/dc-underlay-iosv": "Configurations/DataCentre_Underlay_IOSv",
          "configurations/n4/srv01": "Configurations/Servers/srv01", "configurations/n4/srv02": "Configurations/Servers/srv02",
          **{f"configurations/n4/{s}": f"Configurations/Policy_Modules/{n}" for s, n in SITES.items()}}
-SINGLE = {"Configurations/link-map.csv": "design/link-map.csv"}
+SINGLE = {"Configurations/link-map.csv": "design/link-map.csv",
+          "Report/logical-topology.drawio": "design/diagrams/logical-topology.drawio",
+          "Report/physical-topology.drawio": "design/diagrams/physical-topology.drawio"}
 SECRET = re.compile(r"PRIVATE KEY-----|\$(1|5|8|9|14)\$[\w./]{4,}|^ *(?!!).*\b(secret|password) [05789] (?!<)\S+"
                     r"|pre-shared-key (?!<<)\S+", re.M)
 
