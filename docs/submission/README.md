@@ -8,17 +8,18 @@ Class CC04. Members: Nguyen Xuan An 2452023, Kieu Gia Bao 2410236, Nguyen Duc Tr
 | Folder | Content |
 |---|---|
 | `Report/` | `TVI_Technical_Explanation_Report.pdf` |
-| `Configurations/HQ_Startup_Configs/`, `Hanoi_Startup_Configs/`, `DaNang_Startup_Configs/` | Campus switches (`*_startup.cfg`) and edge routers (`*_intended.cfg`) |
+| `Configurations/HQ_Startup_Configs/`, `Hanoi_Startup_Configs/`, `DaNang_Startup_Configs/` | Exported startup configurations of the campus switches and edge routers |
 | `Configurations/ISP/`, `DataCentre/`, `DataCentre_Underlay_IOSv/` | Provider simulation, EVPN-VXLAN fabric, IOSv version of the underlay |
+| `Configurations/Intended/` | Edge and ISP configurations as designed, with comments |
 | `Configurations/Policy_Modules/` | Access lists, relay, NAT and QoS for each device, with rollback files |
 | `Configurations/Servers/` | Kea DHCP, BIND, chrony and rsyslog files for SRV01 and SRV02 |
 | `Automation/` | `auto_provision.py`, `inventory.yaml`, payloads, `backups/`, `logs/` |
 | `design/`, `tests/`, `lab/` | IP plan, cable list, Draw.io diagrams, test table, console evidence, SNMPv3 template |
 
-`*_startup.cfg` files are exports of `show startup-config`; the first line gives the date. The exports of HQ-DIST01, HQ-ACC01 and the four Hanoi switches are from 21/12/2026 and contain the access lists. For the other switches, load the files in `Policy_Modules/` after the startup file.
-`*_intended.cfg` files are the configurations we loaded in the lab as designed. They are not exports from the devices.
+`*_startup.cfg` files are exports of `show startup-config`; the first line gives the date (Hanoi switches 21/12/2026, all others 23/12/2026). They already contain the access lists, NAT and QoS.
+`*_intended.cfg` files are configurations as designed, not exports. In the submission folders this applies to the two leaves and two spines. The designed edge and ISP files are kept in `Configurations/Intended/` because they carry comments.
 
-Passwords and keys were removed. Look for `<da bo>` (removed) and `<<IKEV2_PSK>>` and set your own values.
+Passwords and keys were removed. Look for `<removed>`, `<da bo>` (removed) and `<<IKEV2_PSK>>` and set your own values.
 
 ## 1. Run the automation without a lab
 
@@ -40,7 +41,7 @@ python3 -m venv .venv
 .venv/bin/python Automation/auto_provision.py --offline --all
 ```
 
-Offline mode compares the policy with the exported configurations of the 12 switches. It connects to nothing. Nine switches show 0 changes. HQ-DIST02 and the two Da Nang distribution switches show 5, because their export (16/12) is older than the provisioning run of 19/12. Results go to `Automation/backups/<UTC time>/` and `Automation/logs/automation.log`.
+Offline mode compares the policy with the exported configurations of the 12 switches. It connects to nothing. All 12 switches show 0 changes. Results go to `Automation/backups/<UTC time>/` and `Automation/logs/automation.log`.
 
 ## 2. Build the lab
 

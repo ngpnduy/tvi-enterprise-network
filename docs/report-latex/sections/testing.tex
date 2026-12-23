@@ -37,7 +37,7 @@ T03 & Gateway failover & IPv4 156/160 in two runs; IPv6 fails when DIST02 is dow
 T04 & DHCP and DNS & VLAN~10 clients at three sites & PASS \\
 T05 & OSPF & All neighbours FULL, all prefixes present & PASS \\
 T06 & BGP and IPsec & Tunnels, routes and filters correct at three sites; not all client services measured & Partial \\
-T07 & WAN failover, NAT & All seven cases switched and recovered; convergence time not measured & Partial \\
+T07 & WAN failover, NAT & All seven cases switched and recovered; convergence time of a full edge failure not measured & Partial \\
 T08 & Zone access lists & HQ 23/23, Hanoi 20/20 internal; Da Nang and Hanoi Internet open & Partial \\
 T09 & Layer 2 security & Snooping, DAI, port security block the attack and pass normal traffic & PASS \\
 T10 & QoS under load & Voice loss 0\% with priority at reduced load; delay too high & FAIL \\
@@ -69,7 +69,7 @@ One cable of Po1 & Traffic moved to the other cable, STP unchanged & 2 to 21 of 
 \addlinespace
 ISP-A at HQ & HQ default and both directions to Da Nang moved to ISP-B & 80/80 after the change; no packet log during the failure \\
 \addlinespace
-Tunnel A of Hanoi only & Hanoi moved to tunnel B; Da Nang stayed on A & 10/10 per family after the change; Da Nang to HQ 3000/3000 \\
+Tunnel A of Hanoi only & Hanoi moved to tunnel B; Da Nang stayed on A & 10/10 per family after the change; Da Nang to HQ 3000/3000. Repeated on 23/12 with a continuous ping: 1 of 1,200 and 1 of 700 lost \\
 \addlinespace
 Tunnel A of Da Nang only & Moved to tunnel B, Internet stayed on ISP-A & HQ to DN 805/807, DN to HQ 237/240 \\
 \addlinespace
@@ -84,7 +84,10 @@ One spine (IOSv) & Second equal-cost path used & 8 of 16,229 lost, about 8~s \\
 \end{tabularx}
 \end{table}
 
-The gateway and tunnel failures are fast. The worst case is a complete edge
+The gateway and tunnel failures are fast. In the two runs of 23/12 we shut
+Tunnel1 on HN-EDGE01 while HN-DIST01 was pinging HQ with a one-second timeout.
+One packet was lost each time (Figure~\ref{fig:s-failover}). The interface went down
+on the router itself, so it did not have to wait for a timer. The worst case is a complete edge
 router failure: the neighbours only notice it when timers expire. OSPF waits
 40~s and iBGP between the edges still uses the default 180~s hold time. We
 lost 18.6\% of the probes in that test and do not have a time stamp per packet, so we
@@ -133,3 +136,68 @@ Success rate is 100 percent (10/10), round-trip min/avg/max = 5/6/12 ms
 TVI-DN-EDGE01#show ip nat translations
 icmp 192.0.2.10:2      10.30.12.2:2       203.0.113.20:2     203.0.113.20:2
 \end{lstlisting}
+
+\subsection{Console screenshots}
+\label{sec:screens}
+
+These screenshots were taken on 23/12/2026 in the project
+\texttt{TVI-Final-Integrated}. Memory did not allow all sites to run together, so
+the HQ switches stayed on and we started only the routers needed for each
+picture. The original images and the text log are in
+\path{tests/evidence/screenshots-2026-12-23/}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/hn_dn_path.png}
+\caption{Hanoi to Da Nang through HQ: route, IPv4 and IPv6 ping, traceroute. Hops 2 and 3 are the tunnel addresses}
+\label{fig:s-path}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/failover_hn.png}
+\caption{Failover of the Hanoi tunnel. Before: metric 10 through EDGE01. During: one packet lost. After: metric 20 through EDGE02 and tunnel B}
+\label{fig:s-failover}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/hn_ipsec_bgp.png}
+\caption{IKEv2 session, IPsec packet counters and BGP neighbours on TVI-HN-EDGE01. The iBGP neighbour 10.20.0.4 is idle because EDGE02 was off}
+\label{fig:s-ipsec}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/hq_bgp.png}
+\caption{BGP routes on TVI-HQ-EDGE01: default from ISP-A, Hanoi and Da Nang through their tunnels}
+\label{fig:s-bgp}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\textwidth]{screens/hq_fhrp.png}
+\caption{HSRP, VRRPv3, LACP and STP root on TVI-HQ-DIST01}
+\label{fig:s-fhrp}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/hq_ospf.png}
+\caption{OSPF neighbours and routes on TVI-HQ-DIST01. EDGE02 was off, so there are two neighbours}
+\label{fig:s-ospf}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\textwidth]{screens/hq_access_security.png}
+\caption{Port security, ARP inspection and DHCP snooping on TVI-HQ-ACC01}
+\label{fig:s-sec}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/automation_offline.png}
+\caption{\texttt{auto\_provision.py} in offline mode, run from the submitted archive: the exported configurations of all 12 switches already match the policy}
+\label{fig:s-auto}
+\end{figure}

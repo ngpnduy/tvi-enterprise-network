@@ -1,0 +1,118 @@
+### 2026-12-23 20:12:03 DIST01
+show ip route 10.10.0.0 255.255.0.0
+Routing entry for 10.10.0.0/16
+  Known via "ospf 20", distance 110, metric 10
+  Tag 65010, type extern 2, forward metric 1
+  Last update from 10.20.0.38 on GigabitEthernet1/1, 00:07:13 ago
+  Routing Descriptor Blocks:
+  * 10.20.0.38, from 10.20.0.3, 00:07:13 ago, via GigabitEthernet1/1
+      Route metric is 10, traffic share count is 1
+      Route tag 65010
+TVI-HN-DIST01#
+
+### 2026-12-23 20:12:07 DIST01
+traceroute 10.10.0.1
+Type escape sequence to abort.
+Tracing the route to 10.10.0.1
+VRF info: (vrf in name/id, vrf out name/id)
+  1 10.20.0.38 14 msec 5 msec 10 msec
+  2 10.255.1.1 33 msec 34 msec 34 msec
+  3 10.10.0.37 34 msec *  37 msec
+TVI-HN-DIST01#
+
+### 2026-12-23 20:12:12 EDGE01
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HN-EDGE01(config)#
+
+### 2026-12-23 20:12:13 EDGE01
+interface Tunnel1
+TVI-HN-EDGE01(config-if)#
+
+### 2026-12-23 20:12:13 EDGE01
+shutdown
+TVI-HN-EDGE01(config-if)#
+
+### 2026-12-23 20:12:14 EDGE01
+end
+TVI-HN-EDGE01#
+
+### 2026-12-23 20:12:53 DIST01
+ping 10.10.0.1 source Loopback0 repeat 1200 timeout 1
+Type escape sequence to abort.
+Sending 1200, 100-byte ICMP Echos to 10.10.0.1, timeout is 1 seconds:
+Packet sent with a source address of 10.20.0.1 
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!.!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!
+Success rate is 99 percent (1199/1200), round-trip min/avg/max = 22/31/63 ms
+TVI-HN-DIST01#
+
+### 2026-12-23 20:12:54 DIST01
+show ip route 10.10.0.0 255.255.0.0
+Routing entry for 10.10.0.0/16
+  Known via "ospf 20", distance 110, metric 20
+  Tag 65010, type extern 2, forward metric 1
+  Last update from 10.20.0.46 on GigabitEthernet1/2, 00:00:37 ago
+  Routing Descriptor Blocks:
+  * 10.20.0.46, from 10.20.0.4, 00:00:37 ago, via GigabitEthernet1/2
+      Route metric is 20, traffic share count is 1
+      Route tag 65010
+TVI-HN-DIST01#
+
+### 2026-12-23 20:12:57 DIST01
+traceroute 10.10.0.1
+Type escape sequence to abort.
+Tracing the route to 10.10.0.1
+VRF info: (vrf in name/id, vrf out name/id)
+  1 10.20.0.46 11 msec 8 msec 13 msec
+  2 10.255.1.5 32 msec 37 msec 29 msec
+  3 10.10.0.45 28 msec *  33 msec
+TVI-HN-DIST01#
+
+### 2026-12-23 20:13:52 EDGE01
+
+
+% Bad IP address or host name
+Translating "end"...domain server (255.255.255.255)
+
+% Unknown command or computer name, or unable to find computer address
+TVI-HN-EDGE01#
+
+
+### 2026-12-23 20:13:53 EDGE01
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HN-EDGE01(config)#
+
+### 2026-12-23 20:13:53 EDGE01
+interface Tunnel1
+TVI-HN-EDGE01(config-if)#
+
+### 2026-12-23 20:13:54 EDGE01
+no shutdown
+TVI-HN-EDGE01(config-if)#
+
+### 2026-12-23 20:13:54 EDGE01
+end
+TVI-HN-EDGE01#
+
+### 2026-12-23 20:13:55 EDGE01
+show ip interface brief | include Tunnel
+Tunnel1                    10.255.1.2      YES NVRAM  up                    up      
+TVI-HN-EDGE01#

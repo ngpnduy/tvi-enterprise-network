@@ -1,0 +1,511 @@
+### 2026-12-23 20:06:15 TVI-HN-DIST01
+show ip route 10.30.0.0 255.255.0.0
+Routing entry for 10.30.0.0/16
+  Known via "ospf 20", distance 110, metric 10
+  Tag 65010, type extern 2, forward metric 1
+  Last update from 10.20.0.38 on GigabitEthernet1/1, 00:01:09 ago
+  Routing Descriptor Blocks:
+  * 10.20.0.38, from 10.20.0.3, 00:01:09 ago, via GigabitEthernet1/1
+      Route metric is 10, traffic share count is 1
+      Route tag 65010
+TVI-HN-DIST01#
+### 2026-12-23 20:06:16 TVI-HN-DIST01
+ping 10.30.0.1 source Loopback0 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 10.30.0.1, timeout is 2 seconds:
+Packet sent with a source address of 10.20.0.1 
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 35/39/47 ms
+TVI-HN-DIST01#
+### 2026-12-23 20:06:17 TVI-HN-DIST01
+ping 2001:DB8:30:FFFF::1 source Loopback0 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 2001:DB8:30:FFFF::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:FFFF::1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 33/43/68 ms
+TVI-HN-DIST01#
+### 2026-12-23 20:06:21 TVI-HN-DIST01
+traceroute 10.30.0.1
+Type escape sequence to abort.
+Tracing the route to 10.30.0.1
+VRF info: (vrf in name/id, vrf out name/id)
+  1 10.20.0.38 8 msec 3 msec 9 msec
+  2 10.255.1.1 45 msec 23 msec 28 msec
+  3 10.255.1.10 44 msec 36 msec 38 msec
+  4 10.30.0.37 41 msec *  35 msec
+TVI-HN-DIST01#
+### 2026-12-23 20:06:42 TVI-HQ-DIST02
+show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.10.0.3         0   FULL/  -        00:00:35    10.10.0.42      GigabitEthernet1/1
+10.10.0.1         0   FULL/  -        00:00:39    10.10.0.33      GigabitEthernet0/2
+TVI-HQ-DIST02#
+### 2026-12-23 20:06:44 TVI-HQ-DIST02
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   100 P Standby 10.10.20.2      local           10.10.20.1
+Vl20        20   100 P Standby 10.10.4.2       local           10.10.4.1
+Vl30        30   100 P Standby 10.10.22.2      local           10.10.22.1
+Vl40        40   100 P Standby 10.10.16.2      local           10.10.16.1
+Vl50        50   100 P Standby 10.10.64.2      local           10.10.64.1
+Vl60        60   100 P Standby 10.10.8.2       local           10.10.8.1
+Vl70        70   100 P Standby 10.10.2.2       local           10.10.2.1
+Vl99        99   100 P Standby 10.10.1.2       local           10.10.1.1
+Vl150       150  100 P Standby 10.10.72.2      local           10.10.72.1
+TVI-HQ-DIST02#
+### 2026-12-23 20:06:43 TVI-ISPA-R01
+show ip bgp summary
+BGP router identifier 203.0.113.1, local AS number 65100
+BGP table version is 5, main routing table version 5
+3 network entries using 432 bytes of memory
+3 path entries using 252 bytes of memory
+2/1 BGP path/bestpath attribute entries using 320 bytes of memory
+3 BGP AS-PATH entries using 72 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 1076 total bytes of memory
+BGP activity 8/0 prefixes, 8/0 paths, scan interval 60 secs
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+192.0.2.2       4        65010      10       9        5    0    0 00:05:44        0
+192.0.2.6       4        65020       8      10        5    0    0 00:05:27        0
+192.0.2.10      4        65030       8      10        5    0    0 00:05:19        0
+203.0.113.2     4        65200       0       0        1    0    0 never    Idle
+TVI-ISPA-R01#
+### 2026-12-23 20:06:45 TVI-ISPA-R01
+show ip bgp
+BGP table version is 5, local router ID is 203.0.113.1
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+              t secondary path, 
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+      0.0.0.0          0.0.0.0                                0 i
+ *>   192.0.2.0        0.0.0.0                  0         32768 i
+ *>   203.0.113.16/28  0.0.0.0                  0         32768 i
+TVI-ISPA-R01#
+### 2026-12-23 20:06:42 TVI-HN-EDGE01
+show crypto ikev2 sa
+ IPv4 Crypto IKEv2  SA 
+
+Tunnel-id Local                 Remote                fvrf/ivrf            Status 
+1         192.0.2.6/500         192.0.2.2/500         none/none            READY  
+      Encr: AES-CBC, keysize: 256, PRF: SHA256, Hash: SHA256, DH Grp:14, Auth sign: PSK, Auth verify: PSK
+      Life/Active Time: 86400/342 sec
+
+ IPv6 Crypto IKEv2  SA 
+
+TVI-HN-EDGE01#
+### 2026-12-23 20:06:44 TVI-HN-EDGE01
+show crypto ipsec sa | include interface|#pkts|local  ident|rem$ ipsec sa | include interface|#pkts|local  ident|remo         te ident
+interface: Tunnel1
+   local  ident (addr/mask/prot/port): (192.0.2.6/255.255.255.255/47/0)
+   remote ident (addr/mask/prot/port): (192.0.2.2/255.255.255.255/47/0)
+    #pkts encaps: 371, #pkts encrypt: 371, #pkts digest: 371
+    #pkts decaps: 314, #pkts decrypt: 314, #pkts verify: 314
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+TVI-HN-EDGE01#
+### 2026-12-23 20:06:45 TVI-HN-EDGE01
+show ip bgp summary
+BGP router identifier 10.20.0.3, local AS number 65020
+BGP table version is 7, main routing table version 7
+5 network entries using 720 bytes of memory
+5 path entries using 420 bytes of memory
+7/5 BGP path/bestpath attribute entries using 1120 bytes of memory
+3 BGP AS-PATH entries using 72 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 2332 total bytes of memory
+BGP activity 10/0 prefixes, 10/0 paths, scan interval 60 secs
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.20.0.4       4        65020       0       0        1    0    0 never    Idle
+10.255.1.1      4        65010      69      67        7    0    0 00:05:31        2
+192.0.2.5       4        65100      10       8        7    0    0 00:05:28        1
+TVI-HN-EDGE01#
+### 2026-12-23 20:06:43 TVI-HQ-DIST01
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   110 P Active  local           10.10.20.3      10.10.20.1
+Vl20        20   110 P Active  local           10.10.4.3       10.10.4.1
+Vl30        30   110 P Active  local           10.10.22.3      10.10.22.1
+Vl40        40   110 P Active  local           10.10.16.3      10.10.16.1
+Vl50        50   110 P Active  local           10.10.64.3      10.10.64.1
+Vl60        60   110 P Active  local           10.10.8.3       10.10.8.1
+Vl70        70   110 P Active  local           10.10.2.3       10.10.2.1
+Vl99        99   110 P Active  local           10.10.1.3       10.10.1.1
+Vl150       150  110 P Active  local           10.10.72.3      10.10.72.1
+TVI-HQ-DIST01#
+### 2026-12-23 20:06:45 TVI-HQ-DIST01
+show vrrp brief
+  Interface          Grp  A-F Pri  Time Own Pre State   Master addr/Group addr
+  Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl20                20 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl30                30 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl40                40 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl50                50 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl60                60 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl70                70 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl99                99 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl150              150 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+TVI-HQ-DIST01#
+### 2026-12-23 20:06:46 TVI-HQ-DIST01
+show etherchannel summary
+Flags:  D - down        P - bundled in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      N - not in use, no aggregation
+        f - failed to allocate aggregator
+
+        M - not in use, minimum links not met
+        m - not in use, port not aggregated due to minimum links not met
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+        A - formed by Auto LAG
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)    
+
+TVI-HQ-DIST01#
+### 2026-12-23 20:06:43 TVI-HQ-ACC01
+show port-security
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                (Count)       (Count)          (Count)
+---------------------------------------------------------------------------
+      Gi1/0              2            0                  0         Restrict
+      Gi1/1              2            0                  0         Restrict
+      Gi1/2              2            0                  0         Restrict
+---------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 4096
+TVI-HQ-ACC01#
+### 2026-12-23 20:06:45 TVI-HQ-ACC01
+show ip dhcp snooping
+Switch DHCP snooping is enabled
+Switch DHCP gleaning is disabled
+DHCP snooping is configured on following VLANs:
+10,20,30,40,50,60,150
+DHCP snooping is operational on following VLANs:
+10,20,30,40,50,60,150
+DHCP snooping is configured on the following L3 Interfaces:
+
+Insertion of option 82 is disabled
+   circuit-id default format: vlan-mod-port
+   remote-id: 0c2f.bed5.0000 (MAC)
+Option 82 on untrusted port is not allowed
+Verification of hwaddr field is enabled
+Verification of giaddr field is enabled
+DHCP snooping trust/rate is configured on the following Interfaces:
+
+Interface                  Trusted    Allow option    Rate limit (pps)
+-----------------------    -------    ------------    ----------------   
+GigabitEthernet0/0         yes        yes             unlimited
+  Custom circuit-ids:
+GigabitEthernet0/1         yes        yes             unlimited
+  Custom circuit-ids:
+GigabitEthernet1/0         no         no              15        
+  Custom circuit-ids:
+GigabitEthernet1/1         no         no              15        
+  Custom circuit-ids:
+GigabitEthernet1/2         no         no              15        
+  Custom circuit-ids:
+TVI-HQ-ACC01#
+### 2026-12-23 20:06:47 TVI-HQ-ACC01
+show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/0       on               802.1q         trunking      999
+Gi0/1       on               802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gi0/0       10,20,30,40,50,60,70,99,150
+Gi0/1       10,20,30,40,50,60,70,99,150
+
+Port        Vlans allowed and active in management domain
+Gi0/0       10,20,30,40,50,60,70,99,150
+Gi0/1       10,20,30,40,50,60,70,99,150
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/0       10,20,30,40,50,60,70,99,150
+Gi0/1       none
+TVI-HQ-ACC01#
+### 2026-12-23 20:06:43 TVI-HQ-EDGE01
+show ip bgp summary
+BGP router identifier 10.10.0.3, local AS number 65010
+BGP table version is 9, main routing table version 9
+6 network entries using 864 bytes of memory
+6 path entries using 504 bytes of memory
+7/5 BGP path/bestpath attribute entries using 1120 bytes of memory
+3 BGP AS-PATH entries using 72 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 2560 total bytes of memory
+BGP activity 12/0 prefixes, 12/0 paths, scan interval 60 secs
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.10.0.4       4        65010       0       0        1    0    0 never    Idle
+10.255.1.2      4        65020      67      69        9    0    0 00:05:27        1
+10.255.1.10     4        65030      66      68        9    0    0 00:05:22        1
+192.0.2.1       4        65100       9      10        9    0    0 00:05:42        1
+TVI-HQ-EDGE01#
+### 2026-12-23 20:06:45 TVI-HQ-EDGE01
+show ip bgp
+BGP table version is 9, local router ID is 10.10.0.3
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+              t secondary path, 
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+ *>   0.0.0.0          192.0.2.1                              0 65100 i
+ *>   10.10.0.0/16     0.0.0.0                            32768 i
+ s>   10.10.0.1/32     10.10.0.37               2         32768 ?
+ s>  
+### 2026-12-23 20:06:47 TVI-HQ-EDGE01
+show ip route bgp
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is 192.0.2.1 to network 0.0.0.0
+
+B*    0.0.0.0/0 [20/0] via 192.0.2.1, 00:04:35
+      10.0.0.0/8 is variably subnetted, 29 subnets, 9 masks
+B        10.10.0.0/16 [200/0], 1d09h, Null0
+B        10.20.0.0/16 [20/0] via 10.255.1.2, 00:02:12
+B        10.30.0.0/16 [20/0] via 10.255.1.10, 00:01:42
+TVI-HQ-EDGE01#
+### 2026-12-23 20:14:17 TVI-HN-DIST01
+show ip route 10.10.0.0 255.255.0.0
+Routing entry for 10.10.0.0/16
+  Known via "ospf 20", distance 110, metric 10
+  Tag 65010, type extern 2, forward metric 1
+  Last update from 10.20.0.38 on GigabitEthernet1/1, 00:00:21 ago
+  Routing Descriptor Blocks:
+  * 10.20.0.38, from 10.20.0.3, 00:00:21 ago, via GigabitEthernet1/1
+      Route metric is 10, traffic share count is 1
+      Route tag 65010
+TVI-HN-DIST01#
+### 2026-12-23 20:14:45 TVI-HN-DIST01
+ping 10.10.0.1 source Loopback0 repeat 700 timeout 1
+Type escape sequence to abort.
+Sending 700, 100-byte ICMP Echos to 10.10.0.1, timeout is 1 seconds:
+Packet sent with a source address of 10.20.0.1 
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!.!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Success rate is 99 percent (699/700), round-trip min/avg/max = 22/32/223 ms
+TVI-HN-DIST01#
+### 2026-12-23 20:14:46 TVI-HN-DIST01
+show ip route 10.10.0.0 255.255.0.0
+Routing entry for 10.10.0.0/16
+  Known via "ospf 20", distance 110, metric 20
+  Tag 65010, type extern 2, forward metric 1
+  Last update from 10.20.0.46 on GigabitEthernet1/2, 00:00:17 ago
+  Routing Descriptor Blocks:
+  * 10.20.0.46, from 10.20.0.4, 00:00:17 ago, via GigabitEthernet1/2
+      Route metric is 20, traffic share count is 1
+      Route tag 65010
+TVI-HN-DIST01#
+### 2026-12-23 20:14:50 TVI-HN-DIST01
+traceroute 10.10.0.1
+Type escape sequence to abort.
+Tracing the route to 10.10.0.1
+VRF info: (vrf in name/id, vrf out name/id)
+  1 10.20.0.46 9 msec 8 msec 10 msec
+  2 10.255.1.5 41 msec 33 msec 32 msec
+  3 10.10.0.45 37 msec *  30 msec
+TVI-HN-DIST01#
+### 2026-12-23 20:40:35 TVI-HQ-DIST01
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   110 P Active  local           10.10.20.3      10.10.20.1
+Vl20        20   110 P Active  local           10.10.4.3       10.10.4.1
+Vl30        30   110 P Active  local           10.10.22.3      10.10.22.1
+Vl40        40   110 P Active  local           10.10.16.3      10.10.16.1
+Vl50        50   110 P Active  local           10.10.64.3      10.10.64.1
+Vl60        60   110 P Active  local           10.10.8.3       10.10.8.1
+Vl70        70   110 P Active  local           10.10.2.3       10.10.2.1
+Vl99        99   110 P Active  local           10.10.1.3       10.10.1.1
+Vl150       150  110 P Active  local           10.10.72.3      10.10.72.1
+TVI-HQ-DIST01#
+### 2026-12-23 20:40:37 TVI-HQ-DIST01
+show vrrp brief
+  Interface          Grp  A-F Pri  Time Own Pre State   Master addr/Group addr
+  Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl20                20 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl30                30 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl40                40 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl50                50 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl60                60 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl70                70 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl99                99 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+  Vl150              150 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
+TVI-HQ-DIST01#
+### 2026-12-23 20:40:37 TVI-HQ-DIST01
+show etherchannel summary | begin Group
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)    
+
+TVI-HQ-DIST01#
+### 2026-12-23 20:40:39 TVI-HQ-DIST01
+show spanning-tree root
+
+                                        Root    Hello Max Fwd
+Vlan                   Root ID          Cost    Time  Age Dly  Root Port
+---------------- -------------------- --------- ----- --- ---  ------------
+VLAN0010         24586 0c8d.a768.0000         0    2   20  15                  
+VLAN0020         24596 0c8d.a768.0000         0    2   20  15                  
+VLAN0030         24606 0c8d.a768.0000         0    2   20  15                  
+VLAN0040         24616 0c8d.a768.0000         0    2   20  15                  
+VLAN0050         24626 0c8d.a768.0000         0    2   20  15                  
+VLAN0060         24636 0c8d.a768.0000         0    2   20  15                  
+VLAN0070         24646 0c8d.a768.0000         0    2   20  15                  
+VLAN0099         24675 0c8d.a768.0000         0    2   20  15                  
+VLAN0150         24726 0c8d.a768.0000         0    2   20  15                  
+TVI-HQ-DIST01#
+### 2026-12-23 20:40:43 TVI-HQ-DIST01
+show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.10.0.4         0   FULL/  -        00:00:00    10.10.0.46      GigabitEthernet1/2
+10.10.0.3         0   FULL/  -        00:00:34    10.10.0.38      GigabitEthernet1/1
+10.10.0.2         0   FULL/  -        00:00:39    10.10.0.34      GigabitEthernet0/2
+TVI-HQ-DIST01#
+### 2026-12-23 20:43:13 TVI-HQ-DIST01
+
+TVI-HQ-DIST01#
+### 2026-12-23 20:43:14 TVI-HQ-DIST01
+ping 10.10.0.2 source Loopback0
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.10.0.2, timeout is 2 seconds:
+Packet sent with a source address of 10.10.0.1 
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms
+TVI-HQ-DIST01#
+### 2026-12-23 20:43:20 TVI-HQ-ACC01
+show port-security
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                (Count)       (Count)          (Count)
+---------------------------------------------------------------------------
+      Gi1/0              2            0                  0         Restrict
+      Gi1/1              2            0                  0         Restrict
+      Gi1/2              2            0                  0         Restrict
+---------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 4096
+TVI-HQ-ACC01#
+### 2026-12-23 20:43:21 TVI-HQ-ACC01
+show ip arp inspection vlan 10
+
+Source Mac Validation      : Disabled
+Destination Mac Validation : Disabled
+IP Address Validation      : Disabled
+
+ Vlan     Configuration    Operation   ACL Match          Static ACL
+ ----     -------------    ---------   ---------          ----------
+   10     Enabled          Active                         
+
+ Vlan     ACL Logging      DHCP Logging      Probe Logging
+ ----     -----------      ------------      -------------
+   10     Deny             Deny              Off          
+TVI-HQ-ACC01#
+### 2026-12-23 20:43:23 TVI-HQ-ACC01
+show ip dhcp snooping | begin Interface
+DHCP snooping is configured on the following L3 Interfaces:
+
+Insertion of option 82 is disabled
+   circuit-id default format: vlan-mod-port
+   remote-id: 0c2f.bed5.0000 (MAC)
+Option 82 on untrusted port is not allowed
+Verification of hwaddr field is enabled
+Verification of giaddr field is enabled
+DHCP snooping trust/rate is configured on the following Interfaces:
+
+Interface                  Trusted    Allow option    Rate limit (pps)
+-----------------------    -------    ------------    ----------------   
+GigabitEthernet0/0         yes        yes             unlimited
+  Custom circuit-ids:
+GigabitEthernet0/1         yes        yes             unlimited
+  Custom circuit-ids:
+GigabitEthernet1/0         no         no              15        
+  Custom circuit-ids:
+GigabitEthernet1/1         no         no              15        
+  Custom circuit-ids:
+GigabitEthernet1/2         no         no              15        
+  Custom circuit-ids:
+TVI-HQ-ACC01#
+### 2026-12-23 20:44:00 TVI-HQ-DIST01
+show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.10.0.3         0   FULL/  -        00:00:38    10.10.0.38      GigabitEthernet1/1
+10.10.0.2         0   FULL/  -        00:00:35    10.10.0.34      GigabitEthernet0/2
+TVI-HQ-DIST01#
+### 2026-12-23 20:44:02 TVI-HQ-DIST01
+show ip route ospf
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 30 subnets, 7 masks
+O        10.10.0.2/32 [110/2] via 10.10.0.34, 1d08h, GigabitEthernet0/2
+O        10.10.0.3/32 [110/2] via 10.10.0.38, 1d08h, GigabitEthernet1/1
+O        10.10.0.40/30 [110/2] via 10.10.0.38, 1d08h, GigabitEthernet1/1
+                       [110/2] via 10.10.0.34, 1d08h, GigabitEthernet0/2
+O        10.10.0.48/30 [110/2] via 10.10.0.34, 1d08h, GigabitEthernet0/2
+O        10.10.0.52/30 [110/2] via 10.10.0.38, 1d08h, GigabitEthernet1/1
+TVI-HQ-DIST01#
+### 2026-12-23 20:44:03 TVI-HQ-DIST01
+ping 10.10.0.2 source Loopback0
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.10.0.2, timeout is 2 seconds:
+Packet sent with a source address of 10.10.0.1 
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/5 ms
+TVI-HQ-DIST01#

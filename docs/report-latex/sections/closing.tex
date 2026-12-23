@@ -17,13 +17,13 @@ QoS delay & Seconds of delay on virtual routers, even without load & Repeat on h
 \addlinespace
 Data centre & Two-leaf EVPN and IOSv underlay tested separately; border incomplete & One host with 32~GB or more; test the border on the real DIST switches \\
 \addlinespace
-WAN convergence time & Path change proven, time not measured & Time-stamped ping during an edge failure; BFD \\
+WAN convergence time & Tunnel failure measured (one packet lost); full edge failure not timed & Time-stamped ping during an edge failure; BFD \\
 \addlinespace
 Access list tests & Da Nang clients and Hanoi Internet access not run & Same script as HQ \\
 \addlinespace
 SNMPv3 & Configuration written, not deployed & One HQ switch first, then site by site \\
 \addlinespace
-Exported configurations & Startup files of 12 switches exported. Edge, ISP and data-centre files are the intended configurations, not exports & Export with \texttt{export\_startup.py} \\
+Exported configurations & Startup files of all 12 switches, six edge routers and two ISP routers exported. Leaf and spine files are the intended configurations: the leaf and spine we checked in the integrated project were still empty & Export the leaves from the two-leaf project; load the spines on a larger host \\
 \addlinespace
 Day-one subnet split & HQ and Hanoi pools smaller than the brief's site numbers & Enable VLAN~211 at both sites \\
 \addlinespace
@@ -117,8 +117,8 @@ Nguyễn Phước Nhật Duy & 2452205 & Team lead, automation, backup and resto
 Folder & Content \\
 \midrule
 \path{Report/} & This report \\
-\path{Configurations/HQ_Startup_Configs/}, \path{Hanoi_Startup_Configs/}, \path{DaNang_Startup_Configs/} & Four exported switch configurations and two intended edge configurations per site. Six exports are from 21/12/2026 and include the access lists; the other six are from 16 to 19/12/2026 \\
-\path{Configurations/Policy_Modules/}, \path{ISP/}, \path{DataCentre/}, \path{Servers/} & Access lists, NAT and QoS per device; provider, spine, leaf and server files \\
+\path{Configurations/HQ_Startup_Configs/}, \path{Hanoi_Startup_Configs/}, \path{DaNang_Startup_Configs/} & Exported startup configurations of four switches and two edge routers per site. The Hanoi switches are from 21/12/2026, the others from 23/12/2026 \\
+\path{Configurations/Policy_Modules/}, \path{ISP/}, \path{DataCentre/}, \path{Servers/} & Access lists, NAT and QoS per device; exported ISP routers; intended spine and leaf files; server files \\
 \path{Automation/} & Scripts, \path{inventory.yaml}, payloads, empty \path{backups/} and \path{logs/} \\
 \path{design/}, \path{tests/} & IP plan, cable list, decisions, Draw.io sources, test table and console evidence \\
 \path{README.md} & How to install and run \\

@@ -1,6 +1,6 @@
-"""Assemble the submission ZIP. Usage: build_zip.py OUT.zip [--newer DIR]
+"""Assemble the submission ZIP. Usage: build_zip.py OUT.zip
 
---newer DIR: folder with more recent *_startup.cfg exports; they replace the repository copy in the ZIP only.
+Startup exports come from configurations/final-startup-2026-12-23.
 """
 import argparse, re, sys, tempfile
 from pathlib import Path
@@ -11,13 +11,15 @@ sys.path.insert(0, str(ROOT / "automation"))
 import package_step9  # noqa: E402
 
 SITES = {"hq": "HQ", "hanoi": "Hanoi", "danang": "DaNang"}
-TREES = {"configurations/isp": "Configurations/ISP", "configurations/dc": "Configurations/DataCentre",
+EXPORTS = ROOT / "configurations/final-startup-2026-12-23"
+TREES = {"configurations/dc": "Configurations/DataCentre",
          "configurations/dc-underlay-iosv": "Configurations/DataCentre_Underlay_IOSv",
          "configurations/n4/srv01": "Configurations/Servers/srv01", "configurations/n4/srv02": "Configurations/Servers/srv02",
          "design/diagrams": "design/diagrams",
          **{f"configurations/n4/{s}": f"Configurations/Policy_Modules/{n}" for s, n in SITES.items()},
          **{f"tests/evidence/{d}": f"tests/evidence/{d}" for d in
-            ("automation", "dc", "lan", "offline", "ospf", "qos", "routing", "security", "services", "wan")}}
+            ("automation", "dc", "lan", "offline", "ospf", "qos", "routing", "screenshots-2026-12-23", "security",
+             "services", "wan")}}
 SINGLE = ["design/ip-plan.csv", "design/link-map.csv", "design/capacity-plan.csv", "design/access-policy.csv",
           "design/decisions.md", "tests/test-matrix.csv", "lab/modules/lan/snmpv3.cfg"]
 SECRET = re.compile(r"PRIVATE KEY-----|\$(1|5|8|9|14)\$[\w./]{4,}|^ *(?!!).*\b(secret|password) [05789] (?!<)\S+"
@@ -27,15 +29,19 @@ SECRET = re.compile(r"PRIVATE KEY-----|\$(1|5|8|9|14)\$[\w./]{4,}|^ *(?!!).*\b(s
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out", type=Path)
-    ap.add_argument("--newer", type=Path)
     a = ap.parse_args()
     top = a.out.stem
     files = {"README.md": ROOT / "docs/submission/README.md",
              "Report/TVI_Technical_Explanation_Report.pdf": ROOT / "docs/report-latex/main.pdf"}
     for site, name in SITES.items():
         for p in sorted((ROOT / "configurations" / site).glob("*.cfg")):
-            newer = a.newer / p.name if a.newer else None
-            files[f"Configurations/{name}_Startup_Configs/{p.name}"] = newer if newer and newer.is_file() else p
+            startup = EXPORTS / p.name.replace("_intended", "_startup")
+            files[f"Configurations/{name}_Startup_Configs/{startup.name}"] = startup
+            if "_intended" in p.name:
+                files[f"Configurations/Intended/{p.name}"] = p
+    for r in ("TVI-ISPA-R01", "TVI-ISPB-R01"):
+        files[f"Configurations/ISP/{r}_startup.cfg"] = EXPORTS / f"{r}_startup.cfg"
+        files[f"Configurations/Intended/{r}_intended.cfg"] = ROOT / f"configurations/isp/{r}_intended.cfg"
     for src, dst in TREES.items():
         for p in sorted((ROOT / src).rglob("*")):
             if p.is_file():
