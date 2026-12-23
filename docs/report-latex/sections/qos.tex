@@ -1,0 +1,87 @@
+\section{Quality of Service}
+\label{sec:qos}
+
+\subsection{Design}
+
+A voice packet that arrives late is useless, while a file copy only becomes a
+little slower. On a full WAN link the router must therefore send voice first.
+The edge router marks packets when they arrive from the LAN and ignores the
+marking set by the PC, so a user cannot give a download voice priority.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Traffic classes on the WAN (shaper 2~Mbps in the lab)}
+\label{tab:qos}
+\begin{tabularx}{\textwidth}{@{}llYl@{}}
+\toprule
+Class & DSCP & Queue & Reason \\
+\midrule
+Voice & EF (46) & Strict priority, at most 20\% & Lowest delay~\cite{rfc3246}; the cap protects the others \\
+Video & AF31 (26) & At least 35\% & Needs bandwidth~\cite{rfc2597} \\
+Routing & CS6 (48) & At least 5\% & Keeps BGP and OSPF alive \\
+Guest & CS1 (8) & Rest & Least important \\
+Other data & 0 & Rest & Normal traffic \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Needspace{16\baselineskip}
+\begin{lstlisting}[caption={Marking and queueing policy on the edge routers},label={lst:qos}]
+policy-map TVI-LAN-MARK
+ class TVI-VOICE-IN
+  set dscp ef
+ class TVI-VIDEO-IN
+  set dscp af31
+ class class-default
+  set dscp default
+policy-map TVI-WAN-LLQ
+ class TVI-WAN-VOICE
+  priority percent 20 50000
+ class TVI-WAN-VIDEO
+  bandwidth percent 35
+ class TVI-WAN-CONTROL
+  bandwidth percent 5
+policy-map TVI-WAN-SHAPE
+ class class-default
+  shape average 2000000
+  service-policy TVI-WAN-LLQ
+\end{lstlisting}
+
+The router copies the DSCP value to the outer header before encryption, so the
+WAN queue still recognises voice inside the tunnel. The shaper creates a
+bottleneck that we control; it says nothing about the speed of a real link.
+
+\subsection{Results}
+
+We sent synthetic voice, video and data from Hanoi to HQ in three runs: (A)
+without data, (B) with data and one FIFO queue, (C) with data and the priority
+queue. The first series used the planned load at 2~Mbps. It failed: voice loss
+was 51.4\% in run A, before there was any congestion from data, so the virtual
+routers themselves could not carry the load.
+
+We then repeated the runs on an isolated copy with seven virtual machines, a
+1~Mbps shaper and one tenth of the packet rate.
+
+\begin{table}[!htb]
+\centering\small
+\caption{QoS test at reduced load (T10, 21/12/2026)}
+\label{tab:qosres}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Metric & A: no data & B: FIFO + data & C: priority + data \\
+\midrule
+Voice loss & 0\% & 72\% & 0\% \\
+Voice jitter & 242 ms & 840 ms & 239 ms \\
+Voice added delay, 95th percentile & 4,482 ms & 11,103 ms & 7,411 ms \\
+Video loss & 0\% & 69.4\% & 49.5\% \\
+Data loss & no data sent & 70.4\% & 73.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The markings arrived correctly at the receiver (EF and AF31) and all 450 voice
+packets got through in run C, against 28\% in run B. The queue therefore does
+protect voice from loss. Delay and jitter are far too high for a phone call in
+all three runs, even without congestion, so we mark T10 as FAIL and make no
+claim about call quality. The test needs hardware routers, or a host with more
+CPU, to give a useful delay figure.

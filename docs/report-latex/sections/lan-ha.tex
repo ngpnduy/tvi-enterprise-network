@@ -1,10 +1,4 @@
-% Member 2 (Kieu Gia Bao): campus switching, gateway redundancy, Layer 2 security.
-% DRAFT 21/12/2026. Numbers come from tests/evidence/lan/ and configurations/.
-% Final-project results of 21/12 are filled in. Remaining TODO: campus
-% figure, screenshots, and the SNMPv3 sentence once Member 5 decides.
-
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% Campus switching, gateway redundancy and Layer 2 security (Kieu Gia Bao)
 
 \section{Campus Switching, Gateway Redundancy and Layer 2 Security}
 \label{sec:lan}
@@ -12,8 +6,8 @@
 The brief asks for a campus with no single point of failure at Layer 2 or
 Layer 3 (p.~1), dual-stack addressing with port security, DHCP snooping and
 dynamic ARP inspection (p.~2), and first-hop redundancy with LACP (p.~3).
-This section describes how the three campuses meet those requirements and
-what the lab tests showed, including the parts that did not work.
+The three campuses meet most of these requirements in the lab; the two parts
+that did not work are explained in Section~\ref{sec:lan-limits}.
 
 \subsection{Site layout}
 
@@ -24,10 +18,9 @@ by a two-member LACP bundle (Port-channel1 on Gi0/0 and Gi0/1) that carries
 all campus VLANs, and by a separate routed link on Gi0/2 for OSPF. All
 switches run the IOSvL2 15.2 image in GNS3 with 1~GB of RAM each.
 
-% TODO: Figure (physical campus block, one site) from design/diagrams/,
-% with port IDs Gi0/0-0/3, Gi1/0 and the Po1 bundle.
+Figures~\ref{fig:phy-hq} to~\ref{fig:phy-dn} show the ports.
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \small
 \caption{Roles of the campus switches (same at every site)}
@@ -53,7 +46,7 @@ HQ, 40 at each branch) are placed in VLAN 999 and shut down.
 Table~\ref{tab:lan-choices} gives the reason for each mechanism and the
 alternative we considered.
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \small
 \caption{Layer 2 and gateway design choices}
@@ -86,7 +79,7 @@ from the start (\texttt{task\_assignment.md}). \\
 \addlinespace
 IPv6 gateway redundancy &
 VRRPv3, virtual link-local \texttt{fe80::1} (D11) &
-VRRPv3 (RFC~5798) supports IPv6 and ran on the image in the first check
+VRRPv3~\cite{rfc5798} supports IPv6 and ran on the image in the first check
 (04/12). Hosts use SLAAC and learn \texttt{fe80::1} as their router. &
 Does not fail over correctly on IOSvL2 (Section~\ref{sec:lan-limits}). Router
 preference in RAs was considered and not adopted, to avoid changing D11. \\
@@ -110,6 +103,33 @@ accept at most 15 DHCP packets per second, have \texttt{portfast edge}, and
 allow two MAC addresses with \texttt{violation restrict}, so a violation
 drops the frame and logs it but keeps the port up.
 
+Listing~\ref{lst:acc} is the configuration of one user port and one uplink.
+
+\Needspace{16\baselineskip}
+\begin{lstlisting}[caption={TVI-HQ-ACC01, user port and uplink (startup configuration)},label={lst:acc}]
+interface GigabitEthernet1/0
+ description TVI-HQ-PC10
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security
+ negotiation auto
+ spanning-tree portfast edge
+ ip dhcp snooping limit rate 15
+!
+interface GigabitEthernet0/0
+ description TRUNK-TO-TVI-HQ-DIST01
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99,150
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ ip arp inspection trust
+ negotiation auto
+ ip dhcp snooping trust
+\end{lstlisting}
+
 Dynamic ARP inspection is on VLAN 10 at all sites. Hanoi also has it on
 VLAN 20, where one static host is approved through the ARP ACL
 \texttt{TVI-STATIC} (\texttt{10.20.8.4} with its MAC). The ACL has no
@@ -122,8 +142,9 @@ On the final integrated project, Hanoi PC20 no longer uses the static
 address. It takes a DHCP lease (\texttt{10.20.8.24}) from SRV01, its binding
 appears on Gi1/1 in VLAN 20, and it reached its gateway 5/5 and SRV01 3/3
 with DAI active. It therefore passes DAI through the binding table and does
-not need the static exception. The \texttt{10.20.8.4} entry is kept for a
-future static host until the team decides whether to remove it.
+not need the static exception. The team decided to remove the
+\texttt{10.20.8.4} entry (decision D27), but this change was not applied
+before submission, so it is still in the exported configuration.
 
 IPv6 first-hop security is limited. RA guard policies could be created on
 IOSvL2, but attaching them failed on every method we tried (per port:
@@ -136,9 +157,9 @@ login, on the VLAN 99 address of each switch. Plain HTTP is disabled on all
 12 switches and only \texttt{ip http secure-server} (HTTPS) remains. After
 the change SSH still answered on every switch, port 80 was refused, and the
 configuration was saved. There is no SNMP community, so SNMPv1 and v2c are
-off. SNMPv3 is not configured yet; a read-only authPriv configuration is
-prepared in \texttt{lab/modules/lan/snmpv3.cfg}.
-% TODO: update the SNMPv3 sentence after Member 5 decides.
+off. For SNMPv3 the team chose read-only authPriv access from
+\texttt{10.10.1.20} (decision D26). The configuration is written in
+\path{lab/modules/lan/snmpv3.cfg} but was not deployed.
 
 After the restore test, Hanoi ACC01 had lost the RSA key that its SSH
 configuration points to, so SSH was disabled. The 2048-bit key was
@@ -151,7 +172,7 @@ Table~\ref{tab:lan-tests} summarises the tests. Raw output is in
 development project \texttt{N2-dev}, one site at a time to stay within host
 memory.
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \small
 \caption{LAN test results}
@@ -202,10 +223,42 @@ Partial \\
 \end{tabularx}
 \end{table}
 
-% TODO: screenshots with hostname and timestamp:
-%  - show etherchannel summary during the cable cut (T02)
-%  - continuous ping with the lost sequence numbers (T03 IPv4)
-%  - show ip arp inspection statistics vlan 10 after the spoof test (T09)
+Listings~\ref{lst:lacp} to~\ref{lst:dai} are extracts from the console logs.
+
+\Needspace{10\baselineskip}
+\begin{lstlisting}[caption={Port-channel before the cut and while Gi0/1 is down (TVI-HQ-DIST02, 14/12/2026)},label={lst:lacp}]
+TVI-HQ-DIST02#show etherchannel summary | begin Group
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)
+
+TVI-HQ-DIST02#show etherchannel summary | begin Group
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(s)
+\end{lstlisting}
+
+\Needspace{15\baselineskip}
+\begin{lstlisting}[caption={HSRP roles, then PC10 pinging PC20 while DIST01 loses its SVIs (HQ, 15/12/2026)},label={lst:hsrp}]
+TVI-HQ-DIST01#show standby brief
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   110 P Active  local           10.10.20.3      10.10.20.1
+Vl20        20   110 P Active  local           10.10.4.3       10.10.4.1
+
+TVI-HQ-PC10> ping 10.10.4.11 -c 160
+84 bytes from 10.10.4.11 icmp_seq=20 ttl=63 time=4.848 ms
+84 bytes from 10.10.4.11 icmp_seq=21 ttl=63 time=5.331 ms
+10.10.4.11 icmp_seq=22 timeout
+10.10.4.11 icmp_seq=23 timeout
+84 bytes from 10.10.4.11 icmp_seq=24 ttl=63 time=9.413 ms
+84 bytes from 10.10.4.11 icmp_seq=25 ttl=63 time=7.754 ms
+\end{lstlisting}
+
+\Needspace{7\baselineskip}
+\begin{lstlisting}[caption={Snooping binding and DAI dropping a spoofed address (TVI-HN-ACC01, 14/12/2026)},label={lst:dai}]
+00:50:79:66:68:05   10.20.14.22      3594        dhcp-snooping   10    GigabitEthernet1/0
+Total number of bindings: 1
+*Dec 14 06:05:08.032: %SW_DAI-4-DHCP_SNOOPING_DENY: 2 Invalid ARPs (Req) on Gi1/0,
+  vlan 10.([0050.7966.6805/10.20.14.50/ffff.ffff.ffff/10.20.14.50/06:05:07 UTC Mon Dec 14 2026])
+\end{lstlisting}
 
 \subsection{Limitations found in testing}
 \label{sec:lan-limits}
@@ -240,10 +293,10 @@ cycle (30~s reachable, 5~s delay, 3 probes). A Linux server answered the
 same probe in 6~ms and kept its entry.
 
 \paragraph{Scope of DHCP and DAI.}
-Only VLAN 10 had a DHCP relay at the time of the tests, so DAI is limited to
-VLAN 10 (and VLAN 20 in Hanoi). Member~4 has since added relays at HQ
-(\texttt{B16-HQ-relay-add.cfg}). DAI should be extended to a VLAN only after
-it has a real lease or an approved static host. Snooping bindings are lost
+Only VLAN 10 had a DHCP relay when DAI was tested, so DAI is limited to
+VLAN 10 (and VLAN 20 in Hanoi). Relays for the other client VLANs were added
+later. DAI should be extended to a VLAN only after it has a real lease or an
+approved static host. Snooping bindings are lost
 on reload, so hosts must renew after an access switch restarts.
 
 \paragraph{Test hosts.}
