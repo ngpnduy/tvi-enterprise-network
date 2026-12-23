@@ -14,7 +14,7 @@ Class CC04. Members: Nguyen Xuan An 2452023, Kieu Gia Bao 2410236, Nguyen Duc Tr
 | `Configurations/Policy_Modules/` | Access lists, relay, NAT and QoS for each device, with rollback files |
 | `Configurations/Servers/` | Kea DHCP, BIND, chrony and rsyslog files for SRV01 and SRV02 |
 | `Automation/` | `auto_provision.py`, `inventory.yaml`, payloads, `backups/`, `logs/` |
-| `design/`, `tests/`, `lab/` | IP plan, cable list, Draw.io diagrams, test table, console evidence, SNMPv3 template |
+| `Configurations/link-map.csv` | Cable list used to rebuild the lab |
 
 `*_startup.cfg` files are exports of `show startup-config`; the first line gives the date (Hanoi switches 21/12/2026, all others 23/12/2026). They already contain the access lists, NAT and QoS.
 `*_intended.cfg` files are configurations as designed, not exports. In the submission folders this applies to the two leaves and two spines. The designed edge and ISP files are kept in `Configurations/Intended/` because they carry comments.
@@ -46,7 +46,7 @@ Offline mode compares the policy with the exported configurations of the 12 swit
 ## 2. Build the lab
 
 1. Install GNS3 2.2.61 with KVM. Import Cisco IOSv 15.9(3)M6, IOSvL2 15.2, Arista vEOS 4.29.2F and Ubuntu 24.04. Images are not included because of their licences.
-2. Create the nodes and cables from `design/link-map.csv` and `design/diagrams/physical-topology.drawio`.
+2. Create the nodes and cables from `Configurations/link-map.csv` and the topology figures in the report.
 3. On each switch, open the console, enter `configure terminal`, paste the startup file, create a local user with privilege 15, run `crypto key generate rsa modulus 2048`, then `write memory`.
 4. Load the ISP routers, then the edge routers. Use the same IKEv2 key on both ends of a tunnel.
 5. Copy `Configurations/Servers/srv01` and `srv02` to the two Ubuntu servers and run `install.sh`.
@@ -76,4 +76,4 @@ The first command only prints the plan and a `RUN_ID`. The second applies the pl
 | BGP | `show ip bgp` on HQ-EDGE01 | 10.20.0.0/16 and 10.30.0.0/16 with local preference 200 |
 | DHCP | `ip dhcp` on a PC | Lease from 10.10.2.11 |
 
-Items that are not finished are listed in section 14 of the report.
+Items that are not finished are listed in section 14 of the report. Raw test logs, Draw.io sources and design tables are in the private project repository: https://github.com/ngpnduy/tvi-enterprise-network

@@ -12,7 +12,8 @@ The core of the network works: switching, IPv4 gateway redundancy, internal
 routing, encrypted WAN with failover, central DHCP and DNS, Layer 2 security and
 automation. Four items did not reach their target and are reported as such:
 IPv6 gateway failover, voice delay under load, the full data-centre fabric with
-spines and campus border, and the last part of the security tests in Da Nang.
+spines and campus border, and DHCP for branch clients, which worked on 20 and 21/12
+but not in the last session on 23/12.
 SD-WAN, zero trust access and wireless are designed on paper only.
 Section~\ref{sec:status} gives the complete status.
 
@@ -34,7 +35,7 @@ TVI need & Decision & Evidence \\
 \midrule
 No outage from one failed device or cable &
 Two distribution switches and two edge routers per site, two ISPs, two spines &
-IPv4 gateway failover lost 2 packets; every single-tunnel and edge failure found the other path. IPv6 gateway failover fails on the lab image \\
+IPv4 gateway failover lost 2 packets; every single-tunnel and edge failure found the other path, but a dead edge router took 153~s. IPv6 gateway failover fails on the lab image \\
 \addlinespace
 Fewer broadcast storms &
 One VLAN per department, rapid spanning tree with fixed roots, EVPN instead of flooding in the data centre &
@@ -50,7 +51,7 @@ Da Nang kept Internet access while both of its tunnels were down \\
 \addlinespace
 Guests and IoT kept away from company data &
 Access lists on every VLAN gateway, generated from one policy table &
-23/23 policy checks at HQ and 20/20 internal checks in Hanoi; Da Nang not finished \\
+Client policy checks as expected: HQ 23/23, Hanoi 20/20 and 8/8, Da Nang 18/18 \\
 \addlinespace
 Clear voice on a busy WAN &
 DSCP marking and a priority queue for voice &

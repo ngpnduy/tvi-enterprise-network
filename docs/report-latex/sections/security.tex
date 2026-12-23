@@ -80,19 +80,28 @@ placeholders.
 \centering\small
 \caption{Security tests (T08) with real clients}
 \label{tab:sec}
-\begin{tabularx}{\textwidth}{@{}lYl@{}}
+\begin{tabularx}{\textwidth}{@{}lYL{3.6cm}@{}}
 \toprule
 Site & Result & Status \\
 \midrule
 HQ & 23/23 checks as expected, IPv4 and IPv6. Guest, IoT and corporate deny counters increased. SSH from PC10 to the management network refused & Done \\
 \addlinespace
-Hanoi & 20/20 internal checks. SSH from VLAN~99 to both distribution switches worked on IPv4; from a wrong VLAN~99 source it was refused. SSH over IPv6 from the management PC timed out & Internet checks with clients not run \\
+Hanoi & 20/20 internal checks. SSH from VLAN~99 to both distribution switches worked on IPv4; from a wrong VLAN~99 source it was refused. SSH over IPv6 from the management PC timed out. On 23/12, 8/8 further checks: guest reached the Internet by ping, TCP~80 and IPv6 but not HQ; IoT was blocked & SSH over IPv6 open \\
 \addlinespace
-Da Nang & Lists loaded and saved on both switches & Client tests not run \\
+Da Nang & 18/18 checks on 23/12, IPv4 and IPv6, from corporate, guest, IoT and voice clients. Every blocked check raised a deny counter & Fixed IPv4 addresses, because DHCP failed (see below) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 As an example, the guest deny line on HN-DIST01 (sequence 210) went from 0 to
 13 matches during the Hanoi run and the IoT deny line (sequence 1430) from 0
-to 14. T08 stays open until Da Nang is complete.
+to 14. Figure~\ref{fig:s-acl} shows the same policy from a guest PC in Da Nang.
+
+On 23/12 the clients we tried in Hanoi and Da Nang could not get a DHCP lease, although
+an HQ client could. The two Hanoi distribution switches had received no DHCP
+message at all (all counters 0), while the HQ switches had counted theirs. The
+request is therefore lost before the relay. We found no relevant
+difference between the DHCP settings of the access switches at the three sites, and restarting DN-ACC01 did not help. The same
+branches had working leases on 20 and 21/12, and we have not found the cause. For
+the tests above we gave these clients temporary fixed addresses and did not save
+them. T08 stays partial because the DHCP exception was not tested again.

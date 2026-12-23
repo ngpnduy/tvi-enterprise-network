@@ -1,0 +1,2447 @@
+### 2026-12-23 21:10:51
+show ip route 10.10.2.11
+Routing entry for 10.10.0.0/16
+  Known via "ospf 30", distance 110, metric 10
+  Tag 65010, type extern 2, forward metric 1
+  Last update from 10.30.0.38 on GigabitEthernet1/1, 00:02:21 ago
+  Routing Descriptor Blocks:
+  * 10.30.0.38, from 10.30.0.3, 00:02:21 ago, via GigabitEthernet1/1
+      Route metric is 10, traffic share count is 1
+      Route tag 65010
+TVI-DN-DIST01#
+### 2026-12-23 21:10:52
+ping 10.10.2.11 source Vlan10 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.10.2.11, timeout is 2 seconds:
+Packet sent with a source address of 10.30.15.2 
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 39/43/52 ms
+TVI-DN-DIST01#
+### 2026-12-23 21:10:53
+ping 10.10.2.12 source Vlan10 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.10.2.12, timeout is 2 seconds:
+Packet sent with a source address of 10.30.15.2 
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 51/96/225 ms
+TVI-DN-DIST01#
+### 2026-12-23 21:10:55
+show running-config interface Vlan10
+Building configuration...
+
+Current configuration : 610 bytes
+!
+interface Vlan10
+ ip address 10.30.15.2 255.255.255.128
+ ip access-group TVI-CORP-IN-V4 in
+ ip helper-address 10.10.2.11 
+ ip helper-address 10.10.2.12 
+ standby version 2
+ standby 10 ip 10.30.15.1
+ standby 10 priority 110
+ standby 10 preempt delay minimum 60
+ ip ospf 30 area 0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:30:10::2/64
+ ipv6 nd other-config-flag
+ ipv6 dhcp server TVI-V6-DNS
+ ipv6 traffic-filter TVI-CORP-IN-V6 in
+ ipv6 ospf 30 area 0
+ vrrp 10 address-family ipv6
+  priority 110
+  preempt delay minimum 60
+  address FE80::1 primary
+  address 2001:DB8:30:10::1/64
+  exit-vrrp
+end
+
+TVI-DN-DIST01#
+### 2026-12-23 21:10:55
+show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.30.0.3         0   FULL/  -        00:00:39    10.30.0.38      GigabitEthernet1/1
+10.30.0.2         0   FULL/  -        00:00:36    10.30.0.34      GigabitEthernet0/2
+TVI-DN-DIST01#
+### 2026-12-23 21:10:57
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   110 P Active  local           10.30.15.3      10.30.15.1
+Vl20        20   110 P Active  local           10.30.14.3      10.30.14.1
+Vl30        30   110 P Active  local           10.30.4.3       10.30.4.1
+Vl40        40   110 P Active  local           10.30.12.3      10.30.12.1
+Vl50        50   110 P Active  local           10.30.64.3      10.30.64.1
+Vl60        60   110 P Active  local           10.30.8.3       10.30.8.1
+Vl99        99   110 P Active  local           10.30.1.3       10.30.1.1
+Vl150       150  110 P Active  local           10.30.72.3      10.30.72.1
+Vl151       151  110 P Active  local           10.30.80.3      10.30.80.1
+Vl152       152  110 P Active  local           10.30.88.3      10.30.88.1
+TVI-DN-DIST01#
+### 2026-12-23 21:11:02
+show ip bgp summary | begin Neighbor
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.30.0.4       4        65030       0       0        1    0    0 never    Active
+10.255.1.9      4        65010      46      45        8    0    0 00:03:39        1
+192.0.2.9       4        65100       7       6        8    0    0 00:03:43        1
+TVI-DN-EDGE01#
+### 2026-12-23 21:11:02
+show crypto ikev2 sa | include READY
+2         192.0.2.10/500        192.0.2.2/500         none/none            READY  
+TVI-DN-EDGE01#
+### 2026-12-23 21:11:02
+show ip route 10.30.0.0 255.255.0.0
+Routing entry for 10.30.0.0/16
+  Known via "ospf 10", distance 110, metric 10
+  Tag 65030, type extern 2, forward metric 1
+  Last update from 10.10.0.38 on GigabitEthernet1/1, 00:02:25 ago
+  Routing Descriptor Blocks:
+  * 10.10.0.38, from 10.10.0.3, 00:02:25 ago, via GigabitEthernet1/1
+      Route metric is 10, traffic share count is 1
+      Route tag 65030
+TVI-HQ-DIST01#
+### 2026-12-23 21:11:03
+ping 10.10.2.11 repeat 3
+Type escape sequence to abort.
+Sending 3, 100-byte ICMP Echos to 10.10.2.11, timeout is 2 seconds:
+!!!
+Success rate is 100 percent (3/3), round-trip min/avg/max = 11/17/31 ms
+TVI-HQ-DIST01#
+### 2026-12-23 21:11:03
+show ip arp 10.10.2.11
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.10.2.11              0   5254.0012.3400  ARPA   Vlan70
+TVI-HQ-DIST01#
+### 2026-12-23 21:12:27
+show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+Total number of bindings: 0
+
+TVI-DN-ACC01#
+### 2026-12-23 21:12:27
+show ip dhcp snooping statistics
+ Packets Forwarded                                     = 33
+ Packets Dropped                                       = 0
+ Packets Dropped From untrusted ports                  = 0
+TVI-DN-ACC01#
+### 2026-12-23 21:12:29
+show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/0       on               802.1q         trunking      999
+Gi0/1       on               802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gi0/0       10,20,30,40,50,60,99,150-152
+Gi0/1       10,20,30,40,50,60,99,150-152
+
+Port        Vlans allowed and active in management domain
+Gi0/0       10,20,30,40,50,60,99,150-152
+Gi0/1       10,20,30,40,50,60,99,150-152
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/0       10,20,30,40,50,60,99,150-152
+Gi0/1       none
+TVI-DN-ACC01#
+### 2026-12-23 21:12:30
+show spanning-tree vlan 10
+
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    24586
+             Address     0cf8.a47e.0000
+             Cost        4
+             Port        1 (GigabitEthernet0/0)
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     0cea.3e0d.0000
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  300 sec
+
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/0               Root FWD 4         128.1    P2p 
+Gi0/1               Altn BLK 4         128.2    P2p 
+Gi1/0               Desg FWD 4         128.5    P2p Edge 
+
+
+TVI-DN-ACC01#
+### 2026-12-23 21:12:33
+show ip access-lists TVI-CORP-IN-V4 | include match
+    310 permit udp 10.30.15.2 0.0.0.1 host 224.0.0.102 eq 1985 (89 matches)
+    320 permit udp 10.30.14.2 0.0.0.1 host 224.0.0.102 eq 1985 (89 matches)
+    330 permit udp 10.30.4.2 0.0.0.1 host 224.0.0.102 eq 1985 (89 matches)
+TVI-DN-DIST01#
+### 2026-12-23 21:12:33
+show ip interface Vlan10 | include access list|Helper|helper
+  Helper addresses are 10.10.2.11
+  Outgoing access list is not set
+  Inbound  access list is TVI-CORP-IN-V4
+TVI-DN-DIST01#
+### 2026-12-23 21:13:36
+show ip dhcp relay information trusted-sources
+List of trusted sources of relay agent information option:
+
+TVI-DN-DIST01#
+### 2026-12-23 21:13:37
+show ip traffic | include DHCP|BOOTP
+TVI-DN-DIST01#
+### 2026-12-23 21:13:45
+show running-config | include dhcp
+ipv6 dhcp pool TVI-V6-DNS
+ ipv6 dhcp server TVI-V6-DNS
+ ipv6 dhcp server TVI-V6-DNS
+ ipv6 dhcp server TVI-V6-DNS
+ ipv6 dhcp server TVI-V6-DNS
+ ipv6 dhcp server TVI-V6-DNS
+ ipv6 dhcp server TVI-V6-DNS
+ ipv6 dhcp server TVI-V6-DNS
+ ipv6 dhcp server TVI-V6-DNS
+ ipv6 dhcp server TVI-V6-DNS
+TVI-DN-DIST01#
+### 2026-12-23 21:13:46
+show ip sockets
+Proto        Remote      Port      Local       Port  In Out  Stat TTY OutputIF
+ 17       --listen--          10.30.0.1        1985   0   0 10001001   0 
+ 17(v6)   --listen--          FE80::1           547   0   0 10020001   0 
+ 17       --listen--          10.30.0.1         123   0   0 10001001   0 
+ 17(v6)   --listen--          FE80::1           123   0   0 10020001   0 
+ 17     0.0.0.0             0 10.30.0.1        2228   0   0   211   0 
+ 17     0.0.0.0             0 10.30.0.1          67   0   0 10002211   0 
+ 17     10.10.2.11        514 10.30.0.1       54822   0   0 400210   0 
+ 17     10.10.2.12        514 10.30.0.1       52772   0   0 400210   0 
+TVI-DN-DIST01#
+### 2026-12-23 21:14:17
+show ip access-lists TVI-CORP-IN-V4 | include bootp
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.15.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.15.3 eq bootps
+    30 permit udp host 10.10.2.11 eq bootps host 10.30.14.2 eq bootps
+    40 permit udp host 10.10.2.11 eq bootps host 10.30.14.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps host 10.30.4.2 eq bootps
+    60 permit udp host 10.10.2.11 eq bootps host 10.30.4.3 eq bootps
+    70 permit udp host 10.10.2.12 eq bootps host 10.30.15.2 eq bootps
+    80 permit udp host 10.10.2.12 eq bootps host 10.30.15.3 eq bootps
+    90 permit udp host 10.10.2.12 eq bootps host 10.30.14.2 eq bootps
+    100 permit udp host 10.10.2.12 eq bootps host 10.30.14.3 eq bootps
+    110 permit udp host 10.10.2.12 eq bootps host 10.30.4.2 eq bootps
+    120 permit udp host 10.10.2.12 eq bootps host 10.30.4.3 eq bootps
+    130 permit udp host 10.10.2.11 eq bootps 10.30.15.0 0.0.0.127 eq bootpc
+    140 permit udp host 10.10.2.11 eq bootps 10.30.14.0 0.0.0.255 eq bootpc
+    150 permit udp host 10.10.2.11 eq bootps 10.30.4.0 0.0.3.255 eq bootpc
+    160 permit udp host 10.10.2.12 eq bootps 10.30.15.0 0.0.0.127 eq bootpc
+    170 permit udp host 10.10.2.12 eq bootps 10.30.14.0 0.0.0.255 eq bootpc
+    180 permit udp host 10.10.2.12 eq bootps 10.30.4.0 0.0.3.255 eq bootpc
+    190 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    200 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    210 permit udp any eq bootpc host 10.10.2.12 eq bootps
+TVI-DN-DIST01#
+### 2026-12-23 21:14:29
+show mac address-table vlan 10
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+  10    0000.0c9f.f00a    DYNAMIC     Gi0/0
+  10    0000.5e00.020a    DYNAMIC     Gi0/0
+  10    0050.7966.6806    STATIC      Gi1/0 
+  10    0cec.556c.800a    DYNAMIC     Gi0/0
+  10    0cf8.a47e.0003    DYNAMIC     Gi0/0
+Total Mac Addresses for this criterion: 5
+TVI-DN-ACC01#
+### 2026-12-23 21:14:29
+show ip dhcp snooping
+Switch DHCP snooping is disabled
+Switch DHCP gleaning is disabled
+DHCP snooping is configured on following VLANs:
+none
+DHCP snooping is operational on following VLANs:
+none
+DHCP snooping is configured on the following L3 Interfaces:
+
+Insertion of option 82 is enabled
+   circuit-id default format: vlan-mod-port
+   remote-id: 0cf8.a47e.0000 (MAC)
+Option 82 on untrusted port is not allowed
+Verification of hwaddr field is enabled
+Verification of giaddr field is enabled
+DHCP snooping trust/rate is configured on the following Interfaces:
+
+Interface                  Trusted    Allow option    Rate limit (pps)
+-----------------------    -------    ------------    ----------------   
+TVI-DN-DIST01#
+### 2026-12-23 21:14:30
+show mac address-table vlan 10
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+  10    0050.7966.6806    DYNAMIC     Gi0/3
+  10    0cec.556c.800a    DYNAMIC     Po1
+Total Mac Addresses for this criterion: 2
+TVI-DN-DIST01#
+### 2026-12-23 21:14:30
+show ip arp vlan 10
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.30.15.2              -   0cf8.a47e.800a  ARPA   Vlan10
+Internet  10.30.15.1              -   0000.0c9f.f00a  ARPA   Vlan10
+TVI-DN-DIST01#
+### 2026-12-23 21:14:31
+show ip dhcp relay
+% Incomplete command.
+
+TVI-DN-DIST01#
+### 2026-12-23 21:14:32
+show interfaces Vlan10 | include packets|line
+Vlan10 is up, line protocol is up 
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 1000 bits/sec, 1 packets/sec
+     152 packets input, 13700 bytes, 0 no buffer
+     645 packets output, 60260 bytes, 0 underruns
+TVI-DN-DIST01#
+### 2026-12-23 21:15:40
+show ip access-lists TVI-CORP-IN-V4 | include match
+    310 permit udp 10.30.15.2 0.0.0.1 host 224.0.0.102 eq 1985 (157 matches)
+    320 permit udp 10.30.14.2 0.0.0.1 host 224.0.0.102 eq 1985 (157 matches)
+    330 permit udp 10.30.4.2 0.0.0.1 host 224.0.0.102 eq 1985 (156 matches)
+TVI-DN-DIST02#
+### 2026-12-23 21:15:41
+show ip access-lists TVI-GUEST-IN-V4 | include match
+    170 permit udp 10.30.12.2 0.0.0.1 host 224.0.0.102 eq 1985 (158 matches)
+TVI-DN-DIST02#
+### 2026-12-23 21:15:41
+show ip dhcp snooping statistics detail
+ Packets Processed by DHCP Snooping                    = 39
+ Packets Dropped Because 
+   IDB not known                                       = 0
+   Queue full                                          = 0
+   Interface is in errdisabled                         = 0
+   Rate limit exceeded                                 = 0
+   Received on untrusted ports                         = 0
+   Nonzero giaddr                                      = 0
+   Source mac not equal to chaddr                      = 0
+   No binding entry                                    = 0
+   Insertion of opt82 fail                             = 0
+   Unknown packet                                      = 0
+   Interface Down                                      = 0
+   Unknown output interface                            = 0
+   Misdirected Packets                                 = 0
+   Packets with Invalid Size                           = 0
+   Packets with Invalid Option                         = 0
+TVI-DN-ACC01#
+### 2026-12-23 21:15:43
+show ip dhcp snooping
+Switch DHCP snooping is enabled
+Switch DHCP gleaning is disabled
+DHCP snooping is configured on following VLANs:
+10,20,30,40,50,60,150-152
+DHCP snooping is operational on following VLANs:
+10,20,30,40,50,60,150-152
+DHCP snooping is configured on the following L3 Interfaces:
+
+Insertion of option 82 is disabled
+   circuit-id default format: vlan-mod-port
+   remote-id: 0cea.3e0d.0000 (MAC)
+Option 82 on untrusted port is not allowed
+Verification of hwaddr field is enabled
+Verification of giaddr field is enabled
+DHCP snooping trust/rate is configured on the following Interfaces:
+
+Interface                  Trusted    Allow option    Rate limit (pps)
+-----------------------    -------    ------------    ----------------   
+GigabitEthernet0/0         yes        yes             unlimited
+  Custom circuit-ids:
+GigabitEthernet0/1         yes        yes             unlimited
+  Custom circuit-ids:
+GigabitEthernet1/0         no         no              15        
+  Custom circuit-ids:
+GigabitEthernet1/1         no         no              15        
+  Custom circuit-ids:
+GigabitEthernet1/2         no         no              15        
+  Custom circuit-ids:
+TVI-DN-ACC01#
+### 2026-12-23 21:15:44
+show logging | include DHCP|DAI|ARP|SNOOP
+TVI-DN-ACC01#
+### 2026-12-23 21:15:41
+show ip access-lists | include match
+    310 permit udp 10.30.15.2 0.0.0.1 host 224.0.0.102 eq 1985 (158 matches)
+    320 permit udp 10.30.14.2 0.0.0.1 host 224.0.0.102 eq 1985 (157 matches)
+    330 permit udp 10.30.4.2 0.0.0.1 host 224.0.0.102 eq 1985 (158 matches)
+    170 permit udp 10.30.12.2 0.0.0.1 host 224.0.0.102 eq 1985 (156 matches)
+    370 permit udp 10.30.64.2 0.0.0.1 host 224.0.0.102 eq 1985 (156 matches)
+    380 permit udp 10.30.72.2 0.0.0.1 host 224.0.0.102 eq 1985 (156 matches)
+    390 permit udp 10.30.80.2 0.0.0.1 host 224.0.0.102 eq 1985 (157 matches)
+    400 permit udp 10.30.88.2 0.0.0.1 host 224.0.0.102 eq 1985 (155 matches)
+    150 permit udp 10.30.8.2 0.0.0.1 host 224.0.0.102 eq 1985 (155 matches)
+TVI-DN-DIST01#
+### 2026-12-23 21:15:42
+show processes | include DHCP|BOOTP
+ 102 Mwe  11D1C40             3           5      600 10964/12000 DHCP Snooping   
+ 103 Mwe  11D747C             0           1        0 11636/12000 DHCP Snooping db
+ 248 Mwe  11CD4DF             0           2        0 11316/12000 DHCP Security He
+ 268 Mwe  2C46832           394         499      789 20484/24000 DHCPD Receive   
+ 302 Mwe   4C9E22             0           6        0 11252/12000 DHCPv6 Database 
+ 303 Mwe   4BEBAF             0           4        0 10948/12000 DHCPv6 Server   
+ 304 Mwe   4A6977             1           1     1000 10788/12000 DHCPv6 Listener 
+ 305 Mwe   4C9B6D             0           1        0 11684/12000 DHCPv6 DB Timer 
+ 312 Mwe  247FDBB             1           5      200 11444/12000 DHCPD Timer     
+ 313 Msi  249CD83             4           9      444 10812/12000 DHCPD Database  
+TVI-DN-DIST01#
+### 2026-12-23 21:15:57
+show running-config all | include service dhcp|bootp
+service dhcp
+no ip dhcp snooping wireless bootp-broadcast enable
+ip bootp server
+ permit udp host 10.10.2.11 eq bootps host 10.30.15.2 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.15.3 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.14.2 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.14.3 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.4.2 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.4.3 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.15.2 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.15.3 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.14.2 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.14.3 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.4.2 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.4.3 eq bootps
+ permit udp host 10.10.2.11 eq bootps 10.30.15.0 0.0.0.127 eq bootpc
+ permit udp host 10.10.2.11 eq bootps 10.30.14.0 0.0.0.255 eq bootpc
+ permit udp host 10.10.2.11 eq bootps 10.30.4.0 0.0.3.255 eq bootpc
+ permit udp host 10.10.2.12 eq bootps 10.30.15.0 0.0.0.127 eq bootpc
+ permit udp host 10.10.2.12 eq bootps 10.30.14.0 0.0.0.255 eq bootpc
+ permit udp host 10.10.2.12 eq bootps 10.30.4.0 0.0.3.255 eq bootpc
+ permit udp any eq bootpc host 255.255.255.255 eq bootps
+ permit udp any eq bootpc host 10.10.2.11 eq bootps
+ permit udp any eq bootpc host 10.10.2.12 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.12.2 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.12.3 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.12.2 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.12.3 eq bootps
+ permit udp host 10.10.2.11 eq bootps 10.30.12.0 0.0.1.255 eq bootpc
+ permit udp host 10.10.2.12 eq bootps 10.30.12.0 0.0.1.255 eq bootpc
+ permit udp any eq bootpc host 255.255.255.255 eq bootps
+ permit udp any eq bootpc host 10.10.2.11 eq bootps
+ permit udp any eq bootpc host 10.10.2.12 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.64.2 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.64.3 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.72.2 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.72.3 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.80.2 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.80.3 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.88.2 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.88.3 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.64.2 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.64.3 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.72.2 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.72.3 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.80.2 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.80.3 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.88.2 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.88.3 eq bootps
+ permit udp host 10.10.2.11 eq bootps 10.30.64.0 0.0.7.255 eq bootpc
+ permit udp host 10.10.2.11 eq bootps 10.30.72.0 0.0.7.255 eq bootpc
+ permit udp host 10.10.2.11 eq bootps 10.30.80.0 0.0.7.255 eq bootpc
+ permit udp host 10.10.2.11 eq bootps 10.30.88.0 0.0.7.255 eq bootpc
+ permit udp host 10.10.2.12 eq bootps 10.30.64.0 0.0.7.255 eq bootpc
+ permit udp host 10.10.2.12 eq bootps 10.30.72.0 0.0.7.255 eq bootpc
+ permit udp host 10.10.2.12 eq bootps 10.30.80.0 0.0.7.255 eq bootpc
+ permit udp host 10.10.2.12 eq bootps 10.30.88.0 0.0.7.255 eq bootpc
+ permit udp any eq bootpc host 255.255.255.255 eq bootps
+ permit udp any eq bootpc host 10.10.2.11 eq bootps
+ permit udp any eq bootpc host 10.10.2.12 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.8.2 eq bootps
+ permit udp host 10.10.2.11 eq bootps host 10.30.8.3 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.8.2 eq bootps
+ permit udp host 10.10.2.12 eq bootps host 10.30.8.3 eq bootps
+ permit udp host 10.10.2.11 eq bootps 10.30.8.0 0.0.3.255 eq bootpc
+ permit udp host 10.10.2.12 eq bootps 10.30.8.0 0.0.3.255 eq bootpc
+ permit udp any eq bootpc host 255.255.255.255 eq bootps
+ permit udp any eq bootpc host 10.10.2.11 eq bootps
+ permit udp any eq bootpc host 10.10.2.12 eq bootps
+TVI-DN-DIST01#
+### 2026-12-23 21:16:19
+show ip access-lists TVI-CORP-IN-V4 | include match
+    310 permit udp 10.30.15.2 0.0.0.1 host 224.0.0.102 eq 1985 (172 matches)
+    320 permit udp 10.30.14.2 0.0.0.1 host 224.0.0.102 eq 1985 (171 matches)
+    330 permit udp 10.30.4.2 0.0.0.1 host 224.0.0.102 eq 1985 (172 matches)
+    540 permit ip any 10.30.14.0 0.0.0.255 (12 matches)
+TVI-DN-DIST01#
+### 2026-12-23 21:30:13
+show ip route | include 0.0.0.0/0|10.10.0.0
+O*E2  0.0.0.0/0 [110/10] via 10.20.0.38, 00:01:45, GigabitEthernet1/1
+O E2     10.10.0.0/16 [110/10] via 10.20.0.38, 00:01:45, GigabitEthernet1/1
+TVI-HN-DIST01#
+### 2026-12-23 21:30:13
+ping 10.10.2.11 source Vlan20 repeat 3
+Type escape sequence to abort.
+Sending 3, 100-byte ICMP Echos to 10.10.2.11, timeout is 2 seconds:
+Packet sent with a source address of 10.20.8.2 
+!!!
+Success rate is 100 percent (3/3), round-trip min/avg/max = 52/52/54 ms
+TVI-HN-DIST01#
+### 2026-12-23 21:30:14
+show ip access-lists TVI-CORP-IN-V4 | include match
+    310 permit udp 10.20.14.2 0.0.0.1 host 224.0.0.102 eq 1985 (56 matches)
+    320 permit udp 10.20.8.2 0.0.0.1 host 224.0.0.102 eq 1985 (55 matches)
+    330 permit udp 10.20.10.2 0.0.0.1 host 224.0.0.102 eq 1985 (55 matches)
+TVI-HN-DIST01#
+### 2026-12-23 21:30:21
+ping 203.0.113.20 source Vlan40 repeat 3
+Type escape sequence to abort.
+Sending 3, 100-byte ICMP Echos to 203.0.113.20, timeout is 2 seconds:
+Packet sent with a source address of 10.20.12.2 
+...
+Success rate is 0 percent (0/3)
+TVI-HN-DIST01#
+### 2026-12-23 21:30:37
+show ip access-lists TVI-CORP-IN-V4 | include match
+    310 permit udp 10.20.14.2 0.0.0.1 host 224.0.0.102 eq 1985 (63 matches)
+    320 permit udp 10.20.8.2 0.0.0.1 host 224.0.0.102 eq 1985 (63 matches)
+    330 permit udp 10.20.10.2 0.0.0.1 host 224.0.0.102 eq 1985 (64 matches)
+TVI-HN-DIST01#
+### 2026-12-23 21:30:40
+show ip access-lists TVI-CORP-IN-V4 | include match
+    310 permit udp 10.20.14.2 0.0.0.1 host 224.0.0.102 eq 1985 (69 matches)
+    320 permit udp 10.20.8.2 0.0.0.1 host 224.0.0.102 eq 1985 (69 matches)
+    330 permit udp 10.20.10.2 0.0.0.1 host 224.0.0.102 eq 1985 (70 matches)
+TVI-HN-DIST02#
+### 2026-12-23 21:30:56
+show ip access-lists | include match
+    10 permit udp host 192.0.2.6 host 192.0.2.2 eq isakmp (215 matches)
+    30 permit esp host 192.0.2.6 host 192.0.2.2 (1462 matches)
+    50 permit udp host 192.0.2.10 host 192.0.2.2 eq isakmp (300 matches)
+    70 permit esp host 192.0.2.10 host 192.0.2.2 (1572 matches)
+    90 permit tcp host 192.0.2.1 host 192.0.2.2 eq bgp (93 matches)
+    130 permit icmp any host 192.0.2.2 unreachable (7 matches)
+    10 permit esp host 192.0.2.2 host 192.0.2.6 (564 matches)
+    20 permit esp host 192.0.2.2 host 192.0.2.10 (138 matches)
+TVI-HQ-EDGE01#
+### 2026-12-23 21:30:57
+show policy-map interface Tunnel1 | include Class|drop|match
+
+TVI-HQ-EDGE01#
+### 2026-12-23 21:30:54
+ping 203.0.113.20 repeat 3
+Type escape sequence to abort.
+Sending 3, 100-byte ICMP Echos to 203.0.113.20, timeout is 2 seconds:
+!!!
+Success rate is 100 percent (3/3), round-trip min/avg/max = 10/12/16 ms
+TVI-HN-EDGE01#
+### 2026-12-23 21:30:55
+show ip route 0.0.0.0
+Routing entry for 0.0.0.0/0, supernet
+  Known via "bgp 65020", distance 20, metric 0, candidate default path
+  Tag 65100, type external
+  Redistributing via ospf 20
+  Last update from 192.0.2.5 00:02:29 ago
+  Routing Descriptor Blocks:
+  * 192.0.2.5, from 192.0.2.5, 00:02:29 ago
+      Route metric is 0, traffic share count is 1
+      AS Hops 1
+      Route tag 65100
+      MPLS label: none
+TVI-HN-EDGE01#
+### 2026-12-23 21:30:56
+show ip bgp summary | begin Neighbor
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.20.0.4       4        65020       0       0        1    0    0 never    Active
+10.255.1.1      4        65010      46      45        8    0    0 00:03:36        1
+192.0.2.5       4        65100      10       6        8    0    0 00:03:39        1
+TVI-HN-EDGE01#
+### 2026-12-23 21:30:57
+show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp 192.0.2.6:1       10.20.12.2:1       203.0.113.20:1     203.0.113.20:1
+TVI-HN-EDGE01#
+### 2026-12-23 21:30:58
+show ip nat statistics
+Total active translations: 1 (0 static, 1 dynamic; 1 extended)
+Peak translations: 1, occurred 00:00:41 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  GigabitEthernet0/1, GigabitEthernet0/2, GigabitEthernet0/3
+Hits: 8  Misses: 0
+CEF Translated packets: 6, CEF Punted packets: 2
+Expired translations: 0
+Dynamic mappings:
+-- Inside Source
+[Id: 1] access-list TVI-NAT-INSIDE interface GigabitEthernet0/0 refcount 1
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+TVI-HN-EDGE01#
+### 2026-12-23 21:32:43
+ping 203.0.113.20 source Vlan40 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 203.0.113.20, timeout is 2 seconds:
+Packet sent with a source address of 10.20.12.2 
+.....
+Success rate is 0 percent (0/5)
+TVI-HN-DIST01#
+### 2026-12-23 21:34:09
+show ip dhcp server statistics
+Memory usage         14853
+Address pools        0
+Database agents      0
+Automatic bindings   0
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+Renew messages       0
+Relay bindings                 377638016
+Relay bindings active          377638016
+Relay bindings terminated      377638016
+Relay bindings selecting       377638016
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         0
+DHCPREQUEST          0
+DHCPDECLINE          0
+DHCPRELEASE          0
+DHCPINFORM           0
+DHCPVENDOR           0
+BOOTREPLY            0
+DHCPOFFER            0
+DHCPACK              0
+DHCPNAK              0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            0
+DHCPACK              0
+DHCPNAK              0
+
+Message      Forwarded
+BOOTREQUEST          0
+DHCPDISCOVER         0
+DHCPREQUEST          0
+DHCPDECLINE          0
+DHCPRELEASE          0
+DHCPINFORM           0
+DHCPVENDOR           0
+BOOTREPLY            0
+DHCPOFFER            0
+DHCPACK              0
+DHCPNAK              0
+TVI-HN-DIST02#
+### 2026-12-23 21:34:09
+show ip dhcp server statistics
+Memory usage         14853
+Address pools        0
+Database agents      0
+Automatic bindings   0
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+Renew messages       0
+Relay bindings                 347566112
+Relay bindings active          347566112
+Relay bindings terminated      347566112
+Relay bindings selecting       347566112
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         0
+DHCPREQUEST          0
+DHCPDECLINE          0
+DHCPRELEASE          0
+DHCPINFORM           0
+DHCPVENDOR           0
+BOOTREPLY            0
+DHCPOFFER            0
+DHCPACK              0
+DHCPNAK              0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            0
+DHCPACK              0
+DHCPNAK              0
+
+Message      Forwarded
+BOOTREQUEST          0
+DHCPDISCOVER         0
+DHCPREQUEST          0
+DHCPDECLINE          0
+DHCPRELEASE          0
+DHCPINFORM           0
+DHCPVENDOR           0
+BOOTREPLY            0
+DHCPOFFER            0
+DHCPACK              0
+DHCPNAK              0
+TVI-HN-DIST01#
+### 2026-12-23 21:34:12
+show ip helper-address
+Interface                  Helper-Address  VPN VRG Name             VRG State
+Vlan10                     10.10.2.11      0   None                 Unknown  
+                           10.10.2.12      0   None                 Unknown  
+Vlan20                     10.10.2.11      0   None                 Unknown  
+                           10.10.2.12      0   None                 Unknown  
+Vlan30                     10.10.2.11      0   None                 Unknown  
+                           10.10.2.12      0   None                 Unknown  
+Vlan40                     10.10.2.11      0   None                 Unknown  
+                           10.10.2.12      0   None                 Unknown  
+Vlan50                     10.10.2.11      0   None                 Unknown  
+                           10.10.2.12      0   None                 Unknown  
+Vlan60                     10.10.2.11      0   None                 Unknown  
+                           10.10.2.12      0   None                 Unknown  
+Vlan150                    10.10.2.11      0   None                 Unknown  
+                           10.10.2.12      0   None                 Unknown  
+Vlan151                    10.10.2.11      0   None                 Unknown  
+                           10.10.2.12      0   None                 Unknown  
+Vlan152                    10.10.2.11      0   None                 Unknown  
+                           10.10.2.12      0   None                 Unknown  
+TVI-HN-DIST01#
+### 2026-12-23 21:34:12
+show ip dhcp snooping statistics
+ Packets Forwarded                                     = 0
+ Packets Dropped                                       = 0
+ Packets Dropped From untrusted ports                  = 0
+TVI-HN-DIST01#
+### 2026-12-23 21:42:16
+show ip dhcp server statistics | include DISCOVER|OFFER|REQUEST$p server statistics | include DISCOVER|OFFER|REQUEST|         ACK
+BOOTREQUEST          0
+DHCPDISCOVER         8
+DHCPREQUEST          1
+DHCPOFFER            0
+DHCPACK              0
+DHCPOFFER            0
+DHCPACK              0
+BOOTREQUEST          0
+DHCPDISCOVER         2
+DHCPREQUEST          2
+DHCPOFFER            0
+DHCPACK              0
+TVI-HQ-DIST02#
+### 2026-12-23 21:42:15
+show ip dhcp server statistics | include DISCOVER|OFFER|REQUEST$p server statistics | include DISCOVER|OFFER|REQUEST|         ACK
+BOOTREQUEST          0
+DHCPDISCOVER         9
+DHCPREQUEST          1
+DHCPOFFER            2
+DHCPACK              1
+DHCPOFFER            0
+DHCPACK              0
+BOOTREQUEST          0
+DHCPDISCOVER         4
+DHCPREQUEST          2
+DHCPOFFER            2
+DHCPACK              1
+TVI-HQ-DIST01#
+### 2026-12-23 21:42:16
+show ip access-lists TVI-CORP-IN-V4 | include boot
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (6 matches)
+    20 permit udp any eq bootpc host 10.10.2.11 eq bootps (1 match)
+    30 permit udp any eq bootpc host 10.10.2.12 eq bootps
+TVI-HQ-DIST01#
+### 2026-12-23 21:42:17
+show ip dhcp snooping | include enabled|disabled|VLANs|^[0-9]
+Switch DHCP snooping is disabled
+Switch DHCP gleaning is disabled
+DHCP snooping is configured on following VLANs:
+DHCP snooping is operational on following VLANs:
+Insertion of option 82 is enabled
+Verification of hwaddr field is enabled
+Verification of giaddr field is enabled
+TVI-HQ-DIST01#
+### 2026-12-23 21:09:43 TVI-DN-PC10> ip dhcp -r
+ip dhcp -r
+DDD
+Can't find dhcp server
+
+TVI-DN-PC10> 
+### 2026-12-23 21:09:43 TVI-DN-PC10> ip auto
+ip auto
+GLOBAL SCOPE      : 2001:db8:30:10:2050:79ff:fe66:6806/64
+ROUTER LINK-LAYER : 00:00:5e:00:02:0a
+
+TVI-DN-PC10> 
+### 2026-12-23 21:09:43 TVI-DN-PC10> show ip
+show ip
+
+NAME        : TVI-DN-PC10[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:06
+LPORT       : 20572
+RHOST:PORT  : 127.0.0.1:20573
+MTU         : 1500
+
+TVI-DN-PC10> 
+### 2026-12-23 21:09:43 TVI-DN-PC10> show ipv6
+show ipv6
+
+NAME              : TVI-DN-PC10[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6806/64
+GLOBAL SCOPE      : 2001:db8:30:10:2050:79ff:fe66:6806/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:0a
+MAC               : 00:50:79:66:68:06
+LPORT             : 20572
+RHOST:PORT        : 127.0.0.1:20573
+MTU:              : 1500
+
+TVI-DN-PC10> 
+### 2026-12-23 21:09:57 TVI-DN-PC20> ip dhcp -r
+ip dhcp -r
+DDD
+Can't find dhcp server
+
+TVI-DN-PC20> 
+### 2026-12-23 21:09:57 TVI-DN-PC20> ip auto
+ip auto
+GLOBAL SCOPE      : 2001:db8:30:20::11/64
+ROUTER LINK-LAYER : 00:00:5e:00:02:14
+
+TVI-DN-PC20> 
+### 2026-12-23 21:09:58 TVI-DN-PC20> show ip
+show ip
+
+NAME        : TVI-DN-PC20[1]
+IP/MASK     : 10.30.14.11/24
+GATEWAY     : 10.30.14.1
+DNS         : 
+MAC         : 00:50:79:66:68:07
+LPORT       : 20574
+RHOST:PORT  : 127.0.0.1:20575
+MTU         : 1500
+
+TVI-DN-PC20> 
+### 2026-12-23 21:09:58 TVI-DN-PC20> show ipv6
+show ipv6
+
+NAME              : TVI-DN-PC20[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6807/64
+GLOBAL SCOPE      : 2001:db8:30:20::11/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:14
+MAC               : 00:50:79:66:68:07
+LPORT             : 20574
+RHOST:PORT        : 127.0.0.1:20575
+MTU:              : 1500
+
+TVI-DN-PC20> 
+### 2026-12-23 21:10:12 TVI-DN-PC40> ip dhcp -r
+ip dhcp -r
+DDD
+Can't find dhcp server
+
+TVI-DN-PC40> 
+### 2026-12-23 21:10:12 TVI-DN-PC40> ip auto
+ip auto
+GLOBAL SCOPE      : 2001:db8:30:40:2050:79ff:fe66:680c/64
+ROUTER LINK-LAYER : 00:00:5e:00:02:28
+
+TVI-DN-PC40> 
+### 2026-12-23 21:10:12 TVI-DN-PC40> show ip
+show ip
+
+NAME        : TVI-DN-PC40[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:0c
+LPORT       : 20576
+RHOST:PORT  : 127.0.0.1:20577
+MTU         : 1500
+
+TVI-DN-PC40> 
+### 2026-12-23 21:10:13 TVI-DN-PC40> show ipv6
+show ipv6
+
+NAME              : TVI-DN-PC40[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680c/64
+GLOBAL SCOPE      : 2001:db8:30:40:2050:79ff:fe66:680c/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:28
+MAC               : 00:50:79:66:68:0c
+LPORT             : 20576
+RHOST:PORT        : 127.0.0.1:20577
+MTU:              : 1500
+
+TVI-DN-PC40> 
+### 2026-12-23 21:10:27 TVI-DN-IOT50> ip dhcp -r
+ip dhcp -r
+DDD
+Can't find dhcp server
+
+TVI-DN-IOT50> 
+### 2026-12-23 21:10:27 TVI-DN-IOT50> ip auto
+ip auto
+GLOBAL SCOPE      : 2001:db8:30:50:2050:79ff:fe66:680b/64
+ROUTER LINK-LAYER : 00:00:5e:00:02:32
+
+TVI-DN-IOT50> 
+### 2026-12-23 21:10:27 TVI-DN-IOT50> show ip
+show ip
+
+NAME        : TVI-DN-IOT50[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:0b
+LPORT       : 20578
+RHOST:PORT  : 127.0.0.1:20579
+MTU         : 1500
+
+TVI-DN-IOT50> 
+### 2026-12-23 21:10:28 TVI-DN-IOT50> show ipv6
+show ipv6
+
+NAME              : TVI-DN-IOT50[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680b/64
+GLOBAL SCOPE      : 2001:db8:30:50:2050:79ff:fe66:680b/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:32
+MAC               : 00:50:79:66:68:0b
+LPORT             : 20578
+RHOST:PORT        : 127.0.0.1:20579
+MTU:              : 1500
+
+TVI-DN-IOT50> 
+### 2026-12-23 21:10:41 TVI-DN-PHONE60> ip dhcp -r
+ip dhcp -r
+DDD
+Can't find dhcp server
+
+VPCS> 
+### 2026-12-23 21:10:42 TVI-DN-PHONE60> ip auto
+ip auto
+GLOBAL SCOPE      : 2001:db8:30:60:2050:79ff:fe66:680d/64
+ROUTER LINK-LAYER : 00:00:5e:00:02:3c
+
+VPCS> 
+### 2026-12-23 21:10:42 TVI-DN-PHONE60> show ip
+show ip
+
+NAME        : VPCS[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:0d
+LPORT       : 20580
+RHOST:PORT  : 127.0.0.1:20581
+MTU         : 1500
+
+VPCS> 
+### 2026-12-23 21:10:42 TVI-DN-PHONE60> show ipv6
+show ipv6
+
+NAME              : VPCS[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680d/64
+GLOBAL SCOPE      : 2001:db8:30:60:2050:79ff:fe66:680d/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:3c
+MAC               : 00:50:79:66:68:0d
+LPORT             : 20580
+RHOST:PORT        : 127.0.0.1:20581
+MTU:              : 1500
+
+VPCS> 
+### 2026-12-23 21:11:24 TVI-DN-PC10> ip dhcp -r
+ip dhcp -r
+DDD
+Can't find dhcp server
+
+TVI-DN-PC10> 
+### 2026-12-23 21:11:24 TVI-DN-PC10> show ip
+show ip
+
+NAME        : TVI-DN-PC10[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:06
+LPORT       : 20572
+RHOST:PORT  : 127.0.0.1:20573
+MTU         : 1500
+
+TVI-DN-PC10> 
+### 2026-12-23 21:11:24 TVI-DN-PC10> show ipv6
+show ipv6
+
+NAME              : TVI-DN-PC10[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6806/64
+GLOBAL SCOPE      : 2001:db8:30:10:2050:79ff:fe66:6806/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:0a
+MAC               : 00:50:79:66:68:06
+LPORT             : 20572
+RHOST:PORT        : 127.0.0.1:20573
+MTU:              : 1500
+
+TVI-DN-PC10> 
+### 2026-12-23 21:11:38 TVI-DN-PC20> ip dhcp -r
+ip dhcp -r
+DDD
+Can't find dhcp server
+
+TVI-DN-PC20> 
+### 2026-12-23 21:11:38 TVI-DN-PC20> show ip
+show ip
+
+NAME        : TVI-DN-PC20[1]
+IP/MASK     : 10.30.14.11/24
+GATEWAY     : 10.30.14.1
+DNS         : 
+MAC         : 00:50:79:66:68:07
+LPORT       : 20574
+RHOST:PORT  : 127.0.0.1:20575
+MTU         : 1500
+
+TVI-DN-PC20> 
+### 2026-12-23 21:11:38 TVI-DN-PC20> show ipv6
+show ipv6
+
+NAME              : TVI-DN-PC20[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6807/64
+GLOBAL SCOPE      : 2001:db8:30:20::11/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:14
+MAC               : 00:50:79:66:68:07
+LPORT             : 20574
+RHOST:PORT        : 127.0.0.1:20575
+MTU:              : 1500
+
+TVI-DN-PC20> 
+### 2026-12-23 21:11:52 TVI-DN-PC40> ip dhcp -r
+ip dhcp -r
+DDD
+Can't find dhcp server
+
+TVI-DN-PC40> 
+### 2026-12-23 21:11:52 TVI-DN-PC40> show ip
+show ip
+
+NAME        : TVI-DN-PC40[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:0c
+LPORT       : 20576
+RHOST:PORT  : 127.0.0.1:20577
+MTU         : 1500
+
+TVI-DN-PC40> 
+### 2026-12-23 21:11:53 TVI-DN-PC40> show ipv6
+show ipv6
+
+NAME              : TVI-DN-PC40[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680c/64
+GLOBAL SCOPE      : 2001:db8:30:40:2050:79ff:fe66:680c/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:28
+MAC               : 00:50:79:66:68:0c
+LPORT             : 20576
+RHOST:PORT        : 127.0.0.1:20577
+MTU:              : 1500
+
+TVI-DN-PC40> 
+### 2026-12-23 21:12:07 TVI-DN-IOT50> ip dhcp -r
+ip dhcp -r
+DDD
+Can't find dhcp server
+
+TVI-DN-IOT50> 
+### 2026-12-23 21:12:07 TVI-DN-IOT50> show ip
+show ip
+
+NAME        : TVI-DN-IOT50[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:0b
+LPORT       : 20578
+RHOST:PORT  : 127.0.0.1:20579
+MTU         : 1500
+
+TVI-DN-IOT50> 
+### 2026-12-23 21:12:07 TVI-DN-IOT50> show ipv6
+show ipv6
+
+NAME              : TVI-DN-IOT50[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680b/64
+GLOBAL SCOPE      : 2001:db8:30:50:2050:79ff:fe66:680b/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:32
+MAC               : 00:50:79:66:68:0b
+LPORT             : 20578
+RHOST:PORT        : 127.0.0.1:20579
+MTU:              : 1500
+
+TVI-DN-IOT50> 
+### 2026-12-23 21:12:21 TVI-DN-PHONE60> ip dhcp -r
+ip dhcp -r
+DDD
+Can't find dhcp server
+
+VPCS> 
+### 2026-12-23 21:12:21 TVI-DN-PHONE60> show ip
+show ip
+
+NAME        : VPCS[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:0d
+LPORT       : 20580
+RHOST:PORT  : 127.0.0.1:20581
+MTU         : 1500
+
+VPCS> 
+### 2026-12-23 21:12:22 TVI-DN-PHONE60> show ipv6
+show ipv6
+
+NAME              : VPCS[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680d/64
+GLOBAL SCOPE      : 2001:db8:30:60:2050:79ff:fe66:680d/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:3c
+MAC               : 00:50:79:66:68:0d
+LPORT             : 20580
+RHOST:PORT        : 127.0.0.1:20581
+MTU:              : 1500
+
+VPCS> 
+### 2026-12-23 21:19:23 TVI-DN-PC10> show ip
+show ip
+
+NAME        : TVI-DN-PC10[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:06
+LPORT       : 20572
+RHOST:PORT  : 127.0.0.1:20573
+MTU         : 1500
+
+TVI-DN-PC10> 
+### 2026-12-23 21:19:24 TVI-DN-PC10> show ipv6
+show ipv6
+
+NAME              : TVI-DN-PC10[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6806/64
+GLOBAL SCOPE      : 2001:db8:30:10:2050:79ff:fe66:6806/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:0a
+MAC               : 00:50:79:66:68:06
+LPORT             : 20572
+RHOST:PORT        : 127.0.0.1:20573
+MTU:              : 1500
+
+TVI-DN-PC10> 
+# PC20: dia chi tinh tam 10.30.14.11/24 10.30.14.1, khong luu
+### 2026-12-23 21:19:28 TVI-DN-PC20> show ip
+show ip
+
+NAME        : TVI-DN-PC20[1]
+IP/MASK     : 10.30.14.11/24
+GATEWAY     : 10.30.14.1
+DNS         : 
+MAC         : 00:50:79:66:68:07
+LPORT       : 20574
+RHOST:PORT  : 127.0.0.1:20575
+MTU         : 1500
+
+TVI-DN-PC20> 
+### 2026-12-23 21:19:28 TVI-DN-PC20> show ipv6
+show ipv6
+
+NAME              : TVI-DN-PC20[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6807/64
+GLOBAL SCOPE      : 2001:db8:30:20::11/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:14
+MAC               : 00:50:79:66:68:07
+LPORT             : 20574
+RHOST:PORT        : 127.0.0.1:20575
+MTU:              : 1500
+
+TVI-DN-PC20> 
+# PC40: dia chi tinh tam 10.30.12.10/23 10.30.12.1, khong luu
+### 2026-12-23 21:19:32 TVI-DN-PC40> show ip
+show ip
+
+NAME        : TVI-DN-PC40[1]
+IP/MASK     : 10.30.12.10/23
+GATEWAY     : 10.30.12.1
+DNS         : 
+MAC         : 00:50:79:66:68:0c
+LPORT       : 20576
+RHOST:PORT  : 127.0.0.1:20577
+MTU         : 1500
+
+TVI-DN-PC40> 
+### 2026-12-23 21:19:32 TVI-DN-PC40> show ipv6
+show ipv6
+
+NAME              : TVI-DN-PC40[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680c/64
+GLOBAL SCOPE      : 2001:db8:30:40:2050:79ff:fe66:680c/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:28
+MAC               : 00:50:79:66:68:0c
+LPORT             : 20576
+RHOST:PORT        : 127.0.0.1:20577
+MTU:              : 1500
+
+TVI-DN-PC40> 
+# IOT50: dia chi tinh tam 10.30.64.10/21 10.30.64.1, khong luu
+### 2026-12-23 21:19:37 TVI-DN-IOT50> show ip
+show ip
+
+NAME        : TVI-DN-IOT50[1]
+IP/MASK     : 10.30.64.10/21
+GATEWAY     : 10.30.64.1
+DNS         : 
+MAC         : 00:50:79:66:68:0b
+LPORT       : 20578
+RHOST:PORT  : 127.0.0.1:20579
+MTU         : 1500
+
+TVI-DN-IOT50> 
+### 2026-12-23 21:19:37 TVI-DN-IOT50> show ipv6
+show ipv6
+
+NAME              : TVI-DN-IOT50[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680b/64
+GLOBAL SCOPE      : 2001:db8:30:50:2050:79ff:fe66:680b/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:32
+MAC               : 00:50:79:66:68:0b
+LPORT             : 20578
+RHOST:PORT        : 127.0.0.1:20579
+MTU:              : 1500
+
+TVI-DN-IOT50> 
+# PHONE60: dia chi tinh tam 10.30.8.10/22 10.30.8.1, khong luu
+### 2026-12-23 21:19:41 TVI-DN-PHONE60> show ip
+show ip
+
+NAME        : VPCS[1]
+IP/MASK     : 10.30.8.10/22
+GATEWAY     : 10.30.8.1
+DNS         : 
+MAC         : 00:50:79:66:68:0d
+LPORT       : 20580
+RHOST:PORT  : 127.0.0.1:20581
+MTU         : 1500
+
+VPCS> 
+### 2026-12-23 21:19:41 TVI-DN-PHONE60> show ipv6
+show ipv6
+
+NAME              : VPCS[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680d/64
+GLOBAL SCOPE      : 2001:db8:30:60:2050:79ff:fe66:680d/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:3c
+MAC               : 00:50:79:66:68:0d
+LPORT             : 20580
+RHOST:PORT        : 127.0.0.1:20581
+MTU:              : 1500
+
+VPCS> 
+### 2026-12-23 21:19:46 TVI-DN-PC20> ping 203.0.113.20 -c 4
+ping 203.0.113.20 -c 4
+
+84 bytes from 203.0.113.20 icmp_seq=1 ttl=61 time=45.172 ms
+84 bytes from 203.0.113.20 icmp_seq=2 ttl=61 time=26.522 ms
+84 bytes from 203.0.113.20 icmp_seq=3 ttl=61 time=26.506 ms
+84 bytes from 203.0.113.20 icmp_seq=4 ttl=61 time=23.391 ms
+
+TVI-DN-PC20> 
+### 2026-12-23 21:19:50 TVI-DN-PC20> ping 203.0.113.20 -P 6 -p 80 -c 4
+ping 203.0.113.20 -P 6 -p 80 -c 4
+
+Connect   80@203.0.113.20 seq=1 ttl=61 time=45.132 ms
+SendData  80@203.0.113.20 seq=1 ttl=61 time=30.753 ms
+Close     80@203.0.113.20 seq=1 ttl=61 time=26.152 ms
+Connect   80@203.0.113.20 seq=2 ttl=61 time=29.586 ms
+SendData  80@203.0.113.20 seq=2 ttl=61 time=32.634 ms
+Close     80@203.0.113.20 seq=2 ttl=61 time=31.492 ms
+Connect   80@203.0.113.20 seq=3 ttl=61 time=30.823 ms
+SendData  80@203.0.113.20 seq=3 ttl=61 time=28.252 ms
+Close     80@203.0.113.20 seq=3 ttl=61 time=30.807 ms
+Connect   80@203.0.113.20 seq=4 ttl=61 time=27.311 ms
+SendData  80@203.0.113.20 seq=4 ttl=61 time=28.366 ms
+Close     80@203.0.113.20 seq=4 ttl=61 time=25.629 ms
+
+TVI-DN-PC20> 
+### 2026-12-23 21:19:54 TVI-DN-PC20> ping 2001:db8:a:100::20 -c 4
+ping 2001:db8:a:100::20 -c 4
+
+2001:db8:a:100::20 icmp6_seq=1 timeout
+2001:db8:a:100::20 icmp6_seq=2 ttl=61 time=25.072 ms
+2001:db8:a:100::20 icmp6_seq=3 ttl=61 time=24.027 ms
+2001:db8:a:100::20 icmp6_seq=4 ttl=61 time=28.774 ms
+
+TVI-DN-PC20> 
+### 2026-12-23 21:20:10 TVI-DN-DIST01> show ip access-lists
+show ip access-lists
+Standard IP access list TVI-VTY-V4
+    10 permit 10.10.1.0, wildcard bits 0.0.0.127
+    20 permit 10.20.1.0, wildcard bits 0.0.0.127
+    30 permit 10.30.1.0, wildcard bits 0.0.0.127
+    40 deny   any log
+Extended IP access list CISCO-CWA-URL-REDIRECT-ACL
+    100 deny udp any any eq domain
+    101 deny tcp any any eq domain
+    102 deny udp any eq bootps any
+    103 deny udp any any eq bootpc
+    104 deny udp any eq bootpc any
+    105 permit tcp any any eq www
+Extended IP access list TVI-CORP-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.15.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.15.3 eq bootps
+    30 permit udp host 10.10.2.11 eq bootps host 10.30.14.2 eq bootps
+    40 permit udp host 10.10.2.11 eq bootps host 10.30.14.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps host 10.30.4.2 eq bootps
+    60 permit udp host 10.10.2.11 eq bootps host 10.30.4.3 eq bootps
+    70 permit udp host 10.10.2.12 eq bootps host 10.30.15.2 eq bootps
+    80 permit udp host 10.10.2.12 eq bootps host 10.30.15.3 eq bootps
+    90 permit udp host 10.10.2.12 eq bootps host 10.30.14.2 eq bootps
+    100 permit udp host 10.10.2.12 eq bootps host 10.30.14.3 eq bootps
+    110 permit udp host 10.10.2.12 eq bootps host 10.30.4.2 eq bootps
+    120 permit udp host 10.10.2.12 eq bootps host 10.30.4.3 eq bootps
+    130 permit udp host 10.10.2.11 eq bootps 10.30.15.0 0.0.0.127 eq bootpc
+    140 permit udp host 10.10.2.11 eq bootps 10.30.14.0 0.0.0.255 eq bootpc
+    150 permit udp host 10.10.2.11 eq bootps 10.30.4.0 0.0.3.255 eq bootpc
+    160 permit udp host 10.10.2.12 eq bootps 10.30.15.0 0.0.0.127 eq bootpc
+    170 permit udp host 10.10.2.12 eq bootps 10.30.14.0 0.0.0.255 eq bootpc
+    180 permit udp host 10.10.2.12 eq bootps 10.30.4.0 0.0.3.255 eq bootpc
+    190 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    200 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    210 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    220 permit icmp any any unreachable
+    230 permit icmp any any time-exceeded
+    240 permit icmp any any parameter-problem
+    250 permit udp any host 10.10.2.11 eq domain
+    260 permit udp any host 10.10.2.12 eq domain
+    270 permit tcp any host 10.10.2.11 eq domain
+    280 permit tcp any host 10.10.2.12 eq domain
+    290 permit udp any host 10.10.2.11 eq ntp
+    300 permit udp any host 10.10.2.12 eq ntp
+    310 permit udp 10.30.15.2 0.0.0.1 host 224.0.0.102 eq 1985 (251 matches)
+    320 permit udp 10.30.14.2 0.0.0.1 host 224.0.0.102 eq 1985 (249 matches)
+    330 permit udp 10.30.4.2 0.0.0.1 host 224.0.0.102 eq 1985 (250 matches)
+    340 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    350 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    360 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    370 permit icmp any host 10.10.2.11 echo
+    380 permit icmp any host 10.10.2.12 echo
+    390 permit icmp any 10.10.0.0 0.0.0.31 echo
+    400 permit icmp any 10.20.0.0 0.0.0.31 echo
+    410 permit icmp any 10.30.0.0 0.0.0.31 echo
+    420 permit tcp any 203.0.113.16 0.0.0.15 eq www (20 matches)
+    430 permit tcp any 203.0.113.16 0.0.0.15 eq 443
+    440 deny ip any 10.10.1.0 0.0.0.127
+    450 deny ip any 10.20.1.0 0.0.0.127
+    460 deny ip any 10.30.1.0 0.0.0.127
+    470 permit ip any 10.10.20.0 0.0.1.255
+    480 permit ip any 10.10.4.0 0.0.3.255
+    490 permit ip any 10.10.22.0 0.0.0.255
+    500 permit ip any 10.20.14.0 0.0.0.127
+    510 permit ip any 10.20.8.0 0.0.1.255
+    520 permit ip any 10.20.10.0 0.0.1.255
+    530 permit ip any 10.30.15.0 0.0.0.127
+    540 permit ip any 10.30.14.0 0.0.0.255 (12 matches)
+    550 permit ip any 10.30.4.0 0.0.3.255
+    560 permit icmp any 203.0.113.16 0.0.0.15 echo (4 matches)
+    570 permit icmp any 10.10.204.0 0.0.3.255 echo
+    580 permit tcp any 10.10.204.0 0.0.3.255 eq 443
+    590 deny ip any any
+Extended IP access list TVI-GUEST-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.12.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.12.3 eq bootps
+    30 permit udp host 10.10.2.12 eq bootps host 10.30.12.2 eq bootps
+    40 permit udp host 10.10.2.12 eq bootps host 10.30.12.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps 10.30.12.0 0.0.1.255 eq bootpc
+    60 permit udp host 10.10.2.12 eq bootps 10.30.12.0 0.0.1.255 eq bootpc
+    70 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    80 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    90 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    100 permit icmp any any unreachable
+    110 permit icmp any any time-exceeded
+    120 permit icmp any any parameter-problem
+    130 permit udp any host 10.10.2.11 eq domain
+    140 permit udp any host 10.10.2.12 eq domain
+    150 permit tcp any host 10.10.2.11 eq domain
+    160 permit tcp any host 10.10.2.12 eq domain
+    170 permit udp 10.30.12.2 0.0.0.1 host 224.0.0.102 eq 1985 (249 matches)
+    180 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    190 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    200 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    210 deny ip any 10.0.0.0 0.255.255.255
+    220 permit tcp any 203.0.113.16 0.0.0.15 eq www
+    230 permit tcp any 203.0.113.16 0.0.0.15 eq 443
+    240 permit udp any 203.0.113.16 0.0.0.15 eq 443
+    250 permit icmp any 203.0.113.16 0.0.0.15 echo
+    260 deny ip any any
+Extended IP access list TVI-IOT-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.64.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.64.3 eq bootps
+    30 permit udp host 10.10.2.11 eq bootps host 10.30.72.2 eq bootps
+    40 permit udp host 10.10.2.11 eq bootps host 10.30.72.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps host 10.30.80.2 eq bootps
+    60 permit udp host 10.10.2.11 eq bootps host 10.30.80.3 eq bootps
+    70 permit udp host 10.10.2.11 eq bootps host 10.30.88.2 eq bootps
+    80 permit udp host 10.10.2.11 eq bootps host 10.30.88.3 eq bootps
+    90 permit udp host 10.10.2.12 eq bootps host 10.30.64.2 eq bootps
+    100 permit udp host 10.10.2.12 eq bootps host 10.30.64.3 eq bootps
+    110 permit udp host 10.10.2.12 eq bootps host 10.30.72.2 eq bootps
+    120 permit udp host 10.10.2.12 eq bootps host 10.30.72.3 eq bootps
+    130 permit udp host 10.10.2.12 eq bootps host 10.30.80.2 eq bootps
+    140 permit udp host 10.10.2.12 eq bootps host 10.30.80.3 eq bootps
+    150 permit udp host 10.10.2.12 eq bootps host 10.30.88.2 eq bootps
+    160 permit udp host 10.10.2.12 eq bootps host 10.30.88.3 eq bootps
+    170 permit udp host 10.10.2.11 eq bootps 10.30.64.0 0.0.7.255 eq bootpc
+    180 permit udp host 10.10.2.11 eq bootps 10.30.72.0 0.0.7.255 eq bootpc
+    190 permit udp host 10.10.2.11 eq bootps 10.30.80.0 0.0.7.255 eq bootpc
+    200 permit udp host 10.10.2.11 eq bootps 10.30.88.0 0.0.7.255 eq bootpc
+    210 permit udp host 10.10.2.12 eq bootps 10.30.64.0 0.0.7.255 eq bootpc
+    220 permit udp host 10.10.2.12 eq bootps 10.30.72.0 0.0.7.255 eq bootpc
+    230 permit udp host 10.10.2.12 eq bootps 10.30.80.0 0.0.7.255 eq bootpc
+    240 permit udp host 10.10.2.12 eq bootps 10.30.88.0 0.0.7.255 eq bootpc
+    250 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    260 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    270 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    280 permit icmp any any unreachable
+    290 permit icmp any any time-exceeded
+    300 permit icmp any any parameter-problem
+    310 permit udp any host 10.10.2.11 eq domain
+    320 permit udp any host 10.10.2.12 eq domain
+    330 permit tcp any host 10.10.2.11 eq domain
+    340 permit tcp any host 10.10.2.12 eq domain
+    350 permit udp any host 10.10.2.11 eq ntp
+    360 permit udp any host 10.10.2.12 eq ntp
+    370 permit udp 10.30.64.2 0.0.0.1 host 224.0.0.102 eq 1985 (249 matches)
+    380 permit udp 10.30.72.2 0.0.0.1 host 224.0.0.102 eq 1985 (248 matches)
+    390 permit udp 10.30.80.2 0.0.0.1 host 224.0.0.102 eq 1985 (250 matches)
+    400 permit udp 10.30.88.2 0.0.0.1 host 224.0.0.102 eq 1985 (247 matches)
+    410 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    420 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    430 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    440 deny ip any any
+Extended IP access list TVI-VOICE-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.8.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.8.3 eq bootps
+    30 permit udp host 10.10.2.12 eq bootps host 10.30.8.2 eq bootps
+    40 permit udp host 10.10.2.12 eq bootps host 10.30.8.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps 10.30.8.0 0.0.3.255 eq bootpc
+    60 permit udp host 10.10.2.12 eq bootps 10.30.8.0 0.0.3.255 eq bootpc
+    70 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    80 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    90 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    100 permit icmp any any unreachable
+    110 permit icmp any any time-exceeded
+    120 permit icmp any any parameter-problem
+    130 permit udp any host 10.10.2.11 eq ntp
+    140 permit udp any host 10.10.2.12 eq ntp
+    150 permit udp 10.30.8.2 0.0.0.1 host 224.0.0.102 eq 1985 (247 matches)
+    160 permit udp any host 10.10.2.11 eq domain
+    170 permit udp any host 10.10.2.12 eq domain
+    180 permit tcp any host 10.10.2.11 eq domain
+    190 permit tcp any host 10.10.2.12 eq domain
+    200 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    210 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    220 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    230 permit ip any 10.10.8.0 0.0.7.255
+    240 permit ip any 10.20.4.0 0.0.3.255
+    250 permit ip any 10.30.8.0 0.0.3.255
+    260 deny ip any any
+Extended IP access list preauth_ipv4_acl (per-user)
+    10 permit udp any any eq domain
+    20 permit tcp any any eq domain
+    30 permit udp any eq bootps any
+    40 permit udp any any eq bootpc
+    50 permit udp any eq bootpc any
+    60 deny ip any any
+TVI-DN-DIST01#
+### 2026-12-23 21:20:22 TVI-DN-DIST01> show ipv6 access-list
+show ipv6 access-list
+IPv6 access list TVI-CORP-IN-V6
+    permit icmp any any router-solicitation (4 matches) sequence 20
+    permit icmp any any nd-ns (4 matches) sequence 40
+    permit icmp any any nd-na (7 matches) sequence 50
+    permit icmp any any unreachable sequence 70
+    permit icmp any any packet-too-big sequence 80
+    permit icmp any any time-exceeded sequence 90
+    permit icmp any any parameter-problem sequence 100
+    permit udp any host 2001:DB8:10:70::11 eq domain sequence 120
+    permit udp any host 2001:DB8:10:70::12 eq domain sequence 130
+    permit tcp any host 2001:DB8:10:70::11 eq domain sequence 150
+    permit tcp any host 2001:DB8:10:70::12 eq domain sequence 160
+    permit udp any host 2001:DB8:10:70::11 eq ntp sequence 180
+    permit udp any host 2001:DB8:10:70::12 eq ntp sequence 190
+    permit 112 host FE80::2 host FF02::12 sequence 210
+    permit 112 host FE80::3 host FF02::12 sequence 220
+    permit udp any eq 546 host FF02::1:2 eq 547 sequence 240
+    permit icmp any 2001:DB8:10:99::/64 echo-reply sequence 260
+    permit icmp any 2001:DB8:20:99::/64 echo-reply sequence 270
+    permit icmp any 2001:DB8:30:99::/64 echo-reply sequence 280
+    permit icmp any host 2001:DB8:10:70::11 echo-request sequence 300
+    permit icmp any host 2001:DB8:10:70::12 echo-request sequence 310
+    permit icmp any 2001:DB8:10:FFFF::/64 echo-request sequence 330
+    permit icmp any 2001:DB8:20:FFFF::/64 echo-request sequence 340
+    permit icmp any 2001:DB8:30:FFFF::/64 echo-request sequence 350
+    permit tcp any 2001:DB8:A:100::/64 eq www sequence 370
+    permit tcp any 2001:DB8:A:100::/64 eq 443 sequence 380
+    deny ipv6 any 2001:DB8:10:99::/64 sequence 400
+    deny ipv6 any 2001:DB8:20:99::/64 sequence 410
+    deny ipv6 any 2001:DB8:30:99::/64 sequence 420
+    permit ipv6 any 2001:DB8:10:10::/64 sequence 440
+    permit ipv6 any 2001:DB8:10:20::/64 sequence 450
+    permit ipv6 any 2001:DB8:10:30::/64 sequence 460
+    permit ipv6 any 2001:DB8:20:10::/64 sequence 470
+    permit ipv6 any 2001:DB8:20:20::/64 sequence 480
+    permit ipv6 any 2001:DB8:20:30::/64 sequence 490
+    permit ipv6 any 2001:DB8:30:10::/64 sequence 500
+    permit ipv6 any 2001:DB8:30:20::/64 (3 matches) sequence 510
+    permit ipv6 any 2001:DB8:30:30::/64 sequence 520
+    permit icmp any 2001:DB8:A:100::/64 echo-request sequence 540
+    permit icmp any 2001:DB8:10:D110::/64 echo-request sequence 560
+    permit icmp any 2001:DB8:10:D120::/64 echo-request sequence 570
+    permit tcp any 2001:DB8:10:D110::/64 eq 443 sequence 590
+    permit tcp any 2001:DB8:10:D120::/64 eq 443 sequence 600
+    deny ipv6 any any (44 matches) sequence 620
+IPv6 access list TVI-GUEST-IN-V6
+    permit icmp any any router-solicitation (2 matches) sequence 20
+    permit icmp any any nd-ns (1 match) sequence 40
+    permit icmp any any nd-na (2 matches) sequence 50
+    permit icmp any any unreachable sequence 70
+    permit icmp any any packet-too-big sequence 80
+    permit icmp any any time-exceeded sequence 90
+    permit icmp any any parameter-problem sequence 100
+    permit udp any host 2001:DB8:10:70::11 eq domain sequence 120
+    permit udp any host 2001:DB8:10:70::12 eq domain sequence 130
+    permit tcp any host 2001:DB8:10:70::11 eq domain sequence 150
+    permit tcp any host 2001:DB8:10:70::12 eq domain sequence 160
+    permit 112 host FE80::2 host FF02::12 sequence 180
+    permit 112 host FE80::3 host FF02::12 sequence 190
+    permit udp any eq 546 host FF02::1:2 eq 547 sequence 210
+    permit icmp any 2001:DB8:10:99::/64 echo-reply sequence 230
+    permit icmp any 2001:DB8:20:99::/64 echo-reply sequence 240
+    permit icmp any 2001:DB8:30:99::/64 echo-reply sequence 250
+    deny ipv6 any 2001:DB8:10::/48 sequence 270
+    deny ipv6 any 2001:DB8:20::/48 sequence 280
+    deny ipv6 any 2001:DB8:30::/48 sequence 290
+    deny ipv6 any 2001:DB8:FF::/48 sequence 300
+    permit tcp any 2001:DB8:A:100::/64 eq www sequence 320
+    permit tcp any 2001:DB8:A:100::/64 eq 443 sequence 330
+    permit udp any 2001:DB8:A:100::/64 eq 443 sequence 350
+    permit icmp any 2001:DB8:A:100::/64 echo-request sequence 370
+    deny ipv6 any any (15 matches) sequence 390
+IPv6 access list TVI-IOT-IN-V6
+    permit icmp any any router-solicitation (2 matches) sequence 20
+    permit icmp any any nd-ns (4 matches) sequence 40
+    permit icmp any any nd-na (8 matches) sequence 50
+    permit icmp any any unreachable sequence 70
+    permit icmp any any packet-too-big sequence 80
+    permit icmp any any time-exceeded sequence 90
+    permit icmp any any parameter-problem sequence 100
+    permit udp any host 2001:DB8:10:70::11 eq domain sequence 120
+    permit udp any host 2001:DB8:10:70::12 eq domain sequence 130
+    permit tcp any host 2001:DB8:10:70::11 eq domain sequence 150
+    permit tcp any host 2001:DB8:10:70::12 eq domain sequence 160
+    permit udp any host 2001:DB8:10:70::11 eq ntp sequence 180
+    permit udp any host 2001:DB8:10:70::12 eq ntp sequence 190
+    permit 112 host FE80::2 host FF02::12 sequence 210
+    permit 112 host FE80::3 host FF02::12 sequence 220
+    permit udp any eq 546 host FF02::1:2 eq 547 sequence 240
+    permit icmp any 2001:DB8:10:99::/64 echo-reply sequence 260
+    permit icmp any 2001:DB8:20:99::/64 echo-reply sequence 270
+    permit icmp any 2001:DB8:30:99::/64 echo-reply sequence 280
+    deny ipv6 any any (67 matches) sequence 300
+IPv6 access list TVI-VOICE-IN-V6
+    permit icmp any any router-solicitation (2 matches) sequence 20
+    permit icmp any any nd-ns (1 match) sequence 40
+    permit icmp any any nd-na (2 matches) sequence 50
+    permit icmp any any unreachable sequence 70
+    permit icmp any any packet-too-big sequence 80
+    permit icmp any any time-exceeded sequence 90
+    permit icmp any any parameter-problem sequence 100
+    permit udp any host 2001:DB8:10:70::11 eq ntp sequence 120
+    permit udp any host 2001:DB8:10:70::12 eq ntp sequence 130
+    permit 112 host FE80::2 host FF02::12 sequence 150
+    permit 112 host FE80::3 host FF02::12 sequence 160
+    permit udp any eq 546 host FF02::1:2 eq 547 sequence 180
+    permit udp any host 2001:DB8:10:70::11 eq domain sequence 200
+    permit udp any host 2001:DB8:10:70::12 eq domain sequence 210
+    permit tcp any host 2001:DB8:10:70::11 eq domain sequence 230
+    permit tcp any host 2001:DB8:10:70::12 eq domain sequence 240
+    permit icmp any 2001:DB8:10:99::/64 echo-reply sequence 260
+    permit icmp any 2001:DB8:20:99::/64 echo-reply sequence 270
+    permit icmp any 2001:DB8:30:99::/64 echo-reply sequence 280
+    permit ipv6 any 2001:DB8:10:60::/64 sequence 300
+    permit ipv6 any 2001:DB8:20:60::/64 sequence 310
+    permit ipv6 any 2001:DB8:30:60::/64 sequence 320
+    deny ipv6 any any (16 matches) sequence 340
+IPv6 access list TVI-VTY-V6
+    permit tcp 2001:DB8:10:99::/64 any eq 22 sequence 10
+    permit tcp 2001:DB8:20:99::/64 any eq 22 sequence 20
+    permit tcp 2001:DB8:30:99::/64 any eq 22 sequence 30
+    deny ipv6 any any log sequence 40
+IPv6 access list preauth_ipv6_acl (per-user)
+    permit udp any any eq domain sequence 10
+    permit tcp any any eq domain sequence 20
+    permit icmp any any nd-ns sequence 30
+    permit icmp any any nd-na sequence 40
+    permit icmp any any router-solicitation sequence 50
+    permit icmp any any router-advertisement sequence 60
+    permit icmp any any redirect sequence 70
+    permit udp any eq 547 any eq 546 sequence 80
+    permit udp any eq 546 any eq 547 sequence 90
+    deny ipv6 any any sequence 100
+TVI-DN-DIST01#
+### 2026-12-23 21:20:39 TVI-DN-DIST02> show ip access-lists
+show ip access-lists
+Standard IP access list TVI-VTY-V4
+    10 permit 10.10.1.0, wildcard bits 0.0.0.127
+    20 permit 10.20.1.0, wildcard bits 0.0.0.127
+    30 permit 10.30.1.0, wildcard bits 0.0.0.127
+    40 deny   any log
+Extended IP access list CISCO-CWA-URL-REDIRECT-ACL
+    100 deny udp any any eq domain
+    101 deny tcp any any eq domain
+    102 deny udp any eq bootps any
+    103 deny udp any any eq bootpc
+    104 deny udp any eq bootpc any
+    105 permit tcp any any eq www
+Extended IP access list TVI-CORP-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.15.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.15.3 eq bootps
+    30 permit udp host 10.10.2.11 eq bootps host 10.30.14.2 eq bootps
+    40 permit udp host 10.10.2.11 eq bootps host 10.30.14.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps host 10.30.4.2 eq bootps
+    60 permit udp host 10.10.2.11 eq bootps host 10.30.4.3 eq bootps
+    70 permit udp host 10.10.2.12 eq bootps host 10.30.15.2 eq bootps
+    80 permit udp host 10.10.2.12 eq bootps host 10.30.15.3 eq bootps
+    90 permit udp host 10.10.2.12 eq bootps host 10.30.14.2 eq bootps
+    100 permit udp host 10.10.2.12 eq bootps host 10.30.14.3 eq bootps
+    110 permit udp host 10.10.2.12 eq bootps host 10.30.4.2 eq bootps
+    120 permit udp host 10.10.2.12 eq bootps host 10.30.4.3 eq bootps
+    130 permit udp host 10.10.2.11 eq bootps 10.30.15.0 0.0.0.127 eq bootpc
+    140 permit udp host 10.10.2.11 eq bootps 10.30.14.0 0.0.0.255 eq bootpc
+    150 permit udp host 10.10.2.11 eq bootps 10.30.4.0 0.0.3.255 eq bootpc
+    160 permit udp host 10.10.2.12 eq bootps 10.30.15.0 0.0.0.127 eq bootpc
+    170 permit udp host 10.10.2.12 eq bootps 10.30.14.0 0.0.0.255 eq bootpc
+    180 permit udp host 10.10.2.12 eq bootps 10.30.4.0 0.0.3.255 eq bootpc
+    190 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    200 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    210 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    220 permit icmp any any unreachable
+    230 permit icmp any any time-exceeded
+    240 permit icmp any any parameter-problem
+    250 permit udp any host 10.10.2.11 eq domain
+    260 permit udp any host 10.10.2.12 eq domain
+    270 permit tcp any host 10.10.2.11 eq domain
+    280 permit tcp any host 10.10.2.12 eq domain
+    290 permit udp any host 10.10.2.11 eq ntp
+    300 permit udp any host 10.10.2.12 eq ntp
+    310 permit udp 10.30.15.2 0.0.0.1 host 224.0.0.102 eq 1985 (253 matches)
+    320 permit udp 10.30.14.2 0.0.0.1 host 224.0.0.102 eq 1985 (255 matches)
+    330 permit udp 10.30.4.2 0.0.0.1 host 224.0.0.102 eq 1985 (254 matches)
+    340 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    350 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    360 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    370 permit icmp any host 10.10.2.11 echo
+    380 permit icmp any host 10.10.2.12 echo
+    390 permit icmp any 10.10.0.0 0.0.0.31 echo
+    400 permit icmp any 10.20.0.0 0.0.0.31 echo
+    410 permit icmp any 10.30.0.0 0.0.0.31 echo
+    420 permit tcp any 203.0.113.16 0.0.0.15 eq www
+    430 permit tcp any 203.0.113.16 0.0.0.15 eq 443
+    440 deny ip any 10.10.1.0 0.0.0.127
+    450 deny ip any 10.20.1.0 0.0.0.127
+    460 deny ip any 10.30.1.0 0.0.0.127
+    470 permit ip any 10.10.20.0 0.0.1.255
+    480 permit ip any 10.10.4.0 0.0.3.255
+    490 permit ip any 10.10.22.0 0.0.0.255
+    500 permit ip any 10.20.14.0 0.0.0.127
+    510 permit ip any 10.20.8.0 0.0.1.255
+    520 permit ip any 10.20.10.0 0.0.1.255
+    530 permit ip any 10.30.15.0 0.0.0.127
+    540 permit ip any 10.30.14.0 0.0.0.255
+    550 permit ip any 10.30.4.0 0.0.3.255
+    560 permit icmp any 203.0.113.16 0.0.0.15 echo
+    570 permit icmp any 10.10.204.0 0.0.3.255 echo
+    580 permit tcp any 10.10.204.0 0.0.3.255 eq 443
+    590 deny ip any any
+Extended IP access list TVI-GUEST-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.12.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.12.3 eq bootps
+    30 permit udp host 10.10.2.12 eq bootps host 10.30.12.2 eq bootps
+    40 permit udp host 10.10.2.12 eq bootps host 10.30.12.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps 10.30.12.0 0.0.1.255 eq bootpc
+    60 permit udp host 10.10.2.12 eq bootps 10.30.12.0 0.0.1.255 eq bootpc
+    70 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    80 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    90 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    100 permit icmp any any unreachable
+    110 permit icmp any any time-exceeded
+    120 permit icmp any any parameter-problem
+    130 permit udp any host 10.10.2.11 eq domain
+    140 permit udp any host 10.10.2.12 eq domain
+    150 permit tcp any host 10.10.2.11 eq domain
+    160 permit tcp any host 10.10.2.12 eq domain
+    170 permit udp 10.30.12.2 0.0.0.1 host 224.0.0.102 eq 1985 (254 matches)
+    180 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    190 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    200 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    210 deny ip any 10.0.0.0 0.255.255.255
+    220 permit tcp any 203.0.113.16 0.0.0.15 eq www
+    230 permit tcp any 203.0.113.16 0.0.0.15 eq 443
+    240 permit udp any 203.0.113.16 0.0.0.15 eq 443
+    250 permit icmp any 203.0.113.16 0.0.0.15 echo
+    260 deny ip any any
+Extended IP access list TVI-IOT-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.64.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.64.3 eq bootps
+    30 permit udp host 10.10.2.11 eq bootps host 10.30.72.2 eq bootps
+    40 permit udp host 10.10.2.11 eq bootps host 10.30.72.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps host 10.30.80.2 eq bootps
+    60 permit udp host 10.10.2.11 eq bootps host 10.30.80.3 eq bootps
+    70 permit udp host 10.10.2.11 eq bootps host 10.30.88.2 eq bootps
+    80 permit udp host 10.10.2.11 eq bootps host 10.30.88.3 eq bootps
+    90 permit udp host 10.10.2.12 eq bootps host 10.30.64.2 eq bootps
+    100 permit udp host 10.10.2.12 eq bootps host 10.30.64.3 eq bootps
+    110 permit udp host 10.10.2.12 eq bootps host 10.30.72.2 eq bootps
+    120 permit udp host 10.10.2.12 eq bootps host 10.30.72.3 eq bootps
+    130 permit udp host 10.10.2.12 eq bootps host 10.30.80.2 eq bootps
+    140 permit udp host 10.10.2.12 eq bootps host 10.30.80.3 eq bootps
+    150 permit udp host 10.10.2.12 eq bootps host 10.30.88.2 eq bootps
+    160 permit udp host 10.10.2.12 eq bootps host 10.30.88.3 eq bootps
+    170 permit udp host 10.10.2.11 eq bootps 10.30.64.0 0.0.7.255 eq bootpc
+    180 permit udp host 10.10.2.11 eq bootps 10.30.72.0 0.0.7.255 eq bootpc
+    190 permit udp host 10.10.2.11 eq bootps 10.30.80.0 0.0.7.255 eq bootpc
+    200 permit udp host 10.10.2.11 eq bootps 10.30.88.0 0.0.7.255 eq bootpc
+    210 permit udp host 10.10.2.12 eq bootps 10.30.64.0 0.0.7.255 eq bootpc
+    220 permit udp host 10.10.2.12 eq bootps 10.30.72.0 0.0.7.255 eq bootpc
+    230 permit udp host 10.10.2.12 eq bootps 10.30.80.0 0.0.7.255 eq bootpc
+    240 permit udp host 10.10.2.12 eq bootps 10.30.88.0 0.0.7.255 eq bootpc
+    250 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    260 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    270 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    280 permit icmp any any unreachable
+    290 permit icmp any any time-exceeded
+    300 permit icmp any any parameter-problem
+    310 permit udp any host 10.10.2.11 eq domain
+    320 permit udp any host 10.10.2.12 eq domain
+    330 permit tcp any host 10.10.2.11 eq domain
+    340 permit tcp any host 10.10.2.12 eq domain
+    350 permit udp any host 10.10.2.11 eq ntp
+    360 permit udp any host 10.10.2.12 eq ntp
+    370 permit udp 10.30.64.2 0.0.0.1 host 224.0.0.102 eq 1985 (257 matches)
+    380 permit udp 10.30.72.2 0.0.0.1 host 224.0.0.102 eq 1985 (254 matches)
+    390 permit udp 10.30.80.2 0.0.0.1 host 224.0.0.102 eq 1985 (253 matches)
+    400 permit udp 10.30.88.2 0.0.0.1 host 224.0.0.102 eq 1985 (254 matches)
+    410 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    420 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    430 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    440 deny ip any any
+Extended IP access list TVI-VOICE-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.8.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.8.3 eq bootps
+    30 permit udp host 10.10.2.12 eq bootps host 10.30.8.2 eq bootps
+    40 permit udp host 10.10.2.12 eq bootps host 10.30.8.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps 10.30.8.0 0.0.3.255 eq bootpc
+    60 permit udp host 10.10.2.12 eq bootps 10.30.8.0 0.0.3.255 eq bootpc
+    70 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    80 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    90 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    100 permit icmp any any unreachable
+    110 permit icmp any any time-exceeded
+    120 permit icmp any any parameter-problem
+    130 permit udp any host 10.10.2.11 eq ntp
+    140 permit udp any host 10.10.2.12 eq ntp
+    150 permit udp 10.30.8.2 0.0.0.1 host 224.0.0.102 eq 1985 (253 matches)
+    160 permit udp any host 10.10.2.11 eq domain
+    170 permit udp any host 10.10.2.12 eq domain
+    180 permit tcp any host 10.10.2.11 eq domain
+    190 permit tcp any host 10.10.2.12 eq domain
+    200 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    210 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    220 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    230 permit ip any 10.10.8.0 0.0.7.255
+    240 permit ip any 10.20.4.0 0.0.3.255
+    250 permit ip any 10.30.8.0 0.0.3.255
+    260 deny ip any any
+Extended IP access list preauth_ipv4_acl (per-user)
+    10 permit udp any any eq domain
+    20 permit tcp any any eq domain
+    30 permit udp any eq bootps any
+    40 permit udp any any eq bootpc
+    50 permit udp any eq bootpc any
+    60 deny ip any any
+TVI-DN-DIST02#
+### 2026-12-23 21:20:51 TVI-DN-DIST02> show ipv6 access-list
+show ipv6 access-list
+IPv6 access list TVI-CORP-IN-V6
+    permit icmp any any router-solicitation (2 matches) sequence 20
+    permit icmp any any nd-ns (2 matches) sequence 40
+    permit icmp any any nd-na sequence 50
+    permit icmp any any unreachable sequence 70
+    permit icmp any any packet-too-big sequence 80
+    permit icmp any any time-exceeded sequence 90
+    permit icmp any any parameter-problem sequence 100
+    permit udp any host 2001:DB8:10:70::11 eq domain sequence 120
+    permit udp any host 2001:DB8:10:70::12 eq domain sequence 130
+    permit tcp any host 2001:DB8:10:70::11 eq domain sequence 150
+    permit tcp any host 2001:DB8:10:70::12 eq domain sequence 160
+    permit udp any host 2001:DB8:10:70::11 eq ntp sequence 180
+    permit udp any host 2001:DB8:10:70::12 eq ntp sequence 190
+    permit 112 host FE80::2 host FF02::12 (2337 matches) sequence 210
+    permit 112 host FE80::3 host FF02::12 sequence 220
+    permit udp any eq 546 host FF02::1:2 eq 547 sequence 240
+    permit icmp any 2001:DB8:10:99::/64 echo-reply sequence 260
+    permit icmp any 2001:DB8:20:99::/64 echo-reply sequence 270
+    permit icmp any 2001:DB8:30:99::/64 echo-reply sequence 280
+    permit icmp any host 2001:DB8:10:70::11 echo-request sequence 300
+    permit icmp any host 2001:DB8:10:70::12 echo-request sequence 310
+    permit icmp any 2001:DB8:10:FFFF::/64 echo-request sequence 330
+    permit icmp any 2001:DB8:20:FFFF::/64 echo-request sequence 340
+    permit icmp any 2001:DB8:30:FFFF::/64 echo-request sequence 350
+    permit tcp any 2001:DB8:A:100::/64 eq www sequence 370
+    permit tcp any 2001:DB8:A:100::/64 eq 443 sequence 380
+    deny ipv6 any 2001:DB8:10:99::/64 sequence 400
+    deny ipv6 any 2001:DB8:20:99::/64 sequence 410
+    deny ipv6 any 2001:DB8:30:99::/64 sequence 420
+    permit ipv6 any 2001:DB8:10:10::/64 sequence 440
+    permit ipv6 any 2001:DB8:10:20::/64 sequence 450
+    permit ipv6 any 2001:DB8:10:30::/64 sequence 460
+    permit ipv6 any 2001:DB8:20:10::/64 sequence 470
+    permit ipv6 any 2001:DB8:20:20::/64 sequence 480
+    permit ipv6 any 2001:DB8:20:30::/64 sequence 490
+    permit ipv6 any 2001:DB8:30:10::/64 sequence 500
+    permit ipv6 any 2001:DB8:30:20::/64 sequence 510
+    permit ipv6 any 2001:DB8:30:30::/64 sequence 520
+    permit icmp any 2001:DB8:A:100::/64 echo-request (4 matches) sequence 540
+    permit icmp any 2001:DB8:10:D110::/64 echo-request sequence 560
+    permit icmp any 2001:DB8:10:D120::/64 echo-request sequence 570
+    permit tcp any 2001:DB8:10:D110::/64 eq 443 sequence 590
+    permit tcp any 2001:DB8:10:D120::/64 eq 443 sequence 600
+    deny ipv6 any any (12 matches) sequence 620
+IPv6 access list TVI-GUEST-IN-V6
+    permit icmp any any router-solicitation (1 match) sequence 20
+    permit icmp any any nd-ns sequence 40
+    permit icmp any any nd-na sequence 50
+    permit icmp any any unreachable sequence 70
+    permit icmp any any packet-too-big sequence 80
+    permit icmp any any time-exceeded sequence 90
+    permit icmp any any parameter-problem sequence 100
+    permit udp any host 2001:DB8:10:70::11 eq domain sequence 120
+    permit udp any host 2001:DB8:10:70::12 eq domain sequence 130
+    permit tcp any host 2001:DB8:10:70::11 eq domain sequence 150
+    permit tcp any host 2001:DB8:10:70::12 eq domain sequence 160
+    permit 112 host FE80::2 host FF02::12 (779 matches) sequence 180
+    permit 112 host FE80::3 host FF02::12 sequence 190
+    permit udp any eq 546 host FF02::1:2 eq 547 sequence 210
+    permit icmp any 2001:DB8:10:99::/64 echo-reply sequence 230
+    permit icmp any 2001:DB8:20:99::/64 echo-reply sequence 240
+    permit icmp any 2001:DB8:30:99::/64 echo-reply sequence 250
+    deny ipv6 any 2001:DB8:10::/48 sequence 270
+    deny ipv6 any 2001:DB8:20::/48 sequence 280
+    deny ipv6 any 2001:DB8:30::/48 sequence 290
+    deny ipv6 any 2001:DB8:FF::/48 sequence 300
+    permit tcp any 2001:DB8:A:100::/64 eq www sequence 320
+    permit tcp any 2001:DB8:A:100::/64 eq 443 sequence 330
+    permit udp any 2001:DB8:A:100::/64 eq 443 sequence 350
+    permit icmp any 2001:DB8:A:100::/64 echo-request sequence 370
+    deny ipv6 any any (4 matches) sequence 390
+IPv6 access list TVI-IOT-IN-V6
+    permit icmp any any router-solicitation (1 match) sequence 20
+    permit icmp any any nd-ns sequence 40
+    permit icmp any any nd-na sequence 50
+    permit icmp any any unreachable sequence 70
+    permit icmp any any packet-too-big sequence 80
+    permit icmp any any time-exceeded sequence 90
+    permit icmp any any parameter-problem sequence 100
+    permit udp any host 2001:DB8:10:70::11 eq domain sequence 120
+    permit udp any host 2001:DB8:10:70::12 eq domain sequence 130
+    permit tcp any host 2001:DB8:10:70::11 eq domain sequence 150
+    permit tcp any host 2001:DB8:10:70::12 eq domain sequence 160
+    permit udp any host 2001:DB8:10:70::11 eq ntp sequence 180
+    permit udp any host 2001:DB8:10:70::12 eq ntp sequence 190
+    permit 112 host FE80::2 host FF02::12 (3114 matches) sequence 210
+    permit 112 host FE80::3 host FF02::12 sequence 220
+    permit udp any eq 546 host FF02::1:2 eq 547 sequence 240
+    permit icmp any 2001:DB8:10:99::/64 echo-reply sequence 260
+    permit icmp any 2001:DB8:20:99::/64 echo-reply sequence 270
+    permit icmp any 2001:DB8:30:99::/64 echo-reply sequence 280
+    deny ipv6 any any (15 matches) sequence 300
+IPv6 access list TVI-VOICE-IN-V6
+    permit icmp any any router-solicitation (1 match) sequence 20
+    permit icmp any any nd-ns sequence 40
+    permit icmp any any nd-na sequence 50
+    permit icmp any any unreachable sequence 70
+    permit icmp any any packet-too-big sequence 80
+    permit icmp any any time-exceeded sequence 90
+    permit icmp any any parameter-problem sequence 100
+    permit udp any host 2001:DB8:10:70::11 eq ntp sequence 120
+    permit udp any host 2001:DB8:10:70::12 eq ntp sequence 130
+    permit 112 host FE80::2 host FF02::12 (778 matches) sequence 150
+    permit 112 host FE80::3 host FF02::12 sequence 160
+    permit udp any eq 546 host FF02::1:2 eq 547 sequence 180
+    permit udp any host 2001:DB8:10:70::11 eq domain sequence 200
+    permit udp any host 2001:DB8:10:70::12 eq domain sequence 210
+    permit tcp any host 2001:DB8:10:70::11 eq domain sequence 230
+    permit tcp any host 2001:DB8:10:70::12 eq domain sequence 240
+    permit icmp any 2001:DB8:10:99::/64 echo-reply sequence 260
+    permit icmp any 2001:DB8:20:99::/64 echo-reply sequence 270
+    permit icmp any 2001:DB8:30:99::/64 echo-reply sequence 280
+    permit ipv6 any 2001:DB8:10:60::/64 sequence 300
+    permit ipv6 any 2001:DB8:20:60::/64 sequence 310
+    permit ipv6 any 2001:DB8:30:60::/64 sequence 320
+    deny ipv6 any any (5 matches) sequence 340
+IPv6 access list TVI-VTY-V6
+    permit tcp 2001:DB8:10:99::/64 any eq 22 sequence 10
+    permit tcp 2001:DB8:20:99::/64 any eq 22 sequence 20
+    permit tcp 2001:DB8:30:99::/64 any eq 22 sequence 30
+    deny ipv6 any any log sequence 40
+IPv6 access list preauth_ipv6_acl (per-user)
+    permit udp any any eq domain sequence 10
+    permit tcp any any eq domain sequence 20
+    permit icmp any any nd-ns sequence 30
+    permit icmp any any nd-na sequence 40
+    permit icmp any any router-solicitation sequence 50
+    permit icmp any any router-advertisement sequence 60
+    permit icmp any any redirect sequence 70
+    permit udp any eq 547 any eq 546 sequence 80
+    permit udp any eq 546 any eq 547 sequence 90
+    deny ipv6 any any sequence 100
+TVI-DN-DIST02#
+### 2026-12-23 21:20:52 TVI-DN-PC20> ping 10.30.1.2 -P 6 -p 22 -c 4
+ping 10.30.1.2 -P 6 -p 22 -c 4
+
+*10.30.14.2 tcp_seq=1 ttl=255 time=13.386 ms (ICMP type:3, code:13, Communication administratively prohibited)
+*10.30.14.2 tcp_seq=3 ttl=255 time=12.351 ms (ICMP type:3, code:13, Communication administratively prohibited)
+
+TVI-DN-PC20> 
+### 2026-12-23 21:21:08 TVI-DN-DIST01> show ip access-lists
+show ip access-lists
+Standard IP access list TVI-VTY-V4
+    10 permit 10.10.1.0, wildcard bits 0.0.0.127
+    20 permit 10.20.1.0, wildcard bits 0.0.0.127
+    30 permit 10.30.1.0, wildcard bits 0.0.0.127
+    40 deny   any log
+Extended IP access list CISCO-CWA-URL-REDIRECT-ACL
+    100 deny udp any any eq domain
+    101 deny tcp any any eq domain
+    102 deny udp any eq bootps any
+    103 deny udp any any eq bootpc
+    104 deny udp any eq bootpc any
+    105 permit tcp any any eq www
+Extended IP access list TVI-CORP-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.15.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.15.3 eq bootps
+    30 permit udp host 10.10.2.11 eq bootps host 10.30.14.2 eq bootps
+    40 permit udp host 10.10.2.11 eq bootps host 10.30.14.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps host 10.30.4.2 eq bootps
+    60 permit udp host 10.10.2.11 eq bootps host 10.30.4.3 eq bootps
+    70 permit udp host 10.10.2.12 eq bootps host 10.30.15.2 eq bootps
+    80 permit udp host 10.10.2.12 eq bootps host 10.30.15.3 eq bootps
+    90 permit udp host 10.10.2.12 eq bootps host 10.30.14.2 eq bootps
+    100 permit udp host 10.10.2.12 eq bootps host 10.30.14.3 eq bootps
+    110 permit udp host 10.10.2.12 eq bootps host 10.30.4.2 eq bootps
+    120 permit udp host 10.10.2.12 eq bootps host 10.30.4.3 eq bootps
+    130 permit udp host 10.10.2.11 eq bootps 10.30.15.0 0.0.0.127 eq bootpc
+    140 permit udp host 10.10.2.11 eq bootps 10.30.14.0 0.0.0.255 eq bootpc
+    150 permit udp host 10.10.2.11 eq bootps 10.30.4.0 0.0.3.255 eq bootpc
+    160 permit udp host 10.10.2.12 eq bootps 10.30.15.0 0.0.0.127 eq bootpc
+    170 permit udp host 10.10.2.12 eq bootps 10.30.14.0 0.0.0.255 eq bootpc
+    180 permit udp host 10.10.2.12 eq bootps 10.30.4.0 0.0.3.255 eq bootpc
+    190 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    200 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    210 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    220 permit icmp any any unreachable
+    230 permit icmp any any time-exceeded
+    240 permit icmp any any parameter-problem
+    250 permit udp any host 10.10.2.11 eq domain
+    260 permit udp any host 10.10.2.12 eq domain
+    270 permit tcp any host 10.10.2.11 eq domain
+    280 permit tcp any host 10.10.2.12 eq domain
+    290 permit udp any host 10.10.2.11 eq ntp
+    300 permit udp any host 10.10.2.12 eq ntp
+    310 permit udp 10.30.15.2 0.0.0.1 host 224.0.0.102 eq 1985 (271 matches)
+    320 permit udp 10.30.14.2 0.0.0.1 host 224.0.0.102 eq 1985 (270 matches)
+    330 permit udp 10.30.4.2 0.0.0.1 host 224.0.0.102 eq 1985 (271 matches)
+    340 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    350 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    360 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    370 permit icmp any host 10.10.2.11 echo
+    380 permit icmp any host 10.10.2.12 echo
+    390 permit icmp any 10.10.0.0 0.0.0.31 echo
+    400 permit icmp any 10.20.0.0 0.0.0.31 echo
+    410 permit icmp any 10.30.0.0 0.0.0.31 echo
+    420 permit tcp any 203.0.113.16 0.0.0.15 eq www (20 matches)
+    430 permit tcp any 203.0.113.16 0.0.0.15 eq 443
+    440 deny ip any 10.10.1.0 0.0.0.127
+    450 deny ip any 10.20.1.0 0.0.0.127
+    460 deny ip any 10.30.1.0 0.0.0.127 (2 matches)
+    470 permit ip any 10.10.20.0 0.0.1.255
+    480 permit ip any 10.10.4.0 0.0.3.255
+    490 permit ip any 10.10.22.0 0.0.0.255
+    500 permit ip any 10.20.14.0 0.0.0.127
+    510 permit ip any 10.20.8.0 0.0.1.255
+    520 permit ip any 10.20.10.0 0.0.1.255
+    530 permit ip any 10.30.15.0 0.0.0.127
+    540 permit ip any 10.30.14.0 0.0.0.255 (12 matches)
+    550 permit ip any 10.30.4.0 0.0.3.255
+    560 permit icmp any 203.0.113.16 0.0.0.15 echo (4 matches)
+    570 permit icmp any 10.10.204.0 0.0.3.255 echo
+    580 permit tcp any 10.10.204.0 0.0.3.255 eq 443
+    590 deny ip any any
+Extended IP access list TVI-GUEST-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.12.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.12.3 eq bootps
+    30 permit udp host 10.10.2.12 eq bootps host 10.30.12.2 eq bootps
+    40 permit udp host 10.10.2.12 eq bootps host 10.30.12.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps 10.30.12.0 0.0.1.255 eq bootpc
+    60 permit udp host 10.10.2.12 eq bootps 10.30.12.0 0.0.1.255 eq bootpc
+    70 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    80 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    90 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    100 permit icmp any any unreachable
+    110 permit icmp any any time-exceeded
+    120 permit icmp any any parameter-problem
+    130 permit udp any host 10.10.2.11 eq domain
+    140 permit udp any host 10.10.2.12 eq domain
+    150 permit tcp any host 10.10.2.11 eq domain
+    160 permit tcp any host 10.10.2.12 eq domain
+    170 permit udp 10.30.12.2 0.0.0.1 host 224.0.0.102 eq 1985 (270 matches)
+    180 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    190 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    200 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    210 deny ip any 10.0.0.0 0.255.255.255
+    220 permit tcp any 203.0.113.16 0.0.0.15 eq www
+    230 permit tcp any 203.0.113.16 0.0.0.15 eq 443
+    240 permit udp any 203.0.113.16 0.0.0.15 eq 443
+    250 permit icmp any 203.0.113.16 0.0.0.15 echo
+    260 deny ip any any
+Extended IP access list TVI-IOT-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.64.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.64.3 eq bootps
+    30 permit udp host 10.10.2.11 eq bootps host 10.30.72.2 eq bootps
+    40 permit udp host 10.10.2.11 eq bootps host 10.30.72.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps host 10.30.80.2 eq bootps
+    60 permit udp host 10.10.2.11 eq bootps host 10.30.80.3 eq bootps
+    70 permit udp host 10.10.2.11 eq bootps host 10.30.88.2 eq bootps
+    80 permit udp host 10.10.2.11 eq bootps host 10.30.88.3 eq bootps
+    90 permit udp host 10.10.2.12 eq bootps host 10.30.64.2 eq bootps
+    100 permit udp host 10.10.2.12 eq bootps host 10.30.64.3 eq bootps
+    110 permit udp host 10.10.2.12 eq bootps host 10.30.72.2 eq bootps
+    120 permit udp host 10.10.2.12 eq bootps host 10.30.72.3 eq bootps
+    130 permit udp host 10.10.2.12 eq bootps host 10.30.80.2 eq bootps
+    140 permit udp host 10.10.2.12 eq bootps host 10.30.80.3 eq bootps
+    150 permit udp host 10.10.2.12 eq bootps host 10.30.88.2 eq bootps
+    160 permit udp host 10.10.2.12 eq bootps host 10.30.88.3 eq bootps
+    170 permit udp host 10.10.2.11 eq bootps 10.30.64.0 0.0.7.255 eq bootpc
+    180 permit udp host 10.10.2.11 eq bootps 10.30.72.0 0.0.7.255 eq bootpc
+    190 permit udp host 10.10.2.11 eq bootps 10.30.80.0 0.0.7.255 eq bootpc
+    200 permit udp host 10.10.2.11 eq bootps 10.30.88.0 0.0.7.255 eq bootpc
+    210 permit udp host 10.10.2.12 eq bootps 10.30.64.0 0.0.7.255 eq bootpc
+    220 permit udp host 10.10.2.12 eq bootps 10.30.72.0 0.0.7.255 eq bootpc
+    230 permit udp host 10.10.2.12 eq bootps 10.30.80.0 0.0.7.255 eq bootpc
+    240 permit udp host 10.10.2.12 eq bootps 10.30.88.0 0.0.7.255 eq bootpc
+    250 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    260 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    270 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    280 permit icmp any any unreachable
+    290 permit icmp any any time-exceeded
+    300 permit icmp any any parameter-problem
+    310 permit udp any host 10.10.2.11 eq domain
+    320 permit udp any host 10.10.2.12 eq domain
+    330 permit tcp any host 10.10.2.11 eq domain
+    340 permit tcp any host 10.10.2.12 eq domain
+    350 permit udp any host 10.10.2.11 eq ntp
+    360 permit udp any host 10.10.2.12 eq ntp
+    370 permit udp 10.30.64.2 0.0.0.1 host 224.0.0.102 eq 1985 (271 matches)
+    380 permit udp 10.30.72.2 0.0.0.1 host 224.0.0.102 eq 1985 (269 matches)
+    390 permit udp 10.30.80.2 0.0.0.1 host 224.0.0.102 eq 1985 (272 matches)
+    400 permit udp 10.30.88.2 0.0.0.1 host 224.0.0.102 eq 1985 (268 matches)
+    410 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    420 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    430 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    440 deny ip any any
+Extended IP access list TVI-VOICE-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.8.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.8.3 eq bootps
+    30 permit udp host 10.10.2.12 eq bootps host 10.30.8.2 eq bootps
+    40 permit udp host 10.10.2.12 eq bootps host 10.30.8.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps 10.30.8.0 0.0.3.255 eq bootpc
+    60 permit udp host 10.10.2.12 eq bootps 10.30.8.0 0.0.3.255 eq bootpc
+    70 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    80 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    90 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    100 permit icmp any any unreachable
+    110 permit icmp any any time-exceeded
+    120 permit icmp any any parameter-problem
+    130 permit udp any host 10.10.2.11 eq ntp
+    140 permit udp any host 10.10.2.12 eq ntp
+    150 permit udp 10.30.8.2 0.0.0.1 host 224.0.0.102 eq 1985 (268 matches)
+    160 permit udp any host 10.10.2.11 eq domain
+    170 permit udp any host 10.10.2.12 eq domain
+    180 permit tcp any host 10.10.2.11 eq domain
+    190 permit tcp any host 10.10.2.12 eq domain
+    200 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    210 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    220 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    230 permit ip any 10.10.8.0 0.0.7.255
+    240 permit ip any 10.20.4.0 0.0.3.255
+    250 permit ip any 10.30.8.0 0.0.3.255
+    260 deny ip any any
+Extended IP access list preauth_ipv4_acl (per-user)
+    10 permit udp any any eq domain
+    20 permit tcp any any eq domain
+    30 permit udp any eq bootps any
+    40 permit udp any any eq bootpc
+    50 permit udp any eq bootpc any
+    60 deny ip any any
+TVI-DN-DIST01#
+### 2026-12-23 21:21:20 TVI-DN-DIST01> show ipv6 access-list
+show ipv6 access-list
+IPv6 access list TVI-CORP-IN-V6
+    permit icmp any any router-solicitation (4 matches) sequence 20
+    permit icmp any any nd-ns (4 matches) sequence 40
+    permit icmp any any nd-na (7 matches) sequence 50
+    permit icmp any any unreachable sequence 70
+    permit icmp any any packet-too-big sequence 80
+    permit icmp any any time-exceeded sequence 90
+    permit icmp any any parameter-problem sequence 100
+    permit udp any host 2001:DB8:10:70::11 eq domain sequence 120
+    permit udp any host 2001:DB8:10:70::12 eq domain sequence 130
+    permit tcp any host 2001:DB8:10:70::11 eq domain sequence 150
+    permit tcp any host 2001:DB8:10:70::12 eq domain sequence 160
+    permit udp any host 2001:DB8:10:70::11 eq ntp sequence 180
+    permit udp any host 2001:DB8:10:70::12 eq ntp sequence 190
+    permit 112 host FE80::2 host FF02::12 sequence 210
+    permit 112 host FE80::3 host FF02::12 sequence 220
+    permit udp any eq 546 host FF02::1:2 eq 547 sequence 240
+    permit icmp any 2001:DB8:10:99::/64 echo-reply sequence 260
+    permit icmp any 2001:DB8:20:99::/64 echo-reply sequence 270
+    permit icmp any 2001:DB8:30:99::/64 echo-reply sequence 280
+    permit icmp any host 2001:DB8:10:70::11 echo-request sequence 300
+    permit icmp any host 2001:DB8:10:70::12 echo-request sequence 310
+    permit icmp any 2001:DB8:10:FFFF::/64 echo-request sequence 330
+    permit icmp any 2001:DB8:20:FFFF::/64 echo-request sequence 340
+    permit icmp any 2001:DB8:30:FFFF::/64 echo-request sequence 350
+    permit tcp any 2001:DB8:A:100::/64 eq www sequence 370
+    permit tcp any 2001:DB8:A:100::/64 eq 443 sequence 380
+    deny ipv6 any 2001:DB8:10:99::/64 sequence 400
+    deny ipv6 any 2001:DB8:20:99::/64 sequence 410
+    deny ipv6 any 2001:DB8:30:99::/64 sequence 420
+    permit ipv6 any 2001:DB8:10:10::/64 sequence 440
+    permit ipv6 any 2001:DB8:10:20::/64 sequence 450
+    permit ipv6 any 2001:DB8:10:30::/64 sequence 460
+    permit ipv6 any 2001:DB8:20:10::/64 sequence 470
+    permit ipv6 any 2001:DB8:20:20::/64 sequence 480
+    permit ipv6 any 2001:DB8:20:30::/64 sequence 490
+    permit ipv6 any 2001:DB8:30:10::/64 sequence 500
+    permit ipv6 any 2001:DB8:30:20::/64 (3 matches) sequence 510
+    permit ipv6 any 2001:DB8:30:30::/64 sequence 520
+    permit icmp any 2001:DB8:A:100::/64 echo-request sequence 540
+    permit icmp any 2001:DB8:10:D110::/64 echo-request sequence 560
+    permit icmp any 2001:DB8:10:D120::/64 echo-request sequence 570
+    permit tcp any 2001:DB8:10:D110::/64 eq 443 sequence 590
+    permit tcp any 2001:DB8:10:D120::/64 eq 443 sequence 600
+    deny ipv6 any any (44 matches) sequence 620
+IPv6 access list TVI-GUEST-IN-V6
+    permit icmp any any router-solicitation (2 matches) sequence 20
+    permit icmp any any nd-ns (1 match) sequence 40
+    permit icmp any any nd-na (2 matches) sequence 50
+    permit icmp any any unreachable sequence 70
+    permit icmp any any packet-too-big sequence 80
+    permit icmp any any time-exceeded sequence 90
+    permit icmp any any parameter-problem sequence 100
+    permit udp any host 2001:DB8:10:70::11 eq domain sequence 120
+    permit udp any host 2001:DB8:10:70::12 eq domain sequence 130
+    permit tcp any host 2001:DB8:10:70::11 eq domain sequence 150
+    permit tcp any host 2001:DB8:10:70::12 eq domain sequence 160
+    permit 112 host FE80::2 host FF02::12 sequence 180
+    permit 112 host FE80::3 host FF02::12 sequence 190
+    permit udp any eq 546 host FF02::1:2 eq 547 sequence 210
+    permit icmp any 2001:DB8:10:99::/64 echo-reply sequence 230
+    permit icmp any 2001:DB8:20:99::/64 echo-reply sequence 240
+    permit icmp any 2001:DB8:30:99::/64 echo-reply sequence 250
+    deny ipv6 any 2001:DB8:10::/48 sequence 270
+    deny ipv6 any 2001:DB8:20::/48 sequence 280
+    deny ipv6 any 2001:DB8:30::/48 sequence 290
+    deny ipv6 any 2001:DB8:FF::/48 sequence 300
+    permit tcp any 2001:DB8:A:100::/64 eq www sequence 320
+    permit tcp any 2001:DB8:A:100::/64 eq 443 sequence 330
+    permit udp any 2001:DB8:A:100::/64 eq 443 sequence 350
+    permit icmp any 2001:DB8:A:100::/64 echo-request sequence 370
+    deny ipv6 any any (15 matches) sequence 390
+IPv6 access list TVI-IOT-IN-V6
+    permit icmp any any router-solicitation (2 matches) sequence 20
+    permit icmp any any nd-ns (4 matches) sequence 40
+    permit icmp any any nd-na (8 matches) sequence 50
+    permit icmp any any unreachable sequence 70
+    permit icmp any any packet-too-big sequence 80
+    permit icmp any any time-exceeded sequence 90
+    permit icmp any any parameter-problem sequence 100
+    permit udp any host 2001:DB8:10:70::11 eq domain sequence 120
+    permit udp any host 2001:DB8:10:70::12 eq domain sequence 130
+    permit tcp any host 2001:DB8:10:70::11 eq domain sequence 150
+    permit tcp any host 2001:DB8:10:70::12 eq domain sequence 160
+    permit udp any host 2001:DB8:10:70::11 eq ntp sequence 180
+    permit udp any host 2001:DB8:10:70::12 eq ntp sequence 190
+    permit 112 host FE80::2 host FF02::12 sequence 210
+    permit 112 host FE80::3 host FF02::12 sequence 220
+    permit udp any eq 546 host FF02::1:2 eq 547 sequence 240
+    permit icmp any 2001:DB8:10:99::/64 echo-reply sequence 260
+    permit icmp any 2001:DB8:20:99::/64 echo-reply sequence 270
+    permit icmp any 2001:DB8:30:99::/64 echo-reply sequence 280
+    deny ipv6 any any (67 matches) sequence 300
+IPv6 access list TVI-VOICE-IN-V6
+    permit icmp any any router-solicitation (2 matches) sequence 20
+    permit icmp any any nd-ns (1 match) sequence 40
+    permit icmp any any nd-na (2 matches) sequence 50
+    permit icmp any any unreachable sequence 70
+    permit icmp any any packet-too-big sequence 80
+    permit icmp any any time-exceeded sequence 90
+    permit icmp any any parameter-problem sequence 100
+    permit udp any host 2001:DB8:10:70::11 eq ntp sequence 120
+    permit udp any host 2001:DB8:10:70::12 eq ntp sequence 130
+    permit 112 host FE80::2 host FF02::12 sequence 150
+    permit 112 host FE80::3 host FF02::12 sequence 160
+    permit udp any eq 546 host FF02::1:2 eq 547 sequence 180
+    permit udp any host 2001:DB8:10:70::11 eq domain sequence 200
+    permit udp any host 2001:DB8:10:70::12 eq domain sequence 210
+    permit tcp any host 2001:DB8:10:70::11 eq domain sequence 230
+    permit tcp any host 2001:DB8:10:70::12 eq domain sequence 240
+    permit icmp any 2001:DB8:10:99::/64 echo-reply sequence 260
+    permit icmp any 2001:DB8:20:99::/64 echo-reply sequence 270
+    permit icmp any 2001:DB8:30:99::/64 echo-reply sequence 280
+    permit ipv6 any 2001:DB8:10:60::/64 sequence 300
+    permit ipv6 any 2001:DB8:20:60::/64 sequence 310
+    permit ipv6 any 2001:DB8:30:60::/64 sequence 320
+    deny ipv6 any any (16 matches) sequence 340
+IPv6 access list TVI-VTY-V6
+    permit tcp 2001:DB8:10:99::/64 any eq 22 sequence 10
+    permit tcp 2001:DB8:20:99::/64 any eq 22 sequence 20
+    permit tcp 2001:DB8:30:99::/64 any eq 22 sequence 30
+    deny ipv6 any any log sequence 40
+IPv6 access list preauth_ipv6_acl (per-user)
+    permit udp any any eq domain sequence 10
+    permit tcp any any eq domain sequence 20
+    permit icmp any any nd-ns sequence 30
+    permit icmp any any nd-na sequence 40
+    permit icmp any any router-solicitation sequence 50
+    permit icmp any any router-advertisement sequence 60
+    permit icmp any any redirect sequence 70
+    permit udp any eq 547 any eq 546 sequence 80
+    permit udp any eq 546 any eq 547 sequence 90
+    deny ipv6 any any sequence 100
+TVI-DN-DIST01#
+### 2026-12-23 21:21:35 TVI-DN-DIST02> show ip access-lists
+show ip access-lists
+Standard IP access list TVI-VTY-V4
+    10 permit 10.10.1.0, wildcard bits 0.0.0.127
+    20 permit 10.20.1.0, wildcard bits 0.0.0.127
+    30 permit 10.30.1.0, wildcard bits 0.0.0.127
+    40 deny   any log
+Extended IP access list CISCO-CWA-URL-REDIRECT-ACL
+    100 deny udp any any eq domain
+    101 deny tcp any any eq domain
+    102 deny udp any eq bootps any
+    103 deny udp any any eq bootpc
+    104 deny udp any eq bootpc any
+    105 permit tcp any any eq www
+Extended IP access list TVI-CORP-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.15.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.15.3 eq bootps
+    30 permit udp host 10.10.2.11 eq bootps host 10.30.14.2 eq bootps
+    40 permit udp host 10.10.2.11 eq bootps host 10.30.14.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps host 10.30.4.2 eq bootps
+    60 permit udp host 10.10.2.11 eq bootps host 10.30.4.3 eq bootps
+    70 permit udp host 10.10.2.12 eq bootps host 10.30.15.2 eq bootps
+    80 permit udp host 10.10.2.12 eq bootps host 10.30.15.3 eq bootps
+    90 permit udp host 10.10.2.12 eq bootps host 10.30.14.2 eq bootps
+    100 permit udp host 10.10.2.12 eq bootps host 10.30.14.3 eq bootps
+    110 permit udp host 10.10.2.12 eq bootps host 10.30.4.2 eq bootps
+    120 permit udp host 10.10.2.12 eq bootps host 10.30.4.3 eq bootps
+    130 permit udp host 10.10.2.11 eq bootps 10.30.15.0 0.0.0.127 eq bootpc
+    140 permit udp host 10.10.2.11 eq bootps 10.30.14.0 0.0.0.255 eq bootpc
+    150 permit udp host 10.10.2.11 eq bootps 10.30.4.0 0.0.3.255 eq bootpc
+    160 permit udp host 10.10.2.12 eq bootps 10.30.15.0 0.0.0.127 eq bootpc
+    170 permit udp host 10.10.2.12 eq bootps 10.30.14.0 0.0.0.255 eq bootpc
+    180 permit udp host 10.10.2.12 eq bootps 10.30.4.0 0.0.3.255 eq bootpc
+    190 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    200 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    210 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    220 permit icmp any any unreachable
+    230 permit icmp any any time-exceeded
+    240 permit icmp any any parameter-problem
+    250 permit udp any host 10.10.2.11 eq domain
+    260 permit udp any host 10.10.2.12 eq domain
+    270 permit tcp any host 10.10.2.11 eq domain
+    280 permit tcp any host 10.10.2.12 eq domain
+    290 permit udp any host 10.10.2.11 eq ntp
+    300 permit udp any host 10.10.2.12 eq ntp
+    310 permit udp 10.30.15.2 0.0.0.1 host 224.0.0.102 eq 1985 (273 matches)
+    320 permit udp 10.30.14.2 0.0.0.1 host 224.0.0.102 eq 1985 (275 matches)
+    330 permit udp 10.30.4.2 0.0.0.1 host 224.0.0.102 eq 1985 (274 matches)
+    340 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    350 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    360 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    370 permit icmp any host 10.10.2.11 echo
+    380 permit icmp any host 10.10.2.12 echo
+    390 permit icmp any 10.10.0.0 0.0.0.31 echo
+    400 permit icmp any 10.20.0.0 0.0.0.31 echo
+    410 permit icmp any 10.30.0.0 0.0.0.31 echo
+    420 permit tcp any 203.0.113.16 0.0.0.15 eq www
+    430 permit tcp any 203.0.113.16 0.0.0.15 eq 443
+    440 deny ip any 10.10.1.0 0.0.0.127
+    450 deny ip any 10.20.1.0 0.0.0.127
+    460 deny ip any 10.30.1.0 0.0.0.127
+    470 permit ip any 10.10.20.0 0.0.1.255
+    480 permit ip any 10.10.4.0 0.0.3.255
+    490 permit ip any 10.10.22.0 0.0.0.255
+    500 permit ip any 10.20.14.0 0.0.0.127
+    510 permit ip any 10.20.8.0 0.0.1.255
+    520 permit ip any 10.20.10.0 0.0.1.255
+    530 permit ip any 10.30.15.0 0.0.0.127
+    540 permit ip any 10.30.14.0 0.0.0.255
+    550 permit ip any 10.30.4.0 0.0.3.255
+    560 permit icmp any 203.0.113.16 0.0.0.15 echo
+    570 permit icmp any 10.10.204.0 0.0.3.255 echo
+    580 permit tcp any 10.10.204.0 0.0.3.255 eq 443
+    590 deny ip any any
+Extended IP access list TVI-GUEST-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.12.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.12.3 eq bootps
+    30 permit udp host 10.10.2.12 eq bootps host 10.30.12.2 eq bootps
+    40 permit udp host 10.10.2.12 eq bootps host 10.30.12.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps 10.30.12.0 0.0.1.255 eq bootpc
+    60 permit udp host 10.10.2.12 eq bootps 10.30.12.0 0.0.1.255 eq bootpc
+    70 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    80 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    90 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    100 permit icmp any any unreachable
+    110 permit icmp any any time-exceeded
+    120 permit icmp any any parameter-problem
+    130 permit udp any host 10.10.2.11 eq domain
+    140 permit udp any host 10.10.2.12 eq domain
+    150 permit tcp any host 10.10.2.11 eq domain
+    160 permit tcp any host 10.10.2.12 eq domain
+    170 permit udp 10.30.12.2 0.0.0.1 host 224.0.0.102 eq 1985 (273 matches)
+    180 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    190 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    200 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    210 deny ip any 10.0.0.0 0.255.255.255
+    220 permit tcp any 203.0.113.16 0.0.0.15 eq www
+    230 permit tcp any 203.0.113.16 0.0.0.15 eq 443
+    240 permit udp any 203.0.113.16 0.0.0.15 eq 443
+    250 permit icmp any 203.0.113.16 0.0.0.15 echo
+    260 deny ip any any
+Extended IP access list TVI-IOT-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.64.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.64.3 eq bootps
+    30 permit udp host 10.10.2.11 eq bootps host 10.30.72.2 eq bootps
+    40 permit udp host 10.10.2.11 eq bootps host 10.30.72.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps host 10.30.80.2 eq bootps
+    60 permit udp host 10.10.2.11 eq bootps host 10.30.80.3 eq bootps
+    70 permit udp host 10.10.2.11 eq bootps host 10.30.88.2 eq bootps
+    80 permit udp host 10.10.2.11 eq bootps host 10.30.88.3 eq bootps
+    90 permit udp host 10.10.2.12 eq bootps host 10.30.64.2 eq bootps
+    100 permit udp host 10.10.2.12 eq bootps host 10.30.64.3 eq bootps
+    110 permit udp host 10.10.2.12 eq bootps host 10.30.72.2 eq bootps
+    120 permit udp host 10.10.2.12 eq bootps host 10.30.72.3 eq bootps
+    130 permit udp host 10.10.2.12 eq bootps host 10.30.80.2 eq bootps
+    140 permit udp host 10.10.2.12 eq bootps host 10.30.80.3 eq bootps
+    150 permit udp host 10.10.2.12 eq bootps host 10.30.88.2 eq bootps
+    160 permit udp host 10.10.2.12 eq bootps host 10.30.88.3 eq bootps
+    170 permit udp host 10.10.2.11 eq bootps 10.30.64.0 0.0.7.255 eq bootpc
+    180 permit udp host 10.10.2.11 eq bootps 10.30.72.0 0.0.7.255 eq bootpc
+    190 permit udp host 10.10.2.11 eq bootps 10.30.80.0 0.0.7.255 eq bootpc
+    200 permit udp host 10.10.2.11 eq bootps 10.30.88.0 0.0.7.255 eq bootpc
+    210 permit udp host 10.10.2.12 eq bootps 10.30.64.0 0.0.7.255 eq bootpc
+    220 permit udp host 10.10.2.12 eq bootps 10.30.72.0 0.0.7.255 eq bootpc
+    230 permit udp host 10.10.2.12 eq bootps 10.30.80.0 0.0.7.255 eq bootpc
+    240 permit udp host 10.10.2.12 eq bootps 10.30.88.0 0.0.7.255 eq bootpc
+    250 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    260 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    270 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    280 permit icmp any any unreachable
+    290 permit icmp any any time-exceeded
+    300 permit icmp any any parameter-problem
+    310 permit udp any host 10.10.2.11 eq domain
+    320 permit udp any host 10.10.2.12 eq domain
+    330 permit tcp any host 10.10.2.11 eq domain
+    340 permit tcp any host 10.10.2.12 eq domain
+    350 permit udp any host 10.10.2.11 eq ntp
+    360 permit udp any host 10.10.2.12 eq ntp
+    370 permit udp 10.30.64.2 0.0.0.1 host 224.0.0.102 eq 1985 (276 matches)
+    380 permit udp 10.30.72.2 0.0.0.1 host 224.0.0.102 eq 1985 (273 matches)
+    390 permit udp 10.30.80.2 0.0.0.1 host 224.0.0.102 eq 1985 (273 matches)
+    400 permit udp 10.30.88.2 0.0.0.1 host 224.0.0.102 eq 1985 (273 matches)
+    410 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    420 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    430 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    440 deny ip any any
+Extended IP access list TVI-VOICE-IN-V4
+    10 permit udp host 10.10.2.11 eq bootps host 10.30.8.2 eq bootps
+    20 permit udp host 10.10.2.11 eq bootps host 10.30.8.3 eq bootps
+    30 permit udp host 10.10.2.12 eq bootps host 10.30.8.2 eq bootps
+    40 permit udp host 10.10.2.12 eq bootps host 10.30.8.3 eq bootps
+    50 permit udp host 10.10.2.11 eq bootps 10.30.8.0 0.0.3.255 eq bootpc
+    60 permit udp host 10.10.2.12 eq bootps 10.30.8.0 0.0.3.255 eq bootpc
+    70 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    80 permit udp any eq bootpc host 10.10.2.11 eq bootps
+    90 permit udp any eq bootpc host 10.10.2.12 eq bootps
+    100 permit icmp any any unreachable
+    110 permit icmp any any time-exceeded
+    120 permit icmp any any parameter-problem
+    130 permit udp any host 10.10.2.11 eq ntp
+    140 permit udp any host 10.10.2.12 eq ntp
+    150 permit udp 10.30.8.2 0.0.0.1 host 224.0.0.102 eq 1985 (273 matches)
+    160 permit udp any host 10.10.2.11 eq domain
+    170 permit udp any host 10.10.2.12 eq domain
+    180 permit tcp any host 10.10.2.11 eq domain
+    190 permit tcp any host 10.10.2.12 eq domain
+    200 permit icmp any 10.10.1.0 0.0.0.127 echo-reply
+    210 permit icmp any 10.20.1.0 0.0.0.127 echo-reply
+    220 permit icmp any 10.30.1.0 0.0.0.127 echo-reply
+    230 permit ip any 10.10.8.0 0.0.7.255
+    240 permit ip any 10.20.4.0 0.0.3.255
+    250 permit ip any 10.30.8.0 0.0.3.255
+    260 deny ip any any
+Extended IP access list preauth_ipv4_acl (per-user)
+    10 permit udp any any eq domain
+    20 permit tcp any any eq domain
+    30 permit udp any eq bootps any
+    40 permit udp any any eq bootpc
+    50 permit udp any eq bootpc any
+    60 deny ip any any
+TVI-DN-DIST02#
+### 2026-12-23 21:29:37 TVI-HN-DIST01> show ip route 203.0.113.20
+show ip route 203.0.113.20
+% Network not in table
+TVI-HN-DIST01#
+### 2026-12-23 21:29:51 TVI-HN-PC20> ip dhcp -r
+ip dhcp -r
+DDD
+Can't find dhcp server
+
+TVI-HN-PC20> 
+### 2026-12-23 21:30:04 TVI-HN-PC40> ip dhcp -r
+ip dhcp -r
+DDD
+Can't find dhcp server
+
+TVI-HN-PC40> 

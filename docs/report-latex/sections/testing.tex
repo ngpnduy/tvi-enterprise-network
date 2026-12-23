@@ -12,7 +12,9 @@ at the same time, so we started only the nodes needed for each test.
 For each test we wrote down the state before, caused the failure, checked the
 new path with routing tables and traceroute, repaired it and checked that the
 network returned to normal. Raw console output is kept in
-\path{tests/evidence/}. The clocks of the virtual routers were not
+\path{tests/evidence/} in the project repository. The \path{design/}, \path{tests/}
+and \path{lab/} paths in this report also refer to that repository; the
+submitted archive holds only the folders in Table~\ref{tab:files}. The clocks of the virtual routers were not
 synchronised, so we never subtract times between two devices.
 
 \subsection{Summary of all tests}
@@ -34,11 +36,11 @@ ID & Test & Result & Status \\
 T01 & IP plan & No overlap; 58/58 switch addresses match; WAN and DC exports not compared yet & Partial \\
 T02 & VLAN, STP, LACP & Cable cut on Po1 survived at all sites; one-sided shutdown is a lab-image limit & PASS \\
 T03 & Gateway failover & IPv4 156/160 in two runs; IPv6 fails when DIST02 is down & FAIL \\
-T04 & DHCP and DNS & VLAN~10 clients at three sites & PASS \\
+T04 & DHCP and DNS & VLAN~10 clients at three sites passed on 20/12; on 23/12 the branch clients got no lease & Partial \\
 T05 & OSPF & All neighbours FULL, all prefixes present & PASS \\
 T06 & BGP and IPsec & Tunnels, routes and filters correct at three sites; not all client services measured & Partial \\
-T07 & WAN failover, NAT & All seven cases switched and recovered; convergence time of a full edge failure not measured & Partial \\
-T08 & Zone access lists & HQ 23/23, Hanoi 20/20 internal; Da Nang and Hanoi Internet open & Partial \\
+T07 & WAN failover, NAT & All seven cases switched and recovered; a full edge failure takes 153~s, one timed run & Partial \\
+T08 & Zone access lists & HQ 23/23, Hanoi 20/20 and 8/8, Da Nang 18/18 with fixed addresses; DHCP at the branches open & Partial \\
 T09 & Layer 2 security & Snooping, DAI, port security block the attack and pass normal traffic & PASS \\
 T10 & QoS under load & Voice loss 0\% with priority at reduced load; delay too high & FAIL \\
 T11 & EVPN-VXLAN & Works on two leaves; full fabric and border not run & Partial \\
@@ -75,6 +77,8 @@ Tunnel A of Da Nang only & Moved to tunnel B, Internet stayed on ISP-A & HQ to D
 \addlinespace
 DN-EDGE01 switched off & Internet and HQ traffic moved to EDGE02 & 340 of 1,830 probes lost (18.6\%), then 120/120 \\
 \addlinespace
+HN-EDGE01 switched off (23/12) & Hanoi to HQ moved to EDGE02 and tunnel B after the iBGP hold time & 153~s without a reply; when it came back, 2,944 of 2,945 answered \\
+\addlinespace
 HN-EDGE01 cut from its campus & Summary withdrawn, HQ moved to tunnel B & 0/10 before convergence, 10/10 per family after it \\
 \addlinespace
 Both tunnels of Da Nang & Traffic to HQ dropped, not leaked; Internet still local & HQ to DN 0/5 as intended; Internet 10/10 per family \\
@@ -88,11 +92,19 @@ The gateway and tunnel failures are fast. In the two runs of 23/12 we shut
 Tunnel1 on HN-EDGE01 while HN-DIST01 was pinging HQ with a one-second timeout.
 One packet was lost each time (Figure~\ref{fig:s-failover}). The interface went down
 on the router itself, so it did not have to wait for a timer. The worst case is a complete edge
-router failure: the neighbours only notice it when timers expire. OSPF waits
-40~s and iBGP between the edges still uses the default 180~s hold time. We
-lost 18.6\% of the probes in that test and do not have a time stamp per packet, so we
-cannot state a convergence time. The next improvement is BFD, or shorter
-iBGP timers, followed by a new measurement.
+router failure: the neighbours only notice it when timers expire. On 23/12 we
+switched HN-EDGE01 off and stamped every reply on one clock. Hanoi had no
+connection to HQ for 153~s. A first run had already shown more than 140~s, but the
+recording stopped before the recovery.
+
+OSPF removed the dead router after its 40~s dead timer. EDGE02 already had a
+working BGP route over tunnel B, but it kept the better iBGP route from EDGE01. The
+next hop of that route, 10.20.0.3, still matched our own summary
+\texttt{10.20.0.0/16} to Null0, so BGP believed it was reachable. The route
+disappeared only when the default 180~s iBGP hold time ran out. The fix is to
+shorten the iBGP timers to the 5 and 15~s we already use on the tunnels, or to
+stop BGP from resolving next hops through the summary. We did not change the
+configuration on the last day, so this is still open.
 
 \Needspace{16\baselineskip}
 \begin{lstlisting}[caption={Route from HQ to Hanoi during and after the tunnel A failure (20/12/2026)},label={lst:fail}]
@@ -193,6 +205,13 @@ picture. The original images and the text log are in
 \includegraphics[width=0.74\textwidth]{screens/hq_access_security.png}
 \caption{Port security, ARP inspection and DHCP snooping on TVI-HQ-ACC01}
 \label{fig:s-sec}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/dn_guest_acl.png}
+\caption{Guest PC in Da Nang: Internet answers on ping and TCP~80; a corporate PC and the management network are refused on IPv4 and IPv6}
+\label{fig:s-acl}
 \end{figure}
 
 \begin{figure}[H]

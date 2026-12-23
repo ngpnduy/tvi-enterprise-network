@@ -1,0 +1,125 @@
+### 2026-12-23 21:41:42
+show clock
+14:40:27.880 UTC Wed Dec 23 2026
+TVI-HN-DIST01#
+### 2026-12-23 21:41:43
+show logging | include OSPF-5
+*Dec 23 14:26:59.380: %OSPF-5-ADJCHG: Process 20, Nbr 10.20.0.3 on GigabitEthernet1/1 from LOADING to FULL, Loading Done
+*Dec 23 14:27:00.295: %OSPF-5-ADJCHG: Process 20, Nbr 10.20.0.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+Dec 23 14:36:03.260: %OSPF-5-ADJCHG: Process 20, Nbr 10.20.0.4 on GigabitEthernet1/2 from LOADING to FULL, Loading Done
+Dec 23 14:38:26.674: %OSPF-5-ADJCHG: Process 20, Nbr 10.20.0.3 on GigabitEthernet1/1 from FULL to DOWN, Neighbor Down: Dead timer expired
+TVI-HN-DIST01#
+### 2026-12-23 21:41:43
+show ip route 10.10.0.0 255.255.0.0
+% Subnet not in table
+TVI-HN-DIST01#
+### 2026-12-23 21:41:48
+ping 10.10.0.1 source Loopback0 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.10.0.1, timeout is 2 seconds:
+Packet sent with a source address of 10.20.0.1 
+U.U.U
+Success rate is 0 percent (0/5)
+TVI-HN-DIST01#
+### 2026-12-23 21:41:42
+show clock
+*14:41:34.918 UTC Wed Dec 23 2026
+TVI-HN-EDGE02#
+### 2026-12-23 21:41:44
+show logging | include BGP|OSPF-5
+*Dec 23 14:36:07.012: %BGP-5-NBR_RESET: Neighbor 2001:DB8:B:2::1 active reset (BGP Notification sent)
+*Dec 23 14:36:07.018: %BGP-5-ADJCHANGE: neighbor 2001:DB8:B:2::1 Up 
+*Dec 23 14:36:08.746: %BGP-5-ADJCHANGE: neighbor 198.51.100.5 Up 
+*Dec 23 14:36:09.168: %OSPF-5-ADJCHG: Process 20, Nbr 10.20.0.3 on GigabitEthernet0/3 from LOADING to FULL, Loading Done
+*Dec 23 14:36:13.340: %OSPF-5-ADJCHG: Process 20, Nbr 10.20.0.1 on GigabitEthernet0/1 from LOADING to FULL, Loading Done
+*Dec 23 14:36:13.344: %OSPF-5-ADJCHG: Process 20, Nbr 10.20.0.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Dec 23 14:36:18.141: %BGP-5-NBR_RESET: Neighbor 10.20.0.3 active reset (BGP Notification sent)
+*Dec 23 14:36:18.142: %BGP-5-ADJCHANGE: neighbor 10.20.0.3 Up 
+*Dec 23 14:36:21.192: %BGP-5-ADJCHANGE: neighbor 2001:DB8:20:FFFF::3 Up 
+*Dec 23 14:36:23.870: %BGP-5-ADJCHANGE: neighbor 10.255.1.5 Up 
+*Dec 23 14:36:25.331: %BGP-5-ADJCHANGE: neighbor 2001:DB8:FF:2::1 Up 
+*Dec 23 14:39:33.046: %OSPF-5-ADJCHG: Process 20, Nbr 10.20.0.3 on GigabitEthernet0/3 from FULL to DOWN, Neighbor Down: Dead timer expired
+*Dec 23 14:41:08.795: %BGP-3-NOTIFICATION: sent to neighbor 2001:DB8:20:FFFF::3 4/0 (hold time expired) 0 bytes 
+*Dec 23 14:41:08.797: %BGP-5-NBR_RESET: Neighbor 2001:DB8:20:FFFF::3 reset (BGP Notification sent)
+*Dec 23 14:41:08.802: %BGP-5-ADJCHANGE: neighbor 2001:DB8:20:FFFF::3 Down BGP Notification sent
+*Dec 23 14:41:08.803: %BGP_SESSION-5-ADJCHANGE: neighbor 2001:DB8:20:FFFF::3 IPv6 Unicast topology base removed from session  BGP Notification sent
+TVI-HN-EDGE02#
+### 2026-12-23 21:41:45
+show ip route 10.10.0.0 255.255.0.0
+Routing entry for 10.10.0.0/16
+  Known via "bgp 65020", distance 200, metric 0
+  Tag 65010, type internal
+  Last update from 10.20.0.3 00:02:03 ago
+  Routing Descriptor Blocks:
+  * 10.20.0.3, from 10.20.0.3, 00:02:03 ago
+      Route metric is 0, traffic share count is 1
+      AS Hops 1
+      Route tag 65010
+      MPLS label: none
+TVI-HN-EDGE02#
+### 2026-12-23 21:41:47
+show ip bgp 10.10.0.0/16
+BGP routing table entry for 10.10.0.0/16, version 2
+Paths: (2 available, best #2, table default)
+Flag: 0x100
+  Not advertised to any peer
+  Refresh Epoch 1
+  65010, (aggregated by 65010 10.10.0.4)
+    10.255.1.5 from 10.255.1.5 (10.10.0.4)
+      Origin IGP, metric 0, localpref 150, valid, external, atomic-aggregate
+      rx pathid: 0, tx pathid: 0
+  Refresh Epoch 1
+  65010, (aggregated by 65010 10.10.0.3)
+    10.20.0.3 from 10.20.0.3 (10.20.0.3)
+      Origin IGP, metric 0, localpref 200, valid, internal, atomic-aggregate, best
+      rx pathid: 0, tx pathid: 0x0
+TVI-HN-EDGE02#
+### 2026-12-23 21:41:47
+show ip bgp summary | begin Neighbor
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.20.0.3       4        65020       8       9        1    0    0 00:04:34        2
+10.255.1.5      4        65010      55      55        9    0    0 00:04:29        1
+198.51.100.5    4        65200       9       8        9    0    0 00:04:44        1
+TVI-HN-EDGE02#
+### 2026-12-23 21:41:49
+show ip route static
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is 198.51.100.5 to network 0.0.0.0
+
+      10.0.0.0/8 is variably subnetted, 27 subnets, 8 masks
+S        10.0.0.0/8 is directly connected, Null0
+      198.51.100.0/24 is variably subnetted, 3 subnets, 2 masks
+S        198.51.100.2/32 [1/0] via 198.51.100.5
+TVI-HN-EDGE02#
+### 2026-12-23 21:41:59
+show clock
+14:40:44.064 UTC Wed Dec 23 2026
+TVI-HN-DIST01#
+### 2026-12-23 21:42:00
+show ip route 10.10.0.0 255.255.0.0
+Routing entry for 10.10.0.0/16
+  Known via "ospf 20", distance 110, metric 20
+  Tag 65010, type extern 2, forward metric 1
+  Last update from 10.20.0.46 on GigabitEthernet1/2, 00:00:01 ago
+  Routing Descriptor Blocks:
+  * 10.20.0.46, from 10.20.0.4, 00:00:01 ago, via GigabitEthernet1/2
+      Route metric is 20, traffic share count is 1
+      Route tag 65010
+TVI-HN-DIST01#
+### 2026-12-23 21:42:01
+ping 10.10.0.1 source Loopback0 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.10.0.1, timeout is 2 seconds:
+Packet sent with a source address of 10.20.0.1 
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 27/33/38 ms
+TVI-HN-DIST01#

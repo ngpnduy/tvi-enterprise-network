@@ -15,13 +15,8 @@ EXPORTS = ROOT / "configurations/final-startup-2026-12-23"
 TREES = {"configurations/dc": "Configurations/DataCentre",
          "configurations/dc-underlay-iosv": "Configurations/DataCentre_Underlay_IOSv",
          "configurations/n4/srv01": "Configurations/Servers/srv01", "configurations/n4/srv02": "Configurations/Servers/srv02",
-         "design/diagrams": "design/diagrams",
-         **{f"configurations/n4/{s}": f"Configurations/Policy_Modules/{n}" for s, n in SITES.items()},
-         **{f"tests/evidence/{d}": f"tests/evidence/{d}" for d in
-            ("automation", "dc", "lan", "offline", "ospf", "qos", "routing", "screenshots-2026-12-23", "security",
-             "services", "wan")}}
-SINGLE = ["design/ip-plan.csv", "design/link-map.csv", "design/capacity-plan.csv", "design/access-policy.csv",
-          "design/decisions.md", "tests/test-matrix.csv", "lab/modules/lan/snmpv3.cfg"]
+         **{f"configurations/n4/{s}": f"Configurations/Policy_Modules/{n}" for s, n in SITES.items()}}
+SINGLE = {"Configurations/link-map.csv": "design/link-map.csv"}
 SECRET = re.compile(r"PRIVATE KEY-----|\$(1|5|8|9|14)\$[\w./]{4,}|^ *(?!!).*\b(secret|password) [05789] (?!<)\S+"
                     r"|pre-shared-key (?!<<)\S+", re.M)
 
@@ -44,9 +39,9 @@ def main():
         files[f"Configurations/Intended/{r}_intended.cfg"] = ROOT / f"configurations/isp/{r}_intended.cfg"
     for src, dst in TREES.items():
         for p in sorted((ROOT / src).rglob("*")):
-            if p.is_file():
+            if p.is_file() and p.name != ".gitkeep":
                 files[f"{dst}/{p.relative_to(ROOT / src).as_posix()}"] = p
-    files.update({s: ROOT / s for s in SINGLE})
+    files.update({n: ROOT / s for n, s in SINGLE.items()})
     bad = [n for n, p in files.items() if p.suffix not in (".pdf", ".png", ".pcap", ".pcapng")
            and SECRET.search(p.read_text(encoding="utf-8", errors="replace"))]
     if bad:

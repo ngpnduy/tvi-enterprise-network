@@ -17,9 +17,9 @@ QoS delay & Seconds of delay on virtual routers, even without load & Repeat on h
 \addlinespace
 Data centre & Two-leaf EVPN and IOSv underlay tested separately; border incomplete & One host with 32~GB or more; test the border on the real DIST switches \\
 \addlinespace
-WAN convergence time & Tunnel failure measured (one packet lost); full edge failure not timed & Time-stamped ping during an edge failure; BFD \\
+WAN convergence time & Tunnel failure: one packet lost. Full edge failure: 153~s & Shorter iBGP timers between the two edges, then measure again \\
 \addlinespace
-Access list tests & Da Nang clients and Hanoi Internet access not run & Same script as HQ \\
+DHCP at the branches & Worked on 20 and 21/12, no lease on 23/12; requests do not reach the relay & Capture on the access switch uplink \\
 \addlinespace
 SNMPv3 & Configuration written, not deployed & One HQ switch first, then site by site \\
 \addlinespace
@@ -120,7 +120,6 @@ Folder & Content \\
 \path{Configurations/HQ_Startup_Configs/}, \path{Hanoi_Startup_Configs/}, \path{DaNang_Startup_Configs/} & Exported startup configurations of four switches and two edge routers per site. The Hanoi switches are from 21/12/2026, the others from 23/12/2026 \\
 \path{Configurations/Policy_Modules/}, \path{ISP/}, \path{DataCentre/}, \path{Servers/} & Access lists, NAT and QoS per device; exported ISP routers; intended spine and leaf files; server files \\
 \path{Automation/} & Scripts, \path{inventory.yaml}, payloads, empty \path{backups/} and \path{logs/} \\
-\path{design/}, \path{tests/} & IP plan, cable list, decisions, Draw.io sources, test table and console evidence \\
 \path{README.md} & How to install and run \\
 \bottomrule
 \end{tabularx}
