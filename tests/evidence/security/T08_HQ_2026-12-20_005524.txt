@@ -1435,24 +1435,24 @@ IPv6 access list preauth_ipv6_acl (per-user)
     permit udp any eq 546 any eq 547 sequence 90
     deny ipv6 any any sequence 100
 TVI-HQ-DIST02#
-===== TÓM TẮT =====
-SAI | PC10 nhận DHCP | mong doi True | thuc te False
-DAT | PC20 nhận DHCP | mong doi True | thuc te True
-SAI | PC40 nhận DHCP | mong doi True | thuc te False
-SAI | IOT50 nhận DHCP | mong doi True | thuc te False
-SAI | PC40 phân giải DNS | mong doi True | thuc te False
-DAT | PC40 ping SRV01 | mong doi False | thuc te False
-DAT | PC40 SSH 10.10.1.2 | mong doi False | thuc te False
-DAT | PC40 ping IPv6 PC10 | mong doi False | thuc te False
-DAT | PC40 ping IPv6 quản trị | mong doi False | thuc te False
-SAI | IOT50 phân giải DNS | mong doi True | thuc te False
-DAT | IOT50 ping SRV01 | mong doi False | thuc te False
-DAT | IOT50 SSH 10.10.1.2 | mong doi False | thuc te False
-DAT | IOT50 ping IPv6 PC10 | mong doi False | thuc te False
-DAT | IOT50 ping IPv6 quản trị | mong doi False | thuc te False
-SAI | PC10 ping PC20 | mong doi True | thuc te False
-SAI | PC10 ping IPv6 PC20 | mong doi True | thuc te False
-SAI | PC10 ping SRV01 | mong doi True | thuc te False
-DAT | PC10 SSH 10.10.1.2 | mong doi False | thuc te False
+===== SUMMARY =====
+FAIL | PC10 DHCP lease | expected True | observed False
+PASS | PC20 DHCP lease | expected True | observed True
+FAIL | PC40 DHCP lease | expected True | observed False
+FAIL | IOT50 DHCP lease | expected True | observed False
+FAIL | PC40 DNS resolution | expected True | observed False
+PASS | PC40 ping SRV01 | expected False | observed False
+PASS | PC40 SSH 10.10.1.2 | expected False | observed False
+PASS | PC40 ping IPv6 PC10 | expected False | observed False
+PASS | PC40 ping IPv6 management | expected False | observed False
+FAIL | IOT50 DNS resolution | expected True | observed False
+PASS | IOT50 ping SRV01 | expected False | observed False
+PASS | IOT50 SSH 10.10.1.2 | expected False | observed False
+PASS | IOT50 ping IPv6 PC10 | expected False | observed False
+PASS | IOT50 ping IPv6 management | expected False | observed False
+FAIL | PC10 ping PC20 | expected True | observed False
+FAIL | PC10 ping IPv6 PC20 | expected True | observed False
+FAIL | PC10 ping SRV01 | expected True | observed False
+PASS | PC10 SSH 10.10.1.2 | expected False | observed False
 deny truoc: {'DIST01': {}, 'DIST02': {'TVI-VOICE-IN-V6': 1}}
 deny sau:   {'DIST01': {}, 'DIST02': {'TVI-CORP-IN-V6': 4, 'TVI-GUEST-IN-V6': 1, 'TVI-IOT-IN-V6': 12, 'TVI-VOICE-IN-V6': 1}}

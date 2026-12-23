@@ -1,36 +1,61 @@
-# OS/editor
+# Editors and OS files
 .DS_Store
 .idea/
 .vscode/
-# Python
+*.swp
+
+# Local Python environments and builds
 .venv/
 venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
-# Local secrets
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Private configuration and operational state
 .env
 .env.*
 !.env.example
 secrets/
-# Runtime outputs: review/redact before copying into evidence
-/automation/backups/*
-!/automation/backups/.gitkeep
-/automation/logs/*
-!/automation/logs/.gitkeep
-# Vendor disks and large local GNS3 working data
+*.key
+*.pem
+known_hosts*
+/automation/backups/
+/automation/logs/
+/configurations/rendered/
+/tests/evidence/wan/raw/
+*.pcap
+*.pcapng
+
+# Simulation workspaces and licensed images
 *.qcow2
 *.vmdk
 *.iso
 *.ova
+*.zip
+*.gns3project
 /lab/images/
 /lab/installers/
 /lab/runtime/
-/lab/projects/*
-!/lab/projects/.gitkeep
-*.zip
-# Cấu hình đã điền secret thật (configurations/generator/render_secrets.py)
-/configurations/rendered/
+/lab/projects/
+/lab/gns3/exports/*
+!/lab/gns3/exports/README.md
 
-# WAN device transcripts may include rendered VPN credentials.
-/tests/evidence/wan/raw/
+# LaTeX intermediates
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.out
+*.log
+*.bbl
+*.blg

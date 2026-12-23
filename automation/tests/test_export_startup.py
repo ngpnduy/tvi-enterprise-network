@@ -6,11 +6,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import export_startup as mod
+from tvi_automation import export_startup as mod
 
 
 class StartupExport(unittest.TestCase):
-    @patch("export_startup.connect")
+    @patch("tvi_automation.export_startup.connect")
     def test_batch(self, connect):
         session = connect.return_value.__enter__.return_value
         session.find_prompt.side_effect = ["A#", "B#", "C#", "D#", "X#"]
@@ -29,7 +29,7 @@ class StartupExport(unittest.TestCase):
             for call in session.send_command.call_args_list:
                 self.assertEqual(call.args, ("show startup-config",))
 
-    @patch("export_startup.connect")
+    @patch("tvi_automation.export_startup.connect")
     def test_preview(self, connect):
         with patch("sys.argv", ["export_startup.py", "--site", "HQ"]), redirect_stdout(io.StringIO()):
             self.assertEqual(mod.main(), 0)

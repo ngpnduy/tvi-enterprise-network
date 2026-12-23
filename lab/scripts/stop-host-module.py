@@ -1,6 +1,6 @@
 """Stop only the isolated host-preparation project explicitly named on the CLI."""
 import argparse
-from prepare_member2_lab import api
+from prepare_lan_lab import api
 parser=argparse.ArgumentParser();parser.add_argument('module',choices=['OSPF','WAN','services','DC-2leaf']);args=parser.parse_args()
 name='M4-'+args.module+'-ready'
 p=next(p for p in api('GET','/projects') if p['name']==name)

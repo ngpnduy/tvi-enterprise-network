@@ -3,6 +3,8 @@
 Does not open projects, start nodes, change device configuration, or store secrets.
 Choose an idle node: the console is shared with other GNS3 users.
 """
+import os
+GNS3_HOST = os.environ.get("TVI_GNS3_HOST", "127.0.0.1")
 import argparse
 import base64
 from datetime import datetime, timezone
@@ -20,7 +22,7 @@ from urllib.request import Request, urlopen
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--server',default='http://100.119.42.5:80')
+    parser.add_argument('--server',default=f'http://{GNS3_HOST}:80')
     parser.add_argument('--project',default='N2-dev')
     parser.add_argument('--node',required=True)
     parser.add_argument('--operator',required=True)

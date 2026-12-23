@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""Sinh design/ip-plan.csv và design/link-map.csv từ MỘT nguồn dữ liệu (file này).
-
-Owner: Người 1. Cách dùng (từ thư mục gốc repo):
-    python3 design/tools/gen_design.py
-
-Muốn đổi số host/VLAN/link: sửa phần CẤU HÌNH bên dưới rồi chạy lại, KHÔNG sửa tay CSV.
-Script tự kiểm tra overlap IPv4/IPv6 và dừng (exit 1) nếu phát hiện lỗi.
-
-QUAN TRỌNG: số host trong SITES là GIẢ ĐỊNH (đề chỉ cho tổng theo site, xem capacity-plan.csv). Các dòng dùng số giả
-định có status DRAFT_ASSUMED_HOSTS. Khi có số liệu thật, sửa và đổi HOSTS_VERIFIED = True.
-"""
+"""Generate IPv4 and IPv6 allocations and physical links. Host counts are planning estimates until verified."""
 import csv
 import ipaddress as ip
 import math
@@ -18,19 +8,19 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
-# ============================ CẤU HÌNH ============================
+
 HOSTS_VERIFIED = False
-GROWTH = 0.30            # dự phòng tăng trưởng 30%
-INFRA_RESERVED = 20      # 20 usable đầu mỗi subnet: .1 VIP, .2 DIST01, .3 DIST02, .4-.20 static/dự trữ
+GROWTH = 0.30
+INFRA_RESERVED = 20
 
 VLAN_NAMES = {10: "EXEC_FINANCE", 20: "RND_ENGINEERING", 30: "LOGISTICS_OPS", 40: "GUEST",
               50: "IOT", 60: "VOICE", 70: "SERVERS", 99: "MANAGEMENT", 999: "BLACKHOLE"}
-NO_DHCP = {70, 99}       # SERVERS, MANAGEMENT: chỉ static
-# VLAN ghim cố định (D18): không phụ thuộc số host -> IP server/mgmt ổn định cho ACL, inventory, config.
-# Nằm trong khối hạ tầng 10.S.0.0/22; script báo lỗi nếu nhu cầu vượt dung lượng.
+NO_DHCP = {70, 99}
+
+
 PINNED = {70: "10.{o}.2.0/25", 99: "10.{o}.1.0/25"}
 
-# hosts: VLAN -> số endpoint (GIẢ ĐỊNH). iot: VLAN zone -> số thiết bị (tổng 10.000 IoT).
+
 SITES = {
     "HQ": {"octet": 10, "asn": 65010,
            "hosts": {10: 200, 20: 600, 30: 150, 40: 400, 60: 950, 70: 40, 99: 60},
@@ -49,7 +39,7 @@ ISP_V4 = {ISPA: "192.0.2.0/24", ISPB: "198.51.100.0/24"}       # RFC 5737 docume
 ISP_V6 = {ISPA: "2001:db8:a", ISPB: "2001:db8:b"}
 ISP_IDX = {"HQ": 0, "HN": 1, "DN": 2}
 
-O1, O2, O3, O4, O5 = "Người 1", "Người 2", "Người 3", "Người 4", "Người 5"
+O1, O2, O3, O4, O5 = "Routing", "Campus", "WAN", "Services", "Automation"
 # ==================================================================
 
 def h(site, role):
@@ -57,7 +47,7 @@ def h(site, role):
 
 
 def status():
-    return "DRAFT" if HOSTS_VERIFIED else "DRAFT_ASSUMED_HOSTS"
+    return "PLANNED" if HOSTS_VERIFIED else "ASSUMED_HOSTS"
 
 
 def prefix_for(hosts):
@@ -76,7 +66,7 @@ def allocate(free, plen):
             free.pop(i)
             free.extend(blk.address_exclude(sub))
             return sub
-    raise RuntimeError(f"Hết không gian cho /{plen}")
+    raise RuntimeError(f"Insufficient space for /{plen}")
 
 
 def off(net, n):
@@ -92,13 +82,13 @@ def prow(site, vlan, purpose, v4, v6, gw4, gw6, dev, intf, a4, a6,
                      gateway_ipv4=gw4, gateway_ipv6=gw6, device=dev, interface=intf,
                      device_ipv4=a4, device_ipv6=a6, dhcp_start=d1, dhcp_end=d2,
                      host_requirement=req, growth_reserve=spare, owner=owner,
-                     status=st or "DRAFT"))
+                     status=st or "PLANNED"))
 
 
 def link(lid, a, pa, b, pb, ltype, vlans="", v4="", v6="", owner=O1):
     links.append(dict(link_id=lid, device_a=a, port_a=pa, device_b=b, port_b=pb, link_type=ltype,
                       allowed_vlans=vlans, ipv4_subnet=v4, ipv6_prefix=v6, owner=owner,
-                      status="DRAFT"))
+                      status="PLANNED"))
 
 
 def p2p(site, lid, a, ia, b, ib, net4, net6, ltype, owner, purpose, vlan="-", slash31=False):
@@ -118,7 +108,7 @@ for site, cfg in SITES.items():
     v6 = f"2001:db8:{o}"
     D1, D2, A1, A2, E1, E2 = (h(site, r) for r in ("DIST01", "DIST02", "ACC01", "ACC02", "EDGE01", "EDGE02"))
 
-    # ---- VLSM cho VLAN người dùng/voice/server/mgmt: pool 10.S.4.0 - 10.S.63.255 ----
+
     free = [ip.ip_network(f"10.{o}.4.0/22"), ip.ip_network(f"10.{o}.8.0/21"),
             ip.ip_network(f"10.{o}.16.0/20"), ip.ip_network(f"10.{o}.32.0/19")]
     iot_free = [ip.ip_network(f"10.{o}.64.0/18")]   # pool IoT riêng
@@ -129,7 +119,7 @@ for site, cfg in SITES.items():
         if v in PINNED:
             net = ip.ip_network(PINNED[v].format(o=o))
             if net.num_addresses - 2 < need:
-                sys.exit(f"{site} VLAN {v}: cần {need} địa chỉ, khối ghim {net} không đủ")
+                sys.exit(f"{site} VLAN {v}: {need} addresses exceed reserved block {net}")
             alloc[v] = (net, n, need)
             continue
         alloc[v] = (allocate(iot_free if iot else free, plen), n, need)
@@ -167,7 +157,7 @@ for site, cfg in SITES.items():
             for dev, k in ((h("HQ", "SRV01"), 11), (h("HQ", "SRV02"), 12)):
                 prow(site, 70, "SERVERS static (DHCP/DNS/NTP/Syslog)", str(net), p6, gw4, gw6, dev, "eth0",
                      f"{off(net, k)}/{net.prefixlen}", f"{v6}:70::{k}/64", req=n, spare=spare, owner=O4, st=st)
-    prow(site, 999, "BLACKHOLE (cổng không dùng, shutdown)", "-", "-", "-", "-", "all access/dist",
+    prow(site, 999, "BLACKHOLE (unused ports, shutdown)", "-", "-", "-", "-", "all access/dist",
          "unused ports", "-", "-", owner=O2)
 
     # ---- Loopback0: router-id + management cho router ----
@@ -184,7 +174,7 @@ for site, cfg in SITES.items():
     link(f"{site}-L2-05", D1, "Gi1/0", A2, "Gi0/0", "L2 trunk uplink", vl, owner=O2)
     link(f"{site}-L2-06", D2, "Gi1/0", A2, "Gi0/1", "L2 trunk uplink", vl, owner=O2)
 
-    # ---- Link L3 nội bộ: 10.S.0.32/27 chia /30 ----
+
     p2ps = list(ip.ip_network(f"10.{o}.0.32/27").subnets(new_prefix=30))
     l3 = [(D1, "Gi0/2", D2, "Gi0/2"), (D1, "Gi1/1", E1, "Gi0/1"), (D2, "Gi1/1", E1, "Gi0/2"),
           (D1, "Gi1/2", E2, "Gi0/1"), (D2, "Gi1/2", E2, "Gi0/2"), (E1, "Gi0/3", E2, "Gi0/3")]
@@ -193,7 +183,7 @@ for site, cfg in SITES.items():
         lt = "L3 routed, OSPF area 0 + iBGP EDGE01-EDGE02" if "EDGE" in a else "L3 routed, OSPF area 0"
         p2p(site, lid, a, pa, b, pb, str(p2ps[i - 1]), f"{v6}:f00{i}::/64", lt, O1, f"P2P {lid}")
 
-    # ---- Endpoint đại diện ----
+
     eps = [(A1, "Gi1/0", "PC10", 10), (A1, "Gi1/1", "PC20", 20), (A1, "Gi1/2", "PC40", 40),
            (A2, "Gi1/0", "PC30", 30), (A2, "Gi1/1", "IOT50", 50), (A2, "Gi1/2", "PHONE60", 60)]
     if site == "HQ":
@@ -217,13 +207,13 @@ for site, cfg in SITES.items():
         prow(site, "-", f"WAN {lid} (edge, NAT outside)", str(n4), n6, "", "", edge, "Gi0/0",
              f"{off(n4, 2)}/30", f"{ip.ip_network(n6).network_address + 2}/64", owner=O3)
 
-# ---- ISP core + Internet giả lập ----
+# ---- ISP core + Simulated Internet ----
 p2p("ISP", "ISP-01", ISPA, "Gi0/3", ISPB, "Gi0/3", "203.0.113.0/30", "2001:db8:a:ff::/64",
     "L3 eBGP ISP-A(65100)–ISP-B(65200)", O3, "Inter-ISP")
-link("ISP-02", ISPA, "Gi0/4", INET, "eth0", "L3 Internet server giả lập", "", "203.0.113.16/28", "2001:db8:a:100::/64", O3)
-prow("ISP", "-", "Internet giả lập", "203.0.113.16/28", "2001:db8:a:100::/64", "203.0.113.17", "2001:db8:a:100::1",
+link("ISP-02", ISPA, "Gi0/4", INET, "eth0", "L3 simulated Internet server", "", "203.0.113.16/28", "2001:db8:a:100::/64", O3)
+prow("ISP", "-", "Simulated Internet", "203.0.113.16/28", "2001:db8:a:100::/64", "203.0.113.17", "2001:db8:a:100::1",
      ISPA, "Gi0/4", "203.0.113.17/28", "2001:db8:a:100::1/64", owner=O3)
-prow("ISP", "-", "Internet giả lập", "203.0.113.16/28", "2001:db8:a:100::/64", "203.0.113.17", "2001:db8:a:100::1",
+prow("ISP", "-", "Simulated Internet", "203.0.113.16/28", "2001:db8:a:100::/64", "203.0.113.17", "2001:db8:a:100::1",
      INET, "eth0", "203.0.113.20/28", "2001:db8:a:100::20/64", owner=O3)
 
 # ---- Overlay IPsec (logical), transit 10.255.0.0/16 ----
@@ -236,7 +226,7 @@ for i, (lid, a, pa, b, pb, note) in enumerate(overlay):
     p2p("WAN", lid, a, pa, b, pb, str(tun[i]), f"2001:db8:ff:{i + 1}::/64",
         f"Overlay IPsec (logical) {note}; eBGP over tunnel", O3, f"Tunnel {lid}")
 
-# ---- Data Center EVPN-VXLAN tại HQ (prefix thuộc 10.10.200.0/21) ----
+
 S1, S2, L1, L2 = (h("HQ", r) for r in ("SPINE01", "SPINE02", "LEAF01", "LEAF02"))
 for k, dev in enumerate((S1, S2, L1, L2), start=1):
     prow("HQ-DC", "-", "DC Loopback0 (router-id/BGP EVPN)", "10.10.200.0/27", "2001:db8:10:d0ff::/64", "", "",
@@ -270,7 +260,6 @@ for i, (leaf, port) in enumerate(((L1, "Ethernet4"), (L2, "Ethernet4")), start=1
          f"2001:db8:10:d110::{10 + i}/64", owner=O3)
 
 
-# ============================ KIỂM TRA ============================
 def check():
     errs = []
     nets = {}
@@ -306,7 +295,7 @@ def check():
             if lk["link_id"].startswith("TUN"):
                 continue
             if (d, p) in ports:
-                errs.append(f"PORT dùng 2 lần {d} {p}: {ports[(d, p)]} & {lk['link_id']}")
+                errs.append(f"Duplicate port {d} {p}: {ports[(d, p)]} & {lk['link_id']}")
             ports[(d, p)] = lk["link_id"]
     return errs
 
@@ -316,12 +305,12 @@ if errs:
     print("\n".join(errs), file=sys.stderr)
     sys.exit(1)
 
-with open(ROOT / "ip-plan.csv", "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=list(plan[0]))
+with open(ROOT / "addressing/ip-plan.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.DictWriter(f, lineterminator="\n", fieldnames=list(plan[0]))
     w.writeheader()
     w.writerows(plan)
-with open(ROOT / "link-map.csv", "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=list(links[0]))
+with open(ROOT / "addressing/link-map.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.DictWriter(f, lineterminator="\n", fieldnames=list(links[0]))
     w.writeheader()
     w.writerows(links)
-print(f"OK: {len(plan)} dòng ip-plan, {len(links)} link; không overlap/trùng IP/trùng port.")
+print(f"OK: {len(plan)} addresses, {len(links)} links. No overlapping prefixes, duplicate IPs or port conflicts.")

@@ -33,7 +33,7 @@ PASS for direct dual-stack connectivity on both EDGE01 links. EDGE OSPF neighbor
 
 ## EDGE01 campus OSPF neighbors and learned routes
 
-EDGE01 saw both DIST01 (10.30.0.1 on Gi0/1) and DIST02 (10.30.0.2 on Gi0/2) FULL in OSPFv2 and OSPFv3. The IPv4 neighbor addresses were 10.30.0.37 and 10.30.0.41 respectively. Each address family had 13 intra-area routes: two DIST loopbacks, the inter-DIST transit prefix and all ten expected campus VLAN prefixes. VLANs 10, 20, 30, 40, 50, 60, 99, 150, 151 and 152 matched design/ip-plan.csv in both families. PASS for neighbor formation and prefix learning on EDGE01. Loopback-sourced SVI reachability, post-change startup saves and PC10 forwarding await live verification.
+EDGE01 saw both DIST01 (10.30.0.1 on Gi0/1) and DIST02 (10.30.0.2 on Gi0/2) FULL in OSPFv2 and OSPFv3. The IPv4 neighbor addresses were 10.30.0.37 and 10.30.0.41 respectively. Each address family had 13 intra-area routes: two DIST loopbacks, the inter-DIST transit prefix and all ten expected campus VLAN prefixes. VLANs 10, 20, 30, 40, 50, 60, 99, 150, 151 and 152 matched design/addressing/ip-plan.csv in both families. PASS for neighbor formation and prefix learning on EDGE01. Loopback-sourced SVI reachability, post-change startup saves and PC10 forwarding await live verification.
 
 ## EDGE01 loopback to campus SVIs
 

@@ -4,11 +4,11 @@ from unittest import TestCase
 from unittest.mock import Mock, patch
 
 from netmiko.exceptions import ReadTimeout
-from backup_device import capture
+from tvi_automation.backup_device import capture
 
 
 class BackupTimeoutTests(TestCase):
-    @patch("backup_device.connect")
+    @patch("tvi_automation.backup_device.connect")
     def test_slow_link_and_timeout(self, connect):
         conn = connect.return_value.__enter__.return_value
         conn.find_prompt.return_value = "TVI-DN-DIST02#"
@@ -33,7 +33,7 @@ class BackupTimeoutTests(TestCase):
         import io
         import json
         import os
-        import backup_device as app
+        from tvi_automation import backup_device as app
         from netmiko.exceptions import NetmikoAuthenticationException
         self.addCleanup(os.umask, os.umask(0o077))
         with TemporaryDirectory() as folder, contextlib.ExitStack() as stack:

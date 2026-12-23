@@ -1,5 +1,5 @@
 
-===== 2026-12-15 22:17:25 100.119.42.5:5011 =====
+===== 2026-12-15 22:17:25 192.0.2.240:5011 =====
 show vrrp brief
   Interface          Grp  A-F Pri  Time Own Pre State   Master addr/Group addr
   Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
@@ -92,7 +92,7 @@ ROM: Bootstrap program is IOSv
 TVI-HQ-DIST01 uptime is 2 minutes
 Cisco IOSv () processor (revision 1.0) with 836853K/209920K bytes of memory.
 TVI-HQ-DIST01#
-===== 2026-12-15 22:17:37 100.119.42.5:5013 =====
+===== 2026-12-15 22:17:37 192.0.2.240:5013 =====
 show vrrp brief
   Interface          Grp  A-F Pri  Time Own Pre State   Master addr/Group addr
   Vl10                10 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
@@ -245,7 +245,7 @@ ROM: Bootstrap program is IOSv
 TVI-HQ-DIST02 uptime is 2 minutes
 Cisco IOSv () processor (revision 1.0) with 836853K/209920K bytes of memory.
 TVI-HQ-DIST02#
-===== 2026-12-15 22:17:52 100.119.42.5:5019 =====
+===== 2026-12-15 22:17:52 192.0.2.240:5019 =====
 show ip
 
 NAME        : TVI-HQ-PC10[1]
@@ -273,7 +273,7 @@ MTU:              : 1500
 DORA IP 10.10.20.21/23 GW 10.10.20.1
 
 TVI-HQ-PC10> 
-===== 2026-12-15 22:17:59 100.119.42.5:5021 =====
+===== 2026-12-15 22:17:59 192.0.2.240:5021 =====
 show ip
 
 NAME        : TVI-HQ-PC20[1]

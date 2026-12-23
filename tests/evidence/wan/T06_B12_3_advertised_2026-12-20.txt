@@ -1,6 +1,6 @@
-B12.3 · 20/12/2026 · Trích xuất từ 8 bảng advertised-routes do người thực hành cung cấp.
-Chuẩn hóa tên lệnh bị cắt, bỏ legend và căn lại cột. Mỗi dòng gồm cờ, mạng,
-next hop, metric, localpref, weight, path. Dấu - là ô trống trong IOS.
+B12.3 · 20 December · Eight advertised-routes tables
+Truncated commands expanded, legends removed and columns realigned. Fields are flags, network,
+next hop, metric, localpref, weight and path. A dash denotes an empty IOS field.
 
 TVI-HQ-EDGE01#show ip bgp neighbors 10.255.1.2 advertised-routes
 BGP table version is 25, local router ID is 10.10.0.3

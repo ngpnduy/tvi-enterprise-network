@@ -3,7 +3,7 @@ set -eu
 REPO=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 test -f /etc/tvi-gns3/server.conf
 test -f /var/lib/tailscale/tailscaled.state
-install -m 0644 "$REPO/lab/templates/gns3-wsl-access.nft" /etc/tvi-gns3/access.nft
+install -m 0644 "$REPO/lab/gns3/templates/gns3-wsl-access.nft" /etc/tvi-gns3/access.nft
 nft --check -f /etc/tvi-gns3/access.nft
 cat > /etc/systemd/system/tvi-gns3-access.service <<'UNIT'
 [Unit]

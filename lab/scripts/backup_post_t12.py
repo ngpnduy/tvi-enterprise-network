@@ -21,7 +21,7 @@ import uuid
 import zipfile
 
 import yaml
-import prepare_member2_lab as gns3
+import prepare_lan_lab as gns3
 
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE='N2-dev'
@@ -176,7 +176,7 @@ def main():
                 item['baseline_checks']=baseline_checks(config,baseline)
                 assert all(item['baseline_checks'].values()),'Saved baseline incomplete: '+n['name']
             if args.require_hn_t09 and n['name'] in ['TVI-HN-ACC01','TVI-HN-ACC02']:
-                expected_path=ROOT/'configurations/hanoi'/(n['name']+'_startup.cfg')
+                expected_path=ROOT/'configurations/devices/hanoi'/(n['name']+'_startup.cfg')
                 config=(work/'startup-configs'/(n['name']+'_startup.cfg')).read_text()
                 expected=t09_projection(expected_path.read_text())
                 observed=t09_projection(config)

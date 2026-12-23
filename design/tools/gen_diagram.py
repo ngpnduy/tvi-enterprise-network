@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
-"""Sinh design/diagrams/logical-topology.drawio từ design/link-map.csv (owner: Người 1).
-
-Chạy sau gen_design.py:  python3 design/tools/gen_diagram.py
-Mở bằng draw.io / diagrams.net, chỉnh vị trí nếu cần rồi export PNG cho report.
-"""
+"""Render the logical topology from the generated link map."""
 import csv
 import html
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-links = list(csv.DictReader(open(ROOT / "link-map.csv", encoding="utf-8")))
+links = list(csv.DictReader(open(ROOT / "addressing/link-map.csv", encoding="utf-8")))
 
 STYLE = {
     "ISP": "shape=cloud;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;",
@@ -53,7 +49,7 @@ place("TVI-HQ-SPINE02", x + 180, 340)
 place("TVI-HQ-LEAF01", x, 480)
 place("TVI-HQ-LEAF02", x + 180, 480)
 
-# endpoints: xếp dưới switch cha
+
 children = {}
 for lk in links:
     if lk["link_type"].startswith("Access port") and lk["device_b"] not in pos:
@@ -75,7 +71,7 @@ for name, (x, y, w, hgt) in pos.items():
 
 for lk in links:
     if "OOB" in lk["link_type"]:
-        continue  # mgmt OOB tới HQ-ACC02 không vẽ để đỡ rối; xem link-map
+        continue
     a, b = lk["device_a"], lk["device_b"]
     t = lk["link_type"]
     key = ("Overlay" if t.startswith("Overlay") else "LACP" if "LACP" in t else
@@ -87,7 +83,7 @@ for lk in links:
     else:
         label = f"{lk['port_a']}–{lk['port_b']}" + (f" {lk['ipv4_subnet']}" if lk["ipv4_subnet"] else "")
     pts = ""
-    if key == "Overlay":  # kéo tunnel lên phía trên hàng EDGE cho khỏi đè box
+    if key == "Overlay":
         lane = 175 - 8 * sum(1 for c in cells if "dashed=1" in c)
         (ax_, ay, aw, _), (bx, by, bw, _) = pos[a], pos[b]
         pts = (f'<Array as="points"><mxPoint x="{ax_ + aw / 2}" y="{lane}"/>'
@@ -104,8 +100,8 @@ for t, x in titles:
     cells.append(f'<mxCell id="t{eid}" value="{html.escape(t)}" style="text;fontStyle=1;fontSize=12;align=left;" '
                  f'vertex="1" parent="1"><mxGeometry x="{x}" y="120" width="420" height="24" as="geometry"/></mxCell>')
     eid += 1
-note = ("Sinh tự động từ link-map.csv. Nét đứt cam: IPsec overlay (logical). "
-        "Nét xanh lá đậm: LACP Po1. EDGE01→ISP-A, EDGE02→ISP-B. OOB mgmt DC→HQ-ACC02 VLAN 99 không vẽ.")
+note = ("Dashed orange links show the IPsec overlay. Dark green marks LACP Po1. "
+        "EDGE01 uses ISP-A and EDGE02 uses ISP-B. The DC management link to HQ-ACC02 is omitted.")
 cells.append(f'<mxCell id="t{eid}" value="{html.escape(note)}" style="text;fontSize=10;align=left;whiteSpace=wrap;" '
              f'vertex="1" parent="1"><mxGeometry x="0" y="20" width="520" height="60" as="geometry"/></mxCell>')
 

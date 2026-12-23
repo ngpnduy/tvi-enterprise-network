@@ -231,7 +231,7 @@ Dec 15 15:48:17.837: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) REACH -> STALE
 Dec 15 15:48:18.126: ICMPv6-ND: (Vlan20,2001:DB8:10:20::11) STALE -> DELAY
 Dec 15 15:48:19.840: ICMPv6-ND: (Vlan10,2001:DB8:10:10:2050:79FF:FE66:6801) REACH -> STALE
 Dec 15 15:48:20.126: ICMPv6-ND: (Vlan10,2001:DB8:10:10
-===== 2026-12-15 22:50:33 100.119.42.5:5011 =====
+===== 2026-12-15 22:50:33 192.0.2.240:5011 =====
 ping 2001:db8:10:70::11 source Vlan20 repeat 3
 Type escape sequence to abort.
 Sending 3, 100-byte ICMP Echos to 2001:DB8:10:70::11, timeout is 2 seconds:

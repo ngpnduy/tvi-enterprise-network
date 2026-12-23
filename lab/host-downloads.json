@@ -18,7 +18,6 @@
   ],
   "vmware_installation_source": "https://knowledge.broadcom.com/external/article/387947",
   "tailscale_linux_installation_source": "https://tailscale.com/download/linux",
-  "notes": "Only the two explicitly disposable old VMs were removed with owner authorization. Other host data remains preserved. Vendor switch/router images are still Member 2/3 inputs.",
   "virtualbox_canary_artifact": {
     "file": "GNS3.VM.VirtualBox.2.2.61.zip",
     "url": "https://github.com/GNS3/gns3-gui/releases/download/v2.2.61/GNS3.VM.VirtualBox.2.2.61.zip",

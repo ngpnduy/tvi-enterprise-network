@@ -15,7 +15,8 @@ if (Test-Path -LiteralPath $statePath) {
     }
 }
 # A live WSL client is required: systemd services alone do not keep WSL alive.
+$gns3Address = if ($env:TVI_GNS3_HOST) { $env:TVI_GNS3_HOST } else { "127.0.0.1" }
 $wslArguments = '--distribution Ubuntu --user root --exec /bin/sh -c "systemctl start tvi-gns3-access.service tvi-gns3.service; exec /bin/sleep infinity"'
 $keepalive = Start-Process -FilePath "$env:WINDIR\System32\wsl.exe" -ArgumentList $wslArguments -WindowStyle Hidden -PassThru
-@{process_id=$keepalive.Id; started_at_utc=$keepalive.StartTime.ToUniversalTime().ToString('o'); endpoint='http://100.119.42.5:80'; version='2.2.61'} | ConvertTo-Json | Set-Content -LiteralPath $statePath -Encoding UTF8
-Write-Output "GNS3 WSL keepalive started (PID $($keepalive.Id)); endpoint http://100.119.42.5:80."
+@{process_id=$keepalive.Id; started_at_utc=$keepalive.StartTime.ToUniversalTime().ToString('o'); endpoint="http://${gns3Address}:80"; version='2.2.61'} | ConvertTo-Json | Set-Content -LiteralPath $statePath -Encoding UTF8
+Write-Output "GNS3 WSL keepalive started (PID $($keepalive.Id)); endpoint http://${gns3Address}:80."

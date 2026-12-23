@@ -8,7 +8,7 @@
   "tailscale": {
     "backend_state": "Running",
     "ips": [
-      "100.119.42.5",
+      "192.0.2.240",
       "fd7a:115c:a1e0::6936:2a06"
     ],
     "hostname": "tvi-gns3-host",

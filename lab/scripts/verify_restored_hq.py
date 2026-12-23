@@ -12,7 +12,7 @@ import socket
 import threading
 import time
 
-from prepare_member2_lab import api
+from prepare_lan_lab import api
 from l2_acceptance_canary import Console, resources
 
 ROOT=Path(__file__).resolve().parents[2]

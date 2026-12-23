@@ -1,5 +1,5 @@
 
-===== 2026-12-15 22:23:07 100.119.42.5:5011 =====
+===== 2026-12-15 22:23:07 192.0.2.240:5011 =====
 show run interface Vlan10
 Building configuration...
 
@@ -48,7 +48,7 @@ interface Vlan20
 end
 
 TVI-HQ-DIST01#
-===== 2026-12-15 22:23:11 100.119.42.5:5011 =====
+===== 2026-12-15 22:23:11 192.0.2.240:5011 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HQ-DIST01(config)#interface Vlan10
@@ -65,7 +65,7 @@ TVI-HQ-DIST01(config-if)# standby 1020 priority 110
 TVI-HQ-DIST01(config-if)# standby 1020 preempt delay minimum 60
 TVI-HQ-DIST01(config-if)#end
 TVI-HQ-DIST01#
-===== 2026-12-15 22:23:19 100.119.42.5:5013 =====
+===== 2026-12-15 22:23:19 192.0.2.240:5013 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HQ-DIST02(config)#interface Vlan10
@@ -83,7 +83,7 @@ TVI-HQ-DIST02(config-if)#
 TVI-HQ-DIST02(config-if)# standby 1020 preempt delay minimum 60
 TVI-HQ-DIST02(config-if)#end
 TVI-HQ-DIST02#
-===== 2026-12-15 22:23:51 100.119.42.5:5011 =====
+===== 2026-12-15 22:23:51 192.0.2.240:5011 =====
 
 TVI-HQ-DIST01#show standby Vlan10 1010
 Vlan10 - Group 1010 (version 2)
@@ -126,7 +126,7 @@ TVI-HQ-DIST01#show vrrp brief
   Vl99                99 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
   Vl150              150 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
 TVI-HQ-DIST01#
-===== 2026-12-15 22:24:17 100.119.42.5:5013 =====
+===== 2026-12-15 22:24:17 192.0.2.240:5013 =====
 show standby brief
                      P indicates configured to preempt.
                      |
@@ -186,7 +186,7 @@ TVI-HQ-DIST02#show vrrp brief
   Vl99                99 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
   Vl150              150 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
 TVI-HQ-DIST02#
-===== 2026-12-15 22:24:30 100.119.42.5:5019 =====
+===== 2026-12-15 22:24:30 192.0.2.240:5019 =====
 ip auto
 GLOBAL SCOPE      : 2001:db8:10:10:2050:79ff:fe66:6801/64
 ROUTER LINK-LAYER : 00:05:73:a0:03:f2
@@ -204,7 +204,7 @@ RHOST:PORT        : 127.0.0.1:20193
 MTU:              : 1500
 
 TVI-HQ-PC10> 
-===== 2026-12-15 22:24:31 100.119.42.5:5021 =====
+===== 2026-12-15 22:24:31 192.0.2.240:5021 =====
 ip 2001:db8:10:20::11/64
 PC1 : 2001:db8:10:20::11/64 
 
@@ -221,11 +221,11 @@ RHOST:PORT        : 127.0.0.1:20195
 MTU:              : 1500
 
 TVI-HQ-PC20> 
-===== 2026-12-15 22:24:45 100.119.42.5:5011 =====
+===== 2026-12-15 22:24:45 192.0.2.240:5011 =====
 show ipv6 traffic | include forwarded
 	Sent:  6042 generated, 0 forwarded
 TVI-HQ-DIST01#
-===== 2026-12-15 22:24:46 100.119.42.5:5013 =====
+===== 2026-12-15 22:24:46 192.0.2.240:5013 =====
 show ipv6 traffic | include forwarded
 	Sent:  765 generated, 871 forwarded
 TVI-HQ-DIST02#### PC10 -> PC20
@@ -639,17 +639,17 @@ ping 2001:db8:10:10:2050:79ff:fe66:6801 -c 200
 
 TVI-HQ-PC20> 
 
-===== 2026-12-15 22:28:17 100.119.42.5:5011 =====
+===== 2026-12-15 22:28:17 192.0.2.240:5011 =====
 show ipv6 traffic | include forwarded
 	Sent:  7873 generated, 0 forwarded
 TVI-HQ-DIST01#show ipv6 neighbors Vlan10
 TVI-HQ-DIST01#show ipv6 neighbors Vlan20
 TVI-HQ-DIST01#
-===== 2026-12-15 22:28:19 100.119.42.5:5013 =====
+===== 2026-12-15 22:28:19 192.0.2.240:5013 =====
 show ipv6 traffic | include forwarded
 	Sent:  1130 generated, 1669 forwarded
 TVI-HQ-DIST02#
-===== 2026-12-15 22:28:21 100.119.42.5:5019 =====
+===== 2026-12-15 22:28:21 192.0.2.240:5019 =====
 trace 2001:db8:10:20::11 -P 58
 
 trace to 2001:db8:10:20::11, 58 hops max

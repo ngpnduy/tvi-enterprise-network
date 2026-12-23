@@ -1,13 +1,13 @@
-# Lab — Người 4 quản lý host
+# GNS3 lab
 
-Host hiện tại: **GNS3 2.2.61 trên WSL2 KVM**, Tailscale `100.119.42.5:80`. [Môi trường](environment.md), [runbook](wsl-host-runbook.md), [module/console](../docs/host-modules-handoff-2026-12-10.md).
+The reference environment used GNS3 2.2.61, IOSv, IOSvL2, VPCS and Linux servers. The two-leaf experiment also used vEOS. Provide your own licensed images. Import the [appliance templates](gns3/templates/) and match device names and interface numbers to the [link map](../design/addressing/link-map.csv).
 
-- `templates/`: recipe/metadata và filter host, không có vendor image.
-- `scripts/`: dành cho host owner; setup/import/verify có thể tạo hoặc dừng node, không chạy lại khi thành viên đang cấu hình.
-- `exports/`: export VPCS nhỏ đã thử, không thay switch/service recovery.
-- `modules/wan/`, `modules/dc/`: config/procedure Người 3; host prep không thay cấu hình intended.
-- `validate_member4.py`: kiểm tra CSV/YAML, tách validation khỏi approval/runtime readiness.
+## Start small
 
-IOSv 15.9(3)M6 có template 6 cổng/768 MiB; IOSvL2 2020 giữ 16 cổng/1024 MiB. Linux có console/kho gói offline. vEOS/Aboot có file nhưng cặp leaf chưa boot hoàn tất do RAM. Chạy module theo lượt.
+1. Start the two distribution switches, one access switch and a client at one campus. Verify VLANs and both gateways.
+2. Add the local edge, its provider and the simulated Internet server. For DHCP at a branch, also start the HQ tunnel peer, HQ distribution, the server access switch and DHCP server.
+3. Add the alternate path before testing a failure. Run the fabric experiment separately on memory-constrained hosts.
 
-Người 4 quản lý host/image/backup; Người 2 switching/SSH; Người 3 WAN/DC; Người 5 automation macOS và `automation/inventory.yaml` duy nhất. [Policy, service plan và baseline DRAFT](../docs/member4-handoff.md).
+The [modules](modules/) are scoped experiments. Build the integrated topology from the [deployment guide](../docs/deployment/README.md). The original workstation snapshots and vendor images are excluded.
+
+The console tools accept `TVI_GNS3_HOST` and `TVI_GNS3_PORT` for the private API. Check script-specific arguments and project names before connecting. The optional WSL utilities in [scripts](scripts/) assume a dedicated host and may change local services.

@@ -1,6 +1,6 @@
 ( python3 /home/labadmin/tvi_traffic.py send 10.10.8.5 --seconds 30 --no-bulk ); printf "\nTVIDONE148077337188:%s\n" "$?"
 {"run": 1797813149, "requested_seconds": 30, "sender_flows": {"16385": {"packets": 1500, "udp_payload_bytes": 240000, "send_window_s": 30.076926, "payload_mbps": 0.063836}, "16386": {"packets": 1500, "udp_payload_bytes": 240000, "send_window_s": 30.087101, "payload_mbps": 0.063815}, "5004": {"packets": 1860, "udp_payload_bytes": 2232000, "send_window_s": 30.105373, "payload_mbps": 0.593117}, "16384": {"packets": 1500, "udp_payload_bytes": 240000, "send_window_s": 30.100196, "payload_mbps": 0.063787}}}
-Đã gửi xong lượt 1797813149; xem kết quả ở máy nhận.
+Completed run 1797813149. Inspect receiver output.
 
 TVIDONE148077337188:0
 labadmin@tvi-hn-qos01:~$

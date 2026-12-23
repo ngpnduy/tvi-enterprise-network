@@ -1,4 +1,4 @@
-===== 2026-12-19 00:04:08 TVI-DN-DIST01 100.119.42.5:5039 =====
+===== 2026-12-19 00:04:08 TVI-DN-DIST01 192.0.2.240:5039 =====
 show version | include uptime|returned|System image
 TVI-DN-DIST01 uptime is 2 minutes
 System returned to ROM by reload
@@ -51,7 +51,7 @@ TVI-DN-DIST01#show spanning-tree root | include VLAN00(10|20)
 VLAN0010         24586 0cf8.a47e.0000         0    2   20  15
 VLAN0020         24596 0cf8.a47e.0000         0    2   20  15
 TVI-DN-DIST01#
-===== 2026-12-19 00:05:29 TVI-DN-DIST02 100.119.42.5:5041 =====
+===== 2026-12-19 00:05:29 TVI-DN-DIST02 192.0.2.240:5041 =====
 show version | include uptime|returned|System image
 TVI-DN-DIST02 uptime is 3 minutes
 System returned to ROM by reload
@@ -103,7 +103,7 @@ TVI-DN-DIST02#show spanning-tree root | include VLAN00(10|20)
 VLAN0010         24586 0cf8.a47e.0000         3    2   20  15  Po1
 VLAN0020         24596 0cf8.a47e.0000         3    2   20  15  Po1
 TVI-DN-DIST02#
-===== 2026-12-19 00:06:14 TVI-DN-ACC01 100.119.42.5:5043 =====
+===== 2026-12-19 00:06:14 TVI-DN-ACC01 192.0.2.240:5043 =====
 show version | include uptime|returned|System image
 TVI-DN-ACC01 uptime is 4 minutes
 System returned to ROM by reload
@@ -155,7 +155,7 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 Total Addresses in System (excluding one mac per port)     : 0
 Max Addresses limit in System (excluding one mac per port) : 4096
 TVI-DN-ACC01#
-===== 2026-12-19 00:06:44 TVI-DN-ACC02 100.119.42.5:5045 =====
+===== 2026-12-19 00:06:44 TVI-DN-ACC02 192.0.2.240:5045 =====
 show version | include uptime|returned|System image
 TVI-DN-ACC02 uptime is 4 minutes
 System returned to ROM by reload
@@ -203,7 +203,7 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 Total Addresses in System (excluding one mac per port)     : 0
 Max Addresses limit in System (excluding one mac per port) : 4096
 TVI-DN-ACC02#
-===== 2026-12-19 00:07:10 100.119.42.5:5049 =====
+===== 2026-12-19 00:07:10 192.0.2.240:5049 =====
 show ip
 
 NAME        : TVI-DN-PC20[1]
@@ -216,7 +216,7 @@ RHOST:PORT  : 127.0.0.1:20491
 MTU         : 1500
 
 TVI-DN-PC20>
-===== 2026-12-19 00:07:11 100.119.42.5:5049 =====
+===== 2026-12-19 00:07:11 192.0.2.240:5049 =====
 ping 10.30.14.1 -c 5
 
 84 bytes from 10.30.14.1 icmp_seq=1 ttl=255 time=4.307 ms
@@ -226,7 +226,7 @@ ping 10.30.14.1 -c 5
 84 bytes from 10.30.14.1 icmp_seq=5 ttl=255 time=4.999 ms
 
 TVI-DN-PC20>
-===== 2026-12-19 00:07:17 100.119.42.5:5047 =====
+===== 2026-12-19 00:07:17 192.0.2.240:5047 =====
 ip dhcp
 DDD
 Can't find dhcp server

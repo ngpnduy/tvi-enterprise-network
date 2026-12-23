@@ -179,7 +179,7 @@
     \end{tabular}
     \vfill
     \mdseries
-    \begin{tabular}{rll}
+    \begin{tabular}{rl}
       Advisor(s): \@advisor \\
       Student(s): \@stuname \\
     \end{tabular}

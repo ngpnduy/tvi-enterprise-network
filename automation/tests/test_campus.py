@@ -12,9 +12,9 @@ from unittest.mock import MagicMock, patch
 from netmiko.exceptions import NetmikoAuthenticationException, ReadTimeout
 import yaml
 
-import auto_provision as app
-from backup_device import BASE, load_inventory
-from campus_policy import eligible, offline_plan, plan, validate
+from tvi_automation import auto_provision as app
+from tvi_automation.backup_device import BASE, load_inventory
+from tvi_automation.campus_policy import eligible, offline_plan, plan, validate
 
 
 def policy():
@@ -24,36 +24,29 @@ def policy():
 
 class PolicyTests(TestCase):
     def test_twelve_real_exports(self):
-        devices = load_inventory(BASE / "inventory.yaml")
+        devices = load_inventory(BASE / "inventory/inventory.yaml")
         self.assertEqual(len(devices), 12)
-        complete = {"TVI-HQ-DIST01", "TVI-HQ-ACC01", "TVI-HQ-ACC02",
-                    "TVI-HN-ACC01", "TVI-HN-ACC02", "TVI-DN-ACC01", "TVI-DN-ACC02"}
-        self.assertTrue(complete <= {d["hostname"] for d in devices})
-        expected = [
-            "ntp server 10.10.2.11", "ntp server 10.10.2.12",
-            "logging host 10.10.2.11", "logging host 10.10.2.12",
-            "banner motd @Authorized TVI lab access only.@",
-        ]
+        # All twelve final exports already include the baseline.
         for device in devices:
             with self.subTest(name=device["hostname"]):
                 changes = offline_plan(device, BASE.parent, *policy())
-                self.assertEqual(changes, [] if device["hostname"] in complete else expected)
+                self.assertEqual(changes, [])
                 self.assertFalse(any(c.startswith("vlan ") for c in changes))
 
     def test_submission_layout(self):
-        from build_inventory import select
+        from tvi_automation.build_inventory import select
         with TemporaryDirectory() as work:
             root = Path(work)
             folder = root / "Automation"
             folder.mkdir()
-            shutil.copy(BASE / "inventory.yaml", folder)
+            shutil.copy(BASE / "inventory/inventory.yaml", folder)
             for device in load_inventory(folder / "inventory.yaml"):
                 name, site = device["hostname"], device["site"]
                 self.assertEqual(select([name], folder), [device])
                 label = {"HQ": "HQ", "HN": "Hanoi", "DN": "DaNang"}[site]
                 target = root / "Configurations" / f"{label}_Startup_Configs"
                 target.mkdir(parents=True, exist_ok=True)
-                shutil.copy(BASE.parent / "configurations" / label.lower() / f"{name}_startup.cfg", target)
+                shutil.copy(BASE.parent / "configurations/devices" / label.lower() / f"{name}_startup.cfg", target)
                 self.assertEqual(offline_plan(device, root, *policy()),
                                  offline_plan(device, BASE.parent, *policy()))
 
@@ -76,7 +69,7 @@ class PolicyTests(TestCase):
                 validate({**baseline, **bad}, catalog)
 
     def test_invalid_inventory(self):
-        d = load_inventory(BASE / "inventory.yaml")[0]
+        d = load_inventory(BASE / "inventory/inventory.yaml")[0]
         with TemporaryDirectory() as folder:
             path = Path(folder) / "input.yaml"
             for devices in [[], [d, d], [d, dict(d, hostname="OTHER")], [dict(d, port=True)],
@@ -106,7 +99,7 @@ class WorkflowTests(TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         shutil.copytree(BASE / "payloads", self.root / "payloads")
-        shutil.copy(BASE / "inventory.yaml", self.root)
+        shutil.copytree(BASE / "inventory", self.root / "inventory")
         self.targets = ["--device", self.name]
         self.stack = contextlib.ExitStack()
         self.addCleanup(self.stack.close)
@@ -129,16 +122,16 @@ class WorkflowTests(TestCase):
 
     def state(self, name=None, complete=False):
         name = name or self.name
-        config = (BASE.parent / "configurations/hq" / (name + "_startup.cfg")).read_text()
+        config = (BASE.parent / "configurations/devices/hq" / (name + "_startup.cfg")).read_text()
         table = "1 default active\n" + "\n".join(
             f"{vid} {label} active" for vid, label in re.findall(r"^vlan (\d+)\n name (\S+)", config, re.M))
         # Model drift explicitly even after the saved access exports catch up.
-        if not complete and "-ACC" in name:
+        if not complete and ("-ACC" in name or name == "TVI-HQ-DIST02"):
             config = config.replace("ntp server 10.10.2.11\n", "")
         if complete:
             config = config.replace("\nend\n", "\n" + "\n".join(plan(config, table, *policy())).replace(
                 "banner motd @Authorized TVI lab access only.@", "banner motd ^CAuthorized TVI lab access only.^C") + "\nend\n")
-        ip = next(d["host"] for d in load_inventory(BASE / "inventory.yaml") if d["hostname"] == name)
+        ip = next(d["host"] for d in load_inventory(BASE / "inventory/inventory.yaml") if d["hostname"] == name)
         return [config, f"Interface IP-Address OK? Method Status Protocol\nVlan99 {ip} YES manual up up", table]
 
     def invoke(self, args, code=0):
@@ -246,10 +239,10 @@ class WorkflowTests(TestCase):
         conn.send_config_set.assert_not_called()
 
     def test_routers_and_eos_read_only(self):
-        d = load_inventory(BASE / "inventory.yaml")[0]
+        d = load_inventory(BASE / "inventory/inventory.yaml")[0]
         for platform in ("cisco_ios", "arista_eos"):
             device = dict(d, hostname="TVI-HQ-EDGE01", role="edge", device_type=platform)
-            (self.root / "inventory.yaml").write_text(yaml.safe_dump({"devices": [device]}))
+            (self.root / "inventory/inventory.yaml").write_text(yaml.safe_dump({"devices": [device]}))
             conn = self.session(device["hostname"])
             self.connect.return_value = conn
             conn.send_command.side_effect = ["hostname TVI-HQ-EDGE01\nend", "Interface IP-Address"] * 2
@@ -269,7 +262,7 @@ class WorkflowTests(TestCase):
 
     def test_batch_apply_continues_after_cli_error(self):
         args = ["--site", "HQ"]
-        devices = [d["hostname"] for d in load_inventory(BASE / "inventory.yaml") if d["site"] == "HQ"]
+        devices = [d["hostname"] for d in load_inventory(BASE / "inventory/inventory.yaml") if d["site"] == "HQ"]
         preview, apply = [], []
         for name in devices:
             first = self.session(name)
@@ -297,11 +290,11 @@ class WorkflowTests(TestCase):
         conn.send_config_set.assert_not_called()
 
     def test_offline_never_connects_or_authorizes_apply(self):
-        source = BASE.parent / "configurations/hq" / (self.name + "_startup.cfg")
+        source = BASE.parent / "configurations/devices/hq" / (self.name + "_startup.cfg")
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "configurations/hq").mkdir(parents=True)
-            shutil.copy(source, root / "configurations/hq")
+            (root / "configurations/devices/hq").mkdir(parents=True)
+            shutil.copy(source, root / "configurations/devices/hq")
             shutil.copytree(self.root, root / "automation")
             with patch.object(app, "BASE", root / "automation"):
                 self.assertEqual(app.main(self.targets + ["--offline"]), 0)
@@ -310,7 +303,7 @@ class WorkflowTests(TestCase):
         self.connect.assert_not_called()
 
     def test_aaa_review_relogin_and_repeat(self):
-        from campus_policy import LOCAL_AAA
+        from tvi_automation.campus_policy import LOCAL_AAA
         before = self.state(complete=True)
         before[0] = before[0].replace("no aaa new-model", "username tester privilege 15 secret 9 REDACTED")
         after = before.copy()
@@ -339,7 +332,7 @@ class WorkflowTests(TestCase):
         repeat.send_config_set.assert_not_called()
 
     def test_ios_aaa_padding_preserves_policy_checks(self):
-        from campus_policy import LOCAL_AAA, local_aaa_plan
+        from tvi_automation.campus_policy import LOCAL_AAA, local_aaa_plan
         config = self.state(complete=True)[0].replace(
             "no aaa new-model", "username tester privilege 15 secret 9 REDACTED\n"
             + "\n".join(LOCAL_AAA) + " \naaa session-id common\t"
@@ -350,7 +343,7 @@ class WorkflowTests(TestCase):
                 local_aaa_plan(config.replace(LOCAL_AAA[-1], invalid), "tester")
 
     def test_aaa_failed_new_session_prevents_save(self):
-        from campus_policy import LOCAL_AAA
+        from tvi_automation.campus_policy import LOCAL_AAA
         before = self.state(complete=True)
         before[0] = before[0].replace("no aaa new-model", "username tester privilege 15 secret 5 REDACTED")
         after = before.copy()
@@ -367,7 +360,7 @@ class WorkflowTests(TestCase):
         self.assertNotIn(self.password, (self.root / "logs/automation.log").read_text())
 
     def test_aaa_rejects_external_policy_and_missing_local_user(self):
-        from campus_policy import local_aaa_plan
+        from tvi_automation.campus_policy import local_aaa_plan
         state = self.state(complete=True)[0]
         account = "username tester privilege 15 secret 8 REDACTED\n"
         for bad in (state, account + "aaa new-model\naaa authentication login default group tacacs+\n" + state,
@@ -400,9 +393,9 @@ class WorkflowTests(TestCase):
         conn.save_config.assert_called_once()
 
     def test_fleet_evidence_rejects_drift_and_missing_files(self):
-        from check_fleet import check
-        device = next(d for d in load_inventory(BASE / "inventory.yaml") if d["hostname"] == self.name)
-        (self.root / "inventory.yaml").write_text(yaml.safe_dump({"devices": [device]}))
+        from tvi_automation.check_fleet import check
+        device = next(d for d in load_inventory(BASE / "inventory/inventory.yaml") if d["hostname"] == self.name)
+        (self.root / "inventory/inventory.yaml").write_text(yaml.safe_dump({"devices": [device]}))
         old, new = self.state(), self.state(complete=True)
         conn = self.session()
         self.connect.return_value = conn
@@ -445,10 +438,10 @@ class WorkflowTests(TestCase):
         conn.save_config.assert_called_once()
 
     def test_fleet_capture_brackets_changes_and_blocks_on_failure(self):
-        device = next(d for d in load_inventory(BASE / "inventory.yaml") if d["hostname"] == self.name)
+        device = next(d for d in load_inventory(BASE / "inventory/inventory.yaml") if d["hostname"] == self.name)
         devices = [device, dict(device, hostname="EDGE", host="10.10.0.3", role="edge"),
                    dict(device, hostname="LEAF", host="10.10.200.3", role="leaf", device_type="arista_eos")]
-        (self.root / "inventory.yaml").write_text(yaml.safe_dump({"devices": devices}))
+        (self.root / "inventory/inventory.yaml").write_text(yaml.safe_dump({"devices": devices}))
 
         def fleet():
             connections = []
@@ -484,13 +477,13 @@ class WorkflowTests(TestCase):
         self.assertTrue(any(e["status"] == "VERIFIED_SAVED" for e in events))
 
     def test_planned_inventory_selection_and_roles(self):
-        from build_inventory import select
+        from tvi_automation.build_inventory import select
         rows = select([])
-        path = self.root / "inventory.yaml"
+        path = self.root / "inventory/inventory.yaml"
         path.write_text(yaml.safe_dump({"devices": rows}))
         self.assertEqual(len(load_inventory(path)), 24)
         switches = [d for d in rows if eligible(d, policy()[1])]
-        self.assertEqual(switches, load_inventory(BASE / "inventory.yaml"))
+        self.assertEqual(switches, load_inventory(BASE / "inventory/inventory.yaml"))
         self.assertEqual(select(["TVI-HQ-EDGE01"])[0]["host"], "10.10.0.3")
         self.assertEqual(select(["TVI-HQ-SPINE01"])[0]["device_type"], "arista_eos")
         for suffix, octet in zip(("SPINE01", "SPINE02", "LEAF01", "LEAF02"), range(13, 17)):
@@ -504,9 +497,9 @@ class WorkflowTests(TestCase):
 
     def test_fleet_after_failure_never_reports_complete(self):
         from netmiko.exceptions import NetmikoTimeoutException
-        from build_inventory import select
+        from tvi_automation.build_inventory import select
         rows = select([self.name])
-        (self.root / "inventory.yaml").write_text(yaml.safe_dump({"devices": rows}))
+        (self.root / "inventory/inventory.yaml").write_text(yaml.safe_dump({"devices": rows}))
         preview, write = self.session(), self.session()
         preview.send_command.side_effect = self.state()
         write.send_command.side_effect = self.state() + self.state(complete=True)

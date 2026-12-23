@@ -1,11 +1,11 @@
-===== 2026-12-19 17:14:22 100.119.42.5:5043 =====
+===== 2026-12-19 17:14:22 192.0.2.240:5043 =====
 show running-config | include ^ip (arp|dhcp)
 ip arp inspection vlan 10
 ip dhcp snooping vlan 10,20,30,40,50,60,150-152
 ip dhcp snooping
 TVI-DN-ACC01#clear ip arp inspection statistics
 TVI-DN-ACC01#
-===== 2026-12-19 17:14:25 100.119.42.5:5045 =====
+===== 2026-12-19 17:14:25 192.0.2.240:5045 =====
 show running-config | include ^ip (arp|dhcp)
 ip arp inspection vlan 10
 ip dhcp snooping vlan 10,20,30,40,50,60,150-152
@@ -13,7 +13,7 @@ ip dhcp snooping
 TVI-DN-ACC02#clear ip arp inspection statistics
 TVI-DN-ACC02#### A. PC20 (VLAN 20, chi snooping) ping gateway
 
-===== 2026-12-19 17:14:28 100.119.42.5:5049 =====
+===== 2026-12-19 17:14:28 192.0.2.240:5049 =====
 show ip
 
 NAME        : TVI-DN-PC20[1]
@@ -35,7 +35,7 @@ TVI-DN-PC20> ping 10.30.14.1 -c 5
 
 TVI-DN-PC20> ### B. PC10 (VLAN 10, DAI bat, khong co WAN nen khong co lease) dat IP tinh 10.30.15.50 roi ping gateway
 
-===== 2026-12-19 17:14:34 100.119.42.5:5047 =====
+===== 2026-12-19 17:14:34 192.0.2.240:5047 =====
 ip 10.30.15.50/25 10.30.15.1
 Checking for duplicate address...
 TVI-DN-PC10 : 10.30.15.50 255.255.255.128 gateway 10.30.15.1
@@ -47,7 +47,7 @@ TVI-DN-PC10> ping 10.30.15.1 -c 5
 host (10.30.15.1) not reachable
 
 TVI-DN-PC10>
-===== 2026-12-19 17:14:42 100.119.42.5:5043 =====
+===== 2026-12-19 17:14:42 192.0.2.240:5043 =====
 terminal length 0
 TVI-DN-ACC01#show ip arp inspection statistics vlan 10
 
@@ -73,7 +73,7 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 Total Addresses in System (excluding one mac per port)     : 0
 Max Addresses limit in System (excluding one mac per port) : 4096
 TVI-DN-ACC01#
-===== 2026-12-19 17:14:46 100.119.42.5:5045 =====
+===== 2026-12-19 17:14:46 192.0.2.240:5045 =====
 show port-security
 Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
                 (Count)       (Count)          (Count)
@@ -86,7 +86,7 @@ Total Addresses in System (excluding one mac per port)     : 0
 Max Addresses limit in System (excluding one mac per port) : 4096
 TVI-DN-ACC02#### C. Tra PC10 ve DHCP (khong luu IP tinh)
 
-===== 2026-12-19 17:14:48 100.119.42.5:5047 =====
+===== 2026-12-19 17:14:48 192.0.2.240:5047 =====
 ip dhcp
 DDD
 Can't find dhcp server

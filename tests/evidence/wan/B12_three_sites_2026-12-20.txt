@@ -1,5 +1,5 @@
 B12.2 · TVI-Final-Integrated · 20/12/2026
-Trích dòng console IOS do người vận hành cung cấp. Lược bỏ tiêu đề và các dòng không liên quan.
+Selected IOS console excerpts. Headers and unrelated lines omitted.
 
 TVI-HQ-EDGE01#show crypto ikev2 sa
 1         192.0.2.2/500         192.0.2.6/500         none/none            READY

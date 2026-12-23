@@ -7,7 +7,7 @@
     {
       "name": "TVI-HQ-SRV01",
       "console": 5070,
-      "console_endpoint": "100.119.42.5:5070",
+      "console_endpoint": "192.0.2.240:5070",
       "kind": "linux",
       "cloud_init": "sudo cloud-init status --wait\r\n\rstatus: done\r\nlabadmin@tvi-hq-srv01:~$ ",
       "system": "hostname; id; cat /etc/os-release; ip -br address\r\n\rtvi-hq-srv01\r\nuid=1000(labadmin) gid=1000(labadmin) groups=1000(labadmin),27(sudo)\r\nPRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\r\nNAME=\"Ubuntu\"\r\nVERSION_ID=\"24.04\"\r\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\r\nVERSION_CODENAME=noble\r\nID=ubuntu\r\nID_LIKE=debian\r\nHOME_URL=\"https://www.ubuntu.com/\"\r\nSUPPORT_URL=\"https://help.ubuntu.com/\"\r\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\r\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\r\nUBUNTU_CODENAME=noble\r\nLOGO=ubuntu-logo\r\nlo               UNKNOWN        127.0.0.1/8 ::1/128 \r\nlab0             UP             fe80::5054:ff:fe12:3400/64 \r\nlabadmin@tvi-hq-srv01:~$ ",
@@ -18,7 +18,7 @@
     {
       "name": "LAB-DHCP-DNS-CLIENT",
       "console": 5072,
-      "console_endpoint": "100.119.42.5:5072",
+      "console_endpoint": "192.0.2.240:5072",
       "kind": "linux",
       "cloud_init": "sudo cloud-init status --wait\r\n\rstatus: done\r\nlabadmin@lab-dhcp-dns-client:~$ ",
       "system": "hostname; id; cat /etc/os-release; ip -br address\r\n\rlab-dhcp-dns-client\r\nuid=1000(labadmin) gid=1000(labadmin) groups=1000(labadmin),27(sudo)\r\nPRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\r\nNAME=\"Ubuntu\"\r\nVERSION_ID=\"24.04\"\r\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\r\nVERSION_CODENAME=noble\r\nID=ubuntu\r\nID_LIKE=debian\r\nHOME_URL=\"https://www.ubuntu.com/\"\r\nSUPPORT_URL=\"https://help.ubuntu.com/\"\r\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\r\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\r\nUBUNTU_CODENAME=noble\r\nLOGO=ubuntu-logo\r\nlo               UNKNOWN        127.0.0.1/8 ::1/128 \r\nlab0             UP             fe80::5054:ff:fe12:3500/64 \r\nlabadmin@lab-dhcp-dns-client:~$ ",

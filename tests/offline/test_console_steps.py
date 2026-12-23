@@ -1,5 +1,5 @@
 import unittest
-from lab.tools.console_steps import dc, n4, wan, SITES
+from lab.tools.console_steps import dc, policies, wan, SITES
 
 
 class ConsoleTest(unittest.TestCase):
@@ -28,20 +28,20 @@ class ConsoleTest(unittest.TestCase):
             for i in (1,2):
                 edge, dist = (f"TVI-{site}-{role}0{i}" for role in ("EDGE", "DIST"))
                 for stage in markers:
-                    block = n4(edge, stage)
+                    block = policies(edge, stage)
                     self.assertNotIn("line vty", block)
                     for name, marker in markers.items():
                         self.assertEqual(marker in block, name == stage)
-                guest = n4(dist, "Vlan40")
+                guest = policies(dist, "Vlan40")
                 self.assertEqual(guest.count("interface "), 1)
                 self.assertIn("TVI-GUEST-IN-V6", guest)
                 self.assertNotIn("line vty", guest)
                 for device in (edge, dist):
                     for action in ("prepare","rollback"):
-                        self.assertTrue(n4(device, action).endswith("\nend"))
+                        self.assertTrue(policies(device, action).endswith("\nend"))
                 for device, action in [(edge,"vty"), (edge,"Vlan40"), (dist,"Vlan99"), (dist,"nat")]:
                     with self.assertRaises(ValueError):
-                        n4(device, action)
+                        policies(device, action)
 
     def test_hq_t08_preserves_relay_and_management(self):
         from lab.tools.console_steps import t08_hq
@@ -76,7 +76,7 @@ class ConsoleTest(unittest.TestCase):
             self.assertNotIn(token, prep + apply + detach)
 
     def test_t08_specific_deny(self):
-        from lab.tools.n4_lab import deny_hits
+        from lab.tools.services_security import deny_hits
         output = """Extended IP access list TVI-GUEST-IN-V4
     150 deny ip any 10.0.0.0 0.255.255.255 (8 matches)
     200 deny ip any any
@@ -89,7 +89,7 @@ IPv6 access list preauth_ipv6_acl (per-user)
                                             "TVI-GUEST-IN-V6#180": 3, "TVI-GUEST-IN-V6#260": 1})
 
     def test_ipv6_vpcs_reply(self):
-        from lab.tools.n4_lab import reachable
+        from lab.tools.services_security import reachable
         timeout = "2001:db8:10:20::11 icmp6_seq=1 timeout"
         reply = "2001:db8:10:20::11 icmp6_seq=2 ttl=62 time=10.399 ms"
         self.assertTrue(reachable(timeout + "\n" + reply))

@@ -1,16 +1,16 @@
 
-===== 2026-12-15 22:18:24 100.119.42.5:5011 =====
+===== 2026-12-15 22:18:24 192.0.2.240:5011 =====
 show ipv6 traffic | include forwarded
 	Sent:  2276 generated, 0 forwarded
 TVI-HQ-DIST01#show interfaces Vlan10 | include packets input|packets output
      88 packets input, 8458 bytes, 0 no buffer
      315 packets output, 29740 bytes, 0 underruns
 TVI-HQ-DIST01#
-===== 2026-12-15 22:18:26 100.119.42.5:5013 =====
+===== 2026-12-15 22:18:26 192.0.2.240:5013 =====
 show ipv6 traffic | include forwarded
 	Sent:  348 generated, 15 forwarded
 TVI-HQ-DIST02#
-===== 2026-12-15 22:18:28 100.119.42.5:5019 =====
+===== 2026-12-15 22:18:28 192.0.2.240:5019 =====
 ping 2001:db8:10:20::11 -c 20
 
 2001:db8:10:20::11 icmp6_seq=1 timeout
@@ -41,14 +41,14 @@ trace to 2001:db8:10:20::11, 58 hops max
  2 2001:db8:10:20::11   8.486 ms  6.423 ms  11.077 ms
 
 TVI-HQ-PC10> 
-===== 2026-12-15 22:18:50 100.119.42.5:5011 =====
+===== 2026-12-15 22:18:50 192.0.2.240:5011 =====
 show ipv6 traffic | include forwarded
 	Sent:  2544 generated, 0 forwarded
 TVI-HQ-DIST01#show interfaces Vlan10 | include packets input|packets output
      99 packets input, 9450 bytes, 0 no buffer
      353 packets output, 33336 bytes, 0 underruns
 TVI-HQ-DIST01#
-===== 2026-12-15 22:18:52 100.119.42.5:5013 =====
+===== 2026-12-15 22:18:52 192.0.2.240:5013 =====
 show ipv6 traffic | include forwarded
 	Sent:  373 generated, 63 forwarded
 TVI-HQ-DIST02#

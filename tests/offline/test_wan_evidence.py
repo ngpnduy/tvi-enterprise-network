@@ -21,7 +21,7 @@ class EvidenceTest(unittest.TestCase):
             observed[key] = {line.split()[1] for line in lines[2:-1]}
         expected = {}
         for host in ("TVI-HQ-EDGE01", "TVI-HQ-EDGE02"):
-            cfg = (ROOT / f"configurations/hq/{host}_intended.cfg").read_text()
+            cfg = (ROOT / f"configurations/intended/hq/{host}_intended.cfg").read_text()
             for peer, policy in re.findall(r"neighbor (\S+) prefix-list (PL-TVI-EXCEPT-\S+) out", cfg):
                 prefixes = re.findall(r"prefix-list " + policy + r" seq \d+ permit (\S+)", cfg)
                 self.assertEqual(len(prefixes), 2)

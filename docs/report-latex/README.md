@@ -1,7 +1,5 @@
-# CO3094 · Assignment 2 report
+# Technical report
 
-Build from this directory (TeX Live or MiKTeX): run `pdflatex main.tex` three times, or `bash build.sh` with latexmk. The output is `main.pdf`.
+Run `bash build.sh` from this directory with TeX Live and latexmk installed. The result is [main.pdf](main.pdf). The [sections](sections/) contain the source by topic. The checked-in figures allow compilation without Python. To redraw diagrams, install Matplotlib and run `python figures/make_figures.py`.
 
-- `sections/`: one file per section.
-- `figures/make_figures.py`: draws all diagrams (`python figures/make_figures.py`, needs matplotlib).
-- Submission ZIP: `python docs/submission/build_zip.py TVI_Project_GroupXX.zip` from the repository root.
+The report preserves the team contributions and lab findings. The [test matrix](../../tests/test-matrix.csv) indexes the measurements.

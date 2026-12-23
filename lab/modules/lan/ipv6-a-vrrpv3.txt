@@ -1,6 +1,6 @@
-! VRRPv3 cho IPv6, group = VLAN ID. Dan khoi cua tung DIST.
+! VRRPv3 for IPv6, group = VLAN ID. Apply each block to the matching switch.
 
-! ===== Chi dan vao LAB-DIST01 =====
+! ===== Apply only to LAB-DIST01 =====
 configure terminal
 fhrp version vrrp v3
 interface Vlan10
@@ -23,7 +23,7 @@ interface Vlan20
   exit-vrrp
 end
 
-! ===== Chi dan vao LAB-DIST02 =====
+! ===== Apply only to LAB-DIST02 =====
 configure terminal
 fhrp version vrrp v3
 interface Vlan10

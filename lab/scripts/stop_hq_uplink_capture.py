@@ -1,4 +1,6 @@
 """Stop the GNS3 controller capture for the N2-dev HQ ACC01-DIST01 uplink."""
+import os
+GNS3_HOST = os.environ.get("TVI_GNS3_HOST", "127.0.0.1")
 import base64
 from getpass import getpass
 import json
@@ -6,7 +8,7 @@ import sys
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-API = "http://100.119.42.5/v2"
+API = f"http://{GNS3_HOST}/v2"
 ENDPOINTS = {("TVI-HQ-DIST01", 3, 0), ("TVI-HQ-ACC01", 0, 0)}
 
 

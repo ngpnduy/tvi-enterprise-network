@@ -1,5 +1,5 @@
 
-===== 2026-12-09 02:55:28 100.119.42.5:5011 =====
+===== 2026-12-09 02:55:28 192.0.2.240:5011 =====
 show ip ssh | include SSH Enabled|Authentication timeout
 SSH Enabled - version 2.0
 Authentication timeout: 120 secs; Authentication retries: 3

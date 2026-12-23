@@ -6,7 +6,7 @@ import shutil
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
-from prepare_member2_lab import api, project
+from prepare_lan_lab import api, project
 
 REPO=Path(__file__).resolve().parents[2]
 NAME='vios_l2-adventerprisek9-m.ssa.high_iron_20200929.qcow2'
@@ -14,7 +14,7 @@ SOURCE=REPO/'lab/runtime/image-acquisition'/NAME
 DEST=Path('/var/lib/tvi-gns3/images/QEMU')/NAME
 
 def main():
-    registry=json.loads((REPO/'lab/templates/cisco-iosvl2.gns3a').read_text())
+    registry=json.loads((REPO/'lab/gns3/templates/cisco-iosvl2.gns3a').read_text())
     expected=next(i for i in registry['images'] if i['filename']==NAME)
     data=SOURCE.read_bytes()
     assert len(data)==expected['filesize'] and hashlib.md5(data).hexdigest()==expected['md5sum'],'Image integrity mismatch'
@@ -52,7 +52,7 @@ def main():
         assert n['properties']['adapters']==16 and n['properties']['hda_disk_image']==NAME
     for drawing in api('GET',f'/projects/{pid}/drawings'):
         if 'IOSvL2 IMAGE REQUIRED' in drawing.get('svg',''):
-            api('PUT',f"/projects/{pid}/drawings/{drawing['drawing_id']}",{'svg':'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="60"><text x="0" y="20" font-size="12">IOSvL2 2020 imported. Switching links/config by Member 2; AUTO01 .20 reserved, unassigned.</text></svg>'})
+            api('PUT',f"/projects/{pid}/drawings/{drawing['drawing_id']}",{'svg':'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="60"><text x="0" y="20" font-size="12">IOSvL2 2020 imported. Switching links/config by Campus switching; AUTO01 .20 reserved, unassigned.</text></svg>'})
     record={'recorded_at_utc':datetime.now(timezone.utc).isoformat(),'version':expected['version'],
             'filename':NAME,'bytes':len(data),'md5':hashlib.md5(data).hexdigest(),'sha256':hashlib.sha256(data).hexdigest(),
             'source_repository':'https://github.com/hegdepavankumar/cisco-images-for-gns3-and-eve-ng',

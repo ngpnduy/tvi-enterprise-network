@@ -1,4 +1,4 @@
-"""Draw the report figures from the agreed addressing (design/ip-plan.csv, design/link-map.csv).
+"""Draw the report figures from the agreed addressing (design/addressing/ip-plan.csv, design/addressing/link-map.csv).
 
 Run: python docs/report-latex/figures/make_figures.py
 """

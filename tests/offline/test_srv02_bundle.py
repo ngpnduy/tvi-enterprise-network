@@ -3,14 +3,14 @@ import io
 import subprocess
 import tarfile
 import unittest
-from configurations.generator import gen_n4
+from configurations.generators import generate_policies
 
 
 class ServerBundle(unittest.TestCase):
     def test_secondary_only(self):
-        files = gen_n4.build()
+        files = generate_policies.build()
         for name in ("srv01", "srv02", "traffic"):
-            text = gen_n4.bundle(files, name)
+            text = generate_policies.bundle(files, name)
             blob = base64.b64decode(text.split("\n", 1)[1].split("\nTVI_EOF")[0])
             with tarfile.open(fileobj=io.BytesIO(blob)) as archive:
                 self.assertEqual("prepare-srv02.sh" in archive.getnames(), name == "srv02")
@@ -26,7 +26,7 @@ class ServerBundle(unittest.TestCase):
                 self.assertFalse(any(n.endswith((".pass", ".key")) for n in archive.getnames()))
 
     def test_local_repo_does_not_mount_iso(self):
-        script = (gen_n4.ROOT / "lab/modules/services/prepare-srv02.sh").read_text()
+        script = (generate_policies.ROOT / "lab/modules/services/prepare-srv02.sh").read_text()
         selection = script[script.index("case "):script.index("list=$(mktemp")]
         import tempfile
         from pathlib import Path

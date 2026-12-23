@@ -1,6 +1,6 @@
 ### G. MAC la
 
-===== 2026-12-14 14:33:29 100.119.42.5:5043 =====
+===== 2026-12-14 14:33:29 192.0.2.240:5043 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-DN-ACC01(config)#interface Gi1/0
@@ -10,7 +10,7 @@ TVI-DN-ACC01(config-if)#switchport port-security mac-address 0000.0000.0001
 TVI-DN-ACC01(config-if)#no shutdown
 TVI-DN-ACC01(config-if)#end
 TVI-DN-ACC01#
-===== 2026-12-14 14:33:41 100.119.42.5:5047 =====
+===== 2026-12-14 14:33:41 192.0.2.240:5047 =====
 clear arp
 
 TVI-DN-PC10> ping 10.30.15.1 -w 4000
@@ -18,7 +18,7 @@ clear arp
 host (10.30.15.1) not reachable
 
 TVI-DN-PC10> 
-===== 2026-12-14 14:33:46 100.119.42.5:5043 =====
+===== 2026-12-14 14:33:46 192.0.2.240:5043 =====
 show port-security interface Gi1/0
 Port Security              : Enabled
 Port Status                : Secure-up
@@ -36,7 +36,7 @@ Security Violation Count   : 3
 TVI-DN-ACC01#show logging | include PORT_SECURITY
 *Dec 14 07:33:15.085: %PORT_SECURITY-2-PSECURE_VIOLATION: Security violation occurred, caused by MAC address 0050.7966.680a on port GigabitEthernet1/0.
 TVI-DN-ACC01#
-===== 2026-12-14 14:33:48 100.119.42.5:5043 =====
+===== 2026-12-14 14:33:48 192.0.2.240:5043 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-DN-ACC01(config)#interface Gi1/0
@@ -46,7 +46,7 @@ TVI-DN-ACC01(config-if)# switchport port-security maximum 2
 TVI-DN-ACC01(config-if)# no shutdown
 TVI-DN-ACC01(config-if)#end
 TVI-DN-ACC01#
-===== 2026-12-14 14:34:03 100.119.42.5:5047 =====
+===== 2026-12-14 14:34:03 192.0.2.240:5047 =====
 ip dhcp
 DORA IP 10.30.15.21/25 GW 10.30.15.1
 
@@ -84,7 +84,7 @@ tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
 84 bytes from 10.10.2.11 icmp_seq=5 ttl=60 time=27.874 ms
 
 TVI-DN-PC10> 
-===== 2026-12-14 14:34:20 100.119.42.5:5043 =====
+===== 2026-12-14 14:34:20 192.0.2.240:5043 =====
 show run interface Gi1/0
 Building configuration...
 
@@ -154,7 +154,7 @@ TVI-DN-ACC01#show ip arp inspection statistics vlan 10
  ----   -----------------   ----------------------   ---------------------
    10                   0                        0                       0
 TVI-DN-ACC01#
-===== 2026-12-14 14:34:48 100.119.42.5:5043 =====
+===== 2026-12-14 14:34:48 192.0.2.240:5043 =====
 write memory
 Building configuration...
 Compressed configuration from 5568 bytes to 2878 bytes[OK]

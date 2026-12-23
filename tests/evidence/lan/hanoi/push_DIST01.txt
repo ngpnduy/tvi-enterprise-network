@@ -1,5 +1,5 @@
 
-===== 2026-12-05 11:42:39 100.119.42.5:5025 =====
+===== 2026-12-05 11:42:39 192.0.2.240:5025 =====
 enable
 Switch#configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.

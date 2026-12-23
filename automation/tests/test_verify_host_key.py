@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 import paramiko
-from verify_host_key import record
+from tvi_automation.verify_host_key import record
 
 
 class RotationTests(unittest.TestCase):

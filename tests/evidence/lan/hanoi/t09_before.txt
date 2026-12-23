@@ -1,5 +1,5 @@
 
-===== 2026-12-14 13:01:32 100.119.42.5:5029 =====
+===== 2026-12-14 13:01:32 192.0.2.240:5029 =====
 show interfaces status
 
 Port      Name               Status       Vlan       Duplex  Speed Type 
@@ -20,7 +20,7 @@ Gi3/1                        disabled     999          auto   auto RJ45
 Gi3/2                        disabled     999          auto   auto RJ45
 Gi3/3                        disabled     999          auto   auto RJ45
 TVI-HN-ACC01#
-===== 2026-12-14 13:01:48 100.119.42.5:5029 =====
+===== 2026-12-14 13:01:48 192.0.2.240:5029 =====
 show run interface Gi1/0
 Building configuration...
 
@@ -102,7 +102,7 @@ Port        Vlans in spanning tree forwarding state and not pruned
 Gi0/0       10,20,30,40,50,60,99,150-152
 Gi0/1       none
 TVI-HN-ACC01#
-===== 2026-12-14 13:05:13 100.119.42.5:5033 =====
+===== 2026-12-14 13:05:13 192.0.2.240:5033 =====
 show ip
 
 NAME        : TVI-HN-PC10[1]

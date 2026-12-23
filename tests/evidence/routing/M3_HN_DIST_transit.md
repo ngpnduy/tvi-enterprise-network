@@ -23,7 +23,7 @@ PASS for direct IPv4/IPv6 connectivity on both EDGE01 campus links. EDGE adjacen
 
 ## EDGE01 OSPF neighbor and route verification
 
-EDGE01 reported both 10.20.0.1 on Gi0/1 and 10.20.0.2 on Gi0/2 FULL in OSPFv2 and OSPFv3. Its IPv4 and IPv6 route listings each contained 13 intra-area prefixes: ten campus VLANs (10, 20, 30, 40, 50, 60, 99, 150, 151, 152), the DIST transit network and two DIST loopbacks. All ten VLAN prefixes in each family matched design/ip-plan.csv. The filtered listings establish prefix learning; they omit continuation lines for next hops. PASS for EDGE01 campus adjacency and route learning. EDGE01 loopback-sourced probes and startup saves after the EDGE changes await evidence.
+EDGE01 reported both 10.20.0.1 on Gi0/1 and 10.20.0.2 on Gi0/2 FULL in OSPFv2 and OSPFv3. Its IPv4 and IPv6 route listings each contained 13 intra-area prefixes: ten campus VLANs (10, 20, 30, 40, 50, 60, 99, 150, 151, 152), the DIST transit network and two DIST loopbacks. All ten VLAN prefixes in each family matched design/addressing/ip-plan.csv. The filtered listings establish prefix learning; they omit continuation lines for next hops. PASS for EDGE01 campus adjacency and route learning. EDGE01 loopback-sourced probes and startup saves after the EDGE changes await evidence.
 
 ## EDGE01 loopback to campus SVIs
 

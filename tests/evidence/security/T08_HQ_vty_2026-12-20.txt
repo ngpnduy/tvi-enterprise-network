@@ -31,7 +31,7 @@ Connect   22@10.10.20.3 seq=3 ttl=255 time=6.452 ms
 SendData  22@10.10.20.3 seq=3 ttl=255 time=5.428 ms
 Close     22@10.10.20.3 seq=3 ttl=255 time=97.646 ms
 
-[Lượt 2 sau khi gắn ACL trên DIST02]
+[Second run after ACL attachment on DIST02]
 TVI-HQ-PC10> ping 10.10.20.3 -P 6 -p 22 -c 3
 
 Connect   22@10.10.20.3 RST returned

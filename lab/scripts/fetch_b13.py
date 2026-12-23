@@ -1,4 +1,6 @@
 """Fetch only b13.pcap from M4-DC-2leaf-ready over the lab Tailscale connection."""
+import os
+GNS3_HOST = os.environ.get("TVI_GNS3_HOST", "127.0.0.1")
 import argparse
 import base64
 from datetime import datetime, timezone
@@ -11,7 +13,7 @@ import socket
 import struct
 from tempfile import NamedTemporaryFile
 
-HOST = "100.119.42.5"
+HOST = f"{GNS3_HOST}"
 PROJECT = "b15d80fb-c222-436d-96f0-c234f38018eb"
 FOLDER = Path(__file__).resolve().parents[1] / "runtime/captures"
 MAGIC = {bytes.fromhex(k): v for k, v in (
@@ -36,7 +38,7 @@ def download():
                 f.flush()
                 f.seek(0)
                 if f.read(4) not in (*MAGIC, bytes.fromhex("0a0d0d0a")):
-                    raise ValueError("Không nhận được file capture.")
+                    raise ValueError("Capture missing.")
                 dest = FOLDER / "b13.pcap"
                 if dest.exists():
                     dest = FOLDER / datetime.now(timezone.utc).strftime("b13-%Y%m%dT%H%M%S_%fZ.pcap")
@@ -90,7 +92,7 @@ def inspect(path):
         header = f.read(24)
         order = MAGIC.get(header[:4])
         if not order or len(header) != 24 or struct.unpack_from(order+"I", header, 20)[0] != 1:
-            raise ValueError("Đã lưu file. Bộ đọc này chỉ hỗ trợ Ethernet PCAP cổ điển.")
+            raise ValueError("Saved capture. Only classic Ethernet PCAP is supported.")
         counts = {}
         total = 0
         while record := f.read(16):
@@ -108,7 +110,7 @@ def inspect(path):
                 counts[key] = counts.get(key, 0) + 1
         print("Frames:", total)
         if not counts:
-            raise ValueError("Không thấy ICMP đúng cặp VTEP và VPCS trên VNI 10110.")
+            raise ValueError("No matching VTEP and VPCS ICMP pair on VNI 10110.")
         for (a, b, x, y, kind), n in sorted(counts.items()):
             print(a, "->", b, "UDP 4789 VNI 10110", x, "->", y,
                   "echo request" if kind == 8 else "echo reply", n)

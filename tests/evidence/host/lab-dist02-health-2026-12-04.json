@@ -221,7 +221,7 @@
     }
   ],
   "console_port": 5007,
-  "console_address": "100.119.42.5:5007",
+  "console_address": "192.0.2.240:5007",
   "memory": "               total        used        free      shared  buff/cache   available\nMem:            7792        2101        4575           4        1294        5690\nSwap:           2048           0        2048\n",
   "service_resources": "MemoryCurrent=1536897024\nCPUQuotaPerSecUSec=4s\nMemoryMax=4294967296\n",
   "qemu_processes": [

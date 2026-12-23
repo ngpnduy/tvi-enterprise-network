@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3] / "configurations" / "n4"
+ROOT = Path(__file__).resolve().parents[3] / "configurations" / "policies"
 SITES = {"HN": "hanoi", "DN": "danang", "HQ": "hq"}
 
 

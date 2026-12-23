@@ -16,22 +16,23 @@ class DesignOutputs(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
             (folder / "tools").mkdir()
+            (folder / "addressing").mkdir()
             (folder / "diagrams").mkdir()
             for name in ("gen_design.py", "gen_diagram.py", "gen_physical.py"):
                 tool = shutil.copy(DESIGN / "tools" / name, folder / "tools")
                 subprocess.run([sys.executable, tool], cwd=folder, check=True, stdout=subprocess.PIPE)
-            for name in ("ip-plan.csv", "link-map.csv", "diagrams/logical-topology.drawio",
+            for name in ("addressing/ip-plan.csv", "addressing/link-map.csv", "diagrams/logical-topology.drawio",
                          "diagrams/physical-topology.drawio"):
                 self.assertTrue((DESIGN/name).read_text() == (folder/name).read_text(), name)
             physical = ElementTree.parse(folder / "diagrams/physical-topology.drawio")
-            with (folder / "link-map.csv").open() as stream:
+            with (folder / "addressing/link-map.csv").open() as stream:
                 links = [r["link_id"] for r in csv.DictReader(stream) if not r["link_id"].startswith("TUN-")]
             self.assertCountEqual(links, [e.get("id") for e in physical.findall(".//mxCell[@edge='1']")])
 
     def test_wireless_design(self):
-        with (DESIGN / "ip-plan.csv").open() as stream:
+        with (DESIGN / "addressing/ip-plan.csv").open() as stream:
             rows = list(csv.DictReader(stream))
-        with (DESIGN / "capacity-plan.csv").open() as stream:
+        with (DESIGN / "capacity/capacity-plan.csv").open() as stream:
             reserved = list(csv.DictReader(stream))
         for site, octet in (("HQ",10), ("HN",20), ("DN",30)):
             for dist in ("DIST01", "DIST02"):

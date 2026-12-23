@@ -1,9 +1,9 @@
 
-===== 2026-12-14 12:51:15 100.119.42.5:5015 =====
+===== 2026-12-14 12:51:15 192.0.2.240:5015 =====
 show clock
 *05:51:13.320 UTC Mon Dec 14 2026
 TVI-HQ-ACC01#
-===== 2026-12-14 12:51:17 100.119.42.5:5015 =====
+===== 2026-12-14 12:51:17 192.0.2.240:5015 =====
 show interfaces status
 
 Port      Name               Status       Vlan       Duplex  Speed Type 
@@ -137,7 +137,7 @@ VLAN Name                             Status    Ports
 1004 fddinet-default                  act/unsup 
 1005 trnet-default                    act/unsup 
 TVI-HQ-ACC01#
-===== 2026-12-14 12:51:28 100.119.42.5:5019 =====
+===== 2026-12-14 12:51:28 192.0.2.240:5019 =====
 show ip
 
 NAME        : TVI-HQ-PC10[1]

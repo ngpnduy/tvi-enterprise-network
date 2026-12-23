@@ -1,4 +1,4 @@
-===== 2026-12-18 23:55:46 TVI-HN-DIST01 100.119.42.5:5025 =====
+===== 2026-12-18 23:55:46 TVI-HN-DIST01 192.0.2.240:5025 =====
 show version | include uptime|returned|System image
 TVI-HN-DIST01 uptime is 1 minute
 System returned to ROM by reload
@@ -50,7 +50,7 @@ TVI-HN-DIST01#show spanning-tree root | include VLAN00(10|20)
 VLAN0010         24586 0c35.c7cc.0000         0    2   20  15
 VLAN0020         24596 0c35.c7cc.0000         0    2   20  15
 TVI-HN-DIST01#
-===== 2026-12-18 23:57:42 TVI-HN-DIST02 100.119.42.5:5027 =====
+===== 2026-12-18 23:57:42 TVI-HN-DIST02 192.0.2.240:5027 =====
 show version | include uptime|returned|System image
 TVI-HN-DIST02 uptime is 3 minutes
 System returned to ROM by reload
@@ -102,7 +102,7 @@ TVI-HN-DIST02#show spanning-tree root | include VLAN00(10|20)
 VLAN0010         24586 0c35.c7cc.0000         3    2   20  15  Po1
 VLAN0020         24596 0c35.c7cc.0000         3    2   20  15  Po1
 TVI-HN-DIST02#
-===== 2026-12-18 23:58:30 TVI-HN-ACC01 100.119.42.5:5029 =====
+===== 2026-12-18 23:58:30 TVI-HN-ACC01 192.0.2.240:5029 =====
 show version | include uptime|returned|System image
 TVI-HN-ACC01 uptime is 4 minutes
 System returned to ROM by reload
@@ -154,7 +154,7 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 Total Addresses in System (excluding one mac per port)     : 0
 Max Addresses limit in System (excluding one mac per port) : 4096
 TVI-HN-ACC01#
-===== 2026-12-18 23:58:58 TVI-HN-ACC02 100.119.42.5:5031 =====
+===== 2026-12-18 23:58:58 TVI-HN-ACC02 192.0.2.240:5031 =====
 show version | include uptime|returned|System image
 TVI-HN-ACC02 uptime is 4 minutes
 System returned to ROM by reload
@@ -202,7 +202,7 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 Total Addresses in System (excluding one mac per port)     : 0
 Max Addresses limit in System (excluding one mac per port) : 4096
 TVI-HN-ACC02#
-===== 2026-12-18 23:59:59 100.119.42.5:5033 =====
+===== 2026-12-18 23:59:59 192.0.2.240:5033 =====
 show ip
 
 NAME        : TVI-HN-PC10[1]
@@ -219,7 +219,7 @@ DDD
 Can't find dhcp server
 
 TVI-HN-PC10>
-===== 2026-12-19 00:00:13 100.119.42.5:5035 =====
+===== 2026-12-19 00:00:13 192.0.2.240:5035 =====
 show ip
 
 NAME        : TVI-HN-PC20[1]
@@ -240,7 +240,7 @@ TVI-HN-PC20> ping 10.20.4.1 -c 5
 84 bytes from 10.20.4.1 icmp_seq=5 ttl=255 time=4.135 ms
 
 TVI-HN-PC20>
-===== 2026-12-19 00:00:32 100.119.42.5:5035 =====
+===== 2026-12-19 00:00:32 192.0.2.240:5035 =====
 ping 10.20.8.1 -c 5
 
 84 bytes from 10.20.8.1 icmp_seq=1 ttl=255 time=12.120 ms

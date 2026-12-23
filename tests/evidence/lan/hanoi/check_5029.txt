@@ -1,5 +1,5 @@
 
-===== 2026-12-05 11:58:41 100.119.42.5:5029 =====
+===== 2026-12-05 11:58:41 192.0.2.240:5029 =====
 show cdp neighbors
 Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
                   S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 

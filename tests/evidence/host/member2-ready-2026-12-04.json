@@ -1,7 +1,7 @@
 {
   "checked_at_utc": "2026-12-03T20:02:55.703394+00:00",
   "scope": "Actual host self-test after IOSvL2 recovery; not remote Member2/5 acceptance",
-  "endpoint": "http://100.119.42.5:80",
+  "endpoint": "http://192.0.2.240:80",
   "version": {
     "local": false,
     "version": "2.2.61"
@@ -128,7 +128,7 @@
   "tailnet": {
     "BackendState": "Running",
     "TailscaleIPs": [
-      "100.119.42.5",
+      "192.0.2.240",
       "fd7a:115c:a1e0::6936:2a06"
     ],
     "Health": []

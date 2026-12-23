@@ -1,5 +1,5 @@
 
-===== 2026-12-15 23:07:07 100.119.42.5:5011 =====
+===== 2026-12-15 23:07:07 192.0.2.240:5011 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HQ-DIST01(config)#interface range Vlan10 , Vlan20
@@ -23,7 +23,7 @@ TVI-HQ-DIST01(config-if-vrrp)#  address 2001:DB8:10:20::1/64
 TVI-HQ-DIST01(config-if-vrrp)#  exit-vrrp
 TVI-HQ-DIST01(config-if)#end
 TVI-HQ-DIST01#
-===== 2026-12-15 23:07:18 100.119.42.5:5013 =====
+===== 2026-12-15 23:07:18 192.0.2.240:5013 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HQ-DIST02(config)#interface range Vlan10 , Vlan20
@@ -44,7 +44,7 @@ TVI-HQ-DIST02(config-if-vrrp)#  address 2001:DB8:10:20::1/64
 TVI-HQ-DIST02(config-if-vrrp)#  exit-vrrp
 TVI-HQ-DIST02(config-if)#end
 TVI-HQ-DIST02#
-===== 2026-12-15 23:08:42 100.119.42.5:5011 =====
+===== 2026-12-15 23:08:42 192.0.2.240:5011 =====
 show archive config differences nvram:startup-config system:run$e config differences nvram:startup-config system:runn         ing-confiifferences nvram:startup-config system:running-config         
 !Contextual Config Diffs:
 !No changes were found
@@ -56,7 +56,7 @@ TVI-HQ-DIST01#show standby brief | include Vl10|Vl20
 Vl10        10   110 P Active  local           10.10.20.3      10.10.20.1
 Vl20        20   110 P Active  local           10.10.4.3       10.10.4.1
 TVI-HQ-DIST01#
-===== 2026-12-15 23:08:48 100.119.42.5:5013 =====
+===== 2026-12-15 23:08:48 192.0.2.240:5013 =====
 show archive config differences nvram:startup-config system:run$e config differences nvram:startup-config system:runn         ing-confiifferences nvram:startup-config system:running-config         
 !Contextual Config Diffs:
 !No changes were found
@@ -68,7 +68,7 @@ TVI-HQ-DIST02#show standby brief | include Vl10|Vl20
 Vl10        10   100 P Standby 10.10.20.2      local           10.10.20.1
 Vl20        20   100 P Standby 10.10.4.2       local           10.10.4.1
 TVI-HQ-DIST02#
-===== 2026-12-15 23:08:53 100.119.42.5:5019 =====
+===== 2026-12-15 23:08:53 192.0.2.240:5019 =====
 ip auto
 GLOBAL SCOPE      : 2001:db8:10:10:2050:79ff:fe66:6801/64
 ROUTER LINK-LAYER : 00:00:5e:00:02:0a
@@ -78,7 +78,7 @@ ROUTER LINK-LAYER : 00:00:5e:00:02:0a
 00:00:0c:9f:f0:0a  10.10.20.1 expires in 18 seconds 
 
 TVI-HQ-PC10> 
-===== 2026-12-15 23:08:55 100.119.42.5:5021 =====
+===== 2026-12-15 23:08:55 192.0.2.240:5021 =====
 ip 2001:db8:10:20::11/64
 PC1 : 2001:db8:10:20::11/64 
 

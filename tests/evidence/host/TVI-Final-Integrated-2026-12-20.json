@@ -261,7 +261,7 @@
     "sha256": "a15b4e1187b8a58663a3caa695f19bc8adb73a5ea631730c030d5c48a8ca999b",
     "crc_verified": true,
     "base_images_included": false,
-    "authenticated_download_url": "http://100.119.42.5:80/v2/projects/e4f3df65-a9d2-4bb0-b2e0-e39278559062/files/integration-artifacts/TVI-Final-Integrated-baseline-private.gns3project",
+    "authenticated_download_url": "http://192.0.2.240:80/v2/projects/e4f3df65-a9d2-4bb0-b2e0-e39278559062/files/integration-artifacts/TVI-Final-Integrated-baseline-private.gns3project",
     "authenticated_download_verified": true
   },
   "old_projects_preserved": [

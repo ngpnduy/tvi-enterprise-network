@@ -39,7 +39,7 @@ def main():
         except ValueError as e:p.error(str(e))
         if args.hold_for_peer_seconds:p.error('Use only one deadline mode')
     if args.wait_for_source and deadline is None:p.error('--wait-for-source requires --until')
-    from prepare_member2_lab import api
+    from prepare_lan_lab import api
     work=ROOT/'lab/runtime/l2-acceptance-2026-12-19';work.mkdir(parents=True,exist_ok=True)
     progress=work/'hq-peer-window-state-private.json'
     while True:

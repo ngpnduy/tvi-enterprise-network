@@ -1,12 +1,14 @@
 """Real host checks. This does not pass Cisco switching or a teammate SSH test."""
+import os
+GNS3_HOST = os.environ.get("TVI_GNS3_HOST", "127.0.0.1")
 import configparser, hashlib, json, os, socket, subprocess, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
-from prepare_member2_lab import api
+from prepare_lan_lab import api
 
 REPO=Path(__file__).resolve().parents[2]
 EVIDENCE=REPO/'tests/evidence/host/wsl-gns3-host-2026-12-04.json'
-IP='100.119.42.5'
+IP=f'{GNS3_HOST}'
 
 def console(port,command='',seconds=3):
     with socket.create_connection((IP,port),timeout=8) as stream:

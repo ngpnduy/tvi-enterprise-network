@@ -155,7 +155,7 @@
     }
   ],
   "active_console_peer": {
-    "tailscale_ip": "100.104.198.4",
+    "tailscale_ip": "192.0.2.241",
     "hostname": "LAPTOP-Q1TDAUCG",
     "online": true
   },

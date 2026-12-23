@@ -1,5 +1,5 @@
 
-===== 2026-12-14 14:30:57 100.119.42.5:5043 =====
+===== 2026-12-14 14:30:57 192.0.2.240:5043 =====
 show interfaces status
 
 Port      Name               Status       Vlan       Duplex  Speed Type 
@@ -20,7 +20,7 @@ Gi3/1                        disabled     999          auto   auto RJ45
 Gi3/2                        disabled     999          auto   auto RJ45
 Gi3/3                        disabled     999          auto   auto RJ45
 TVI-DN-ACC01#
-===== 2026-12-14 14:31:00 100.119.42.5:5043 =====
+===== 2026-12-14 14:31:00 192.0.2.240:5043 =====
 show run interface Gi1/0
 Building configuration...
 
@@ -85,7 +85,7 @@ DHCP snooping trust/rate is configured on the following Interfaces:
 Interface                  Trusted    Allow option    Rate limit (pps)
 -----------------------    -------    ------------    ----------------   
 TVI-DN-ACC01#
-===== 2026-12-14 14:31:12 100.119.42.5:5047 =====
+===== 2026-12-14 14:31:12 192.0.2.240:5047 =====
 show ip
 
 NAME        : TVI-DN-PC10[1]

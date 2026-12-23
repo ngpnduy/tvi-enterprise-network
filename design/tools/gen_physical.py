@@ -4,7 +4,7 @@ from pathlib import Path
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 
 BASE = Path(__file__).resolve().parents[1]
-with (BASE/'link-map.csv').open() as stream:
+with (BASE/'addressing/link-map.csv').open() as stream:
     links = list(csv.DictReader(stream))
 
 book = Element('mxfile', host='app.diagrams.net')

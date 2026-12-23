@@ -1,5 +1,5 @@
 
-===== 2026-12-05 12:01:14 100.119.42.5:5047 =====
+===== 2026-12-05 12:01:14 192.0.2.240:5047 =====
 ip 10.30.15.11/25 10.30.15.1
 Checking for duplicate address...
 TVI-DN-PC10 : 10.30.15.11 255.255.255.128 gateway 10.30.15.1
@@ -12,7 +12,7 @@ Saving startup configuration to startup.vpc
 .  done
 
 TVI-DN-PC10> 
-===== 2026-12-05 12:01:18 100.119.42.5:5049 =====
+===== 2026-12-05 12:01:18 192.0.2.240:5049 =====
 ip 10.30.14.11/24 10.30.14.1
 Checking for duplicate address...
 TVI-DN-PC20 : 10.30.14.11 255.255.255.0 gateway 10.30.14.1
@@ -25,7 +25,7 @@ Saving startup configuration to startup.vpc
 .  done
 
 TVI-DN-PC20> 
-===== 2026-12-05 12:01:23 100.119.42.5:5051 =====
+===== 2026-12-05 12:01:23 192.0.2.240:5051 =====
 ip 10.30.4.11/22 10.30.4.1
 Checking for duplicate address...
 TVI-DN-PC30 : 10.30.4.11 255.255.252.0 gateway 10.30.4.1

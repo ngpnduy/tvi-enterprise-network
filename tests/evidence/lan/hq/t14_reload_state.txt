@@ -1,4 +1,4 @@
-===== 2026-12-18 23:47:07 TVI-HQ-DIST01 100.119.42.5:5011 =====
+===== 2026-12-18 23:47:07 TVI-HQ-DIST01 192.0.2.240:5011 =====
 show version | include uptime|returned|System image
 TVI-HQ-DIST01 uptime is 1 minute
 System returned to ROM by reload
@@ -34,7 +34,7 @@ TVI-HQ-DIST01#show spanning-tree root | include VLAN00(10|20)
 VLAN0010         24586 0c8d.a768.0000         0    2   20  15
 VLAN0020         24596 0c8d.a768.0000         0    2   20  15
 TVI-HQ-DIST01#
-===== 2026-12-18 23:48:17 TVI-HQ-DIST02 100.119.42.5:5013 =====
+===== 2026-12-18 23:48:17 TVI-HQ-DIST02 192.0.2.240:5013 =====
 show version | include uptime|returned|System image
 TVI-HQ-DIST02 uptime is 2 minutes
 System returned to ROM by reload
@@ -70,7 +70,7 @@ TVI-HQ-DIST02#show spanning-tree root | include VLAN00(10|20)
 VLAN0010         24586 0c8d.a768.0000         3    2   20  15  Po1
 VLAN0020         24596 0c8d.a768.0000         3    2   20  15  Po1
 TVI-HQ-DIST02#
-===== 2026-12-18 23:49:05 TVI-HQ-ACC01 100.119.42.5:5015 =====
+===== 2026-12-18 23:49:05 TVI-HQ-ACC01 192.0.2.240:5015 =====
 show version | include uptime|returned|System image
 TVI-HQ-ACC01 uptime is 3 minutes
 System returned to ROM by reload
@@ -122,7 +122,7 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 Total Addresses in System (excluding one mac per port)     : 0
 Max Addresses limit in System (excluding one mac per port) : 4096
 TVI-HQ-ACC01#
-===== 2026-12-18 23:49:44 TVI-HQ-ACC02 100.119.42.5:5017 =====
+===== 2026-12-18 23:49:44 TVI-HQ-ACC02 192.0.2.240:5017 =====
 show version | include uptime|returned|System image
 TVI-HQ-ACC02 uptime is 3 minutes
 System returned to ROM by reload
@@ -170,7 +170,7 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 Total Addresses in System (excluding one mac per port)     : 0
 Max Addresses limit in System (excluding one mac per port) : 4096
 TVI-HQ-ACC02#
-===== 2026-12-18 23:51:02 100.119.42.5:5011 =====
+===== 2026-12-18 23:51:02 192.0.2.240:5011 =====
 show standby brief
                      P indicates configured to preempt.
                      |
@@ -185,7 +185,7 @@ Vl70        70   110 P Active  local           10.10.2.3       10.10.2.1
 Vl99        99   110 P Active  local           10.10.1.3       10.10.1.1
 Vl150       150  110 P Active  local           10.10.72.3      10.10.72.1
 TVI-HQ-DIST01#
-===== 2026-12-18 23:51:05 100.119.42.5:5013 =====
+===== 2026-12-18 23:51:05 192.0.2.240:5013 =====
 show standby brief
                      P indicates configured to preempt.
                      |
@@ -200,7 +200,7 @@ Vl70        70   100 P Standby 10.10.2.2       local           10.10.2.1
 Vl99        99   100 P Standby 10.10.1.2       local           10.10.1.1
 Vl150       150  100 P Standby 10.10.72.2      local           10.10.72.1
 TVI-HQ-DIST02#
-===== 2026-12-18 23:51:07 100.119.42.5:5019 =====
+===== 2026-12-18 23:51:07 192.0.2.240:5019 =====
 ip dhcp
 DORA IP 10.10.20.21/23 GW 10.10.20.1
 
@@ -243,7 +243,7 @@ TVI-HQ-PC10> ping 10.10.4.21 -c 5
 10.10.4.21 icmp_seq=5 timeout
 
 TVI-HQ-PC10>
-===== 2026-12-18 23:51:35 100.119.42.5:5021 =====
+===== 2026-12-18 23:51:35 192.0.2.240:5021 =====
 show ip
 
 NAME        : TVI-HQ-PC20[1]
@@ -264,7 +264,7 @@ TVI-HQ-PC20> ping 10.10.4.1 -c 5
 84 bytes from 10.10.4.1 icmp_seq=5 ttl=255 time=9.961 ms
 
 TVI-HQ-PC20>
-===== 2026-12-18 23:51:42 100.119.42.5:5015 =====
+===== 2026-12-18 23:51:42 192.0.2.240:5015 =====
 show port-security interface Gi1/0 | include Status|Current|Viol$ecurity interface Gi1/0 | include Status|Current|Viola         tion
 Port Status                : Secure-up
 Violation Mode             : Restrict
@@ -289,7 +289,7 @@ TVI-HQ-ACC01#show ip arp inspection statistics vlan 10
  ----   -----------------   ----------------------   ---------------------
    10                   0                        0                       0
 TVI-HQ-ACC01#
-===== 2026-12-18 23:51:51 100.119.42.5:5019 =====
+===== 2026-12-18 23:51:51 192.0.2.240:5019 =====
 ping 10.10.4.11 -c 5
 
 84 bytes from 10.10.4.11 icmp_seq=1 ttl=63 time=4.859 ms

@@ -1579,29 +1579,29 @@ IPv6 access list preauth_ipv6_acl (per-user)
     permit udp any eq 546 any eq 547 sequence 90
     deny ipv6 any any sequence 100
 TVI-HQ-DIST02#
-===== TÓM TẮT =====
-DAT | PC10 nhận DHCP | mong doi True | thuc te True
-DAT | PC20 nhận DHCP | mong doi True | thuc te True
-DAT | PC40 nhận DHCP | mong doi True | thuc te True
-DAT | IOT50 nhận DHCP | mong doi True | thuc te True
-DAT | PC40 phân giải DNS | mong doi True | thuc te True
-DAT | PC40 ping SRV01 | mong doi False | thuc te False
-DAT | PC40 ping PC10 | mong doi False | thuc te False
-DAT | PC40 SSH 10.10.1.2 | mong doi False | thuc te False
-DAT | PC40 ping IPv6 PC10 | mong doi False | thuc te False
-DAT | PC40 ping IPv6 quản trị | mong doi False | thuc te False
-DAT | PC40 web Internet | mong doi True | thuc te True
-DAT | IOT50 phân giải DNS | mong doi True | thuc te True
-DAT | IOT50 ping SRV01 | mong doi False | thuc te False
-DAT | IOT50 ping PC10 | mong doi False | thuc te False
-DAT | IOT50 SSH 10.10.1.2 | mong doi False | thuc te False
-DAT | IOT50 ping IPv6 PC10 | mong doi False | thuc te False
-DAT | IOT50 ping IPv6 quản trị | mong doi False | thuc te False
-DAT | IOT50 web Internet | mong doi False | thuc te False
-DAT | PC10 ping PC20 | mong doi True | thuc te True
-DAT | PC10 ping IPv6 PC20 | mong doi True | thuc te True
-DAT | PC10 ping SRV01 | mong doi True | thuc te True
-DAT | PC10 SSH 10.10.1.2 | mong doi False | thuc te False
-DAT | PC10 web Internet | mong doi True | thuc te True
+===== SUMMARY =====
+PASS | PC10 DHCP lease | expected True | observed True
+PASS | PC20 DHCP lease | expected True | observed True
+PASS | PC40 DHCP lease | expected True | observed True
+PASS | IOT50 DHCP lease | expected True | observed True
+PASS | PC40 DNS resolution | expected True | observed True
+PASS | PC40 ping SRV01 | expected False | observed False
+PASS | PC40 ping PC10 | expected False | observed False
+PASS | PC40 SSH 10.10.1.2 | expected False | observed False
+PASS | PC40 ping IPv6 PC10 | expected False | observed False
+PASS | PC40 ping IPv6 management | expected False | observed False
+PASS | PC40 web Internet | expected True | observed True
+PASS | IOT50 DNS resolution | expected True | observed True
+PASS | IOT50 ping SRV01 | expected False | observed False
+PASS | IOT50 ping PC10 | expected False | observed False
+PASS | IOT50 SSH 10.10.1.2 | expected False | observed False
+PASS | IOT50 ping IPv6 PC10 | expected False | observed False
+PASS | IOT50 ping IPv6 management | expected False | observed False
+PASS | IOT50 web Internet | expected False | observed False
+PASS | PC10 ping PC20 | expected True | observed True
+PASS | PC10 ping IPv6 PC20 | expected True | observed True
+PASS | PC10 ping SRV01 | expected True | observed True
+PASS | PC10 SSH 10.10.1.2 | expected False | observed False
+PASS | PC10 web Internet | expected True | observed True
 deny truoc: {'DIST01': {'TVI-VTY-V4#40': 0, 'TVI-CORP-IN-V4#260': 0, 'TVI-CORP-IN-V4#270': 0, 'TVI-CORP-IN-V4#280': 0, 'TVI-CORP-IN-V4#410': 0, 'TVI-GUEST-IN-V4#150': 0, 'TVI-GUEST-IN-V4#200': 0, 'TVI-IOT-IN-V4#180': 0, 'TVI-VOICE-IN-V4#200': 0, 'TVI-CORP-IN-V6#270': 0, 'TVI-CORP-IN-V6#280': 0, 'TVI-CORP-IN-V6#290': 0, 'TVI-CORP-IN-V6#440': 39, 'TVI-GUEST-IN-V6#180': 0, 'TVI-GUEST-IN-V6#190': 0, 'TVI-GUEST-IN-V6#200': 0, 'TVI-GUEST-IN-V6#210': 0, 'TVI-GUEST-IN-V6#260': 13, 'TVI-IOT-IN-V6#200': 26, 'TVI-VOICE-IN-V6#230': 12, 'TVI-VTY-V6#40': 0}, 'DIST02': {'TVI-VTY-V4#40': 0, 'TVI-CORP-IN-V4#260': 0, 'TVI-CORP-IN-V4#270': 0, 'TVI-CORP-IN-V4#280': 0, 'TVI-CORP-IN-V4#410': 0, 'TVI-GUEST-IN-V4#150': 1, 'TVI-GUEST-IN-V4#200': 0, 'TVI-IOT-IN-V4#180': 0, 'TVI-VOICE-IN-V4#200': 0, 'TVI-CORP-IN-V6#270': 0, 'TVI-CORP-IN-V6#280': 0, 'TVI-CORP-IN-V6#290': 0, 'TVI-CORP-IN-V6#440': 21, 'TVI-GUEST-IN-V6#180': 0, 'TVI-GUEST-IN-V6#190': 0, 'TVI-GUEST-IN-V6#200': 0, 'TVI-GUEST-IN-V6#210': 0, 'TVI-GUEST-IN-V6#260': 7, 'TVI-IOT-IN-V6#200': 14, 'TVI-VOICE-IN-V6#230': 7, 'TVI-VTY-V6#40': 0}}
 deny sau:   {'DIST01': {'TVI-VTY-V4#40': 0, 'TVI-CORP-IN-V4#260': 3, 'TVI-CORP-IN-V4#270': 0, 'TVI-CORP-IN-V4#280': 0, 'TVI-CORP-IN-V4#410': 0, 'TVI-GUEST-IN-V4#150': 13, 'TVI-GUEST-IN-V4#200': 0, 'TVI-IOT-IN-V4#180': 16, 'TVI-VOICE-IN-V4#200': 0, 'TVI-CORP-IN-V6#270': 0, 'TVI-CORP-IN-V6#280': 0, 'TVI-CORP-IN-V6#290': 0, 'TVI-CORP-IN-V6#440': 39, 'TVI-GUEST-IN-V6#180': 0, 'TVI-GUEST-IN-V6#190': 0, 'TVI-GUEST-IN-V6#200': 0, 'TVI-GUEST-IN-V6#210': 0, 'TVI-GUEST-IN-V6#260': 13, 'TVI-IOT-IN-V6#200': 26, 'TVI-VOICE-IN-V6#230': 12, 'TVI-VTY-V6#40': 0}, 'DIST02': {'TVI-VTY-V4#40': 0, 'TVI-CORP-IN-V4#260': 0, 'TVI-CORP-IN-V4#270': 0, 'TVI-CORP-IN-V4#280': 0, 'TVI-CORP-IN-V4#410': 0, 'TVI-GUEST-IN-V4#150': 1, 'TVI-GUEST-IN-V4#200': 0, 'TVI-IOT-IN-V4#180': 1, 'TVI-VOICE-IN-V4#200': 0, 'TVI-CORP-IN-V6#270': 0, 'TVI-CORP-IN-V6#280': 0, 'TVI-CORP-IN-V6#290': 0, 'TVI-CORP-IN-V6#440': 24, 'TVI-GUEST-IN-V6#180': 10, 'TVI-GUEST-IN-V6#190': 0, 'TVI-GUEST-IN-V6#200': 0, 'TVI-GUEST-IN-V6#210': 0, 'TVI-GUEST-IN-V6#260': 8, 'TVI-IOT-IN-V6#200': 26, 'TVI-VOICE-IN-V6#230': 8, 'TVI-VTY-V6#40': 0}}

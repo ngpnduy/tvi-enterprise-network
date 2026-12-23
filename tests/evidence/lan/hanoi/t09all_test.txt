@@ -1,4 +1,4 @@
-===== 2026-12-19 16:52:21 100.119.42.5:5029 =====
+===== 2026-12-19 16:52:21 192.0.2.240:5029 =====
 show ip arp inspection vlan 10-152 | include ^ +[0-9]+ +(En|Dis)
    10     Enabled          Active      TVI-STATIC         No
    20     Enabled          Active      TVI-STATIC         No
@@ -17,7 +17,7 @@ ARP access list TVI-STATIC
 TVI-HN-ACC01#clear ip arp inspection statistics
 TVI-HN-ACC01#### A. PC20 dat 10.20.8.4, ACL dang ghi MAC cu 0050.7966.6804 (khong khop)
 
-===== 2026-12-19 16:52:24 100.119.42.5:5035 =====
+===== 2026-12-19 16:52:24 192.0.2.240:5035 =====
 ip 10.20.8.4/23 10.20.8.1
 Checking for duplicate address...
 TVI-HN-PC20 : 10.20.8.4 255.255.254.0 gateway 10.20.8.1
@@ -29,7 +29,7 @@ TVI-HN-PC20> ping 10.20.8.1 -c 5
 host (10.20.8.1) not reachable
 
 TVI-HN-PC20>
-===== 2026-12-19 16:52:32 100.119.42.5:5029 =====
+===== 2026-12-19 16:52:32 192.0.2.240:5029 =====
 show ip arp inspection statistics vlan 20
 
  Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
@@ -44,7 +44,7 @@ show ip arp inspection statistics vlan 20
  ----   -----------------   ----------------------   ---------------------
    20                   0                        0                       0
 TVI-HN-ACC01#
-===== 2026-12-19 16:52:57 100.119.42.5:5029 =====
+===== 2026-12-19 16:52:57 192.0.2.240:5029 =====
 show arp access-list
 ARP access list TVI-STATIC
     permit ip host 10.20.8.4 mac host 0050.7966.6805
@@ -52,7 +52,7 @@ ARP access list TVI-STATIC
 TVI-HN-ACC01#clear ip arp inspection statistics
 TVI-HN-ACC01#### B. ACL sua thanh MAC that 0050.7966.6805, PC20 van 10.20.8.4
 
-===== 2026-12-19 16:52:59 100.119.42.5:5035 =====
+===== 2026-12-19 16:52:59 192.0.2.240:5035 =====
 clear arp
 
 TVI-HN-PC20> ping 10.20.8.1 -c 5
@@ -64,7 +64,7 @@ TVI-HN-PC20> ping 10.20.8.1 -c 5
 84 bytes from 10.20.8.1 icmp_seq=5 ttl=255 time=4.140 ms
 
 TVI-HN-PC20>
-===== 2026-12-19 16:53:05 100.119.42.5:5029 =====
+===== 2026-12-19 16:53:05 192.0.2.240:5029 =====
 show ip arp inspection statistics vlan 20
 
  Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
@@ -81,7 +81,7 @@ show ip arp inspection statistics vlan 20
 TVI-HN-ACC01#clear ip arp inspection statistics
 TVI-HN-ACC01#### C. PC20 doi sang 10.20.8.5 (trong dai .4-.10 nhung khong co trong ACL)
 
-===== 2026-12-19 16:53:08 100.119.42.5:5035 =====
+===== 2026-12-19 16:53:08 192.0.2.240:5035 =====
 ip 10.20.8.5/23 10.20.8.1
 Checking for duplicate address...
 TVI-HN-PC20 : 10.20.8.5 255.255.254.0 gateway 10.20.8.1
@@ -93,7 +93,7 @@ TVI-HN-PC20> ping 10.20.8.1 -c 5
 host (10.20.8.1) not reachable
 
 TVI-HN-PC20>
-===== 2026-12-19 16:53:16 100.119.42.5:5029 =====
+===== 2026-12-19 16:53:16 192.0.2.240:5029 =====
 show ip arp inspection statistics vlan 20
 
  Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
@@ -110,7 +110,7 @@ show ip arp inspection statistics vlan 20
 TVI-HN-ACC01#clear ip arp inspection statistics
 TVI-HN-ACC01#### D. PC20 doi sang 10.20.8.50 (ngoai dai static)
 
-===== 2026-12-19 16:53:19 100.119.42.5:5035 =====
+===== 2026-12-19 16:53:19 192.0.2.240:5035 =====
 ip 10.20.8.50/23 10.20.8.1
 Checking for duplicate address...
 TVI-HN-PC20 : 10.20.8.50 255.255.254.0 gateway 10.20.8.1
@@ -122,7 +122,7 @@ TVI-HN-PC20> ping 10.20.8.1 -c 5
 host (10.20.8.1) not reachable
 
 TVI-HN-PC20>
-===== 2026-12-19 16:53:27 100.119.42.5:5029 =====
+===== 2026-12-19 16:53:27 192.0.2.240:5029 =====
 
 TVI-HN-ACC01#show port-security
 Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
@@ -136,7 +136,7 @@ Total Addresses in System (excluding one mac per port)     : 0
 Max Addresses limit in System (excluding one mac per port) : 4096
 TVI-HN-ACC01#### E. Tra PC20 ve 10.20.8.4 va luu
 
-===== 2026-12-19 16:53:50 100.119.42.5:5035 =====
+===== 2026-12-19 16:53:50 192.0.2.240:5035 =====
 ip 10.20.8.4/23 10.20.8.1
 Checking for duplicate address...
 TVI-HN-PC20 : 10.20.8.4 255.255.254.0 gateway 10.20.8.1
@@ -156,11 +156,11 @@ Saving startup configuration to startup.vpc
 .  done
 
 TVI-HN-PC20>
-===== 2026-12-19 16:54:10 100.119.42.5:5029 =====
+===== 2026-12-19 16:54:10 192.0.2.240:5029 =====
 clear ip arp inspection statistics
 TVI-HN-ACC01#### D (lam lai de lay bo dem). PC20 doi sang 10.20.8.50
 
-===== 2026-12-19 16:54:12 100.119.42.5:5035 =====
+===== 2026-12-19 16:54:12 192.0.2.240:5035 =====
 ip 10.20.8.50/23 10.20.8.1
 Checking for duplicate address...
 TVI-HN-PC20 : 10.20.8.50 255.255.254.0 gateway 10.20.8.1
@@ -172,7 +172,7 @@ TVI-HN-PC20> ping 10.20.8.1 -c 5
 host (10.20.8.1) not reachable
 
 TVI-HN-PC20>
-===== 2026-12-19 16:54:20 100.119.42.5:5029 =====
+===== 2026-12-19 16:54:20 192.0.2.240:5029 =====
 terminal length 0
 TVI-HN-ACC01#show ip arp inspection statistics vlan 20
 
@@ -189,7 +189,7 @@ TVI-HN-ACC01#show ip arp inspection statistics vlan 20
    20                   0                        0                       0
 TVI-HN-ACC01#### E2. Tra PC20 ve 10.20.8.4 va luu
 
-===== 2026-12-19 16:54:23 100.119.42.5:5035 =====
+===== 2026-12-19 16:54:23 192.0.2.240:5035 =====
 ip 10.20.8.4/23 10.20.8.1
 Checking for duplicate address...
 TVI-HN-PC20 : 10.20.8.4 255.255.254.0 gateway 10.20.8.1
@@ -208,7 +208,7 @@ Saving startup configuration to startup.vpc
 
 TVI-HN-PC20> ### F. Sau khi go DAI 7 VLAN
 
-===== 2026-12-19 16:56:59 100.119.42.5:5029 =====
+===== 2026-12-19 16:56:59 192.0.2.240:5029 =====
 show ip arp inspection vlan 10-152 | include ^ +[0-9]+ +(En|Dis)
    10     Enabled          Active      TVI-STATIC         No
     20     Enabled          Active      TVI-STATIC         No
@@ -222,7 +222,7 @@ ip arp inspection filter TVI-STATIC vlan  10,20
 ip dhcp snooping vlan 10,20,30,40,50,60,150-152
 ip dhcp snooping
 TVI-HN-ACC01#
-===== 2026-12-19 16:57:02 100.119.42.5:5031 =====
+===== 2026-12-19 16:57:02 192.0.2.240:5031 =====
 show ip arp inspection vlan 10-152 | include ^ +[0-9]+ +(En|Dis)
    10     Enabled          Active      TVI-STATIC         No
     20     Enabled          Active      TVI-STATIC         No
@@ -236,7 +236,7 @@ ip arp inspection filter TVI-STATIC vlan  10,20
 ip dhcp snooping vlan 10,20,30,40,50,60,150-152
 ip dhcp snooping
 TVI-HN-ACC02#
-===== 2026-12-19 16:57:06 100.119.42.5:5035 =====
+===== 2026-12-19 16:57:06 192.0.2.240:5035 =====
 clear arp
 
 TVI-HN-PC20> ping 10.20.8.1 -c 5

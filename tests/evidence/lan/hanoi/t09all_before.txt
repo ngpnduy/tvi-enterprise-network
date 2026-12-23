@@ -1,4 +1,4 @@
-===== 2026-12-19 16:51:24 100.119.42.5:5029 =====
+===== 2026-12-19 16:51:24 192.0.2.240:5029 =====
 show ip dhcp snooping | include enabled|vlans
 Switch DHCP snooping is enabled
 Verification of hwaddr field is enabled
@@ -24,7 +24,7 @@ ip dhcp snooping
  ip arp inspection trust
  ip dhcp snooping trust
 TVI-HN-ACC01#
-===== 2026-12-19 16:51:32 100.119.42.5:5031 =====
+===== 2026-12-19 16:51:32 192.0.2.240:5031 =====
 show ip dhcp snooping | include enabled|vlans
 Insertion of option 82 is enabled
 Verification of hwaddr field is enabled
@@ -39,7 +39,7 @@ Total Addresses in System (excluding one mac per port)     : 0
 Max Addresses limit in System (excluding one mac per port) : 4096
 TVI-HN-ACC02#show running-config | include arp|snooping
 TVI-HN-ACC02#
-===== 2026-12-19 16:51:36 100.119.42.5:5035 =====
+===== 2026-12-19 16:51:36 192.0.2.240:5035 =====
 show ip
 
 NAME        : TVI-HN-PC20[1]

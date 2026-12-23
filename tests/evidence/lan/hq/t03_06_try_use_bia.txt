@@ -1,19 +1,19 @@
 
-===== 2026-12-15 22:40:53 100.119.42.5:5011 =====
+===== 2026-12-15 22:40:53 192.0.2.240:5011 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HQ-DIST01(config)#interface range Vlan10 , Vlan20
 TVI-HQ-DIST01(config-if-range)#standby use-bia
 TVI-HQ-DIST01(config-if-range)#end
 TVI-HQ-DIST01#
-===== 2026-12-15 22:40:56 100.119.42.5:5013 =====
+===== 2026-12-15 22:40:56 192.0.2.240:5013 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HQ-DIST02(config)#interface range Vlan10 , Vlan20
 TVI-HQ-DIST02(config-if-range)#standby use-bia
 TVI-HQ-DIST02(config-if-range)#end
 TVI-HQ-DIST02#
-===== 2026-12-15 22:41:14 100.119.42.5:5011 =====
+===== 2026-12-15 22:41:14 192.0.2.240:5011 =====
 show standby Vlan10 1010 | include State|MAC
   State is Active
   Active virtual MAC address is 0c8d.a768.800a (MAC In Use)
@@ -28,7 +28,7 @@ Vl10        1010 110 P Active  local           FE80::3         FE80::1
 Vl20        20   110 P Active  local           10.10.4.3       10.10.4.1
 Vl20        1020 110 P Active  local           FE80::3         FE80::1
 TVI-HQ-DIST01#
-===== 2026-12-15 22:41:17 100.119.42.5:5019 =====
+===== 2026-12-15 22:41:17 192.0.2.240:5019 =====
 ip auto
 GLOBAL SCOPE      : 2001:db8:10:10:2050:79ff:fe66:6801/64
 ROUTER LINK-LAYER : 0c:8d:a7:68:80:0a
@@ -50,7 +50,7 @@ MTU:              : 1500
 00:00:0c:9f:f0:0a  10.10.20.1 expires in 100 seconds 
 
 TVI-HQ-PC10> 
-===== 2026-12-15 22:41:18 100.119.42.5:5021 =====
+===== 2026-12-15 22:41:18 192.0.2.240:5021 =====
 ip 2001:db8:10:20::11/64
 PC1 : 2001:db8:10:20::11/64 
 
@@ -67,15 +67,15 @@ RHOST:PORT        : 127.0.0.1:20195
 MTU:              : 1500
 
 TVI-HQ-PC20> 
-===== 2026-12-15 22:41:20 100.119.42.5:5011 =====
+===== 2026-12-15 22:41:20 192.0.2.240:5011 =====
 show ipv6 traffic | include forwarded
 	Sent:  14737 generated, 20 forwarded
 TVI-HQ-DIST01#
-===== 2026-12-15 22:41:21 100.119.42.5:5013 =====
+===== 2026-12-15 22:41:21 192.0.2.240:5013 =====
 show ipv6 traffic | include forwarded
 	Sent:  2458 generated, 1828 forwarded
 TVI-HQ-DIST02#
-===== 2026-12-15 22:41:23 100.119.42.5:5019 =====
+===== 2026-12-15 22:41:23 192.0.2.240:5019 =====
 ping 2001:db8:10:20::11 -c 20
 
 2001:db8:10:20::11 icmp6_seq=1 timeout
@@ -114,19 +114,19 @@ trace to 2001:db8:10:20::11, 58 hops max
 84 bytes from 10.10.4.11 icmp_seq=5 ttl=63 time=4.223 ms
 
 TVI-HQ-PC10> 
-===== 2026-12-15 22:41:50 100.119.42.5:5011 =====
+===== 2026-12-15 22:41:50 192.0.2.240:5011 =====
 show ipv6 traffic | include forwarded
 	Sent:  15013 generated, 68 forwarded
 TVI-HQ-DIST01#
-===== 2026-12-15 22:41:52 100.119.42.5:5013 =====
+===== 2026-12-15 22:41:52 192.0.2.240:5013 =====
 show ipv6 traffic | include forwarded
 	Sent:  2496 generated, 1828 forwarded
 TVI-HQ-DIST02#
-===== 2026-12-15 22:42:03 100.119.42.5:5011 =====
+===== 2026-12-15 22:42:03 192.0.2.240:5011 =====
 show ipv6 traffic | include forwarded
 	Sent:  15123 generated, 68 forwarded
 TVI-HQ-DIST01#
-===== 2026-12-15 22:42:05 100.119.42.5:5013 =====
+===== 2026-12-15 22:42:05 192.0.2.240:5013 =====
 show ipv6 traffic | include forwarded
 	Sent:  2524 generated, 1831 forwarded
 TVI-HQ-DIST02#### PC10 -> PC20
@@ -540,7 +540,7 @@ ping 2001:db8:10:10:2050:79ff:fe66:6801 -c 200
 
 TVI-HQ-PC20> 
 
-===== 2026-12-15 22:45:32 100.119.42.5:5011 =====
+===== 2026-12-15 22:45:32 192.0.2.240:5011 =====
 show ipv6 traffic | include forwarded
 	Sent:  16983 generated, 854 forwarded
 TVI-HQ-DIST01#show ipv6 neighbors Vlan10
@@ -552,7 +552,7 @@ IPv6 Address                              Age Link-layer Addr State Interface
 2001:DB8:10:20::11                          0 0050.7966.6807  PROBE Vl20
 
 TVI-HQ-DIST01#
-===== 2026-12-15 22:45:35 100.119.42.5:5013 =====
+===== 2026-12-15 22:45:35 192.0.2.240:5013 =====
 show ipv6 traffic | include forwarded
 	Sent:  2857 generated, 1843 forwarded
 TVI-HQ-DIST02#### 23:03:46 DIST01 shutdown Vlan10, Vlan20

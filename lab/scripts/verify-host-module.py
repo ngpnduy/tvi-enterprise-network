@@ -1,8 +1,10 @@
 """Boot and measure one prepared module; Linux package test, optional base ZTP setup."""
+import os
+GNS3_HOST = os.environ.get("TVI_GNS3_HOST", "127.0.0.1")
 import argparse,json,os,re,socket,subprocess,sys,threading,time
 from datetime import datetime,timezone
 from pathlib import Path
-from prepare_member2_lab import api
+from prepare_lan_lab import api
 ROOT=Path(__file__).resolve().parents[2]
 WORK=ROOT/'lab/runtime/host-prep-2026-12-10'
 OUT=ROOT/'tests/evidence/host'
@@ -10,7 +12,7 @@ PROMPT=r'(?:^|[\r\n])(?:(?:Router|Switch|localhost|veos|LAB-[\w-]+|TVI-[\w-]+)(?
 def clean(data):return re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]','',data.decode(errors='replace'))
 class Console:
  def __init__(self,port,name):
-  self.name=name;self.data=bytearray();self.lastsave=0;self.stream=socket.create_connection(('100.119.42.5',port),timeout=5);self.stream.settimeout(.4)
+  self.name=name;self.data=bytearray();self.lastsave=0;self.stream=socket.create_connection((f'{GNS3_HOST}',port),timeout=5);self.stream.settimeout(.4)
  def send(self,s):self.stream.sendall(s.encode()+b'\r')
  def receive(self):
   try:
@@ -107,7 +109,7 @@ def main():
    if n['status']!='started':api('POST',f"/projects/{pid}/nodes/{n['node_id']}/start")
    if n['node_type']=='vpcs':record['nodes'].append({'name':n['name'],'console':n['console'],'result':'STARTED_VPCS'});continue
    kind='linux' if args.module=='services' else 'eos' if args.module=='DC-2leaf' else 'iosv';c=Console(n['console'],n['name'])
-   item={'name':n['name'],'console':n['console'],'console_endpoint':f"100.119.42.5:{n['console']}",'kind':kind}
+   item={'name':n['name'],'console':n['console'],'console_endpoint':f"{GNS3_HOST}:{n['console']}",'kind':kind}
    record['nodes'].append(item)
    try:
     if kind=='iosv':

@@ -25,11 +25,11 @@ configuration.
 Requirement & Implementation \\
 \midrule
 No passwords in code & Credentials come from \texttt{getpass} or environment variables \\
-External inventory & \path{inventory.yaml}: name, address, platform, site and role of each device \\
+External inventory & \path{automation/inventory/inventory.yaml}: name, address, platform, site and role of each device \\
 Same result when repeated & The script compares the running configuration with the target and sends only missing lines. An empty plan sends nothing \\
 Error handling & Timeout and login errors are caught per device; the run continues and ends with exit code 1 \\
 Backups & Running configuration, interfaces and VLANs before and after, in folders named with UTC time \\
-Logs & One JSON line per event in \path{logs/automation.log} \\
+Logs & One JSON line per event in \path{automation/logs/automation.log} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -42,9 +42,10 @@ is empty.
 
 \Needspace{6\baselineskip}
 \begin{lstlisting}[caption={Preview, then apply the reviewed plan},label={lst:auto}]
-python Automation/auto_provision.py --offline --all            # no device needed
-python Automation/auto_provision.py --device TVI-HQ-ACC02      # live preview, prints RUN_ID
-python Automation/auto_provision.py --device TVI-HQ-ACC02 --apply --reviewed-run RUN_ID
+export PYTHONPATH=automation/src
+python -m tvi_automation.auto_provision --offline --all            # no device needed
+python -m tvi_automation.auto_provision --device TVI-HQ-ACC02      # live preview, prints RUN_ID
+python -m tvi_automation.auto_provision --device TVI-HQ-ACC02 --apply --reviewed-run RUN_ID
 \end{lstlisting}
 
 \subsection{Results}

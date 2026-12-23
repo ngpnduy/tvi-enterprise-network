@@ -203,7 +203,7 @@
     "sha256": "1df518bb240ded1143c97ba137bfd49451d967bc97292ae94f2f17bd39528d6a",
     "crc_verified": true,
     "base_images_included": false,
-    "authenticated_download_url": "http://100.119.42.5:80/v2/projects/749b583a-93c2-4f34-a7f5-868c3a513d9c/files/t14-artifacts/N2-dev-post-T12-private.gns3project",
+    "authenticated_download_url": "http://192.0.2.240:80/v2/projects/749b583a-93c2-4f34-a7f5-868c3a513d9c/files/t14-artifacts/N2-dev-post-T12-private.gns3project",
     "authenticated_download_verified": true,
     "gns3_version_in_export": "2.2.61"
   },
@@ -407,7 +407,7 @@
     "sha256": "7185a8b444a3892511946d8e0d0fd9279b0df592347ecd0618c5bbaacce2a9f5",
     "cfg_count": 19,
     "native_nvram_count": 19,
-    "authenticated_download_url": "http://100.119.42.5:80/v2/projects/749b583a-93c2-4f34-a7f5-868c3a513d9c/files/t14-artifacts/startup-configs-private.zip",
+    "authenticated_download_url": "http://192.0.2.240:80/v2/projects/749b583a-93c2-4f34-a7f5-868c3a513d9c/files/t14-artifacts/startup-configs-private.zip",
     "authenticated_download_verified": true,
     "warning": "Contains real device configuration/private NVRAM material; share only with authorized team. Never commit bundle or raw configs."
   },

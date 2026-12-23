@@ -1,4 +1,4 @@
-===== 2026-12-19 17:06:38 100.119.42.5:5015 =====
+===== 2026-12-19 17:06:38 192.0.2.240:5015 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HQ-ACC01(config)#interface range GigabitEthernet0/0 - 1
@@ -29,7 +29,7 @@ TVI-HQ-ACC01(config)#ip dhcp snooping
 TVI-HQ-ACC01(config)#ip arp inspection vlan 10
 TVI-HQ-ACC01(config)#end
 TVI-HQ-ACC01#
-===== 2026-12-19 17:06:50 100.119.42.5:5017 =====
+===== 2026-12-19 17:06:50 192.0.2.240:5017 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HQ-ACC02(config)#interface range GigabitEthernet0/0 - 1
@@ -60,12 +60,12 @@ TVI-HQ-ACC02(config)#ip dhcp snooping
 TVI-HQ-ACC02(config)#ip arp inspection vlan 10
 TVI-HQ-ACC02(config)#end
 TVI-HQ-ACC02#
-===== 2026-12-19 17:09:02 100.119.42.5:5015 =====
+===== 2026-12-19 17:09:02 192.0.2.240:5015 =====
 write memory
 Building configuration...
 Compressed configuration from 6158 bytes to 3143 bytes[OK]
 TVI-HQ-ACC01#
-===== 2026-12-19 17:09:05 100.119.42.5:5017 =====
+===== 2026-12-19 17:09:05 192.0.2.240:5017 =====
 write memory
 Building configuration...
 Compressed configuration from 6299 bytes to 3206 bytes[OK]

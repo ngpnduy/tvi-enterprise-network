@@ -1,5 +1,5 @@
-B12.4 · 20/12/2026 · T07-C · Trích đoạn console người thực hành
-Các đoạn được nhóm theo thiết bị. Không dùng đồng hồ giữa các node để tính thời gian hội tụ.
+B12.4 · 20 December · T07-C · Console excerpts
+Grouped by device. Clock differences between nodes prevent cross-device timing.
 
 TVI-HN-EDGE01#show clock
 *10:13:11.484 UTC Sun Dec 20 2026

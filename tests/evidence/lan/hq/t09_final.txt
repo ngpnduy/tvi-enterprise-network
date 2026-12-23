@@ -1,5 +1,5 @@
 
-===== 2026-12-14 12:57:46 100.119.42.5:5015 =====
+===== 2026-12-14 12:57:46 192.0.2.240:5015 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HQ-ACC01(config)#interface Gi1/0
@@ -9,7 +9,7 @@ TVI-HQ-ACC01(config-if)# switchport port-security maximum 2
 TVI-HQ-ACC01(config-if)# no shutdown
 TVI-HQ-ACC01(config-if)#end
 TVI-HQ-ACC01#
-===== 2026-12-14 12:57:58 100.119.42.5:5019 =====
+===== 2026-12-14 12:57:58 192.0.2.240:5019 =====
 ip dhcp
 DORA IP 10.10.20.21/23 GW 10.10.20.1
 
@@ -47,7 +47,7 @@ tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
 84 bytes from 10.10.2.11 icmp_seq=5 ttl=63 time=26.094 ms
 
 TVI-HQ-PC10> 
-===== 2026-12-14 12:58:15 100.119.42.5:5015 =====
+===== 2026-12-14 12:58:15 192.0.2.240:5015 =====
 show run interface Gi1/0
 Building configuration...
 
@@ -131,7 +131,7 @@ TVI-HQ-ACC01#show ip arp inspection statistics vlan 10
    10                   0                        0                       0
 TVI-HQ-ACC01#show debugging
 TVI-HQ-ACC01#
-===== 2026-12-14 12:58:36 100.119.42.5:5015 =====
+===== 2026-12-14 12:58:36 192.0.2.240:5015 =====
 write memory
 Building configuration...
 Compressed configuration from 5631 bytes to 2905 bytes[OK]

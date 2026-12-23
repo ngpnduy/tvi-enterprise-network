@@ -22,7 +22,7 @@ import threading
 import time
 import uuid
 
-from prepare_member2_lab import api
+from prepare_lan_lab import api
 
 ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / 'lab/runtime/l2-acceptance-2026-12-19'

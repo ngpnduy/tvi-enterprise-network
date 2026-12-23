@@ -1,4 +1,6 @@
 """Inspect the integrated HQ server before boot; optionally set its seed NIC MAC."""
+import os
+GNS3_HOST = os.environ.get("TVI_GNS3_HOST", "127.0.0.1")
 import argparse
 import base64
 from getpass import getpass
@@ -7,7 +9,7 @@ import sys
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-API = "http://100.119.42.5/v2"
+API = f"http://{GNS3_HOST}/v2"
 MAC = "52:54:00:12:34:00"
 ISO = "TVI-HQ-SRV01-offline-seed.iso"
 

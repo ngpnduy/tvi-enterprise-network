@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-with (ROOT / "design/ip-plan.csv").open() as source:
+with (ROOT / "design/addressing/ip-plan.csv").open() as source:
     PLAN = list(csv.DictReader(source))
 
 PROCESSES = {"HQ": 10, "HN": 20, "DN": 30}

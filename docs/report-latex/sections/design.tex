@@ -33,11 +33,10 @@ SD-WAN, MPLS, ZTNA, SASE, NGFW, WLC & p.~1--3 & Design only & \ref{sec:advanced}
 \subsection{Design method}
 
 We worked from the requirements down to the devices. First we fixed the
-addresses and the cable list in two files, \path{design/ip-plan.csv} and
-\path{design/link-map.csv}. All configurations, diagrams and the automation
+addresses and the cable list in two files, \path{design/addressing/ip-plan.csv} and
+\path{design/addressing/link-map.csv}. All configurations, diagrams and the automation
 inventory take their values from these files, so two members could not use
-different addresses for the same port. Each choice that affects more than one
-person was recorded with a number (D01 to D27) in \path{design/decisions.md}.
+different addresses for the same port. See \path{docs/architecture/decisions.md} for the main trade-offs.
 
 Each block was then built alone, tested, and joined with the others in one
 GNS3 project, \texttt{TVI-Final-Integrated}. A test is marked PASS only when

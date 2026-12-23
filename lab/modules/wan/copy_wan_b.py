@@ -10,7 +10,7 @@ FOLDERS = {"HQ": "hq", "HN": "hanoi", "DN": "danang"}
 
 def stage(site, branch):
     device = f"TVI-{site}-EDGE02"
-    template = (CONFIG / FOLDERS[site] / f"{device}_intended.cfg").read_text()
+    template = (CONFIG / "intended" / FOLDERS[site] / f"{device}_intended.cfg").read_text()
     number = 2 if site == "HQ" and branch == "DN" else 1
     tunnel = template.split(f"\ninterface Tunnel{number}\n")[1].split("\n!")[0]
     routes = [line for line in template.splitlines()

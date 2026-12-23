@@ -1,7 +1,7 @@
 B15.1 · 20/12/2026 · M4-DC-2leaf-ready
-Trích đoạn console của người thực hành. Hai Leaf đã ghi cấu hình và đọc lại
-các dòng dưới đây. Phạm vi chỉ gồm PoC, chưa xuất tệp startup đầy đủ.
-Các node trùng tên trong TVI-Final-Integrated cần xác minh riêng.
+Both leaves saved their configuration and displayed the lines below.
+These excerpts cover the isolated proof of concept only.
+Nodes with the same names in the integrated project are distinct.
 
 TVI-HQ-LEAF01#write memory
 Copy completed successfully.

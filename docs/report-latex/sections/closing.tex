@@ -93,33 +93,34 @@ addresses from one file and did not count a test without saved output.
 \centering\small
 \caption{Work split}
 \label{tab:team}
-\begin{tabularx}{\textwidth}{@{}L{4.4cm}lY@{}}
+\begin{tabularx}{\textwidth}{@{}L{4.4cm}Y@{}}
 \toprule
-Member & Student ID & Main work \\
+Contributor & Main work \\
 \midrule
-Trần Thanh Nguyên & 2352839 & Requirements, topology, addressing, OSPF, capacity and availability, data-centre underlay \\
-Kiều Gia Bảo & 2410236 & Campus VLANs, STP, LACP, HSRP and VRRP, Layer 2 security, switch hardening, LAN tests \\
-Nguyễn Đức Trung & 2413702 & WAN, BGP, IPsec, ISP simulation, EVPN-VXLAN, SD-WAN design \\
-Nguyễn Xuân An & 2452023 & Lab host, DHCP, DNS, NTP, Syslog, access lists, NAT, QoS, zero trust and wireless design \\
-Nguyễn Phước Nhật Duy & 2452205 & Team lead, automation, backup and restore, integration tests, repository \\
+Trần Thanh Nguyên & Requirements, topology, addressing, OSPF, capacity and availability, data-centre underlay \\
+Kiều Gia Bảo & Campus VLANs, STP, LACP, HSRP and VRRP, Layer 2 security, switch hardening, LAN tests \\
+Nguyễn Đức Trung & WAN, BGP, IPsec, ISP simulation, EVPN-VXLAN, SD-WAN design \\
+Nguyễn Xuân An & Lab host, DHCP, DNS, NTP, Syslog, access lists, NAT, QoS, zero trust and wireless design \\
+Nguyễn Phước Nhật Duy & Team lead, automation, backup and restore, integration tests, repository \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Submitted Files}
+\section{Repository Guide}
 
 \begin{table}[!htb]
 \centering\small
-\caption{Contents of the submission archive}
+\caption{Project files}
 \label{tab:files}
 \begin{tabularx}{\textwidth}{@{}L{5.4cm}Y@{}}
 \toprule
 Folder & Content \\
 \midrule
-\path{Report/} & This report, and separate Draw.io drawings of the logical and physical topology \\
-\path{Configurations/HQ_Startup_Configs/}, \path{Hanoi_Startup_Configs/}, \path{DaNang_Startup_Configs/} & Exported startup configurations of four switches and two edge routers per site. The Hanoi switches are from 21/12/2026, the others from 23/12/2026 \\
-\path{Configurations/Policy_Modules/}, \path{ISP/}, \path{DataCentre/}, \path{Servers/} & Access lists, NAT and QoS per device; exported ISP routers; intended spine and leaf files; server files \\
-\path{Automation/} & Scripts, \path{inventory.yaml}, payloads, empty \path{backups/} and \path{logs/} \\
+\path{docs/report-latex/} & Report source, figures and compiled PDF \\
+\path{design/} & Address plan, link map and editable topology diagrams \\
+\path{configurations/devices/} & Sanitized startup files for campus switches, edge routers and ISP routers \\
+\path{configurations/} & Generated policies, server bundles and fabric templates \\
+\path{automation/} & Inventory, payloads, Python modules and unit tests \\
 \path{README.md} & How to install and run \\
 \bottomrule
 \end{tabularx}

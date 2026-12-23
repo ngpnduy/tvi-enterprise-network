@@ -1,7 +1,7 @@
 {
   "observed_at_utc": "2026-12-10T06:01:06.691402+00:00",
   "source": "Previously captured host restoration observation; not a fresh probe at publication",
-  "server": "100.119.42.5:80",
+  "server": "192.0.2.240:80",
   "gns3_version": "2.2.61",
   "primary_project": "N2-dev",
   "stable_node_count": 27,

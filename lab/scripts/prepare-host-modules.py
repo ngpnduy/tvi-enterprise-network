@@ -2,7 +2,7 @@
 import argparse,hashlib,json,os,secrets,shutil,subprocess
 from datetime import datetime,timezone
 from pathlib import Path
-from prepare_member2_lab import api,project,node
+from prepare_lan_lab import api,project,node
 ROOT=Path(__file__).resolve().parents[2]
 WORK=ROOT/'lab/runtime/host-prep-2026-12-10'
 ASSETS=WORK/'assets'
@@ -106,7 +106,7 @@ def prepare_services(linux):
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--linux-only',action='store_true');args=parser.parse_args()
  images=[]
- ios=ASSETS/'virtioa.qcow2'; reg=json.loads((ROOT/'lab/templates/cisco-iosv.gns3a').read_text())
+ ios=ASSETS/'virtioa.qcow2'; reg=json.loads((ROOT/'lab/gns3/templates/cisco-iosv.gns3a').read_text())
  match=next(i for i in reg['images'] if i['md5sum']==hashlib.file_digest(ios.open('rb'),'md5').hexdigest() and i['filesize']==ios.stat().st_size)
  images.append(install(ios,match['filename']))
  ubuntu=json.loads((ASSETS/'ubuntu-result.json').read_text());assert ubuntu['status']=='SHA256_MATCH'

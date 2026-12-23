@@ -72,7 +72,7 @@
     "sha256": "39f477fd7f06cf78aa891b331fd14d6d7884a63c48cd862f6154e7e648c656e9",
     "crc_verified": true,
     "base_images_included": false,
-    "authenticated_download_url": "http://100.119.42.5:80/v2/projects/650ef60e-ddb2-49e8-b1c7-691193479e1f/files/demo-artifacts/N5-Step9-Demo-baseline-private.gns3project",
+    "authenticated_download_url": "http://192.0.2.240:80/v2/projects/650ef60e-ddb2-49e8-b1c7-691193479e1f/files/demo-artifacts/N5-Step9-Demo-baseline-private.gns3project",
     "authenticated_download_verified": true,
     "warning": "Contains real device credentials and opaque native NVRAM. Do not commit or share publicly."
   },

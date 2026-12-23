@@ -305,7 +305,7 @@
     "sha256": "675d991baab6ddb42f9e535955097f41c136d188b1800ca906a89d491578c4df",
     "crc_verified": true,
     "base_images_included": false,
-    "authenticated_download_url": "http://100.119.42.5:80/v2/projects/f6f3a0ac-9ec1-4555-8372-2c86280f5703/files/t14-artifacts/N2-dev-post-T12-private.gns3project",
+    "authenticated_download_url": "http://192.0.2.240:80/v2/projects/f6f3a0ac-9ec1-4555-8372-2c86280f5703/files/t14-artifacts/N2-dev-post-T12-private.gns3project",
     "authenticated_download_verified": true
   },
   "restore": {
@@ -543,7 +543,7 @@
     "cfg_count": 19,
     "native_nvram_count": 19,
     "warning": "Private configuration/secret material: do not commit.",
-    "authenticated_download_url": "http://100.119.42.5:80/v2/projects/f6f3a0ac-9ec1-4555-8372-2c86280f5703/files/t14-artifacts/startup-configs-private.zip",
+    "authenticated_download_url": "http://192.0.2.240:80/v2/projects/f6f3a0ac-9ec1-4555-8372-2c86280f5703/files/t14-artifacts/startup-configs-private.zip",
     "authenticated_download_verified": true
   },
   "original_disk_hash_scope": "19 Cisco source overlays; topology comparison covers device names and link endpoints. No guest boot or source configuration changes during backup.",

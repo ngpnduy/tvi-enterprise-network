@@ -1,5 +1,5 @@
 
-===== 2026-12-14 12:51:50 100.119.42.5:5015 =====
+===== 2026-12-14 12:51:50 192.0.2.240:5015 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HQ-ACC01(config)#interface range Gi0/0 - 1
@@ -16,7 +16,7 @@ TVI-HQ-ACC01(config)#ip dhcp snooping vlan 10
 TVI-HQ-ACC01(config)#ip dhcp snooping
 TVI-HQ-ACC01(config)#end
 TVI-HQ-ACC01#
-===== 2026-12-14 12:52:00 100.119.42.5:5019 =====
+===== 2026-12-14 12:52:00 192.0.2.240:5019 =====
 ip dhcp
 DORA IP 10.10.20.21/23 GW 10.10.20.1
 
@@ -35,7 +35,7 @@ RHOST:PORT  : 127.0.0.1:20193
 MTU         : 1500
 
 TVI-HQ-PC10> 
-===== 2026-12-14 12:52:06 100.119.42.5:5015 =====
+===== 2026-12-14 12:52:06 192.0.2.240:5015 =====
 show ip dhcp snooping
 Switch DHCP snooping is enabled
 Switch DHCP gleaning is disabled
@@ -81,7 +81,7 @@ Security Violation Count   : 0
 
 TVI-HQ-ACC01#### A. Chua bat DAI: IP gia
 
-===== 2026-12-14 12:52:21 100.119.42.5:5019 =====
+===== 2026-12-14 12:52:21 192.0.2.240:5019 =====
 ip 10.10.20.50/23 10.10.20.1
 Checking for duplicate address...
 TVI-HQ-PC10 : 10.10.20.50 255.255.254.0 gateway 10.10.20.1
@@ -98,7 +98,7 @@ TVI-HQ-PC10 : 10.10.20.50 255.255.254.0 gateway 10.10.20.1
 
 TVI-HQ-PC10> ### Xin lai DHCP
 
-===== 2026-12-14 12:52:31 100.119.42.5:5019 =====
+===== 2026-12-14 12:52:31 192.0.2.240:5019 =====
 ip dhcp
 DORA IP 10.10.20.21/23 GW 10.10.20.1
 
@@ -117,7 +117,7 @@ RHOST:PORT  : 127.0.0.1:20193
 MTU         : 1500
 
 TVI-HQ-PC10> 
-===== 2026-12-14 12:52:37 100.119.42.5:5015 =====
+===== 2026-12-14 12:52:37 192.0.2.240:5015 =====
 show ip dhcp snooping binding
 MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
 ------------------  ---------------  ----------  -------------  ----  --------------------
@@ -126,14 +126,14 @@ Total number of bindings: 1
 
 TVI-HQ-ACC01#### B. Bat DAI
 
-===== 2026-12-14 12:52:39 100.119.42.5:5015 =====
+===== 2026-12-14 12:52:39 192.0.2.240:5015 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HQ-ACC01(config)#ip arp inspection vlan 10
 TVI-HQ-ACC01(config)#end
 TVI-HQ-ACC01#### C. IP hop le
 
-===== 2026-12-14 12:52:43 100.119.42.5:5019 =====
+===== 2026-12-14 12:52:43 192.0.2.240:5019 =====
 dhcp -r
 DORA IP 10.10.20.21/23 GW 10.10.20.1
 
@@ -171,7 +171,7 @@ tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
 84 bytes from 10.10.2.11 icmp_seq=5 ttl=63 time=6.533 ms
 
 TVI-HQ-PC10> 
-===== 2026-12-14 12:53:00 100.119.42.5:5015 =====
+===== 2026-12-14 12:53:00 192.0.2.240:5015 =====
 show ip dhcp snooping binding
 MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
 ------------------  ---------------  ----------  -------------  ----  --------------------
@@ -220,7 +220,7 @@ Security Violation Count   : 0
 
 TVI-HQ-ACC01#### D. Da bat DAI: IP gia
 
-===== 2026-12-14 12:53:06 100.119.42.5:5019 =====
+===== 2026-12-14 12:53:06 192.0.2.240:5019 =====
 ip 10.10.20.50/23 10.10.20.1
 Checking for duplicate address...
 TVI-HQ-PC10 : 10.10.20.50 255.255.254.0 gateway 10.10.20.1
@@ -232,7 +232,7 @@ TVI-HQ-PC10 : 10.10.20.50 255.255.254.0 gateway 10.10.20.1
 host (10.10.20.1) not reachable
 
 TVI-HQ-PC10> 
-===== 2026-12-14 12:53:13 100.119.42.5:5015 =====
+===== 2026-12-14 12:53:13 192.0.2.240:5015 =====
 show ip a
 *Dec 14 05:53:07.548: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Req) on Gi1/0, vlan 10.([0050.7966.6806/10.10.20.50/ffff.ffff.ffff/10.10.20.1/05:53:07 UTC Mon Dec 14 2026])rp inspection statistics vlan 10
 
@@ -256,7 +256,7 @@ TVI-HQ-ACC01#show logging | include DHCP_SNOOPING_DENY
 *Dec 14 05:53:07.548: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Req) on Gi1/0, vlan 10.([0050.7966.6806/10.10.20.50/ffff.ffff.ffff/10.10.20.1/05:53:07 UTC Mon Dec 14 2026])
 TVI-HQ-ACC01#### E. Tra ve DHCP
 
-===== 2026-12-14 12:53:18 100.119.42.5:5019 =====
+===== 2026-12-14 12:53:18 192.0.2.240:5019 =====
 ip dhcp
 DORA IP 10.10.20.21/23 GW 10.10.20.1
 
@@ -294,7 +294,7 @@ tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
 84 bytes from 10.10.2.11 icmp_seq=5 ttl=63 time=7.125 ms
 
 TVI-HQ-PC10> 
-===== 2026-12-14 12:53:35 100.119.42.5:5015 =====
+===== 2026-12-14 12:53:35 192.0.2.240:5015 =====
 show ip dhcp snooping binding
 MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
 ------------------  ---------------  ----------  -------------  ----  --------------------

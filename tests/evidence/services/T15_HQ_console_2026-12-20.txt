@@ -1,4 +1,4 @@
-[Trích console người vận hành · SRV01 stop]
+[Operator console · SRV01 stop]
 Sun Dec 20 11:53:33 UTC 2026
 Sun Dec 20 11:53:33 UTC 2026
 inactive

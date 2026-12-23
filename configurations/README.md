@@ -1,11 +1,20 @@
-# Cấu hình thiết bị
+# Configuration sources
 
-| Thư mục | Nội dung | Chủ cấu hình |
-|---|---|---|
-| `hq/`, `hanoi/`, `danang/` | LAN, IGP, edge config theo site | Người 1–4 theo module |
-| `isp/` | ISP BGP | Người 3 |
-| `dc/` | Spine/leaf EVPN | Người 3; Người 1 underlay |
-| `services/` | DHCP/DNS/NTP/Syslog/AAA: thiết kế và cấu hình primary đang chạy | Người 4 |
-| `n4/` | ACL, NAT, QoS, relay và cặp SRV01/SRV02 HA, sinh bởi `generator/gen_n4.py` | Người 4 |
+| Directory | Purpose |
+| --- | --- |
+| [devices](devices/) | Twenty sanitized startup exports, including both ISP routers. Hanoi switches were captured on 21 December and the remaining devices on 23 December 2026. Descriptions and comments have been normalized. |
+| [intended](intended/) | WAN and ISP templates derived from the link map |
+| [policies](policies/) | Per-site preparation, attachment and rollback stages |
+| [services](services/) | Linux server bundles for the HQ pair |
+| [datacenter](datacenter/) | Separate vEOS fabric design and IOSv underlay lab |
+| [l2-security](l2-security/) | Access switch controls and an isolated static binding example |
 
-Tên file đề xuất: `<hostname>_startup.cfg`. Chỉ commit cấu hình đã bỏ secret; tài liệu chỉ rõ cách nạp lại secret ngoài repo. `*_intended.cfg` (WAN/ISP/DC, Người 3) là cấu hình dự kiến sinh bởi `generator/gen_wan_dc.py` từ design-v1, chưa phải startup-config export; khi đã test, export thật lưu cạnh với tên `<hostname>_startup.cfg`. Secret trong file dự kiến là placeholder, render bằng `generator/render_secrets.py` vào `rendered/` (không commit).
+Run these from the project root to detect drift without rewriting files.
+
+```bash
+python configurations/generators/gen_wan_dc.py --check
+python configurations/generators/gen_dc_underlay.py --check
+python configurations/generators/generate_policies.py --check
+```
+
+Omitting `--check` regenerates the corresponding templates. Review the diff before deployment. The [secret renderer](generators/render_secrets.py) prompts for a private lab key and writes local copies under `rendered/`. The device exports remain separate from generator output.

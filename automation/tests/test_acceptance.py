@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from acceptance import CORE, ROOT, summarize
+from tvi_automation.acceptance import CORE, ROOT, summarize
 
 
 class AcceptanceTests(TestCase):
@@ -10,7 +10,7 @@ class AcceptanceTests(TestCase):
         report = summarize(ROOT)
         self.assertEqual(report["missing_tests"], [])
         self.assertEqual(report["missing_evidence"], [])
-        self.assertEqual(set().union(*report["assignment"].values()), CORE)
+        self.assertEqual(set().union(*report["core"].values()), CORE)
 
     def test_missing_evidence_duplicate_and_handoff(self):
         with TemporaryDirectory() as tmp:
@@ -20,7 +20,7 @@ class AcceptanceTests(TestCase):
             path.write_text("test_id,status,evidence_path\nT01,PASS,absent\nM4-H01,BLOCKED,\n")
             result = summarize(root)
             self.assertEqual(result["missing_evidence"], ["T01"])
-            self.assertEqual(result["handoff"], {"BLOCKED": ["M4-H01"]})
+            self.assertEqual(result["supplementary"], {"BLOCKED": ["M4-H01"]})
             self.assertEqual(len(result["missing_tests"]), 15)
             path.write_text(path.read_text() + "T01,FAIL,absent\n")
             with self.assertRaises(ValueError):

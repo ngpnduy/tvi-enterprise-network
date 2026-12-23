@@ -1,5 +1,5 @@
 
-===== 2026-12-05 11:06:44 100.119.42.5:5017 =====
+===== 2026-12-05 11:06:44 192.0.2.240:5017 =====
 show etherchannel summary | include Po1
 TVI-HQ-ACC02#show spanning-tree vlan 10 | begin Interface
 Interface           Role Sts Cost      Prio.Nbr Type

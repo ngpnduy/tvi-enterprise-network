@@ -1,20 +1,20 @@
 ### Cau hinh goc (VRRPv3). Tat SVI 10,20 tren DIST02 (BACKUP)
 
-===== 2026-12-15 23:15:39 100.119.42.5:5011 =====
+===== 2026-12-15 23:15:39 192.0.2.240:5011 =====
 show ipv6 traffic | include forwarded
 	Sent:  71589 generated, 41425 forwarded
 TVI-HQ-DIST01#show vrrp brief | include Vl10|Vl20
   Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
   Vl20                20 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
 TVI-HQ-DIST01#
-===== 2026-12-15 23:15:41 100.119.42.5:5013 =====
+===== 2026-12-15 23:15:41 192.0.2.240:5013 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HQ-DIST02(config)#interface range Vlan10 , Vlan20
 TVI-HQ-DIST02(config-if-range)#shutdown
 TVI-HQ-DIST02(config-if-range)#end
 TVI-HQ-DIST02#
-===== 2026-12-15 23:15:49 100.119.42.5:5019 =====
+===== 2026-12-15 23:15:49 192.0.2.240:5019 =====
 ping 2001:db8:10:20::11 -c 15
 
 2001:db8:10:20::11 icmp6_seq=1 timeout
@@ -47,7 +47,7 @@ ping 2001:db8:10:20::11 -c 15
 84 bytes from 10.10.4.11 icmp_seq=10 ttl=63 time=4.930 ms
 
 TVI-HQ-PC10> 
-===== 2026-12-15 23:16:29 100.119.42.5:5021 =====
+===== 2026-12-15 23:16:29 192.0.2.240:5021 =====
 ping 2001:db8:10:10:2050:79ff:fe66:6801 -c 10
 
 2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=1 timeout
@@ -62,7 +62,7 @@ ping 2001:db8:10:10:2050:79ff:fe66:6801 -c 10
 2001:db8:10:10:2050:79ff:fe66:6801 icmp6_seq=10 timeout
 
 TVI-HQ-PC20> 
-===== 2026-12-15 23:16:49 100.119.42.5:5011 =====
+===== 2026-12-15 23:16:49 192.0.2.240:5011 =====
 show ipv6 traffic | include forwarded
 	Sent:  72306 generated, 41425 forwarded
 TVI-HQ-DIST01#show vrrp brief | include Vl10|Vl20
@@ -70,14 +70,14 @@ TVI-HQ-DIST01#show vrrp brief | include Vl10|Vl20
   Vl20                20 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
 TVI-HQ-DIST01#### Bat lai SVI DIST02
 
-===== 2026-12-15 23:16:51 100.119.42.5:5013 =====
+===== 2026-12-15 23:16:51 192.0.2.240:5013 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HQ-DIST02(config)#interface range Vlan10 , Vlan20
 TVI-HQ-DIST02(config-if-range)#no shutdown
 TVI-HQ-DIST02(config-if-range)#end
 TVI-HQ-DIST02#
-===== 2026-12-15 23:17:14 100.119.42.5:5019 =====
+===== 2026-12-15 23:17:14 192.0.2.240:5019 =====
 ping 2001:db8:10:20::11 -c 10
 
 2001:db8:10:20::11 icmp6_seq=1 timeout
@@ -92,7 +92,7 @@ ping 2001:db8:10:20::11 -c 10
 2001:db8:10:20::11 icmp6_seq=10 ttl=62 time=10.518 ms
 
 TVI-HQ-PC10> 
-===== 2026-12-15 23:17:26 100.119.42.5:5013 =====
+===== 2026-12-15 23:17:26 192.0.2.240:5013 =====
 show vrrp brief | include Vl10|Vl20
   Vl10                10 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1
   Vl20                20 IPv6 100  3609  N   Y  BACKUP  FE80::2 FE80::1

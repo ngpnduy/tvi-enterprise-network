@@ -1,4 +1,6 @@
 """Save the PC10 access-link or HQ uplink capture from the N2-dev GNS3 controller."""
+import os
+GNS3_HOST = os.environ.get("TVI_GNS3_HOST", "127.0.0.1")
 import argparse
 import base64
 from datetime import datetime, timezone
@@ -12,7 +14,7 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-API = "http://100.119.42.5/v2"
+API = f"http://{GNS3_HOST}/v2"
 TARGET = {"TVI-HQ-PC10", "TVI-HQ-ACC01"}
 
 

@@ -1,5 +1,5 @@
 
-===== 2026-12-15 23:20:42 100.119.42.5:5033 =====
+===== 2026-12-15 23:20:42 192.0.2.240:5033 =====
 show ipv6
 
 NAME              : TVI-HN-PC10[1]
@@ -13,7 +13,7 @@ RHOST:PORT        : 127.0.0.1:20293
 MTU:              : 1500
 
 TVI-HN-PC10> 
-===== 2026-12-15 23:20:43 100.119.42.5:5035 =====
+===== 2026-12-15 23:20:43 192.0.2.240:5035 =====
 show ipv6
 
 NAME              : TVI-HN-PC20[1]
@@ -27,18 +27,18 @@ RHOST:PORT        : 127.0.0.1:20295
 MTU:              : 1500
 
 TVI-HN-PC20> 
-===== 2026-12-15 23:20:45 100.119.42.5:5025 =====
+===== 2026-12-15 23:20:45 192.0.2.240:5025 =====
 show vrrp brief | include Vl10|Vl20
   Vl10                10 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
   Vl20                20 IPv6 110     0  N   Y  MASTER  FE80::2(local) FE80::1
 TVI-HN-DIST01#show ipv6 traffic | include forwarded
 	Sent:  813 generated, 0 forwarded
 TVI-HN-DIST01#
-===== 2026-12-15 23:20:48 100.119.42.5:5027 =====
+===== 2026-12-15 23:20:48 192.0.2.240:5027 =====
 show ipv6 traffic | include forwarded
 	Sent:  1020 generated, 0 forwarded
 TVI-HN-DIST02#
-===== 2026-12-15 23:20:49 100.119.42.5:5033 =====
+===== 2026-12-15 23:20:49 192.0.2.240:5033 =====
 ping 2001:db8:20:20::11 -c 20
 
 2001:db8:20:20::11 icmp6_seq=1 timeout
@@ -69,23 +69,23 @@ trace to 2001:db8:20:20::11, 58 hops max
  2 2001:db8:20:20::11   13.116 ms  12.320 ms  11.559 ms
 
 TVI-HN-PC10> 
-===== 2026-12-15 23:21:13 100.119.42.5:5025 =====
+===== 2026-12-15 23:21:13 192.0.2.240:5025 =====
 show ipv6 traffic | include forwarded
 	Sent:  1073 generated, 0 forwarded
 TVI-HN-DIST01#
-===== 2026-12-15 23:21:15 100.119.42.5:5027 =====
+===== 2026-12-15 23:21:15 192.0.2.240:5027 =====
 show ipv6 traffic | include forwarded
 	Sent:  1029 generated, 48 forwarded
 TVI-HN-DIST02#### HN: tat SVI 10,20 tren DIST02
 
-===== 2026-12-15 23:21:17 100.119.42.5:5027 =====
+===== 2026-12-15 23:21:17 192.0.2.240:5027 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HN-DIST02(config)#interface range Vlan10 , Vlan20
 TVI-HN-DIST02(config-if-range)#shutdown
 TVI-HN-DIST02(config-if-range)#end
 TVI-HN-DIST02#
-===== 2026-12-15 23:21:26 100.119.42.5:5033 =====
+===== 2026-12-15 23:21:26 192.0.2.240:5033 =====
 ping 2001:db8:20:20::11 -c 10
 
 2001:db8:20:20::11 icmp6_seq=1 timeout
@@ -104,14 +104,14 @@ ping 2001:db8:20:20::11 -c 10
 host (10.20.8.11) not reachable
 
 TVI-HN-PC10> 
-===== 2026-12-15 23:21:49 100.119.42.5:5027 =====
+===== 2026-12-15 23:21:49 192.0.2.240:5027 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HN-DIST02(config)#interface range Vlan10 , Vlan20
 TVI-HN-DIST02(config-if-range)#no shutdown
 TVI-HN-DIST02(config-if-range)#end
 TVI-HN-DIST02#
-===== 2026-12-15 23:22:13 100.119.42.5:5027 =====
+===== 2026-12-15 23:22:13 192.0.2.240:5027 =====
 show archive config differences nvram:startup-config system:run$e config differences nvram:startup-config system:runn         ing-confiifferences nvram:startup-config system:running-config         
 !Contextual Config Diffs:
 !No changes were found

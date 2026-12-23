@@ -1,5 +1,5 @@
 
-===== 2026-12-05 11:06:37 100.119.42.5:5011 =====
+===== 2026-12-05 11:06:37 192.0.2.240:5011 =====
 show etherchannel summary | include Po1
 1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)    
 TVI-HQ-DIST01#show spanning-tree vlan 10 | begin Interface

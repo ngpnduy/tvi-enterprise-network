@@ -1,4 +1,4 @@
-===== 2026-12-19 17:07:03 100.119.42.5:5015 =====
+===== 2026-12-19 17:07:03 192.0.2.240:5015 =====
 show running-config | include ^ip (arp|dhcp)
 ip arp inspection vlan 10
 ip dhcp snooping vlan 10,20,30,40,50,60,150
@@ -7,7 +7,7 @@ TVI-HQ-ACC01#show ip arp inspection vlan 10-150 | include ^ +[0-9]+ +(En|Dis)
    10     Enabled          Active
 TVI-HQ-ACC01#clear ip arp inspection statistics
 TVI-HQ-ACC01#
-===== 2026-12-19 17:07:06 100.119.42.5:5017 =====
+===== 2026-12-19 17:07:06 192.0.2.240:5017 =====
 show running-config | include ^ip (arp|dhcp)
 ip arp inspection vlan 10
 ip dhcp snooping vlan 10,20,30,40,50,60,150
@@ -17,7 +17,7 @@ TVI-HQ-ACC02#show ip arp inspection vlan 10-150 | include ^ +[0-9]+ +(En|Dis)
 TVI-HQ-ACC02#clear ip arp inspection statistics
 TVI-HQ-ACC02#### A. PC10 (VLAN 10, DAI bat) xin DHCP roi ping gateway va SRV01
 
-===== 2026-12-19 17:07:10 100.119.42.5:5019 =====
+===== 2026-12-19 17:07:10 192.0.2.240:5019 =====
 ip dhcp
 DORA IP 10.10.20.21/23 GW 10.10.20.1
 
@@ -53,7 +53,7 @@ TVI-HQ-PC10> ping 10.10.2.11 -c 5
 
 TVI-HQ-PC10> ### B. PC20 (VLAN 20) thu xin DHCP de lay bang chung lease (chua bat DAI VLAN 20)
 
-===== 2026-12-19 17:07:27 100.119.42.5:5021 =====
+===== 2026-12-19 17:07:27 192.0.2.240:5021 =====
 ip dhcp
 DDD
 Can't find dhcp server
@@ -77,7 +77,7 @@ TVI-HQ-PC20> ping 10.10.4.1 -c 3
 
 TVI-HQ-PC20> ### C. PC30 (VLAN 30, ACC02) thu xin DHCP de lay bang chung lease
 
-===== 2026-12-19 17:07:45 100.119.42.5:5023 =====
+===== 2026-12-19 17:07:45 192.0.2.240:5023 =====
 ip dhcp
 DDD
 Can't find dhcp server
@@ -100,7 +100,7 @@ TVI-HQ-PC30> ping 10.10.22.1 -c 3
 84 bytes from 10.10.22.1 icmp_seq=3 ttl=255 time=12.918 ms
 
 TVI-HQ-PC30>
-===== 2026-12-19 17:08:02 100.119.42.5:5015 =====
+===== 2026-12-19 17:08:02 192.0.2.240:5015 =====
 show ip dhcp snooping binding
 MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
 ------------------  ---------------  ----------  -------------  ----  --------------------
@@ -131,7 +131,7 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 Total Addresses in System (excluding one mac per port)     : 0
 Max Addresses limit in System (excluding one mac per port) : 4096
 TVI-HQ-ACC01#
-===== 2026-12-19 17:08:07 100.119.42.5:5017 =====
+===== 2026-12-19 17:08:07 192.0.2.240:5017 =====
 show ip dhcp snooping binding
 MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
 ------------------  ---------------  ----------  -------------  ----  --------------------
@@ -148,11 +148,11 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 Total Addresses in System (excluding one mac per port)     : 0
 Max Addresses limit in System (excluding one mac per port) : 4096
 TVI-HQ-ACC02#
-===== 2026-12-19 17:08:40 100.119.42.5:5015 =====
+===== 2026-12-19 17:08:40 192.0.2.240:5015 =====
 clear ip arp inspection statistics
 TVI-HQ-ACC01#### D. PC10 tu dat IP tinh 10.10.20.50 (khong co binding) roi ping gateway
 
-===== 2026-12-19 17:08:42 100.119.42.5:5019 =====
+===== 2026-12-19 17:08:42 192.0.2.240:5019 =====
 ip 10.10.20.50/23 10.10.20.1
 Checking for duplicate address...
 TVI-HQ-PC10 : 10.10.20.50 255.255.254.0 gateway 10.10.20.1
@@ -164,7 +164,7 @@ TVI-HQ-PC10> ping 10.10.20.1 -c 5
 host (10.10.20.1) not reachable
 
 TVI-HQ-PC10>
-===== 2026-12-19 17:08:50 100.119.42.5:5015 =====
+===== 2026-12-19 17:08:50 192.0.2.240:5015 =====
 terminal length 0
 TVI-HQ-ACC01#show ip arp inspection statistics vlan 10
 
@@ -181,7 +181,7 @@ TVI-HQ-ACC01#show ip arp inspection statistics vlan 10
    10                   0                        0                       0
 TVI-HQ-ACC01#### E. PC10 xin lai DHCP
 
-===== 2026-12-19 17:08:52 100.119.42.5:5019 =====
+===== 2026-12-19 17:08:52 192.0.2.240:5019 =====
 ip dhcp
 DORA IP 10.10.20.21/23 GW 10.10.20.1
 

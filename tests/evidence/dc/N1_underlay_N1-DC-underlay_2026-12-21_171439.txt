@@ -1,13 +1,13 @@
 
-===== 2026-12-21 17:14:42 TVI-HQ-SPINE01 sẵn sàng =====
+===== 2026-12-21 17:14:42 TVI-HQ-SPINE01 ready =====
 
-===== 2026-12-21 17:14:42 TVI-HQ-SPINE02 sẵn sàng =====
+===== 2026-12-21 17:14:42 TVI-HQ-SPINE02 ready =====
 
-===== 2026-12-21 17:14:44 TVI-HQ-LEAF01 sẵn sàng =====
+===== 2026-12-21 17:14:44 TVI-HQ-LEAF01 ready =====
 
-===== 2026-12-21 17:14:46 TVI-HQ-LEAF02 sẵn sàng =====
+===== 2026-12-21 17:14:46 TVI-HQ-LEAF02 ready =====
 
-===== 2026-12-21 17:14:47 TVI-HQ-DIST01-STUB sẵn sàng =====
+===== 2026-12-21 17:14:47 TVI-HQ-DIST01-STUB ready =====
 
 ===== 2026-12-21 17:14:47 TVI-HQ-SPINE01 =====
 
@@ -755,19 +755,19 @@ TVI-HQ-LEAF01#show ip ospf database nssa-external
 	External Route Tag: 0
 
 TVI-HQ-DIST01-STUB#
-===== TÓM TẮT =====
-DAT | TVI-HQ-SPINE01: OSPF 200 FULL với 2/2 láng giềng
-DAT | TVI-HQ-SPINE02: OSPF 200 FULL với 2/2 láng giềng
-DAT | TVI-HQ-LEAF01: OSPF 200 FULL với 2/2 láng giềng
-DAT | TVI-HQ-LEAF02: OSPF 200 FULL với 2/2 láng giềng
-DAT | TVI-HQ-LEAF01: 10.10.200.34 có 2 đường ECMP qua hai spine
-DAT | TVI-HQ-LEAF01: ping VTEP 10.10.200.34 từ Loopback1
-DAT | TVI-HQ-LEAF02: 10.10.200.33 có 2 đường ECMP qua hai spine
-DAT | TVI-HQ-LEAF02: ping VTEP 10.10.200.33 từ Loopback1
-DAT | LEAF01 → LEAF02 đi qua đúng một spine
-SAI | Mất SPINE01 lúc 17:18:33: mất 22/16243 gói, dài nhất 12 gói liên tiếp (~12 s)
-DAT | Sau khi bật lại SPINE01: ECMP trở lại
-DAT | DIST01-STUB: FULL với LEAF01 (10.10.201.18)
-DAT | DIST01-STUB: học tenant 10.10.204.0/24 (O N2) và có summary /22
-SAI | LEAF01 VRF TENANT1: nhận default từ ABR (NSSA no-summary)
-SAI | Tenant 10.10.204.1 ping Loopback0 của DIST01
+===== SUMMARY =====
+PASS | TVI-HQ-SPINE01: OSPF 200 FULL with 2/2 neighbors
+PASS | TVI-HQ-SPINE02: OSPF 200 FULL with 2/2 neighbors
+PASS | TVI-HQ-LEAF01: OSPF 200 FULL with 2/2 neighbors
+PASS | TVI-HQ-LEAF02: OSPF 200 FULL with 2/2 neighbors
+PASS | TVI-HQ-LEAF01: 10.10.200.34 two ECMP paths through both spines
+PASS | TVI-HQ-LEAF01: ping VTEP 10.10.200.34 from Loopback1
+PASS | TVI-HQ-LEAF02: 10.10.200.33 two ECMP paths through both spines
+PASS | TVI-HQ-LEAF02: ping VTEP 10.10.200.33 from Loopback1
+PASS | LEAF01 → LEAF02 crosses one spine
+FAIL | SPINE01 failure at 17:18:33: lost 22/16243 packets, longest gap 12 consecutive packets (~12 s)
+PASS | ECMP restored after SPINE01 recovery
+PASS | DIST01-STUB: FULL with LEAF01 (10.10.201.18)
+PASS | DIST01-STUB: learns tenant 10.10.204.0/24 (O N2) and summary /22
+FAIL | LEAF01 VRF TENANT1: receives default from ABR (NSSA no-summary)
+FAIL | Tenant 10.10.204.1 ping Loopback0 on DIST01

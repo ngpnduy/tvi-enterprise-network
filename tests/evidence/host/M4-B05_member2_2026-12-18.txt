@@ -1,5 +1,5 @@
 ### 2026-12-18 22:22:17 +0700 tu may Nguoi 2 (Windows, Tailscale)
---- Khong dang nhap: GET http://100.119.42.5/v2/version
+--- Khong dang nhap: GET http://192.0.2.240/v2/version
 HTTP 401
 --- Co dang nhap member4: GET /v2/version
 {"local":false,"version":"2.2.61"}
@@ -8,7 +8,7 @@ HTTP 201
 --- Project N2-dev
 N2-dev opened
 
-===== 2026-12-18 22:25:09 100.119.42.5:5015 =====
+===== 2026-12-18 22:25:09 192.0.2.240:5015 =====
 show version | include IOS|uptime
 
 Cisco IOS Software, vios_l2 Software (vios_l2-ADVENTERPRISEK9-M), Experimental Version 15.2(20200924:215240) [sweickge-sep24-2020-l2iol-release 135]
@@ -32,7 +32,7 @@ TVI-HQ-ACC01#show users
 
 
 TVI-HQ-ACC01#
-===== 2026-12-18 22:25:12 100.119.42.5:5019 =====
+===== 2026-12-18 22:25:12 192.0.2.240:5019 =====
 show ip
 
 

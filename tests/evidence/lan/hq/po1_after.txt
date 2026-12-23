@@ -1,5 +1,5 @@
 
-===== 2026-12-05 11:06:25 100.119.42.5:5011 =====
+===== 2026-12-05 11:06:25 192.0.2.240:5011 =====
 show lacp counters
              LACPDUs         Marker      Marker Response    LACPDUs
 Port       Sent   Recv     Sent   Recv     Sent   Recv      Pkts Err

@@ -1,10 +1,10 @@
 
-===== 2026-12-21 10:07:57 100.119.42.5:5013 =====
+===== 2026-12-21 10:07:57 192.0.2.240:5013 =====
 write memory
 Building configuration...
 Compressed configuration from 21033 bytes to 8274 bytes[OK]
 TVI-HQ-DIST01#
-===== 2026-12-21 10:08:05 100.119.42.5:5017 =====
+===== 2026-12-21 10:08:05 192.0.2.240:5017 =====
 write memory
 Building configuration...
 Compressed configuration from 6151 bytes to 3130 bytes[OK]

@@ -6,7 +6,7 @@
 TVI's old network trusted everything inside the perimeter. We split each site
 into zones and filter at the first router a packet meets, which is the VLAN
 gateway on the distribution switch. The rules are written once in
-\path{design/access-policy.csv}. A script turns this table into IPv4 and IPv6
+\path{design/policies/access-policy.csv}. A script turns this table into IPv4 and IPv6
 access lists for all six distribution switches, so the two switches of a site
 cannot have different rules.
 

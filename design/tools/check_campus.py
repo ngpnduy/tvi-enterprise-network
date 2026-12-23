@@ -39,10 +39,10 @@ def main():
     parser.add_argument('--captures', action='store_true')
     parser.add_argument('--write', action='store_true', help='refresh capacity-plan.csv')
     args = parser.parse_args()
-    with (ROOT/'design/ip-plan.csv').open() as f:
+    with (ROOT/'design/addressing/ip-plan.csv').open() as f:
         rows = list(csv.DictReader(f))
     used = {ip_network(r[k]) for r in rows for k in ('ipv4_subnet','ipv6_prefix') if '/' in r[k]}
-    kea = json.loads((ROOT/'configurations/n4/srv01/etc/kea/kea-dhcp4.conf').read_text())
+    kea = json.loads((ROOT/'configurations/services/srv01/etc/kea/kea-dhcp4.conf').read_text())
     pools = {s['subnet']: [p['pool'] for p in s['pools']] for s in kea['Dhcp4']['subnet4']}
     checked, extensions = set(), []
     for site, (folder, run, target, roles) in SITES.items():
@@ -51,7 +51,7 @@ def main():
             dev, vid = row['device'], row['vlan_id']
             if row['site'] != site or not dev.endswith(('-DIST01','-DIST02')) or not row['interface'].startswith('Vlan'):
                 continue
-            verify(row, ROOT/f'configurations/{folder}/{dev}_startup.cfg')
+            verify(row, ROOT/f'configurations/devices/{folder}/{dev}_startup.cfg')
             if args.captures:
                 verify(row, ROOT/f'automation/backups/{run}/fleet_before/{dev}/{dev}_{run}_backup.cfg')
             require((dev,vid) not in checked, f'duplicate {dev} {vid}')
@@ -87,7 +87,7 @@ def main():
     require(len(checked) == 58 and len(pools) == 25, 'scope drift')
     for dev, vid in checked:
         require((dev[:-1]+'1',vid) in checked and (dev[:-1]+'2',vid) in checked, dev)
-    path = ROOT/'design/capacity-plan.csv'
+    path = ROOT/'design/capacity/capacity-plan.csv'
     data = [['site','vlan','policy_vlan','ipv4','ipv6','vip4','first','last','leases','status'], *extensions]
     if args.write:
         with path.open('w', newline='') as f:

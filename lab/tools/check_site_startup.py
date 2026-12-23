@@ -42,7 +42,7 @@ def verify(folder, site):
             raise ValueError(f"{host}: wrong hostname or incomplete config")
         result = {"bytes": len(raw), "sha256": sha}
         if role.startswith("DIST"):
-            intended = ROOT / "configurations/n4" / SITES[site] / (host + "_1_prepare.cfg")
+            intended = ROOT / "configurations/policies" / SITES[site] / (host + "_1_prepare.cfg")
             expected, saved = relays(intended.read_text()), relays(cfg)
             if not expected:
                 raise ValueError(f"{host}: missing reference relays")

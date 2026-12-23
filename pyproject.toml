@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tvi-automation"
+version = "0.1.0"
+description = "Campus network provisioning and validation from a TVI lab checkout"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+readme = "automation/README.md"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["automation/requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["automation/src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["automation/src", "lab", "."]
+testpaths = ["automation/tests", "tests/offline", "lab"]

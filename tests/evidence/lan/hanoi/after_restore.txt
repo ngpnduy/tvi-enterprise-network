@@ -1,11 +1,11 @@
 
-===== 2026-12-05 12:01:58 100.119.42.5:5025 =====
+===== 2026-12-05 12:01:58 192.0.2.240:5025 =====
 show etherchannel summary | include Po1
 1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)    
 TVI-HN-DIST01#show standby brief | include Vl10 
 Vl10        10   110 P Active  local           unknown         10.20.14.1
 TVI-HN-DIST01#
-===== 2026-12-05 12:02:01 100.119.42.5:5027 =====
+===== 2026-12-05 12:02:01 192.0.2.240:5027 =====
 show etherchannel summary | include Po1
 1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)    
 TVI-HN-DIST02#show standby brief | include Vl10 

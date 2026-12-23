@@ -11,7 +11,7 @@
     "backend": "Running",
     "online": true,
     "ips": [
-      "100.119.42.5",
+      "192.0.2.240",
       "fd7a:115c:a1e0::6936:2a06"
     ],
     "health": []

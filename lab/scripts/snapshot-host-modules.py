@@ -1,8 +1,10 @@
 """Write a public host snapshot without configuration passwords or raw device configs."""
+import os
+GNS3_HOST = os.environ.get("TVI_GNS3_HOST", "127.0.0.1")
 import hashlib,json,subprocess,tarfile,urllib.error,urllib.request
 from datetime import datetime,timezone
 from pathlib import Path
-from prepare_member2_lab import api,token
+from prepare_lan_lab import api,token
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'tests/evidence/host';WORK=ROOT/'lab/runtime/host-prep-2026-12-10'
 def main():
  projects=api('GET','/projects');templates=api('GET','/templates')
@@ -14,7 +16,7 @@ def main():
    files=list((Path('/var/lib/tvi-gns3/projects')/p['project_id']).glob('*.gns3'));assert len(files)==1
    topology=json.loads(files[0].read_text())['topology'];item['nodes']=[{k:n.get(k) for k in ['name','node_id','node_type','console','console_type']} for n in topology['nodes']]
   record['projects'].append(item)
- url='http://100.119.42.5:80/v2/version'
+ url=f'http://{GNS3_HOST}:80/v2/version'
  try:urllib.request.urlopen(url,timeout=10);record['unauthenticated_api']='UNEXPECTED_ACCESS'
  except urllib.error.HTTPError as e:record['unauthenticated_api_status']=e.code
  request=urllib.request.Request(url,headers={'Authorization':'Basic '+token})

@@ -1,4 +1,4 @@
-===== 2026-12-14 15:49:24 100.119.42.5:5011 =====
+===== 2026-12-14 15:49:24 192.0.2.240:5011 =====
 show etherchannel summary | begin Group
 
 Group  Port-channel  Protocol    Ports
@@ -152,7 +152,7 @@ TVI-HQ-DIST01#show archive config differences nvram:startup-config system:run
 
 
 TVI-HQ-DIST01#
-===== 2026-12-14 15:49:37 100.119.42.5:5013 =====
+===== 2026-12-14 15:49:37 192.0.2.240:5013 =====
 show etherchannel summary | begin Group
 
 Group  Port-channel  Protocol    Ports
@@ -306,7 +306,7 @@ TVI-HQ-DIST02#show archive config differences nvram:startup-config system:run
 
 
 TVI-HQ-DIST02#
-===== 2026-12-14 15:50:52 100.119.42.5:5011 =====
+===== 2026-12-14 15:50:52 192.0.2.240:5011 =====
 ping 10.10.1.3 repeat 100
 
 Type escape sequence to abort.

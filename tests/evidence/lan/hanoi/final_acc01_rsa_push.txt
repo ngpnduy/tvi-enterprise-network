@@ -1,5 +1,5 @@
 
-===== 2026-12-21 10:02:31 100.119.42.5:5031 =====
+===== 2026-12-21 10:02:31 192.0.2.240:5031 =====
 configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 TVI-HN-ACC01(config)#crypto key generate rsa general-keys label TVI-HN-ACC01.$generate rsa general-keys label TVI-HN-ACC01.t         vi.lab mosa general-keys label TVI-HN-ACC01.tvi.lab mod         ulus 2048

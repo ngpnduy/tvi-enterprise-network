@@ -1,7 +1,7 @@
-B13.4–5 · 20/12/2026 · PoC hai Leaf · Trích đoạn console EOS
-F7 xem F7_LEAF01_2026-12-20.txt. OSPF FULL, EVPN Estab và IMET hai chiều.
-20/20 echo giữa hai Leaf (10 trên Ethernet1, 10 giữa VTEP).
-B13.5 đã kiểm tra kết nối giữa hai Leaf. Xem B13.6 bên dưới. Chưa thử fabric có spine.
+B13.4–5 · 20 December · Two-leaf EOS console excerpts
+See F7_LEAF01_2026-12-20.txt. OSPF FULL, EVPN established, bidirectional IMET.
+20/20 replies between leaves (10 on Ethernet1 and 10 between VTEPs).
+B13.5 covers the two leaves. See B13.6 below for host tests. No spine was present.
 
 TVI-HQ-LEAF01#show ip ospf neighbor
 10.10.200.4     200      default  0   FULL                   00:00:37    10.10.201.15    Ethernet1
@@ -72,8 +72,8 @@ Vxlan1 is up, line protocol is up (connected)
 TVI-HQ-LEAF02#show vxlan vtep
 10.10.200.33       unicast, flood
 
-B13.6 · F8 PASS · Tổng hợp VPCS theo hai console, RTT từng icmp_seq tính bằng ms.
-Cả hai đã lưu startup.vpc. Gateway 10.10.204.1 có MAC 00:1c:73:00:dc:01 ở cả hai.
+B13.6 · F8 PASS · VPCS round trips by ICMP sequence number in ms.
+Both hosts saved startup.vpc and resolved 10.10.204.1 to 00:1c:73:00:dc:01.
 
 DCHOST01 10.10.204.11/24 MAC 00:50:79:66:68:00
 ping 10.10.204.1 -c 5 | 5/5 | TB 8.544 ms | 2.827 10.142 11.000 8.329 10.422
@@ -85,7 +85,7 @@ ping 10.10.204.1 -c 5 | 5/5 | TB 13.939 ms | 2.344 10.029 9.180 15.150 32.990
 ping 10.10.204.11 -c 10 | 10/10 | TB 20.806 ms | 13.623 21.849 17.320 21.126 17.075 22.117 22.945 20.317 26.384 25.308
 ARP 10.10.204.11 -> 00:50:79:66:68:00
 
-Trích đoạn EOS · VLAN 110
+EOS excerpt · VLAN 110
 TVI-HQ-LEAF01#show bgp evpn route-type mac-ip
  * >      RD: 10.10.200.4:10110 mac-ip 0050.7966.6801 10.10.204.12
                                  10.10.200.34          -       100     0       i
@@ -106,14 +106,14 @@ TVI-HQ-LEAF02#show mac address-table vlan 110
  110    0050.7966.6800    DYNAMIC     Vx1        1       0:03:30 ago
  110    0050.7966.6801    DYNAMIC     Et4        1       0:03:28 ago
 
-F8 đạt theo console. Đã đối chiếu PCAP bên dưới. T11 đầy đủ còn cần fabric có spine và biên HQ.
+The F8 capture confirms the console result. Full T11 still requires the spines and HQ border.
 
-B13.7 · 20/12/2026 · Capture Ethernet1 giữa hai Leaf
-File cục bộ lab/runtime/captures/b13.pcap · 146 frame · 5501 byte
+B13.7 · 20 December · Ethernet1 capture between leaves
+Local lab/runtime/captures/b13.pcap · 146 frames · 5501 bytes
 SHA256 b9b290a67ab1a2c4744c048603892bfbe704e82e34837db6727cd1311975c3aa
-Đọc lại bằng .venv/bin/python lab/scripts/fetch_b13.py --file lab/runtime/captures/b13.pcap
-B13_7_icmp_pairs.csv ghi số frame tính từ 1 và địa chỉ theo chiều request.
-Mỗi reply khớp ID và seq của request, đảo chiều cả VTEP và IP host.
-UDP đích 4789, VNI 10110, 40 frame ICMP phù hợp, 10 cặp mỗi chiều, seq 1–10.
-Đây là 20 lượt ping host đã ghi ở B13.6. Không cộng thêm vào số lượt ping.
-Capture giữa hai Leaf xác minh L2VNI 10110 trong PoC. Chưa đo đường Leaf–Spine hoặc định tuyến L3VNI.
+Replay with python lab/scripts/fetch_b13.py --file lab/runtime/captures/b13.pcap
+B13_7_icmp_pairs.csv uses one-based frame numbers and addresses in request order.
+Replies match request IDs and sequences with reversed VTEP and host addresses.
+Destination UDP 4789, VNI 10110, 40 matching ICMP frames, 10 pairs each way, sequences 1–10.
+These are the same 20 probes recorded in B13.6.
+This validates L2VNI 10110 between leaves. Spine forwarding and L3VNI routing remain unmeasured.

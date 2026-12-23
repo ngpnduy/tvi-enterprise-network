@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-"""Phát và đo tải cho T10. Chỉ cần Python 3, không cần gói ngoài.
-
-Máy nhận:  python3 tvi_traffic.py recv
-Máy gửi:   python3 tvi_traffic.py send <IP máy nhận> --seconds 30 [--no-bulk]
-
-Gửi đồng thời: voice (3 cuộc gọi 50 gói/s, UDP 16384-16386), video (~0,6 Mbps,
-UDP 5004) và bulk (~3 Mbps, UDP 5201). DSCP do EDGE đánh dấu theo cổng/VLAN nguồn.
-Máy nhận in tỉ lệ mất gói, jitter (RFC 3550) và độ trễ tăng thêm so với gói nhanh nhất
-của luồng đó; không cần hai máy đồng bộ giờ.
-"""
+"""Measure UDP loss, RFC 3550 jitter and excess delay relative to the fastest packet in each stream."""
 import argparse
 import json
 import math
@@ -18,10 +9,10 @@ import struct
 import threading
 import time
 
-HEAD = struct.Struct("!4sIIQ")   # magic, run id, số thứ tự, thời điểm gửi (ns)
+HEAD = struct.Struct("!4sIIQ")
 PORTS = {16384: "voice", 16385: "voice", 16386: "voice", 5004: "video", 5201: "bulk"}
 PLAN = {16384: (50, 160), 16385: (50, 160), 16386: (50, 160), 5004: (62, 1200), 5201: (312, 1200)}
-TOTAL = 0xFFFFFFFF               # gói kết thúc: trường thời gian mang tổng số gói đã gửi
+TOTAL = 0xFFFFFFFF
 
 
 def rate_scale(value):
@@ -69,7 +60,7 @@ def send(args):
     print(json.dumps({"run": run, "requested_seconds": args.seconds,
                       "rate_scale": args.rate_scale, "drain_seconds": args.drain_seconds,
                       "sender_flows": measurements}))
-    print(f"Đã gửi xong lượt {run}; xem kết quả ở máy nhận.")
+    print(f"Sent run {run}. Inspect the receiver for results.")
 
 
 def report(port, f):
@@ -113,13 +104,13 @@ def recv(args):
             s = socket.socket(socket.AF_INET6, socket.SOCK_DGRAM)
             s.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
             s.bind(("::", port))
-        except OSError:          # máy không bật IPv6
+        except OSError:
             s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             s.bind(("0.0.0.0", port))
         enable_tos(s)
         socks[s] = port
     flows, finished = {}, set()
-    print("Đang chờ; Ctrl+C để dừng.", flush=True)
+    print("Waiting. Press Ctrl+C to stop.", flush=True)
     while True:
         for s in select.select(list(socks), [], [])[0]:
             data, ancillary, flags, peer = s.recvmsg(2048, 256)

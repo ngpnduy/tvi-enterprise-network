@@ -1,7 +1,7 @@
 {
   "checked_at_utc": "2026-12-03T17:26:55.626919+00:00",
   "scope": "HOST_SELF_TEST; NOT_MEMBER2_REMOTE_CONSOLE_OR_MEMBER5_MAC_SSH",
-  "endpoint": "http://100.119.42.5:80",
+  "endpoint": "http://192.0.2.240:80",
   "version": {
     "local": false,
     "version": "2.2.61"
@@ -48,14 +48,14 @@
       {
         "name": "PC1",
         "console": 5000,
-        "address": "100.119.42.5:5000",
+        "address": "192.0.2.240:5000",
         "result": "PASS",
         "output": "show ip\r\n\r\nNAME        : PC1[1]\r\nIP/MASK     : 0.0.0.0/0\r\nGATEWAY     : 0.0.0.0\r\nDNS         : \r\nMAC         : 00:50:79:66:68:00\r\nLPORT       : 20000\r\nRHOST:PORT  : 127.0.0.1:20001\r\nMTU         : 1500\r\n\r\n\rPC1> "
       },
       {
         "name": "PC2",
         "console": 5002,
-        "address": "100.119.42.5:5002",
+        "address": "192.0.2.240:5002",
         "result": "PASS",
         "output": "show ip\r\n\r\nNAME        : PC2[1]\r\nIP/MASK     : 0.0.0.0/0\r\nGATEWAY     : 0.0.0.0\r\nDNS         : \r\nMAC         : 00:50:79:66:68:01\r\nLPORT       : 20002\r\nRHOST:PORT  : 127.0.0.1:20003\r\nMTU         : 1500\r\n\r\n\rPC2> "
       }
@@ -70,7 +70,7 @@
   "tailscale": {
     "BackendState": "Running",
     "TailscaleIPs": [
-      "100.119.42.5",
+      "192.0.2.240",
       "fd7a:115c:a1e0::6936:2a06"
     ],
     "advertised_routes": null
