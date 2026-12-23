@@ -1,0 +1,137 @@
+\section{Network Services and How Clients Use Them}
+\label{sec:services}
+
+\subsection{System architecture}
+
+Two Ubuntu servers in VLAN~70 at HQ give DHCP, DNS, time and logging to all
+three sites. The brief asks for central DHCP with relay at the branches. This
+also means one place to change an address pool for 25 client subnets.
+Figure~\ref{fig:arch} shows who talks to which server and which device handles
+the request on the way.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{service_architecture.pdf}
+\caption{System architecture: clients, network path and servers}
+\label{fig:arch}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Services and what happens when SRV01 fails}
+\label{tab:services}
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Service & SRV01 (\texttt{10.10.2.11}) & SRV02 (\texttt{10.10.2.12}) & When SRV01 fails \\
+\midrule
+DHCP, Kea 2.4.1 & Primary & Hot standby with a copy of all leases & SRV02 serves the same pools \\
+DNS, BIND 9 & Primary zone \texttt{lab.tvi.test} & Secondary zone & Clients already have both addresses \\
+NTP, chrony & Lab clock, stratum 10 & Follows SRV01 & SRV02 answers at stratum 11 \\
+Syslog, rsyslog & Collector & Collector & Devices send to both \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Protocol specification}
+\label{sec:protocol}
+
+TVI does not need a new application protocol: the client and server software
+here speaks standard protocols. Table~\ref{tab:msgs} lists the messages and the
+fields our design depends on. Figure~\ref{fig:encap} shows the packet formats on
+the WAN and in the data centre.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Messages used in the system and the fields that matter for the design}
+\label{tab:msgs}
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}L{2.7cm}Y@{}}
+\toprule
+Message & Transport & Fields we rely on \\
+\midrule
+DHCP Discover, Offer, Request, Ack~\cite{rfc2131} & UDP 67, 68 &
+\texttt{giaddr}: relay address (\texttt{.2} or \texttt{.3} of the VLAN), Kea uses it to
+select the pool. \texttt{chaddr}: client MAC, stored by DHCP snooping. Options 3
+(gateway \texttt{.1}), 6 (both DNS servers), 15 (domain), 51 (3600~s) \\
+\addlinespace
+DNS query and answer & UDP or TCP 53 & Name, type A or AAAA, answer. Zone copies between the servers are signed \\
+\addlinespace
+HTTP request and file & TCP 80 (443 for the data centre) & Sequence and ACK numbers for ordering and retransmission; MSS is lowered to 1360 (IPv4) or 1340 (IPv6) on the tunnel \\
+\addlinespace
+Syslog & UDP 514 & Priority, host name, text \\
+\addlinespace
+BGP Update & TCP 179 & AS path, next hop, local preference (200 or 150), prefix \\
+\addlinespace
+Automation event & JSON line in \texttt{automation.log} & UTC time, run ID, device, stage, status, error type \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering\small
+\setlength{\fboxsep}{4pt}
+\begin{tabular}{@{}l@{}}
+\textbf{Between sites, GRE over IPsec (transport mode)}\\[3pt]
+\fbox{IP (WAN)}\fbox{ESP}\fbox{GRE}\fbox{IP 10.x or 2001:db8::}\fbox{TCP/UDP}\fbox{data}\fbox{ESP trailer + ICV}\\[2pt]
+\footnotesize DSCP is copied to the outer IP header; everything after ESP is encrypted.\\[8pt]
+\textbf{Between leaves, VXLAN}\\[3pt]
+\fbox{Ethernet}\fbox{IP (VTEP)}\fbox{UDP 4789}\fbox{VXLAN, 24-bit VNI}\fbox{original Ethernet frame}\\[2pt]
+\footnotesize The VNI (10110 or 10120) keeps tenants and VLANs apart.
+\end{tabular}
+\caption{Packet formats on the WAN and in the data centre}
+\label{fig:encap}
+\end{figure}
+
+\subsection{Lifecycle of a request and a file transfer}
+
+Figure~\ref{fig:seq} follows one Hanoi PC from the moment it is plugged in until
+it has received a file from HQ. Steps 1 and 2 match what we saw in the lab.
+For step 3 we tested the TCP connection and data exchange on port~80 towards
+the Internet server, not a large file between sites, so that part shows
+standard TCP behaviour with our MTU and MSS values.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{seq_client.pdf}
+\caption{Sequence diagram: address, name lookup, file transfer and path failure}
+\label{fig:seq}
+\end{figure}
+
+\subsection{Results}
+
+VLAN~10 clients at all three sites renewed their lease and resolved the name of
+SRV01 (test T04).
+
+\Needspace{16\baselineskip}
+\begin{lstlisting}[caption={A Hanoi client using the central DHCP and DNS at HQ (20/12/2026)},label={lst:dhcp}]
+TVI-HN-PC10> ip dhcp
+DORA IP 10.20.14.21/25 GW 10.20.14.1
+TVI-HN-PC10> show ip
+IP/MASK     : 10.20.14.21/25
+GATEWAY     : 10.20.14.1
+DNS         : 10.10.2.11  10.10.2.12
+DHCP SERVER : 10.10.2.11
+DOMAIN NAME : lab.tvi.test
+
+TVI-HN-PC10> trace 10.10.2.11 -P 1
+ 1   10.20.14.2   6.418 ms  3.109 ms  3.504 ms
+ 2   10.20.0.38   6.745 ms  3.922 ms  5.097 ms
+ 3   10.255.1.1   13.167 ms  13.495 ms  15.365 ms
+ 4   10.10.0.37   18.145 ms  16.764 ms  18.679 ms
+ 5   10.10.2.11   25.266 ms  31.227 ms  32.705 ms
+
+TVI-HN-PC10> ping tvi-hq-srv01.lab.tvi.test -c 5
+tvi-hq-srv01.lab.tvi.test resolved to 10.10.2.11
+84 bytes from 10.10.2.11 icmp_seq=1 ttl=60 time=24.795 ms
+\end{lstlisting}
+
+For the server failover test (T15) we stopped Kea and BIND on SRV01. SRV02 took
+over after about 14 seconds, gave PC20 a new lease and renewed PC10 with its
+old address. After SRV01 came back, both servers returned to hot standby in
+about 11 seconds and held the same leases. These are server state changes; we
+did not measure how long a client waited.
+
+Two limits remain. Both servers run on one physical host in the lab, so the
+test covers a server failure and not a host failure. For NTP, the
+switches received replies from SRV01 but did not select it as a time source, so
+we do not claim synchronised clocks. Syslog messages from the devices did
+arrive at SRV01.

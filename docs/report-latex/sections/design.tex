@@ -1,0 +1,149 @@
+\section{Requirements, Method and Topology}
+\label{sec:design}
+
+\subsection{Requirements}
+
+Table~\ref{tab:req} lists the requirements we took from the brief and how far each
+one was built in the lab.
+
+\begin{table}[H]
+\centering\small
+\caption{Main requirements from the brief and where they are answered}
+\label{tab:req}
+\begin{tabularx}{\textwidth}{@{}Yl L{3.0cm}l@{}}
+\toprule
+Requirement & Brief & Scope in this project & Section \\
+\midrule
+Three sites, two ISPs, clear demarcation & p.~1--3 & Built & \ref{sec:topology} \\
+VLSM, IPv6, room for 10,000+ users & p.~1--3 & Built, expansion on paper & \ref{sec:addressing} \\
+VLANs, LACP, rapid STP, HSRP or VRRP & p.~3 & Built & \ref{sec:lan} \\
+OSPF inside each site & p.~3--4 & Built & \ref{sec:ospf} \\
+BGP and IPsec between sites, NAT & p.~3--4 & Built & \ref{sec:wan} \\
+Spine-leaf with EVPN-VXLAN & p.~2--3 & Built in parts & \ref{sec:dc} \\
+Central DHCP and DNS with relay & p.~3 & Built & \ref{sec:services} \\
+ACLs, DHCP snooping, DAI, hardening & p.~2--4 & Built & \ref{sec:lan}, \ref{sec:security} \\
+Voice priority on the WAN & p.~3--4 & Built, target not met & \ref{sec:qos} \\
+Python automation, backup, logs & p.~4 & Built & \ref{sec:automation} \\
+SD-WAN, MPLS, ZTNA, SASE, NGFW, WLC & p.~1--3 & Design only & \ref{sec:advanced} \\
+10/40 Gbps backbone, 99.99\% uptime & p.~2 & Design and calculation & \ref{sec:availability} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Design method}
+
+We worked from the requirements down to the devices. First we fixed the
+addresses and the cable list in two files, \path{design/ip-plan.csv} and
+\path{design/link-map.csv}. All configurations, diagrams and the automation
+inventory take their values from these files, so two members could not use
+different addresses for the same port. Each choice that affects more than one
+person was recorded with a number (D01 to D27) in \path{design/decisions.md}.
+
+Each block was then built alone, tested, and joined with the others in one
+GNS3 project, \texttt{TVI-Final-Integrated}. A test is marked PASS only when
+the console output covers the whole procedure. When a part of a procedure was
+not run, the test stays open even if everything we did run was correct. This
+is why some tests in Section~\ref{sec:testing} are listed as partial.
+
+\subsection{Topology}
+\label{sec:topology}
+
+Figure~\ref{fig:logical} is the logical view. Every site is a \emph{collapsed
+core}: the two distribution switches do the work of both the core and the
+distribution layer. We chose this instead of three tiers because each site has
+one main building block in the scenario, and a separate core pair would add
+cost and hops without adding a second path. The distribution pair is the border
+between Layer~2 and Layer~3. Below it are VLANs and trunks; above it every link
+is routed.
+
+The demarcation point is the cable between the provider port and Gi0/0 of the
+TVI edge router. The provider owns everything above it. NAT, the WAN access
+lists, IPsec and BGP policy all start on the TVI side.
+
+\afterpage{\begingroup\renewcommand{\thefigure}{2.\arabic{figure}}%
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{logical_topology.pdf}
+\caption{Logical topology with AS numbers, subnets, VLANs, trust zones and
+demarcation. V10 means VLAN 10; LP is BGP local preference.}
+\label{fig:logical}
+\end{figure}
+\end{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{physical_hq.pdf}
+\caption{Physical topology of Headquarters (Ho Chi Minh City)}
+\label{fig:phy-hq}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{physical_hn.pdf}
+\caption{Physical topology of Hanoi}
+\label{fig:phy-hn}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{physical_dn.pdf}
+\caption{Physical topology of Da Nang}
+\label{fig:phy-dn}
+\end{figure}
+\clearpage
+\endgroup}
+
+Figures~\ref{fig:phy-hq} to~\ref{fig:phy-dn} show the cabling and port numbers.
+The three campuses use the same ports, so a fault can be traced with the same
+steps at any site. HQ has two more access ports for servers and two routed
+ports to the data centre.
+
+\subsection{Backbone speed and availability}
+\label{sec:availability}
+
+GNS3 links have no real speed, so the 10/40~Gbps target is a hardware design,
+not a lab result. The production design uses:
+
+\begin{itemize}
+\item 1~Gbps to each desk and 2.5~Gbps to each Wi-Fi 6 access point;
+\item two 10~Gbps uplinks per access switch, one to each distribution switch;
+\item a 2~$\times$~40~Gbps LACP bundle between the distribution switches;
+\item four 40~Gbps uplinks per data-centre leaf, two to each spine;
+\item an OSPF reference bandwidth of 100~Gbps, so that 10, 40 and 100~Gbps
+links get different costs.
+\end{itemize}
+
+A 48-port access switch with 1~Gbps ports and two 10~Gbps uplinks is
+oversubscribed 2.4:1. Spanning tree blocks one uplink, so in practice it is
+4.8:1. A leaf with 48 ports of 10~Gbps and 160~Gbps of uplink is at 3:1.
+
+For uptime we used $A = \mathrm{MTBF}/(\mathrm{MTBF}+\mathrm{MTTR})$ for one
+part and $1-(1-A)^2$ for two parts in parallel. We assumed an MTBF of
+200,000~h for a switch and 150,000~h for a router, a repair time of 4~h, and
+99.9\% for each ISP.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Calculated availability (assumed failure rates, not measured)}
+\label{tab:avail}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Path & Availability & Downtime per year \\
+\midrule
+One switch & 99.998000\% & 10.5 min \\
+One router & 99.997333\% & 14.0 min \\
+One ISP line & 99.900000\% & 525.6 min \\
+Internet exit, two (edge + ISP) paths & 99.999891\% & 34 s \\
+PC with one network card, to the Internet & 99.996291\% & 19.5 min \\
+\midrule
+Target & 99.99\% & 52.6 min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two results matter for TVI. The Internet exit only reaches this figure when the
+two providers use different cable routes. A PC with one cable is above the
+target in theory, but one failed access switch costs it 4 hours, so critical
+servers need two network cards. The formula counts hardware only. In real
+networks, configuration mistakes also cause downtime, which is one reason for
+the review step in Section~\ref{sec:automation}.

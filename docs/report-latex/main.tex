@@ -25,10 +25,57 @@
  & Trần Thanh Nguyên & 2352839 \\
  & Nguyễn Phước Nhật Duy & 2452205 \\
 }
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage{afterpage}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\graphicspath{{figures/}}
+\lstdefinestyle{cli}{basicstyle=\ttfamily\fontsize{7.6}{9.2}\selectfont,
+  frame=single,framerule=0.4pt,rulecolor=\color{black!35},backgroundcolor=\color{black!3},
+  breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,
+  xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=8pt,captionpos=t}
+\lstset{style=cli}
+\renewcommand{\lstlistingname}{Listing}
+\newcommand{\evi}[1]{{\small Source: \path{#1}.}}
+\hypersetup{pdftitle={Advanced Enterprise Network Design and Implementation}}
 \begin{document}
 \coverpage
 
-% Sections are added one file per member under sections/.
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/summary}
+\FloatBarrier
+\input{sections/design}
+\FloatBarrier
+\input{sections/addressing}
+\FloatBarrier
 \input{sections/lan-ha}
+\FloatBarrier
+\input{sections/ospf}
+\FloatBarrier
+\input{sections/wan}
+\FloatBarrier
+\input{sections/dc}
+\FloatBarrier
+\input{sections/services}
+\FloatBarrier
+\input{sections/security}
+\FloatBarrier
+\input{sections/qos}
+\FloatBarrier
+\input{sections/automation}
+\FloatBarrier
+\input{sections/advanced}
+\FloatBarrier
+\input{sections/testing}
+\FloatBarrier
+\input{sections/closing}
 
 \end{document}

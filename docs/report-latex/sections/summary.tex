@@ -1,0 +1,69 @@
+\section{Executive Summary}
+\label{sec:summary}
+
+TechViet Innovations (TVI) runs three sites on a flat hub-and-spoke network.
+Users feel this as high latency, broadcast storms and weak separation between
+guests, sensors and finance staff. The company wants to support more than
+4,000 users and 10,000 IoT devices now, and more than 10,000 users by 2030
+(brief, p.~1--2). This report explains the network we designed for TVI, the
+part of it we built in GNS3, and what the tests showed.
+
+The core of the network works: switching, IPv4 gateway redundancy, internal
+routing, encrypted WAN with failover, central DHCP and DNS, Layer 2 security and
+automation. Four items did not reach their target and are reported as such:
+IPv6 gateway failover, voice delay under load, the full data-centre fabric with
+spines and campus border, and DHCP for branch clients, which worked on 20 and 21/12
+but not in the last session on 23/12.
+SD-WAN, zero trust access and wireless are designed on paper only.
+Section~\ref{sec:status} gives the complete status.
+
+We recommend that TVI deploys the campus and WAN design first, because this is
+where the current outages come from and where our evidence is strongest. The
+data-centre fabric and the SASE service can follow after a pilot on real
+hardware.
+
+Table~\ref{tab:business} links each business need to a design decision and to
+the evidence we have for it.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Business needs and the design decisions that answer them}
+\label{tab:business}
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}YL{4.6cm}@{}}
+\toprule
+TVI need & Decision & Evidence \\
+\midrule
+No outage from one failed device or cable &
+Two distribution switches and two edge routers per site, two ISPs, two spines &
+IPv4 gateway failover lost 2 packets; every single-tunnel and edge failure found the other path, but a dead edge router took 153~s. IPv6 gateway failover fails on the lab image \\
+\addlinespace
+Fewer broadcast storms &
+One VLAN per department, rapid spanning tree with fixed roots, EVPN instead of flooding in the data centre &
+STP roles as designed on 12 switches; EVPN tested on two leaves \\
+\addlinespace
+Private traffic between sites &
+GRE over IPsec (IKEv2, AES-256) on both ISPs, BGP between sites &
+Four tunnels up at HQ; Hanoi to Da Nang 10/10 on IPv4 and IPv6 \\
+\addlinespace
+Cloud access without crossing HQ &
+Each site leaves to the Internet through its own edge with NAT &
+Da Nang kept Internet access while both of its tunnels were down \\
+\addlinespace
+Guests and IoT kept away from company data &
+Access lists on every VLAN gateway, generated from one policy table &
+Client policy checks as expected: HQ 23/23, Hanoi 20/20 and 8/8, Da Nang 18/18 \\
+\addlinespace
+Clear voice on a busy WAN &
+DSCP marking and a priority queue for voice &
+At the reduced test load, voice loss fell from 72\% to 0\%, but delay stayed too high \\
+\addlinespace
+Less manual configuration &
+Python and Netmiko with a reviewed plan, backups and logs &
+55 commands on 11 switches; second run changed nothing on 12 switches \\
+\addlinespace
+Growth to 10,000 users &
+One /16 and one /48 per site with half of each block reserved &
+No overlap found; expansion subnets give 12,170 user addresses \\
+\bottomrule
+\end{tabularx}
+\end{table}

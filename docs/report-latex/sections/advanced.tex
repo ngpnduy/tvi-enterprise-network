@@ -1,0 +1,110 @@
+\section{Advanced Design: SD-WAN, Zero Trust and Wireless}
+\label{sec:advanced}
+
+Nothing in this section was built. GNS3 on one 16~GB host cannot run an SD-WAN
+controller, a cloud security service or radio equipment. The team reviewed the
+design (T16) against the brief and against the addresses and VLANs used in the
+lab. Figure~\ref{fig:adv} gives the overview.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{advanced_design.pdf}
+\caption{Zero trust access, SD-WAN transports and wireless control (design only)}
+\label{fig:adv}
+\end{figure}
+
+\subsection{SD-WAN and MPLS}
+
+Each site keeps two edges and gets a third transport, an MPLS
+L3VPN~\cite{rfc4364} next to the two Internet lines. Controllers run at HQ with
+a backup in Hanoi and send one policy to all edges. The edges measure loss,
+delay and jitter in every tunnel and move an application when its limit is
+passed.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Path policy per application}
+\label{tab:sdwan}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}YY@{}}
+\toprule
+Application & Preferred path & Change path when \\
+\midrule
+Voice and video & MPLS & Loss over 1\%, jitter over 30~ms or delay over 150~ms \\
+ERP and internal systems & MPLS, then Internet with IPsec & Path is down or below its limit \\
+Cloud (SaaS) & Local Internet through the SASE service & The other ISP is faster \\
+Guest & Local Internet only, never in the overlay & Path is down \\
+R\&D bulk data & Shared over all transports & Load balancing \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Compared with our lab WAN, this gives three things: Hanoi and Da Nang can talk
+directly without passing HQ, both lines are used at the same time, and a slow
+line is avoided as well as a dead one. MPLS is private but not encrypted, so
+finance traffic still uses IPsec on it.
+
+\subsection{Zero trust access, SASE and firewalls}
+
+An access list decides by the VLAN a device is in. Zero trust~\cite{nist207}
+decides by who the user is, whether the device is healthy and which application
+is asked for. A remote employee connects to the nearest SASE point. It checks the
+identity with MFA and the device status with the management system, then opens
+one session to one application. The application connector at HQ only makes
+outgoing connections, so no internal server is open to the Internet. This
+replaces the old VPN, which gave a remote user the whole network.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Who may reach what}
+\label{tab:ztna}
+\begin{tabularx}{\textwidth}{@{}L{2.9cm}YY@{}}
+\toprule
+Group & Applications & Conditions \\
+\midrule
+Executives, Finance & ERP, finance & MFA and a healthy company laptop \\
+R\&D & Git, build servers, DC applications & MFA and a healthy company laptop \\
+Logistics & Warehouse system & MFA, or a certificate on the scanner \\
+Network admins & SSH through a recorded jump host & MFA for each session, limited time \\
+Contractors & One named application in the browser & MFA and an end date \\
+IoT, Guest & None & Stay separated by VLAN and ACL \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A pair of next-generation firewalls goes between the HQ distribution switches
+and the data centre, for application control and intrusion prevention. We would
+introduce the parts in this order: single sign-on with MFA, internal web
+applications behind the connector, removal of the subnet-wide rules from
+corporate VLANs to the data centre, and web filtering for the branches.
+
+\subsection{Wireless}
+
+HQ has a pair of wireless controllers, one active and one standby. Access points
+at all sites use CAPWAP~\cite{rfc5415}: control traffic goes to HQ on UDP~5246,
+protected by DTLS, and user traffic goes to the local switch (FlexConnect local
+switching). With central switching, an AGV in Da Nang would send every packet to
+HQ and back.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Wireless networks and VLANs}
+\label{tab:wlan}
+\begin{tabularx}{\textwidth}{@{}llYL{4.4cm}@{}}
+\toprule
+SSID & VLAN & Login & Note \\
+\midrule
+TVI-CORP & 10, 20 or 30 & WPA3-Enterprise, certificate & RADIUS returns the VLAN \\
+TVI-IOT & 50, 150--152 & One key per device & Devices cannot talk to each other \\
+TVI-GUEST & 40 & Portal, encrypted open network & Internet only \\
+TVI-Voice (option) & 60 & WPA2/WPA3-Enterprise & Fast roaming, 5~GHz \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For dynamic VLANs the RADIUS server answers with three attributes:
+Tunnel-Type = VLAN, Tunnel-Medium-Type = 802 and Tunnel-Private-Group-ID = 10,
+20 or 30~\cite{rfc3580}. The user then meets the same access list as on a
+cable. Access points get their own management VLAN~98, because they hang in
+public areas and should not be in VLAN~99. For the Da Nang warehouse we would
+start with a radio survey and Wi-Fi~6 on 5~GHz. Wi-Fi~6E or 7 on 6~GHz depends on
+the frequency rules in Vietnam at the time of purchase.

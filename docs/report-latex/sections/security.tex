@@ -1,0 +1,107 @@
+\section{Security}
+\label{sec:security}
+
+\subsection{Trust zones and policy}
+
+TVI's old network trusted everything inside the perimeter. We split each site
+into zones and filter at the first router a packet meets, which is the VLAN
+gateway on the distribution switch. The rules are written once in
+\path{design/access-policy.csv}. A script turns this table into IPv4 and IPv6
+access lists for all six distribution switches, so the two switches of a site
+cannot have different rules.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Access policy between zones}
+\label{tab:zones}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}YY@{}}
+\toprule
+Zone & Allowed & Blocked \\
+\midrule
+Corporate (10, 20, 30) & Other corporate VLANs, DNS, NTP, web, data-centre applications on HTTPS & Management, Guest, IoT \\
+Guest (40) & DHCP, DNS, web on the Internet & Every internal address \\
+IoT (50, 150--152) & DHCP, DNS, NTP & Everything else, including the Internet \\
+Voice (60) & Voice endpoints at all sites, DNS, NTP & Everything else \\
+Management (99) & SSH to devices and servers & SSH from any other zone \\
+Internet & Replies to sessions opened from inside; IKE, ESP and BGP from known peers & Everything else \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+IPv6 has the same rules as IPv4. This matters in our lab in particular,
+because DIST02 routes IPv6 even when DIST01 is the active switch. Filtering only
+on the active gateway would have left IPv6 open.
+
+\Needspace{12\baselineskip}
+\begin{lstlisting}[caption={Part of the generated guest list on TVI-HQ-DIST01 (applied inbound on Vlan40)},label={lst:acl}]
+ip access-list extended TVI-GUEST-IN-V4
+ remark M4-016 GUEST to HQ_DNS_SERVERS
+ permit udp any host 10.10.2.11 eq 53
+ permit udp any host 10.10.2.12 eq 53
+ remark M4-057 LOCAL_FHRP_PEERS to LOCAL_FHRP_GROUP
+ permit udp 10.10.16.2 0.0.0.1 host 224.0.0.102 eq 1985
+ remark M4-043 GUEST to ENTERPRISE_INTERNAL
+ deny ip any 10.0.0.0 0.255.255.255
+ remark M4-045 GUEST to INTERNET_SIMULATION
+\end{lstlisting}
+
+The HSRP line in Listing~\ref{lst:acl} is easy to forget. Without it the list
+would drop the messages between the two gateways and both would become active.
+
+\subsection{Micro-segmentation and its limit}
+
+Our segmentation works between VLANs, including four separate IoT zones. Two
+devices in the same VLAN can still reach each other. Real micro-segmentation
+per workload needs private VLANs, group tags or an agent on the server, and the
+zero trust design in Section~\ref{sec:advanced} covers users. The edge
+routers use reflexive access lists: they let in only replies to sessions opened
+from inside, for IPv4 and IPv6. This gives an inside zone and an outside zone,
+as a zone-based firewall would, but it does not inspect applications.
+Production needs a next-generation firewall for that.
+
+\subsection{Hardening}
+
+\begin{itemize}
+\item Only SSH version 2 is allowed for remote login, and only from
+\texttt{10.10.1.0/25}. Telnet, plain HTTP and SNMP v1/v2c are off.
+\item Unused switch ports are shut down in VLAN~999. Trunks do not negotiate and
+list their VLANs.
+\item DHCP snooping, dynamic ARP inspection and port security run on the access
+switches (Section~\ref{sec:lan}).
+\item BGP sessions to ISPs and tunnels accept only directly connected peers
+(\texttt{ttl-security hops 1}) and a limited number of prefixes.
+\item Passwords and keys are not in the repository. The submitted files contain
+placeholders.
+\end{itemize}
+
+\subsection{Results}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Security tests (T08) with real clients}
+\label{tab:sec}
+\begin{tabularx}{\textwidth}{@{}lYL{3.6cm}@{}}
+\toprule
+Site & Result & Status \\
+\midrule
+HQ & 23/23 checks as expected, IPv4 and IPv6. Guest, IoT and corporate deny counters increased. SSH from PC10 to the management network refused & Done \\
+\addlinespace
+Hanoi & 20/20 internal checks. SSH from VLAN~99 to both distribution switches worked on IPv4; from a wrong VLAN~99 source it was refused. SSH over IPv6 from the management PC timed out. On 23/12, 8/8 further checks: guest reached the Internet by ping, TCP~80 and IPv6 but not HQ; IoT was blocked & SSH over IPv6 open \\
+\addlinespace
+Da Nang & 18/18 checks on 23/12, IPv4 and IPv6, from corporate, guest, IoT and voice clients. Every blocked check raised a deny counter & Fixed IPv4 addresses, because DHCP failed (see below) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As an example, the guest deny line on HN-DIST01 (sequence 210) went from 0 to
+13 matches during the Hanoi run and the IoT deny line (sequence 1430) from 0
+to 14. Figure~\ref{fig:s-acl} shows the same policy from a guest PC in Da Nang.
+
+On 23/12 the clients we tried in Hanoi and Da Nang could not get a DHCP lease, although
+an HQ client could. The two Hanoi distribution switches had received no DHCP
+message at all (all counters 0), while the HQ switches had counted theirs. The
+request is therefore lost before the relay. We found no relevant
+difference between the DHCP settings of the access switches at the three sites, and restarting DN-ACC01 did not help. The same
+branches had working leases on 20 and 21/12, and we have not found the cause. For
+the tests above we gave these clients temporary fixed addresses and did not save
+them. T08 stays partial because the DHCP exception was not tested again.

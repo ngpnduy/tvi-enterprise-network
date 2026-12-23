@@ -1,0 +1,263 @@
+### 2026-12-23 21:32:58 TVI-HN-PC20> show ip
+show ip
+
+NAME        : TVI-HN-PC20[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:04
+LPORT       : 20682
+RHOST:PORT  : 127.0.0.1:20683
+MTU         : 1500
+
+TVI-HN-PC20> 
+### 2026-12-23 21:32:58 TVI-HN-PC20> show ipv6
+show ipv6
+
+NAME              : TVI-HN-PC20[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6804/64
+GLOBAL SCOPE      : 2001:db8:20:20:2050:79ff:fe66:6804/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:14
+MAC               : 00:50:79:66:68:04
+LPORT             : 20682
+RHOST:PORT        : 127.0.0.1:20683
+MTU:              : 1500
+
+TVI-HN-PC20> 
+# PC40: dia chi tinh tam 10.20.12.10/23 10.20.12.1, khong luu
+### 2026-12-23 21:33:02 TVI-HN-PC40> show ip
+show ip
+
+NAME        : TVI-HN-PC40[1]
+IP/MASK     : 10.20.12.10/23
+GATEWAY     : 10.20.12.1
+DNS         : 
+MAC         : 00:50:79:66:68:0f
+LPORT       : 20684
+RHOST:PORT  : 127.0.0.1:20685
+MTU         : 1500
+
+TVI-HN-PC40> 
+### 2026-12-23 21:33:02 TVI-HN-PC40> show ipv6
+show ipv6
+
+NAME              : TVI-HN-PC40[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680f/64
+GLOBAL SCOPE      : 2001:db8:20:40:2050:79ff:fe66:680f/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:28
+MAC               : 00:50:79:66:68:0f
+LPORT             : 20684
+RHOST:PORT        : 127.0.0.1:20685
+MTU:              : 1500
+
+TVI-HN-PC40> 
+# IOT50: dia chi tinh tam 10.20.64.10/21 10.20.64.1, khong luu
+### 2026-12-23 21:33:07 TVI-HN-IOT50> show ip
+show ip
+
+NAME        : TVI-HN-IOT50[1]
+IP/MASK     : 10.20.64.10/21
+GATEWAY     : 10.20.64.1
+DNS         : 
+MAC         : 00:50:79:66:68:0e
+LPORT       : 20686
+RHOST:PORT  : 127.0.0.1:20687
+MTU         : 1500
+
+TVI-HN-IOT50> 
+### 2026-12-23 21:33:07 TVI-HN-IOT50> show ipv6
+show ipv6
+
+NAME              : TVI-HN-IOT50[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680e/64
+GLOBAL SCOPE      : 2001:db8:20:50:2050:79ff:fe66:680e/64
+DNS               : 
+ROUTER LINK-LAYER : 00:00:5e:00:02:32
+MAC               : 00:50:79:66:68:0e
+LPORT             : 20686
+RHOST:PORT        : 127.0.0.1:20687
+MTU:              : 1500
+
+TVI-HN-IOT50> 
+### 2026-12-23 21:33:11 TVI-HN-PC20> ping 2001:db8:a:100::20 -c 4
+ping 2001:db8:a:100::20 -c 4
+
+2001:db8:a:100::20 icmp6_seq=1 timeout
+2001:db8:a:100::20 icmp6_seq=2 ttl=61 time=28.685 ms
+2001:db8:a:100::20 icmp6_seq=3 ttl=61 time=27.073 ms
+2001:db8:a:100::20 icmp6_seq=4 ttl=61 time=32.562 ms
+
+TVI-HN-PC20> 
+### 2026-12-23 21:33:13 TVI-HN-DIST01> show ip access-lists TVI-GUEST-IN-V4 | include deny
+show ip access-lists TVI-GUEST-IN-V4 | include deny
+    210 deny ip any 10.0.0.0 0.255.255.255 (7 matches)
+    260 deny ip any any
+TVI-HN-DIST01#
+### 2026-12-23 21:33:14 TVI-HN-DIST02> show ip access-lists TVI-GUEST-IN-V4 | include deny
+show ip access-lists TVI-GUEST-IN-V4 | include deny
+    210 deny ip any 10.0.0.0 0.255.255.255
+    260 deny ip any any
+TVI-HN-DIST02#
+### 2026-12-23 21:33:19 TVI-HN-PC40> ping 10.10.2.11 -c 4
+ping 10.10.2.11 -c 4
+
+*10.20.12.2 icmp_seq=1 ttl=255 time=17.100 ms (ICMP type:3, code:13, Communication administratively prohibited)
+*10.20.12.2 icmp_seq=2 ttl=255 time=12.144 ms (ICMP type:3, code:13, Communication administratively prohibited)
+*10.20.12.2 icmp_seq=3 ttl=255 time=14.816 ms (ICMP type:3, code:13, Communication administratively prohibited)
+*10.20.12.2 icmp_seq=4 ttl=255 time=15.007 ms (ICMP type:3, code:13, Communication administratively prohibited)
+
+TVI-HN-PC40> 
+### 2026-12-23 21:33:19 TVI-HN-DIST01> show ip access-lists TVI-GUEST-IN-V4 | include deny
+show ip access-lists TVI-GUEST-IN-V4 | include deny
+    210 deny ip any 10.0.0.0 0.255.255.255 (11 matches)
+    260 deny ip any any
+TVI-HN-DIST01#
+### 2026-12-23 21:33:20 TVI-HN-DIST02> show ip access-lists TVI-GUEST-IN-V4 | include deny
+show ip access-lists TVI-GUEST-IN-V4 | include deny
+    210 deny ip any 10.0.0.0 0.255.255.255
+    260 deny ip any any
+TVI-HN-DIST02#
+### 2026-12-23 21:33:21 TVI-HN-DIST01> show ipv6 access-list TVI-GUEST-IN-V6 | include deny
+show ipv6 access-list TVI-GUEST-IN-V6 | include deny
+    deny ipv6 any 2001:DB8:10::/48 sequence 270
+    deny ipv6 any 2001:DB8:20::/48 sequence 280
+    deny ipv6 any 2001:DB8:30::/48 sequence 290
+    deny ipv6 any 2001:DB8:FF::/48 sequence 300
+    deny ipv6 any any (2 matches) sequence 390
+TVI-HN-DIST01#
+### 2026-12-23 21:33:22 TVI-HN-DIST02> show ipv6 access-list TVI-GUEST-IN-V6 | include deny
+show ipv6 access-list TVI-GUEST-IN-V6 | include deny
+    deny ipv6 any 2001:DB8:10::/48 sequence 270
+    deny ipv6 any 2001:DB8:20::/48 sequence 280
+    deny ipv6 any 2001:DB8:30::/48 sequence 290
+    deny ipv6 any 2001:DB8:FF::/48 sequence 300
+    deny ipv6 any any (5 matches) sequence 390
+TVI-HN-DIST02#
+### 2026-12-23 21:33:25 TVI-HN-PC40> ping 2001:db8:20:99::2 -c 4
+ping 2001:db8:20:99::2 -c 4
+
+*2001:db8:20:40::3 icmp6_seq=1 ttl=64 time=46.228 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)
+*2001:db8:20:40::3 icmp6_seq=2 ttl=64 time=17.166 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)
+*2001:db8:20:40::3 icmp6_seq=3 ttl=64 time=19.389 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)
+*2001:db8:20:40::3 icmp6_seq=4 ttl=64 time=19.190 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)
+
+TVI-HN-PC40> 
+### 2026-12-23 21:33:26 TVI-HN-DIST01> show ipv6 access-list TVI-GUEST-IN-V6 | include deny
+show ipv6 access-list TVI-GUEST-IN-V6 | include deny
+    deny ipv6 any 2001:DB8:10::/48 sequence 270
+    deny ipv6 any 2001:DB8:20::/48 sequence 280
+    deny ipv6 any 2001:DB8:30::/48 sequence 290
+    deny ipv6 any 2001:DB8:FF::/48 sequence 300
+    deny ipv6 any any (2 matches) sequence 390
+TVI-HN-DIST01#
+### 2026-12-23 21:33:27 TVI-HN-DIST02> show ipv6 access-list TVI-GUEST-IN-V6 | include deny
+show ipv6 access-list TVI-GUEST-IN-V6 | include deny
+    deny ipv6 any 2001:DB8:10::/48 sequence 270
+    deny ipv6 any 2001:DB8:20::/48 (4 matches) sequence 280
+    deny ipv6 any 2001:DB8:30::/48 sequence 290
+    deny ipv6 any 2001:DB8:FF::/48 sequence 300
+    deny ipv6 any any (5 matches) sequence 390
+TVI-HN-DIST02#
+### 2026-12-23 21:33:31 TVI-HN-PC40> ping 203.0.113.20 -c 4
+ping 203.0.113.20 -c 4
+
+84 bytes from 203.0.113.20 icmp_seq=1 ttl=61 time=24.680 ms
+84 bytes from 203.0.113.20 icmp_seq=2 ttl=61 time=19.750 ms
+84 bytes from 203.0.113.20 icmp_seq=3 ttl=61 time=34.984 ms
+84 bytes from 203.0.113.20 icmp_seq=4 ttl=61 time=19.632 ms
+
+TVI-HN-PC40> 
+### 2026-12-23 21:33:35 TVI-HN-PC40> ping 203.0.113.20 -P 6 -p 80 -c 4
+ping 203.0.113.20 -P 6 -p 80 -c 4
+
+Connect   80@203.0.113.20 seq=1 ttl=61 time=34.419 ms
+SendData  80@203.0.113.20 seq=1 ttl=61 time=21.618 ms
+Close     80@203.0.113.20 seq=1 ttl=61 time=21.868 ms
+Connect   80@203.0.113.20 seq=2 ttl=61 time=22.887 ms
+SendData  80@203.0.113.20 seq=2 ttl=61 time=26.365 ms
+Close     80@203.0.113.20 seq=2 ttl=61 time=27.944 ms
+Connect   80@203.0.113.20 seq=3 ttl=61 time=22.089 ms
+SendData  80@203.0.113.20 seq=3 ttl=61 time=21.887 ms
+Close     80@203.0.113.20 seq=3 ttl=61 time=27.000 ms
+Connect   80@203.0.113.20 seq=4 ttl=61 time=19.554 ms
+SendData  80@203.0.113.20 seq=4 ttl=61 time=22.275 ms
+Close     80@203.0.113.20 seq=4 ttl=61 time=20.602 ms
+
+TVI-HN-PC40> 
+### 2026-12-23 21:33:39 TVI-HN-PC40> ping 2001:db8:a:100::20 -c 4
+ping 2001:db8:a:100::20 -c 4
+
+2001:db8:a:100::20 icmp6_seq=1 timeout
+2001:db8:a:100::20 icmp6_seq=2 ttl=61 time=22.825 ms
+2001:db8:a:100::20 icmp6_seq=3 ttl=61 time=22.414 ms
+2001:db8:a:100::20 icmp6_seq=4 ttl=61 time=25.948 ms
+
+TVI-HN-PC40> 
+### 2026-12-23 21:33:40 TVI-HN-DIST01> show ip access-lists TVI-IOT-IN-V4 | include deny
+show ip access-lists TVI-IOT-IN-V4 | include deny
+    440 deny ip any any
+TVI-HN-DIST01#
+### 2026-12-23 21:33:40 TVI-HN-DIST02> show ip access-lists TVI-IOT-IN-V4 | include deny
+show ip access-lists TVI-IOT-IN-V4 | include deny
+    440 deny ip any any
+TVI-HN-DIST02#
+### 2026-12-23 21:33:45 TVI-HN-IOT50> ping 203.0.113.20 -c 4
+ping 203.0.113.20 -c 4
+
+*10.20.64.2 icmp_seq=1 ttl=255 time=11.932 ms (ICMP type:3, code:13, Communication administratively prohibited)
+*10.20.64.2 icmp_seq=2 ttl=255 time=10.990 ms (ICMP type:3, code:13, Communication administratively prohibited)
+*10.20.64.2 icmp_seq=3 ttl=255 time=11.522 ms (ICMP type:3, code:13, Communication administratively prohibited)
+*10.20.64.2 icmp_seq=4 ttl=255 time=17.927 ms (ICMP type:3, code:13, Communication administratively prohibited)
+
+TVI-HN-IOT50> 
+### 2026-12-23 21:33:45 TVI-HN-DIST01> show ip access-lists TVI-IOT-IN-V4 | include deny
+show ip access-lists TVI-IOT-IN-V4 | include deny
+    440 deny ip any any (4 matches)
+TVI-HN-DIST01#
+### 2026-12-23 21:33:46 TVI-HN-DIST02> show ip access-lists TVI-IOT-IN-V4 | include deny
+show ip access-lists TVI-IOT-IN-V4 | include deny
+    440 deny ip any any
+TVI-HN-DIST02#
+### 2026-12-23 21:33:47 TVI-HN-DIST01> show ipv6 access-list TVI-IOT-IN-V6 | include deny
+show ipv6 access-list TVI-IOT-IN-V6 | include deny
+    deny ipv6 any any (8 matches) sequence 300
+TVI-HN-DIST01#
+### 2026-12-23 21:33:47 TVI-HN-DIST02> show ipv6 access-list TVI-IOT-IN-V6 | include deny
+show ipv6 access-list TVI-IOT-IN-V6 | include deny
+    deny ipv6 any any (23 matches) sequence 300
+TVI-HN-DIST02#
+### 2026-12-23 21:33:51 TVI-HN-IOT50> ping 2001:db8:a:100::20 -c 4
+ping 2001:db8:a:100::20 -c 4
+
+*2001:db8:20:50::3 icmp6_seq=1 ttl=64 time=56.070 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)
+*2001:db8:20:50::3 icmp6_seq=2 ttl=64 time=24.487 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)
+*2001:db8:20:50::3 icmp6_seq=3 ttl=64 time=22.080 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)
+*2001:db8:20:50::3 icmp6_seq=4 ttl=64 time=25.600 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)
+
+TVI-HN-IOT50> 
+### 2026-12-23 21:33:51 TVI-HN-DIST01> show ipv6 access-list TVI-IOT-IN-V6 | include deny
+show ipv6 access-list TVI-IOT-IN-V6 | include deny
+    deny ipv6 any any (8 matches) sequence 300
+TVI-HN-DIST01#
+### 2026-12-23 21:33:52 TVI-HN-DIST02> show ipv6 access-list TVI-IOT-IN-V6 | include deny
+show ipv6 access-list TVI-IOT-IN-V6 | include deny
+    deny ipv6 any any (27 matches) sequence 300
+TVI-HN-DIST02#
+### 2026-12-23 21:34:08
+show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+tcp 192.0.2.6:19518    10.20.12.10:19518  203.0.113.20:80    203.0.113.20:80
+icmp 192.0.2.6:47067   10.20.12.10:47067  203.0.113.20:47067 203.0.113.20:47067
+icmp 192.0.2.6:47323   10.20.12.10:47323  203.0.113.20:47323 203.0.113.20:47323
+icmp 192.0.2.6:47579   10.20.12.10:47579  203.0.113.20:47579 203.0.113.20:47579
+icmp 192.0.2.6:47835   10.20.12.10:47835  203.0.113.20:47835 203.0.113.20:47835
+icmp 192.0.2.6:57051   10.20.12.10:57051  203.0.113.20:57051 203.0.113.20:57051
+TVI-HN-EDGE01#
+### 2026-12-23 21:34:09
+show ip nat statistics | include Hits|Total
+Total active translations: 7 (0 static, 7 dynamic; 7 extended)
+Hits: 71  Misses: 0
+Total doors: 0
+TVI-HN-EDGE01#

@@ -1,0 +1,150 @@
+\section{Project Status and Limitations}
+\label{sec:status}
+
+Table~\ref{tab:status} lists what is not finished.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Open items on the submission date}
+\label{tab:status}
+\begin{tabularx}{\textwidth}{@{}L{3.7cm}YL{4.5cm}@{}}
+\toprule
+Item & State & Next step \\
+\midrule
+IPv6 gateway failover & VRRPv3 master on IOSvL2 does not route packets sent to the virtual MAC & Repeat on Catalyst hardware \\
+\addlinespace
+QoS delay & Seconds of delay on virtual routers, even without load & Repeat on hardware or a larger host \\
+\addlinespace
+Data centre & Two-leaf EVPN and IOSv underlay tested separately; border incomplete & One host with 32~GB or more; test the border on the real DIST switches \\
+\addlinespace
+WAN convergence time & Tunnel failure: one packet lost. Full edge failure: 153~s & Shorter iBGP timers between the two edges, then measure again \\
+\addlinespace
+DHCP at the branches & Worked on 20 and 21/12, no lease on 23/12; requests do not reach the relay & Capture on the access switch uplink \\
+\addlinespace
+SNMPv3 & Configuration written, not deployed & One HQ switch first, then site by site \\
+\addlinespace
+Exported configurations & Startup files of all 12 switches, six edge routers and two ISP routers exported. Leaf and spine files are the intended configurations: the leaf and spine we checked in the integrated project were still empty & Export the leaves from the two-leaf project; load the spines on a larger host \\
+\addlinespace
+Day-one subnet split & HQ and Hanoi pools smaller than the brief's site numbers & Enable VLAN~211 at both sites \\
+\addlinespace
+SD-WAN, ZTNA, wireless & Design only & Pilot after the campus rollout \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The lab proves how the protocols behave. It does not prove 10 or 40~Gbps,
+99.99\% uptime or real WAN delay. Lab PCs have one network card, so the access
+switch is still a single point of failure for them.
+
+\clearpage
+\section{Challenges and Solutions}
+\label{sec:challenges}
+
+\paragraph{IPv6 stopped although VRRP looked correct.}
+\texttt{show vrrp} said that DIST01 was master, but IPv6 between VLANs died when
+DIST02 went down. We captured packets on both sides of DIST01 and compared the
+hop limit. It was still 64 after DIST01 and 63 after DIST02, so DIST01 was only
+switching the packets. We tried HSRPv2 for IPv6 and
+other settings, one change at a time. Using the real MAC address fixed IPv6 but cost 26
+lost IPv4 packets at failover instead of 2. We went back to the original
+configuration and documented the limit. The lesson is to check the data path
+and not only the \texttt{show} command of the protocol.
+
+\paragraph{Losing one cable cut the link.}
+The first LACP test lost every packet after \texttt{shutdown} on one port. The
+other switch did not see the port go down and still sent part of the traffic
+into it. Pulling the cable on both ends, as in a real cut, worked at once. A
+\texttt{shutdown} on one side and a cable cut are different failures.
+
+\paragraph{Packets that were too big.}
+GRE and ESP add headers, so a full 1500-byte packet no longer fits and would be
+fragmented. We set the tunnel MTU to 1400 bytes and let the router lower the
+TCP MSS to 1360. The test with the DF bit confirmed the limit at exactly 1400
+bytes.
+
+\paragraph{A branch used the wrong Internet exit.}
+When Da Nang lost only its tunnel, we saw that its default route came from
+EDGE02, although ISP-A was still working. EDGE01 had a default from BGP but the
+command that passes it to OSPF was missing. A failover test found this mistake;
+normal pings had not. The test with both tunnels down found missing Null0
+routes on two edges in the same way.
+
+\paragraph{Security that blocks its owner.}
+We enabled ARP inspection on nine VLANs in Hanoi. Most of them had no DHCP
+lease yet, so inspection would have blocked every host. We reduced it to the
+VLANs with leases. Later a cloned project gave a PC a new MAC address and
+inspection blocked it, which was correct behaviour. Moving that PC to DHCP
+removed the need for a manual exception.
+
+\paragraph{Not enough memory.}
+The host has 16~GB. With too many nodes running, consoles timed out and
+Windows Subsystem for Linux ran out of memory. We split the work into modules
+and used lighter IOSv routers for the data-centre underlay.
+
+\paragraph{Five people, one lab.}
+Several members needed the same host, and two copies of the project must never run
+with the same addresses. We announced each session in the group chat, took all
+addresses from one file and did not count a test without saved output.
+
+\clearpage
+\section{Team Contributions}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Work split}
+\label{tab:team}
+\begin{tabularx}{\textwidth}{@{}L{4.4cm}lY@{}}
+\toprule
+Member & Student ID & Main work \\
+\midrule
+Trần Thanh Nguyên & 2352839 & Requirements, topology, addressing, OSPF, capacity and availability, data-centre underlay \\
+Kiều Gia Bảo & 2410236 & Campus VLANs, STP, LACP, HSRP and VRRP, Layer 2 security, switch hardening, LAN tests \\
+Nguyễn Đức Trung & 2413702 & WAN, BGP, IPsec, ISP simulation, EVPN-VXLAN, SD-WAN design \\
+Nguyễn Xuân An & 2452023 & Lab host, DHCP, DNS, NTP, Syslog, access lists, NAT, QoS, zero trust and wireless design \\
+Nguyễn Phước Nhật Duy & 2452205 & Team lead, automation, backup and restore, integration tests, repository \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Submitted Files}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Contents of the submission archive}
+\label{tab:files}
+\begin{tabularx}{\textwidth}{@{}L{5.4cm}Y@{}}
+\toprule
+Folder & Content \\
+\midrule
+\path{Report/} & This report, and separate Draw.io drawings of the logical and physical topology \\
+\path{Configurations/HQ_Startup_Configs/}, \path{Hanoi_Startup_Configs/}, \path{DaNang_Startup_Configs/} & Exported startup configurations of four switches and two edge routers per site. The Hanoi switches are from 21/12/2026, the others from 23/12/2026 \\
+\path{Configurations/Policy_Modules/}, \path{ISP/}, \path{DataCentre/}, \path{Servers/} & Access lists, NAT and QoS per device; exported ISP routers; intended spine and leaf files; server files \\
+\path{Automation/} & Scripts, \path{inventory.yaml}, payloads, empty \path{backups/} and \path{logs/} \\
+\path{README.md} & How to install and run \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{rfc1918} Y. Rekhter et al., ``Address Allocation for Private Internets,'' RFC 1918, IETF, 1996.
+\bibitem{rfc2131} R. Droms, ``Dynamic Host Configuration Protocol,'' RFC 2131, IETF, 1997.
+\bibitem{rfc2328} J. Moy, ``OSPF Version 2,'' RFC 2328, IETF, 1998.
+\bibitem{rfc2597} J. Heinanen et al., ``Assured Forwarding PHB Group,'' RFC 2597, IETF, 1999.
+\bibitem{rfc2784} D. Farinacci et al., ``Generic Routing Encapsulation (GRE),'' RFC 2784, IETF, 2000.
+\bibitem{rfc3246} B. Davie et al., ``An Expedited Forwarding PHB,'' RFC 3246, IETF, 2002.
+\bibitem{rfc3580} P. Congdon et al., ``IEEE 802.1X RADIUS Usage Guidelines,'' RFC 3580, IETF, 2003.
+\bibitem{rfc3849} G. Huston, A. Lord, P. Smith, ``IPv6 Address Prefix Reserved for Documentation,'' RFC 3849, IETF, 2004.
+\bibitem{rfc4271} Y. Rekhter, T. Li, S. Hares, ``A Border Gateway Protocol 4 (BGP-4),'' RFC 4271, IETF, 2006.
+\bibitem{rfc4303} S. Kent, ``IP Encapsulating Security Payload (ESP),'' RFC 4303, IETF, 2005.
+\bibitem{rfc4364} E. Rosen, Y. Rekhter, ``BGP/MPLS IP Virtual Private Networks (VPNs),'' RFC 4364, IETF, 2006.
+\bibitem{rfc5340} R. Coltun et al., ``OSPF for IPv6,'' RFC 5340, IETF, 2008.
+\bibitem{rfc5415} P. Calhoun, M. Montemurro, D. Stanley, ``Control and Provisioning of Wireless Access Points (CAPWAP) Protocol Specification,'' RFC 5415, IETF, 2009.
+\bibitem{rfc5737} J. Arkko, M. Cotton, L. Vegoda, ``IPv4 Address Blocks Reserved for Documentation,'' RFC 5737, IETF, 2010.
+\bibitem{rfc5798} S. Nadas, ``Virtual Router Redundancy Protocol (VRRP) Version 3 for IPv4 and IPv6,'' RFC 5798, IETF, 2010.
+\bibitem{rfc7296} C. Kaufman et al., ``Internet Key Exchange Protocol Version 2 (IKEv2),'' RFC 7296, IETF, 2014.
+\bibitem{rfc7348} M. Mahalingam et al., ``Virtual eXtensible Local Area Network (VXLAN),'' RFC 7348, IETF, 2014.
+\bibitem{rfc7432} A. Sajassi et al., ``BGP MPLS-Based Ethernet VPN,'' RFC 7432, IETF, 2015.
+\bibitem{rfc8365} A. Sajassi et al., ``A Network Virtualization Overlay Solution Using Ethernet VPN (EVPN),'' RFC 8365, IETF, 2018.
+\bibitem{nist207} S. Rose et al., ``Zero Trust Architecture,'' NIST Special Publication 800-207, 2020.
+\end{thebibliography}

@@ -1,0 +1,92 @@
+\section{Data Centre Fabric}
+\label{sec:dc}
+
+\subsection{Design}
+
+The HQ data centre uses two spines and two leaves (Figure~\ref{fig:dc}). Every
+leaf is connected to every spine, so any server reaches any other in the same
+number of hops and losing one spine halves the bandwidth without cutting a
+path. More compute for the AI teams means adding a leaf, with no change to the
+others.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{dc_fabric.pdf}
+\caption{Data-centre fabric: underlay links, VTEPs, overlay and campus border}
+\label{fig:dc}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Underlay.} OSPF process 200 on /31 links carries only loopbacks.
+Hello and dead timers are 1 and 3 seconds.
+\item \textbf{Overlay control plane.} iBGP EVPN in AS~65040 with the spines as
+route reflectors~\cite{rfc7432,rfc8365}. Leaves learn MAC and IP addresses from
+BGP, so they do not have to flood unknown traffic to find a host. This is the
+direct answer to TVI's broadcast storms.
+\item \textbf{Overlay data plane.} VXLAN~\cite{rfc7348} puts the Ethernet frame
+in UDP port 4789. VLAN~110 is VNI~10110 and VLAN~120 is VNI~10120.
+\item \textbf{Routing in the fabric.} Both leaves have the same gateway address
+and MAC. A server keeps its gateway when it moves to the other leaf.
+\item \textbf{Border.} Each leaf has its own routed link to one HQ distribution
+switch. The border is OSPF area~1, a not-so-stubby area: the campus receives
+\texttt{10.10.204.0/22} and the data centre receives only a default route.
+\end{itemize}
+
+Classic VLANs between two switches would be simpler for two leaves. They would
+also depend on spanning tree, which blocks half of the links, and would put all
+servers in one failure domain again.
+
+\subsection{What was tested}
+
+The lab host has 16~GB of RAM and each vEOS node needs 2~GB, so the complete
+fabric could not run together with the campus. We tested it in two parts.
+
+\paragraph{EVPN-VXLAN on two leaves.} Two vEOS 4.29.2F leaves were connected
+directly, without spines. OSPF and EVPN came up, each leaf learned the other
+host's MAC through BGP, and the hosts reached each other 10/10 in each
+direction. A packet capture between the leaves contained 20 ICMP request and
+reply pairs inside VXLAN with VNI~10110.
+
+\Needspace{13\baselineskip}
+\begin{lstlisting}[caption={EVPN session, remote MAC and VXLAN on TVI-HQ-LEAF01 (20/12/2026)},label={lst:evpn}]
+TVI-HQ-LEAF01#show bgp evpn summary
+Router identifier 10.10.200.3, local AS number 65040
+  10.10.200.4 4 65040             12        15    0    0 00:03:04 Estab   2      2
+
+TVI-HQ-LEAF01#show bgp evpn route-type mac-ip
+ * >      RD: 10.10.200.4:10110 mac-ip 0050.7966.6801 10.10.204.12
+                                 10.10.200.34          -       100     0       i
+
+TVI-HQ-LEAF01#show vxlan address-table
+ 110  0050.7966.6801  EVPN      Vx1  10.10.200.34     1       0:03:24 ago
+\end{lstlisting}
+
+\paragraph{Spine-leaf underlay on IOSv.} The same addresses and cabling were
+built with four lighter IOSv routers. All four leaf-spine adjacencies were FULL,
+and each leaf had two equal-cost paths to the other VTEP.
+
+\Needspace{12\baselineskip}
+\begin{lstlisting}[caption={Equal-cost paths through both spines (TVI-HQ-LEAF01, 21/12/2026)},label={lst:ecmp}]
+TVI-HQ-LEAF01#show ip route 10.10.200.34
+Routing entry for 10.10.200.34/32
+  Known via "ospf 200", distance 110, metric 201, type intra area
+  Routing Descriptor Blocks:
+  * 10.10.201.4, from 10.10.200.4, 00:01:06 ago, via GigabitEthernet0/1
+    10.10.201.0, from 10.10.200.4, 00:01:06 ago, via GigabitEthernet0/0
+
+TVI-HQ-LEAF01#ping 10.10.200.34 source Loopback1 repeat 50
+Success rate is 100 percent (50/50), round-trip min/avg/max = 1/2/5 ms
+\end{lstlisting}
+
+When the links of SPINE01 were shut during a continuous ping, 8 of 16,229
+probes were lost, about 8 seconds. Three seconds are the dead timer. The rest
+is most likely the default SPF delay of IOS. Our own target was 5 seconds, so
+this test is a FAIL for us, although it is far below the 3-minute limit in the
+brief. Tuning \texttt{timers throttle spf} is the next step.
+
+\paragraph{Border.} The distribution image accepted the NSSA configuration and
+learned \texttt{10.10.204.0/24} and the /22 summary. The default route did not
+arrive in the data centre, so pings from the tenant to the campus failed
+(0/20). The switch in this test was a stand-in without another area~0
+neighbour, which may be the reason. We did not confirm it, and the border has
+not been tested on the real HQ switches.

@@ -1,0 +1,177 @@
+\section{WAN and Routing Between Sites}
+\label{sec:wan}
+
+\subsection{Goals}
+
+The WAN has to survive the loss of one ISP, one edge router or one tunnel, keep
+company traffic encrypted, and let each branch reach the Internet directly.
+It also has to carry IPv4 and IPv6.
+
+Each site has two edge routers. EDGE01 connects to ISP-A (AS~65100) and EDGE02
+to ISP-B (AS~65200). Over each provider HQ has one tunnel to Hanoi and one to
+Da Nang, so every branch has two encrypted paths to HQ through different
+routers and different providers. Traffic between Hanoi and Da Nang passes
+through HQ.
+
+\subsection{Protocol choices}
+
+\begin{table}[!htb]
+\centering\small
+\caption{WAN protocols and the reason for each}
+\label{tab:wanwhy}
+\begin{tabularx}{\textwidth}{@{}L{2.9cm}YY@{}}
+\toprule
+Choice & Why it fits TVI & Trade-off \\
+\midrule
+eBGP to both ISPs &
+BGP~\cite{rfc4271} is what providers use at the border. The default route
+disappears when the session to the ISP fails, so the site moves to the other
+edge &
+More to configure than two static defaults with tracking \\
+\addlinespace
+One private AS per site, eBGP over the tunnels &
+OSPF stays inside each site and only one summary per family leaves it. The AS
+path stops loops when HQ passes traffic between the branches &
+Policy must be repeated on six routers, so we generate it with a script \\
+\addlinespace
+iBGP between EDGE01 and EDGE02 &
+Both edges know both paths, so EDGE02 already holds the backup route when
+EDGE01 fails &
+Loopbacks must be reachable through OSPF first \\
+\addlinespace
+GRE inside IPsec transport mode &
+One tunnel carries IPv4 and IPv6 and can run BGP~\cite{rfc2784,rfc4303}.
+Finance traffic is encrypted on the Internet &
+Extra headers reduce the usable packet size to 1400 bytes \\
+\addlinespace
+IKEv2, AES-256, SHA-256, DH group 14 &
+Current standard for key exchange~\cite{rfc7296}. A dead peer is checked every
+10 seconds &
+Pre-shared keys; certificates would be better with more sites \\
+\addlinespace
+Local preference 200 on A, 150 on B, on both ends &
+Traffic uses the same path in both directions, which makes faults easier to
+follow &
+Path B is idle until A fails \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{How the routes move}
+
+BGP gives the active edge the summaries of the other sites. That edge puts them
+into OSPF with metric 10 (EDGE01) or 20 (EDGE02). IOS does not redistribute
+routes learned from iBGP, so only the router that really owns the best external
+path announces it. When path A fails, EDGE01 withdraws the route and the
+distribution switches use the metric~20 route from EDGE02.
+
+Four rules protect against mistakes:
+
+\begin{itemize}
+\item Each edge accepts only a default route from its ISP and announces no IPv4
+prefix to it, so TVI can never become a transit network.
+\item A site summary exists only while the edge can reach a loopback of a
+distribution switch. An edge cut off from its own campus stops advertising it.
+\item A static route to Null0 with distance 254 covers \texttt{10.0.0.0/8} and
+the other sites' /48s. If all tunnels are down, company traffic is dropped
+and does not leave unencrypted through the default route.
+\item Each tunnel endpoint has a host route through its own ISP. When ISP-A
+fails, tunnel A goes down and does not reappear through ISP-B.
+\end{itemize}
+
+\Needspace{16\baselineskip}
+\begin{lstlisting}[caption={Main parts of the BGP policy on TVI-HQ-EDGE01 (tunnel to Hanoi)},label={lst:bgpcfg}]
+router bgp 65010
+ neighbor 192.0.2.1 remote-as 65100
+ neighbor 192.0.2.1 ttl-security hops 1
+ neighbor 10.255.1.2 remote-as 65020
+ neighbor 10.255.1.2 timers 5 15
+ neighbor 10.10.0.4 remote-as 65010
+ neighbor 10.10.0.4 update-source Loopback0
+ address-family ipv4
+  aggregate-address 10.10.0.0 255.255.0.0 summary-only
+  redistribute ospf 10 match internal route-map RM-OSPF-TO-BGP-V4
+  neighbor 192.0.2.1 prefix-list PL-DEFAULT-V4 in
+  neighbor 192.0.2.1 prefix-list PL-NONE-V4 out
+  neighbor 10.255.1.2 route-map RM-TUNNEL1-IN-V4 in
+  neighbor 10.255.1.2 prefix-list PL-TVI-EXCEPT-HN-V4 out
+!
+route-map RM-TUNNEL1-IN-V4 permit 10
+ match ip address prefix-list PL-SITE-HN-V4
+ set local-preference 200
+!
+ip route 192.0.2.6 255.255.255.255 192.0.2.1 name UNDERLAY-TUN-HQHN-A
+ip route 10.0.0.0 255.0.0.0 Null0 254 name FAIL-CLOSED-ENTERPRISE-V4
+\end{lstlisting}
+
+\subsection{Internet access and NAT}
+
+Corporate and guest addresses are translated to the WAN address of the site's
+own edge (PAT). The first line of the NAT list denies \texttt{10.S.0.0/16} to
+\texttt{10.0.0.0/8}, so traffic to another site keeps its real address and goes
+into the tunnel. IoT and management are not in the list and have no Internet
+access. IPv6 is routed without translation and filtered by the same inbound
+rules.
+
+\Needspace{12\baselineskip}
+\subsection{Results with all three sites up}
+
+Listing~\ref{lst:bgp} shows HQ with a direct path to each branch, and
+Listing~\ref{lst:hndn} follows a packet from Hanoi to Da Nang.
+
+\Needspace{11\baselineskip}
+\begin{lstlisting}[caption={Tunnels and BGP table on TVI-HQ-EDGE01 (20/12/2026)},label={lst:bgp}]
+TVI-HQ-EDGE01#show crypto ikev2 sa
+1         192.0.2.2/500         192.0.2.6/500         none/none            READY
+3         192.0.2.2/500         192.0.2.10/500        none/none            READY
+
+TVI-HQ-EDGE01#show ip bgp
+ *>   0.0.0.0          192.0.2.1                              0 65100 i
+ *>   10.20.0.0/16     10.255.1.2               0    200      0 65020 i
+ *>   10.30.0.0/16     10.255.1.10              0    200      0 65030 i
+\end{lstlisting}
+
+\Needspace{16\baselineskip}
+\begin{lstlisting}[caption={Route, ping and traceroute from Hanoi to Da Nang through HQ (20/12/2026)},label={lst:hndn}]
+TVI-HN-DIST01#show ip route 10.30.0.0 255.255.0.0
+Routing entry for 10.30.0.0/16
+  Known via "ospf 20", distance 110, metric 10
+  Tag 65010, type extern 2, forward metric 1
+  Last update from 10.20.0.38 on GigabitEthernet1/1, 00:00:22 ago
+
+TVI-HN-DIST01#ping 10.30.0.1 source Loopback0 repeat 10
+Success rate is 100 percent (10/10), round-trip min/avg/max = 269/502/812 ms
+TVI-HN-DIST01#ping 2001:DB8:30:FFFF::1 source Loopback0 repeat 10
+Success rate is 100 percent (10/10), round-trip min/avg/max = 315/449/717 ms
+
+TVI-HN-DIST01#traceroute 10.30.0.1
+  1 10.20.0.38 6 msec 2 msec 3 msec
+  2 10.255.1.1 39 msec 97 msec 70 msec
+  3 10.255.1.10 173 msec 135 msec 112 msec
+  4 10.30.0.37 629 msec 493 msec 334 msec
+\end{lstlisting}
+
+The trace shows Hanoi EDGE01, the HQ end of tunnel A, the Da Nang end of its
+tunnel A, and Da Nang DIST01. The round-trip times are high because all routers
+shared one laptop-class CPU; they do not describe a real WAN.
+
+A Hanoi PC on VLAN~10 also reached SRV01 at HQ 10/10. The NAT table on
+HN-EDGE01 stayed empty during this test and the IPsec counters rose, which
+confirms that the traffic used the tunnel. For packet size, a 1400-byte
+packet with the DF bit passed 5/5 and a 1401-byte packet failed 0/5, as
+configured.
+
+\Needspace{10\baselineskip}
+\begin{lstlisting}[caption={A guest PC at HQ reaching the simulated Internet through PAT (20/12/2026)},label={lst:nat}]
+TVI-HQ-PC40> ping 203.0.113.20 -c 5
+84 bytes from 203.0.113.20 icmp_seq=1 ttl=61 time=14.678 ms
+...
+TVI-HQ-EDGE01#show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+tcp 192.0.2.2:43779       10.10.16.23:43779     203.0.113.20:80       203.0.113.20:80
+icmp 192.0.2.2:45799      10.10.16.23:45799     203.0.113.20:45799    203.0.113.20:45799
+\end{lstlisting}
+
+With all EDGE01 routers off, each site reached the same server through ISP-B:
+60 of 60 pings over the three sites and both families, translated to
+\texttt{198.51.100.x}. Failover results are in Section~\ref{sec:failover}.

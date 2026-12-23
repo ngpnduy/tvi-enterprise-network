@@ -1,0 +1,82 @@
+\section{Network Automation}
+\label{sec:automation}
+
+\subsection{What the script does}
+
+\path{auto_provision.py} (Python 3 with Netmiko) configures the 12 campus
+switches: NTP and Syslog servers, the login banner and the VLAN names of each
+site. We chose Python over Ansible because the team wanted to see and control
+each step, in particular the comparison between the planned and the real
+configuration.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{seq_automation.pdf}
+\caption{Sequence of one automation run: preview, review, apply, verify}
+\label{fig:auto}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\small
+\caption{How the script meets the requirements for Step 9}
+\label{tab:auto}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}Y@{}}
+\toprule
+Requirement & Implementation \\
+\midrule
+No passwords in code & Credentials come from \texttt{getpass} or environment variables \\
+External inventory & \path{inventory.yaml}: name, address, platform, site and role of each device \\
+Same result when repeated & The script compares the running configuration with the target and sends only missing lines. An empty plan sends nothing \\
+Error handling & Timeout and login errors are caught per device; the run continues and ends with exit code 1 \\
+Backups & Running configuration, interfaces and VLANs before and after, in folders named with UTC time \\
+Logs & One JSON line per event in \path{logs/automation.log} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The first run only prints a plan. To write, the operator must repeat the command
+with \texttt{-{}-apply} and the ID of the plan they reviewed. If the switch
+changed in between, the new plan is different and the script stops. After
+writing, it builds the plan again and saves the configuration only when the plan
+is empty.
+
+\Needspace{6\baselineskip}
+\begin{lstlisting}[caption={Preview, then apply the reviewed plan},label={lst:auto}]
+python Automation/auto_provision.py --offline --all            # no device needed
+python Automation/auto_provision.py --device TVI-HQ-ACC02      # live preview, prints RUN_ID
+python Automation/auto_provision.py --device TVI-HQ-ACC02 --apply --reviewed-run RUN_ID
+\end{lstlisting}
+
+\subsection{Results}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Provisioning of the 12 campus switches on 19/12/2026 (T12, PASS)}
+\label{tab:t12}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Site & Reached & Changed and saved & Commands sent & Zero-change repeats \\
+\midrule
+HQ & 4 & 3 & 15 & 4 \\
+Hanoi & 4 & 4 & 20 & 4 \\
+Da Nang & 4 & 4 & 20 & 4 \\
+\midrule
+Total & 12 & 11 & 55 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+HQ-DIST01 already had the target configuration from an earlier pilot. The first
+attempt in Da Nang ended with four \texttt{NetmikoTimeoutException} errors
+before any command was sent. After the management path was fixed, the same
+reviewed plan was applied.
+
+We also tested two special cases. In a separate copy of HQ, the script created VLAN~998
+on one switch: 3 commands planned, saved, and 0 commands on the repeat, with the
+other three switches unchanged. In the backup test (T13), HN-ACC01 timed out
+and the script moved on to HQ-ACC02 174~ms later, collected its three files,
+and still reported the failed device at the end.
+
+The script writes only to the campus switches. Routers and the Arista leaves are
+read-only in the code and that part was tested with simulated devices. There is
+no automatic rollback; the operator uses the \emph{before} backup.

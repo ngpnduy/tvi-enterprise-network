@@ -1,0 +1,167 @@
+\section{IP Addressing}
+\label{sec:addressing}
+
+\subsection{Structure}
+
+Each site owns one IPv4 /16 and one IPv6 /48. The second octet is the site
+number (10 for HQ, 20 for Hanoi, 30 for Da Nang) and the third IPv6 group is
+the same number, so an engineer can read the site from any address. The VLAN
+number is written in the IPv6 subnet: VLAN~20 in Hanoi is
+\texttt{2001:db8:20:20::/64}. Private IPv4 space~\cite{rfc1918} and the
+documentation prefixes~\cite{rfc3849,rfc5737} are used, so nothing in the lab
+collides with real networks.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Block plan inside each site (S = 10, 20 or 30)}
+\label{tab:blocks}
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Block & Use \\
+\midrule
+\texttt{10.S.0.0/27} & Loopback0: DIST01 .1, DIST02 .2, EDGE01 .3, EDGE02 .4 \\
+\texttt{10.S.0.32/27} & Six /30 routed links (Table~\ref{tab:p2p}) \\
+\texttt{10.S.1.0/25}, \texttt{10.10.2.0/25} & Management; servers at HQ \\
+\texttt{10.S.4.0} to \texttt{10.S.23.255} & User, guest and voice VLANs (VLSM) \\
+\texttt{10.S.32.0} to \texttt{10.S.59.255} & First expansion (Table~\ref{tab:capacity}) \\
+\texttt{10.S.64.0/18} & IoT, one /21 per zone \\
+\texttt{10.S.128.0/17} & Reserve; HQ uses \texttt{10.10.200.0/21} from it for the data centre \\
+\midrule
+\texttt{2001:db8:S::/48} & Site block, one /64 per VLAN \\
+\texttt{2001:db8:S:ffff::N/128} & Loopback0, N as in IPv4 \\
+\texttt{2001:db8:S:f001::/64} to \texttt{f006} & Routed links L3-01 to L3-06 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In every VLAN, \texttt{.1} is the virtual gateway, \texttt{.2} is DIST01,
+\texttt{.3} is DIST02, \texttt{.4} to \texttt{.20} are for static hosts and
+DHCP starts at \texttt{.21}. The IPv6 gateway is \texttt{fe80::1} everywhere.
+Hosts build their own IPv6 address with SLAAC.
+
+\subsection{VLSM allocation}
+
+A subnet is sized as $\lceil 1.3 \times \text{hosts} \rceil + 20$, rounded up
+to the next power of two. The factor 1.3 is growth and the 20 addresses are the
+static range. For example, R\&D at HQ has 600 hosts:
+$1.3 \times 600 + 20 = 800$, which needs a /22 (1,024 addresses).
+
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}rlrlrlrl@{}}
+\caption{VLAN and subnet allocation. IPv6 is \texttt{2001:db8:S:VLAN::/64} for every row}\label{tab:vlans}\\
+\toprule
+VLAN & Name & \multicolumn{2}{l}{HQ (hosts, subnet)} & \multicolumn{2}{l}{Hanoi} & \multicolumn{2}{l}{Da Nang} \\
+\midrule
+\endfirsthead
+\toprule
+VLAN & Name & \multicolumn{2}{l}{HQ (hosts, subnet)} & \multicolumn{2}{l}{Hanoi} & \multicolumn{2}{l}{Da Nang} \\
+\midrule
+\endhead
+10 & Exec/Finance & 200 & \texttt{10.10.20.0/23} & 80 & \texttt{10.20.14.0/25} & 50 & \texttt{10.30.15.0/25} \\
+20 & R\&D & 600 & \texttt{10.10.4.0/22} & 300 & \texttt{10.20.8.0/23} & 150 & \texttt{10.30.14.0/24} \\
+30 & Logistics & 150 & \texttt{10.10.22.0/24} & 300 & \texttt{10.20.10.0/23} & 400 & \texttt{10.30.4.0/22} \\
+40 & Guest & 400 & \texttt{10.10.16.0/22} & 250 & \texttt{10.20.12.0/23} & 200 & \texttt{10.30.12.0/23} \\
+60 & Voice & 950 & \texttt{10.10.8.0/21} & 680 & \texttt{10.20.4.0/22} & 600 & \texttt{10.30.8.0/22} \\
+50 & IoT zone 1 & 1000 & \texttt{10.10.64.0/21} & 1000 & \texttt{10.20.64.0/21} & 1000 & \texttt{10.30.64.0/21} \\
+150 & IoT zone 2 & 1000 & \texttt{10.10.72.0/21} & 1000 & \texttt{10.20.72.0/21} & 1000 & \texttt{10.30.72.0/21} \\
+151 & IoT zone 3 & & none & 1000 & \texttt{10.20.80.0/21} & 1000 & \texttt{10.30.80.0/21} \\
+152 & IoT zone 4 & & none & 1000 & \texttt{10.20.88.0/21} & 1000 & \texttt{10.30.88.0/21} \\
+70 & Servers & & \texttt{10.10.2.0/25} & & none & & none \\
+99 & Management & & \texttt{10.10.1.0/25} & & \texttt{10.20.1.0/25} & & \texttt{10.30.1.0/25} \\
+999 & Black hole & & no address & & no address & & no address \\
+\bottomrule
+\end{longtable}}
+
+The 10,000 sensors are split into ten zones of at most 1,000 devices. One large
+VLAN would have been simpler, but then every broadcast from one sensor would
+reach 10,000 devices, which is the problem TVI already has.
+
+\subsection{Infrastructure addresses}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Routed links inside each site (S = site number)}
+\label{tab:p2p}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Link & Ends & IPv4 & IPv6 \\
+\midrule
+L3-01 & DIST01 Gi0/2, DIST02 Gi0/2 & \texttt{10.S.0.32/30} & \texttt{2001:db8:S:f001::/64} \\
+L3-02 & DIST01 Gi1/1, EDGE01 Gi0/1 & \texttt{10.S.0.36/30} & \texttt{2001:db8:S:f002::/64} \\
+L3-03 & DIST02 Gi1/1, EDGE01 Gi0/2 & \texttt{10.S.0.40/30} & \texttt{2001:db8:S:f003::/64} \\
+L3-04 & DIST01 Gi1/2, EDGE02 Gi0/1 & \texttt{10.S.0.44/30} & \texttt{2001:db8:S:f004::/64} \\
+L3-05 & DIST02 Gi1/2, EDGE02 Gi0/2 & \texttt{10.S.0.48/30} & \texttt{2001:db8:S:f005::/64} \\
+L3-06 & EDGE01 Gi0/3, EDGE02 Gi0/3 & \texttt{10.S.0.52/30} & \texttt{2001:db8:S:f006::/64} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{WAN and tunnel addresses (the provider and the HQ side use the first address)}
+\label{tab:wanip}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Link & Ends & IPv4 & IPv6 \\
+\midrule
+ISP-A to HQ & Gi0/0, HQ-EDGE01 Gi0/0 & \texttt{192.0.2.0/30} & \texttt{2001:db8:a:1::/64} \\
+ISP-A to Hanoi & Gi0/1, HN-EDGE01 Gi0/0 & \texttt{192.0.2.4/30} & \texttt{2001:db8:a:2::/64} \\
+ISP-A to Da Nang & Gi0/2, DN-EDGE01 Gi0/0 & \texttt{192.0.2.8/30} & \texttt{2001:db8:a:3::/64} \\
+ISP-B to HQ & Gi0/0, HQ-EDGE02 Gi0/0 & \texttt{198.51.100.0/30} & \texttt{2001:db8:b:1::/64} \\
+ISP-B to Hanoi & Gi0/1, HN-EDGE02 Gi0/0 & \texttt{198.51.100.4/30} & \texttt{2001:db8:b:2::/64} \\
+ISP-B to Da Nang & Gi0/2, DN-EDGE02 Gi0/0 & \texttt{198.51.100.8/30} & \texttt{2001:db8:b:3::/64} \\
+ISP-A to ISP-B & Gi0/3, Gi0/3 & \texttt{203.0.113.0/30} & \texttt{2001:db8:a:ff::/64} \\
+\midrule
+HQ--HN A & HQ-EDGE01 Tu1, HN-EDGE01 Tu1 & \texttt{10.255.1.0/30} & \texttt{2001:db8:ff:1::/64} \\
+HQ--HN B & HQ-EDGE02 Tu1, HN-EDGE02 Tu1 & \texttt{10.255.1.4/30} & \texttt{2001:db8:ff:2::/64} \\
+HQ--DN A & HQ-EDGE01 Tu2, DN-EDGE01 Tu1 & \texttt{10.255.1.8/30} & \texttt{2001:db8:ff:3::/64} \\
+HQ--DN B & HQ-EDGE02 Tu2, DN-EDGE02 Tu1 & \texttt{10.255.1.12/30} & \texttt{2001:db8:ff:4::/64} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Capacity today and in 2030}
+
+We sized the lab subnets early in the project with our own split of the 4,000
+users (1,700 at HQ, 1,100 in Hanoi, 1,200 in Da Nang), based on the role of
+each site. The brief gives different minimums on page~1: 2,000 at HQ, 1,500 in
+Hanoi and 500 in Da Nang. Table~\ref{tab:capacity} therefore checks the plan
+against the brief's numbers.
+
+\begin{table}[!htb]
+\centering\small
+\caption{DHCP addresses available against the demand in the brief}
+\label{tab:capacity}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Site & Users now & Lab pools & Users 2030 & With expansion & Phones, with expansion \\
+\midrule
+HQ & 2,000 & 1,726 & 5,000 & 5,734 & 5,032 \\
+Hanoi & 1,500 & 1,086 & 3,750 & 4,092 & 4,008 \\
+Da Nang & 500 & 1,342 & 1,250 & 2,344 & 2,004 \\
+\midrule
+Total & 4,000 & 4,154 & 10,000 & 12,170 & 11,044 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The total is enough, but the split is not: on day one HQ is 274 addresses short
+and Hanoi 414. The fix does not change any existing subnet. The expansion plan
+already reserves /22 VLANs for each site, so TVI should switch on one of them
+at HQ (\texttt{10.10.36.0/22}, VLAN~211) and one in Hanoi
+(\texttt{10.20.36.0/22}, VLAN~211) at rollout. Hanoi also needs a second voice
+VLAN (\texttt{10.20.44.0/22}, VLAN~213) if every user has a phone. The 2030
+column multiplies the brief's site numbers by 2.5. The full list of expansion
+VLANs is in \path{design/capacity-plan.csv}. IoT has 20,260 addresses in the
+lab subnets for 10,000 devices.
+
+\subsection{Summarisation}
+
+All subnets of a site sit inside its /16 and /48. The WAN therefore carries
+three IPv4 and three IPv6 site routes, however many VLANs a site adds. Without
+summaries, HQ alone would send 12 internal prefixes per family. A fourth site
+would take \texttt{10.40.0.0/16} and \texttt{2001:db8:40::/48} without any
+change at the other three.
+
+A script in our repository looks for overlaps and compares the plan with the exported switch configurations. All 58 VLAN
+interface addresses on the six distribution switches match the plan.

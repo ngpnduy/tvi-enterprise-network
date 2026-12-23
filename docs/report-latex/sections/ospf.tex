@@ -1,0 +1,70 @@
+\section{Routing Inside Each Site}
+\label{sec:ospf}
+
+\subsection{Why OSPF}
+
+The brief asks for OSPF inside each site. It also fits TVI for three reasons.
+OSPF finds a new path by itself when a routed link or an edge router fails,
+which static routes do not. It is an open standard~\cite{rfc2328,rfc5340}, so
+the Cisco campus and the Arista data centre can both run it; EIGRP is mostly a
+Cisco protocol. Version~3 carries IPv6 with the same ideas, so the team
+operates one routing design for both address families.
+
+\subsection{Design}
+
+\begin{itemize}
+\item \textbf{One process per site} (10, 20, 30), all in area 0. A site has four
+routers, so more areas would only add work. OSPF never crosses a tunnel, and a
+flapping link in Hanoi cannot cause a recalculation at HQ.
+\item \textbf{Passive by default.} Only the routed links send Hellos. Users
+cannot form a neighbour relationship from a desk port.
+\item \textbf{Point-to-point network type} on routed links, so no time is spent
+electing a designated router on a cable with two ends.
+\item \textbf{Default route from the edge.} EDGE01 advertises a default with
+metric 10 and EDGE02 with metric 20, both as external type~2. The word
+\texttt{always} is not used, so an edge that loses its ISP also withdraws its
+default.
+\item \textbf{Remote sites as external routes.} The active edge injects the /16
+and /48 of the other sites with the same metrics, 10 and 20.
+\end{itemize}
+
+\Needspace{11\baselineskip}
+\begin{lstlisting}[caption={OSPFv2 on TVI-HQ-EDGE01}]
+router ospf 10
+ router-id 10.10.0.3
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ no passive-interface GigabitEthernet0/2
+ no passive-interface GigabitEthernet0/3
+ redistribute bgp 65010 subnets metric 10 metric-type 2 route-map RM-BGP-TO-OSPF-V4
+ default-information originate metric 10 metric-type 2
+\end{lstlisting}
+
+\subsection{Results}
+
+At each site EDGE01 reached the FULL state with both distribution switches in
+OSPFv2 and OSPFv3 and learned every VLAN prefix in the plan.
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{OSPF results per site (test T05, PASS)}
+\label{tab:ospf}
+\begin{tabular}{@{}lrlrl@{}}
+\toprule
+Site & Process & EDGE01 neighbours FULL & Prefixes per family & PC10 to EDGE01 Loopback0 \\
+\midrule
+HQ & 10 & 2 (v2), 2 (v3) & 12 & IPv4 5/5; IPv6 3/5, then 5/5 \\
+Hanoi & 20 & 2 (v2), 2 (v3) & 13 & IPv4 5/5; IPv6 3/5, then 5/5 \\
+Da Nang & 30 & 2 (v2), 2 (v3) & 13 & IPv4 5/5; IPv6 3/5, then 5/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first two IPv6 probes were lost at all three sites and the second run was
+clean. The logs do not prove why. We also found one mistake during this step:
+with \texttt{passive-interface default}, the link between the two distribution
+switches had been left passive in Hanoi (both protocols) and in Da Nang
+(OSPFv3). Direct pings worked, so the cable looked healthy, but the neighbour
+table was empty. \texttt{show ip ospf interface} printed \emph{No Hellos
+(Passive interface)} and \texttt{no passive-interface Gi0/2} on both ends
+solved it.

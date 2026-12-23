@@ -1,7 +1,7 @@
-# CO3094 · Assignment 2
+# CO3094 · Assignment 2 report
 
-Run `bash build.sh` from this directory with TeX Live and latexmk installed. The output is `main.pdf`.
+Build from this directory (TeX Live or MiKTeX): run `pdflatex main.tex` three times, or `bash build.sh` with latexmk. The output is `main.pdf`.
 
-The template contains only the cover. Add the report body between `\coverpage` and `\end{document}` in `main.tex`. Add `\tableofcontents` when sections are ready. Keep the university logo at `graphics/hcmut.png`.
-
-See the [team notes](../report-info/) and [rubric review](../submission-prep/RA_SOAT_RUBRIC.md) for source material. The review uses paths from commit ee4bea4, where the notes were under `docs/report/`.
+- `sections/`: one file per section.
+- `figures/make_figures.py`: draws all diagrams (`python figures/make_figures.py`, needs matplotlib).
+- Submission ZIP: `python docs/submission/build_zip.py TVI_Project_GroupXX.zip` from the repository root.

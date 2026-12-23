@@ -1,0 +1,222 @@
+\section{Testing and Failover}
+\label{sec:testing}
+
+\subsection{Lab and method}
+
+The lab runs in GNS3 2.2.61 on a Windows laptop (Intel i5-12450H, 16~GB RAM) with WSL2
+and KVM. Routers are Cisco IOSv 15.9(3)M6, switches are IOSvL2 15.2, the
+data-centre leaves are Arista vEOS 4.29.2F, servers are Ubuntu 24.04 and small
+clients are VPCS. The final project has 50 nodes. They do not all fit in memory
+at the same time, so we started only the nodes needed for each test.
+
+For each test we wrote down the state before, caused the failure, checked the
+new path with routing tables and traceroute, repaired it and checked that the
+network returned to normal. Raw console output is kept in
+\path{tests/evidence/} in the project repository. The \path{design/}, \path{tests/}
+and \path{lab/} paths in this report also refer to that repository; the
+submitted archive holds only the folders in Table~\ref{tab:files}. The clocks of the virtual routers were not
+synchronised, so we never subtract times between two devices.
+
+\subsection{Summary of all tests}
+
+A test is PASS only if its whole procedure was completed. \emph{Partial} means
+that everything we ran gave the expected result, but some steps were not run.
+
+{\small
+\begin{longtable}{@{}lL{3.5cm}L{8.6cm}l@{}}
+\caption{Test status on 23/12/2026}\label{tab:tests}\\
+\toprule
+ID & Test & Result & Status \\
+\midrule
+\endfirsthead
+\toprule
+ID & Test & Result & Status \\
+\midrule
+\endhead
+T01 & IP plan & No overlap; 58/58 switch addresses match; WAN and DC exports not compared yet & Partial \\
+T02 & VLAN, STP, LACP & Cable cut on Po1 survived at all sites; one-sided shutdown is a lab-image limit & PASS \\
+T03 & Gateway failover & IPv4 156/160 in two runs; IPv6 fails when DIST02 is down & FAIL \\
+T04 & DHCP and DNS & VLAN~10 clients at three sites passed on 20/12; on 23/12 the branch clients got no lease & Partial \\
+T05 & OSPF & All neighbours FULL, all prefixes present & PASS \\
+T06 & BGP and IPsec & Tunnels, routes and filters correct at three sites; not all client services measured & Partial \\
+T07 & WAN failover, NAT & All seven cases switched and recovered; a full edge failure takes 153~s, one timed run & Partial \\
+T08 & Zone access lists & HQ 23/23, Hanoi 20/20 and 8/8, Da Nang 18/18 with fixed addresses; DHCP at the branches open & Partial \\
+T09 & Layer 2 security & Snooping, DAI, port security block the attack and pass normal traffic & PASS \\
+T10 & QoS under load & Voice loss 0\% with priority at reduced load; delay too high & FAIL \\
+T11 & EVPN-VXLAN & Works on two leaves; full fabric and border not run & Partial \\
+T12 & Provisioning & 12/12 switches; zero changes on repeat & PASS \\
+T13 & Backup and errors & One failed device does not stop the others & PASS \\
+T14 & Reload and restore & 12/12 switches readable after restore; final sign-off missing & Partial \\
+T15 & Server failover & 8/8 steps & PASS \\
+T16 & Advanced design & Design review only & PASS \\
+U01 & DC underlay & ECMP works; spine loss 8~s against a 5~s target & FAIL \\
+U02 & DC border & Campus learned the DC routes; no default route into the DC & FAIL \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Failover}
+\label{sec:failover}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Failover results. Lost packets are from continuous pings where one was running}
+\label{tab:failover}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}YL{4.4cm}@{}}
+\toprule
+Failure & What the network did & Measured \\
+\midrule
+DIST01 gateway (SVIs shut, HQ) & DIST02 became HSRP active; DIST01 took over again after 60~s & 2 packets lost at failure, 2 at return (1 per second) \\
+\addlinespace
+One cable of Po1 & Traffic moved to the other cable, STP unchanged & 2 to 21 of over 21,000 packets; longest gap about 16~s, on reconnection \\
+\addlinespace
+ISP-A at HQ & HQ default and both directions to Da Nang moved to ISP-B & 80/80 after the change; no packet log during the failure \\
+\addlinespace
+Tunnel A of Hanoi only & Hanoi moved to tunnel B; Da Nang stayed on A & 10/10 per family after the change; Da Nang to HQ 3000/3000. Repeated on 23/12 with a continuous ping: 1 of 1,200 and 1 of 700 lost \\
+\addlinespace
+Tunnel A of Da Nang only & Moved to tunnel B, Internet stayed on ISP-A & HQ to DN 805/807, DN to HQ 237/240 \\
+\addlinespace
+DN-EDGE01 switched off & Internet and HQ traffic moved to EDGE02 & 340 of 1,830 probes lost (18.6\%), then 120/120 \\
+\addlinespace
+HN-EDGE01 switched off (23/12) & Hanoi to HQ moved to EDGE02 and tunnel B after the iBGP hold time & 153~s without a reply; when it came back, 2,944 of 2,945 answered \\
+\addlinespace
+HN-EDGE01 cut from its campus & Summary withdrawn, HQ moved to tunnel B & 0/10 before convergence, 10/10 per family after it \\
+\addlinespace
+Both tunnels of Da Nang & Traffic to HQ dropped, not leaked; Internet still local & HQ to DN 0/5 as intended; Internet 10/10 per family \\
+\addlinespace
+One spine (IOSv) & Second equal-cost path used & 8 of 16,229 lost, about 8~s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The gateway and tunnel failures are fast. In the two runs of 23/12 we shut
+Tunnel1 on HN-EDGE01 while HN-DIST01 was pinging HQ with a one-second timeout.
+One packet was lost each time (Figure~\ref{fig:s-failover}). The interface went down
+on the router itself, so it did not have to wait for a timer. The worst case is a complete edge
+router failure: the neighbours only notice it when timers expire. On 23/12 we
+switched HN-EDGE01 off and stamped every reply on one clock. Hanoi had no
+connection to HQ for 153~s. A first run had already shown more than 140~s, but the
+recording stopped before the recovery.
+
+OSPF removed the dead router after its 40~s dead timer. EDGE02 already had a
+working BGP route over tunnel B, but it kept the better iBGP route from EDGE01. The
+next hop of that route, 10.20.0.3, still matched our own summary
+\texttt{10.20.0.0/16} to Null0, so BGP believed it was reachable. The route
+disappeared only when the default 180~s iBGP hold time ran out. The fix is to
+shorten the iBGP timers to the 5 and 15~s we already use on the tunnels, or to
+stop BGP from resolving next hops through the summary. We did not change the
+configuration on the last day, so this is still open.
+
+\Needspace{16\baselineskip}
+\begin{lstlisting}[caption={Route from HQ to Hanoi during and after the tunnel A failure (20/12/2026)},label={lst:fail}]
+TVI-HN-EDGE01(config)#interface Tunnel1
+TVI-HN-EDGE01(config-if)# shutdown
+
+--- during the failure ---
+TVI-HQ-DIST01#show ip route 10.20.0.0 255.255.0.0
+  Known via "ospf 10", distance 110, metric 20
+  Last update from 10.10.0.46 on GigabitEthernet1/2, 00:00:55 ago
+TVI-HQ-DIST01#traceroute 10.20.0.1
+  1 10.10.0.46 3 msec 6 msec 19 msec
+  2 10.255.1.6 185 msec 14 msec 13 msec
+  3 10.20.0.45 13 msec *  230 msec
+TVI-HN-DIST01#ping 10.10.0.1 source Loopback0 repeat 10
+Success rate is 100 percent (10/10), round-trip min/avg/max = 13/53/128 ms
+
+--- after no shutdown ---
+TVI-HN-EDGE01#show ip bgp summary
+10.255.1.1      4        65010      20      19       19    0    0 00:01:13        2
+TVI-HQ-DIST01#show ip route 10.20.0.0 255.255.0.0
+  Known via "ospf 10", distance 110, metric 10
+  Last update from 10.10.0.38 on GigabitEthernet1/1, 00:01:32 ago
+\end{lstlisting}
+
+During the failure the metric changes from 10 to 20 and the next hop from
+EDGE01 (\texttt{10.10.0.38}) to EDGE02 (\texttt{10.10.0.46}). The second hop,
+\texttt{10.255.1.6}, is the Hanoi end of tunnel B.
+
+\Needspace{14\baselineskip}
+\begin{lstlisting}[caption={Both Da Nang tunnels down: company traffic is dropped, Internet still works (21/12/2026)},label={lst:closed}]
+TVI-HQ-EDGE02#show ip route 10.30.0.1
+Routing entry for 10.0.0.0/8
+  Known via "static", distance 254, metric 0 (connected)
+  * directly connected, via Null0
+TVI-HQ-DIST01#ping 10.30.0.1 source Loopback0 repeat 5
+Success rate is 0 percent (0/5)
+
+TVI-DN-DIST01#ping 203.0.113.20 source Vlan40 repeat 10
+Success rate is 100 percent (10/10), round-trip min/avg/max = 5/6/12 ms
+TVI-DN-EDGE01#show ip nat translations
+icmp 192.0.2.10:2      10.30.12.2:2       203.0.113.20:2     203.0.113.20:2
+\end{lstlisting}
+
+\subsection{Console screenshots}
+\label{sec:screens}
+
+These screenshots were taken on 23/12/2026 in the project
+\texttt{TVI-Final-Integrated}. Memory did not allow all sites to run together, so
+the HQ switches stayed on and we started only the routers needed for each
+picture. The original images and the text log are in
+\path{tests/evidence/screenshots-2026-12-23/}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/hn_dn_path.png}
+\caption{Hanoi to Da Nang through HQ: route, IPv4 and IPv6 ping, traceroute. Hops 2 and 3 are the tunnel addresses}
+\label{fig:s-path}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/failover_hn.png}
+\caption{Failover of the Hanoi tunnel. Before: metric 10 through EDGE01. During: one packet lost. After: metric 20 through EDGE02 and tunnel B}
+\label{fig:s-failover}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/hn_ipsec_bgp.png}
+\caption{IKEv2 session, IPsec packet counters and BGP neighbours on TVI-HN-EDGE01. The iBGP neighbour 10.20.0.4 is idle because EDGE02 was off}
+\label{fig:s-ipsec}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/hq_bgp.png}
+\caption{BGP routes on TVI-HQ-EDGE01: default from ISP-A, Hanoi and Da Nang through their tunnels}
+\label{fig:s-bgp}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\textwidth]{screens/hq_fhrp.png}
+\caption{HSRP, VRRPv3, LACP and STP root on TVI-HQ-DIST01}
+\label{fig:s-fhrp}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/hq_ospf.png}
+\caption{OSPF neighbours and routes on TVI-HQ-DIST01. EDGE02 was off, so there are two neighbours}
+\label{fig:s-ospf}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\textwidth]{screens/hq_access_security.png}
+\caption{Port security, ARP inspection and DHCP snooping on TVI-HQ-ACC01}
+\label{fig:s-sec}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/dn_guest_acl.png}
+\caption{Guest PC in Da Nang: Internet answers on ping and TCP~80; a corporate PC and the management network are refused on IPv4 and IPv6}
+\label{fig:s-acl}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{screens/automation_offline.png}
+\caption{\texttt{auto\_provision.py} in offline mode, run from the submitted archive: the exported configurations of all 12 switches already match the policy}
+\label{fig:s-auto}
+\end{figure}
