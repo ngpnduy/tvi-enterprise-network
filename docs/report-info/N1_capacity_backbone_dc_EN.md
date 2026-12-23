@@ -1,6 +1,6 @@
 # Addressing capacity, backbone and data-centre underlay
 
-> Draft for the final report. Items marked **[pending]** need lab evidence.
+> Draft for the final report. Lab results from 21 December 2026 (GNS3, IOSv in place of vEOS).
 
 ## Addressing for current and 2030 demand
 
@@ -22,6 +22,6 @@ The lab cannot measure 10 or 40 Gbps or long-term availability. It measures fail
 
 The two-spine, two-leaf fabric uses OSPF on /31 links with loopbacks for router IDs and VXLAN tunnel endpoints. The Arista images could not boot two leaves on the 16 GB host, so the underlay was run on Cisco IOSv with the same addresses and ports; EVPN and VXLAN remain untested.
 
-Underlay result: **[pending N1-U01]** (neighbours, equal-cost paths through both spines, loss during a spine failure).
+In the lab on 21 December, all four switches formed full OSPF adjacencies, each leaf reached the other's tunnel-endpoint address over two equal-cost paths through both spines, and pings between those addresses succeeded. When one spine's links were shut down during a continuous ping, 8 of 16,229 probes were lost, about 8 seconds: 3 seconds for the dead timer and roughly 5 seconds of the default delay before OSPF recalculates routes. This misses the team's 5-second target but is well under the 3-minute limit in the brief. Shortening that delay (`timers throttle spf`) should bring the loss close to the dead timer; this was not retested. Because the links in GNS3 stay up when the far end shuts down, the router had to wait for the dead timer; on real fibre, loss of light would be detected at once.
 
-The data centre joins headquarters through OSPF area 1 as a not-so-stubby area. The distribution switches act as area border routers: they summarise tenant subnets to 10.10.204.0/22 for the campus and send only a default route into the data centre. Result: **[pending N1-U02]**.
+The data centre joins headquarters through OSPF area 1 as a not-so-stubby area. The distribution switches act as area border routers: they summarise tenant subnets to 10.10.204.0/22 for the campus and send only a default route into the data centre. In the lab the distribution switch image accepted this configuration, the adjacency came up and the campus side learned the tenant subnet together with the /22 summary. The default route did not reach the data centre, so tenant traffic could not return to the campus (0 of 20 pings). The likely cause is the test setup: the stand-in distribution switch had no other neighbour in the backbone area and so may not have acted as a border router. This was not confirmed and the boundary has not yet been tested on the real distribution switches.

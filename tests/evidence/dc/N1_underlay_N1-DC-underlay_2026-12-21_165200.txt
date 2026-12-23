@@ -1,0 +1,53 @@
+
+===== 2026-12-21 16:54:29 TVI-HQ-SPINE01 sẵn sàng =====
+
+===== 2026-12-21 16:55:04 TVI-HQ-SPINE02 sẵn sàng =====
+
+===== 2026-12-21 16:55:35 TVI-HQ-LEAF01 sẵn sàng =====
+
+===== 2026-12-21 16:56:07 TVI-HQ-LEAF02 sẵn sàng =====
+
+===== 2026-12-21 16:56:22 TVI-HQ-DIST01-STUB sẵn sàng =====
+
+===== 2026-12-21 16:56:22 TVI-HQ-SPINE01 =====
+
+TVI-HQ-SPINE01#terminal length 0
+TVI-HQ-SPINE01#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+TVI-HQ-SPINE01(config)#hostname TVI-HQ-SPINE01
+TVI-HQ-SPINE01(config)#no ip domain lookup
+TVI-HQ-SPINE01(config)#ip cef
+TVI-HQ-SPINE01(config)#interface Loopback0
+TVI-HQ-SPINE01(config-if)# description ROUTER-ID
+TVI-HQ-SPINE01(config-if)# ip address 10.10.200.1 255.255.255.255
+TVI-HQ-SPINE01(config-if)# ip ospf 200 area 0
+TVI-HQ-SPINE01(config-if)#interface GigabitEthernet0/0
+TVI-HQ-SPINE01(config-if)# description DC-FAB-01 to TVI-HQ-LEAF01 GigabitEthe$n DC-FAB-01 to TVI-HQ-LEAF01 GigabitEther         net0/0
+TVI-HQ-SPINE01(config-if)#
+*Dec 21 09:56:23.429: %LINEPROTO-5-UPDOWN: Line protocol on Interface Loopback0, changed state to up
+TVI-HQ-SPINE01(config-if)# ip address 10.10.201.0 255.255.255.254
+% Warning: use /31 mask on non point-to-point interface cautiously
+TVI-HQ-SPINE01(config-if)# ip ospf network point-to-point
+TVI-HQ-SPINE01(config-if)# ip ospf hello-interval 1
+TVI-HQ-SPINE01(config-if)# ip ospf dead-interval 3
+TVI-HQ-SPINE01(config-if)# ip ospf 200 area 0
+TVI-HQ-SPINE01(config-if)# no shutdown
+TVI-HQ-SPINE01(config-if)#interface GigabitEthernet0/1
+TVI-HQ-SPINE01(config-if)# description DC-FAB-02 to TVI-HQ-LEAF02 GigabitEthe$n DC-FAB-02 to TVI-HQ-LEAF02 GigabitEther         net0/0
+TVI-HQ-SPINE01(config-if)# ip address 10.10.201.2 255.255.255.254
+% Warning: use /31 mask on non point-to-point interface cautiously
+TVI-HQ-SPINE01(config-if)# ip ospf network point-to-point
+TVI-HQ-SPINE01(config-if)# ip ospf hello-interval 1
+TVI-HQ-SPINE01(config-if)# ip ospf dead-interval 3
+TVI-HQ-SPINE01(config-if)#
+*Dec 21 09:56:33.577: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to up
+*Dec 21 09:56:34.577: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to up
+TVI-HQ-SPINE01(config-if)# ip ospf 200 area 0
+TVI-HQ-SPINE01(config-if)# no shutdown
+TVI-HQ-SPINE01(config-if)#router ospf 200
+TVI-HQ-SPINE01(config-router)# router-id 10.10.200.1
+TVI-HQ-SPINE01(config-router)# auto-cost reference-bandwidth 100000
+% OSPF: Reference bandwidth is changed. 
+        Please ensure reference bandwidth is consistent across all routers.
+TVI-HQ-SPINE01(config-router)#end
+TVI-HQ-SPINE01#
