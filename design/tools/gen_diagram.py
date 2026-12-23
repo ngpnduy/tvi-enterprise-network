@@ -104,7 +104,7 @@ for t, x in titles:
     cells.append(f'<mxCell id="t{eid}" value="{html.escape(t)}" style="text;fontStyle=1;fontSize=12;align=left;" '
                  f'vertex="1" parent="1"><mxGeometry x="{x}" y="120" width="420" height="24" as="geometry"/></mxCell>')
     eid += 1
-note = ("design-v1 DRAFT – sinh tự động từ link-map.csv. Nét đứt cam: IPsec overlay (logical). "
+note = ("Sinh tự động từ link-map.csv. Nét đứt cam: IPsec overlay (logical). "
         "Nét xanh lá đậm: LACP Po1. EDGE01→ISP-A, EDGE02→ISP-B. OOB mgmt DC→HQ-ACC02 VLAN 99 không vẽ.")
 cells.append(f'<mxCell id="t{eid}" value="{html.escape(note)}" style="text;fontSize=10;align=left;whiteSpace=wrap;" '
              f'vertex="1" parent="1"><mxGeometry x="0" y="20" width="520" height="60" as="geometry"/></mxCell>')
