@@ -2,7 +2,7 @@
 
 > A three-site network lab that connects Ho Chi Minh City, Hanoi and Da Nang over two independent WAN paths. Each site can reach the simulated Internet locally while internal traffic stays on encrypted tunnels.
 
-[Technical report](docs/report-latex/main.pdf) · [Physical topology](design/diagrams/physical-topology.drawio) · [Validation results](tests/test-matrix.csv)
+[Technical report](docs/report-latex/main.pdf) · [Logical topology](design/diagrams/logical-topology.png) · [Validation results](tests/test-matrix.csv)
 
 ## Network architecture
 
@@ -23,7 +23,9 @@ flowchart TB
     dn2 --- dn
 ```
 
-Each WAN link in the diagram represents a dual-stack GRE tunnel protected by IPsec. The [logical drawing](design/diagrams/logical-topology.drawio) includes the provider routers, access layer and data center.
+Each WAN link in the diagram represents a dual-stack GRE tunnel protected by IPsec. The [full logical topology](design/diagrams/logical-topology.png) includes the provider routers, access layer and data center.
+
+Each physical diagram pairs the cabling layout with a port map. Open the [WAN](design/diagrams/physical-topology-wan.png), [HQ](design/diagrams/physical-topology-hq.png), [Hanoi](design/diagrams/physical-topology-hn.png), [Da Nang](design/diagrams/physical-topology-dn.png) or [data center](design/diagrams/physical-topology-dc.png) view. Both [Draw.io sources](design/diagrams/) are editable.
 
 OSPF carries routes inside each campus. BGP exchanges site summaries over the tunnels and prefers ISP A. A separate default route handles Internet traffic. At the edge, IPv4 overload translates corporate and guest addresses. IPv6 uses native routing. Discard routes catch internal destinations when both tunnels disappear.
 
