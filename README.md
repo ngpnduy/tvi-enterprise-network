@@ -6,6 +6,12 @@
 
 ## Network architecture
 
+[![GNS3 lab showing the HQ data center, three campuses and both Internet providers](design/diagrams/gns3-topology.webp)](design/diagrams/gns3-topology.webp)
+
+*GNS3 lab topology. From left to right, the HQ data center, Ho Chi Minh City campus, Hanoi and Da Nang. Select the image to view it at full size.*
+
+### WAN overlay
+
 ```mermaid
 flowchart TB
     subgraph HQ["Ho Chi Minh City · AS 65010"]
